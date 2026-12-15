@@ -30,6 +30,8 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | a mood board clip, as a video | 15 of 85 | not healed |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
+How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54). Every token says which it is; `npm run explain` prints the evidence and the confidence.
+
 Swapping the reference is the other half: the healed library keeps its fixes, so a new brand's tokens run on it with no new patches (85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com).
 
 The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no code; disclosed as prior work in its section 4). The pre-week research notes are in `docs/research-2026-12-10.md`. The kickoff check answers are in `docs/kickoff-checks-2026-12-14.md`.
