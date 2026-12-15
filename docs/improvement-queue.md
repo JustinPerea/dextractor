@@ -288,3 +288,7 @@ Remaining, in order, one round each: (2) Select, Tabs, Card, Table, EmptyState o
 ## Round 26 (Dec 15): bring your own components, piece 2 of 4
 
 All ten rows on Mantine (Select, Tabs, Card, Table, and a composed EmptyState added), scored against justinperea.com: 85 of 85 red, total 1,073 against 536 for our library (log `adapter/mantine-piece2.json`). Measuring the live page found and fixed seven adapter mistakes, the largest being that the primary colour never reached Mantine: the 3.56:1 "label contrast" from rounds 19 and 25 was Mantine's default blue, and the README now says so. One probe fix (H4 read a native checkbox's value as text); our own grid is unchanged and the gate suite is 54 of 54. Remaining: (3) a heal round on the mounted Mantine rows, (4) the healed library as a pull request on the demo repo.
+
+## Round 27 (Dec 15): bring your own components, piece 3 of 4
+
+Two heal rounds on Mantine in all ten rows: 85 red to 71 of 85 green (total 1,073 to 28), 20 accepted and 11 refused. Nine rows green; Badge and the orders screen stay red because Mantine's 11 px, 700-weight Badge type is its design and G5 freezes type on Rest; the README states it. Screenshots found two adapter gaps the score missed (Select's list white in dark, forced disabled and loading drawn as rest), now fixed; three probe fixes for outside libraries, our own grid unchanged. Queued: add `--ref-font-lineHeight-*` to the defect packet's token list (round-1 fixers missed them). Remaining: (4) the healed library as one pull request on the demo repo.

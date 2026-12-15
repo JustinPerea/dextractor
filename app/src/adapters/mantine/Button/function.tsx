@@ -6,6 +6,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Button as MantineButton } from "@mantine/core";
 // Mantine builds this on UnstyledButton, whose stylesheet is a dependency.
 import "@mantine/core/styles/UnstyledButton.css";
+// Loader.css: the spinner Mantine draws in a loading Button.
+import "@mantine/core/styles/Loader.css";
 import "@mantine/core/styles/Button.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
@@ -34,8 +36,10 @@ export function Button({ tone = "primary", size = "md", icon, loading, label, fo
         variant={variant}
         color={tone === "danger" ? "red" : undefined}
         size={size === "sm" ? "xs" : "sm"}
-        disabled={disabled || loading}
-        loading={loading}
+        // The grid forces a state with forceState; where Mantine has a real
+        // prop for it, the adapter sets that prop so Mantine draws its own state.
+        disabled={disabled || loading || forceState === "disabled" || forceState === "loading"}
+        loading={loading || forceState === "loading"}
         leftSection={icon}
         {...rest}
       >

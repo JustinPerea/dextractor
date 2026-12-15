@@ -26,13 +26,22 @@ export function Checkbox({ label, checked, description, disabled, forceState, id
           label: part("label", "label"),
           description: part("description", "description"),
         }}
-        style={bridge({ "--checkbox-color": "var(--adapter-accent)", "--checkbox-icon-color": "var(--adapter-on-accent)" })}
+        style={bridge({
+          "--checkbox-color": "var(--adapter-accent)",
+          "--checkbox-icon-color": "var(--adapter-on-accent)",
+          // Mantine sizes the box, its inner wrapper and its icon from one
+          // variable. The look file may set --adapter-checkbox-size (a single
+          // var() of a reference token); unset, Mantine's own default holds.
+          "--checkbox-size": "var(--adapter-checkbox-size, var(--checkbox-size-sm))",
+        })}
         wrapperProps={rowMarks("Checkbox", description ? "with-description" : "default", forceState)}
         label={hideLabel ? undefined : label}
         aria-label={label}
         description={hideLabel ? undefined : description}
         defaultChecked={checked}
-        disabled={disabled}
+        // The grid forces a state with forceState; where Mantine has a real
+        // prop for it, the adapter sets that prop so Mantine draws its own state.
+        disabled={disabled || forceState === "disabled"}
         id={id}
       />
     </MantineShell>

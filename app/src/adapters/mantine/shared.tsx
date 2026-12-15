@@ -72,6 +72,10 @@ const THEME: Record<string, string> = {
   "--mantine-color-red-outline": "var(--adapter-danger)",
   "--mantine-color-red-text": "var(--adapter-danger)",
   "--mantine-color-error": "var(--adapter-danger)",
+  // Mantine's disabled look (buttons, inputs) follows the reference's disabled tokens.
+  "--mantine-color-disabled": "var(--adapter-disabled-bg)",
+  "--mantine-color-disabled-color": "var(--adapter-disabled-fg)",
+  "--mantine-color-disabled-border": "var(--adapter-disabled-border)",
   "--mantine-color-placeholder": "var(--adapter-dimmed)",
   // Mantine's light scheme paints cards, inputs, the Select dropdown and the
   // Switch thumb with "white"; mapping it to the surface token lets those

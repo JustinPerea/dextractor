@@ -33,7 +33,9 @@ export function TextField({ label, value, placeholder, help, error, disabled, fo
         defaultValue={value}
         description={error ? undefined : help}
         error={error}
-        disabled={disabled}
+        // The grid forces a state with forceState; where Mantine has a real
+        // prop for it, the adapter sets that prop so Mantine draws its own state.
+        disabled={disabled || forceState === "disabled"}
         id={id}
       />
     </MantineShell>

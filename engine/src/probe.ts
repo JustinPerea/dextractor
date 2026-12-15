@@ -102,9 +102,19 @@ export function collectFindingsInPage(opts: ProbeOptions): Finding[] {
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
     // A 1x1 clipped element is a visually hidden form input or an sr-only label.
-    return cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) >= 0.5 && r.width > 1 && r.height > 1;
+    // Effective opacity, through ancestors: text inside a transparent wrapper
+    // (a library hiding a loading button's label that way) is not visible.
+    return cs.display !== "none" && cs.visibility !== "hidden" && opacityOf(el) >= 0.5 && r.width > 1 && r.height > 1;
   };
-  const disabled = (el: Element) => !!el.closest("[disabled],[aria-disabled='true'],:disabled,fieldset[disabled]");
+  // WCAG 1.4.3 exempts text that is part of an inactive control. That includes
+  // a <label> naming a disabled control, whether it wraps the control or names
+  // it with for= (as a library that styles a native input does).
+  const disabled = (el: Element) => {
+    if (el.closest("[disabled],[aria-disabled='true'],:disabled,fieldset[disabled]")) return true;
+    const label = el.closest("label") as HTMLLabelElement | null;
+    const control = label?.control as (HTMLElement & { disabled?: boolean }) | null | undefined;
+    return !!control && (control.disabled === true || control.getAttribute("aria-disabled") === "true");
+  };
   const nearestAttr = (el: Element, attr: string) => { const n = el.closest(`[${attr}]`); return n ? (n.getAttribute(attr) as string) || "" : ""; };
   const partOf = (el: Element) => el.getAttribute("data-part") || (el.getAttribute("class") || "").split(/\s+/)[0] || el.tagName.toLowerCase();
   const sel = (el: Element) => {
@@ -168,6 +178,10 @@ export function collectFindingsInPage(opts: ProbeOptions): Finding[] {
     if (!bad) {
       for (const p of [...el.querySelectorAll("[data-part],[data-slot]")]) {
         if (p.closest("[data-scroll-container]")) continue;
+        // A part that is not drawn cannot be seen escaping (a library moves a
+        // loading button's label out under a transparent wrapper). A look file
+        // cannot hide a part this way: anti-cheat refuses it (AC1, AC5).
+        if (!visible(p)) continue;
         const pr = p.getBoundingClientRect();
         if (pr.width > 1 && escapes(pr)) { bad = true; which = p.getAttribute("data-part") || p.getAttribute("data-slot") || "part"; break; }
       }

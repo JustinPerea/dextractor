@@ -36,11 +36,17 @@ export function Select({ label, options, value, disabled, forceState, open, id }
           options: { "data-scroll-container": "" },
         }}
         style={bridge()}
+        // Mantine renders the open list beside the root, not inside it, so the
+        // bridge is applied on the list too (its look-file class carries the
+        // --adapter-* names, like .root).
+        styles={{ dropdown: bridge() }}
         wrapperProps={rowMarks("Select", "default", forceState)}
         label={label}
         data={options}
         defaultValue={value ?? options[0]?.value}
-        disabled={disabled}
+        // The grid forces a state with forceState; where Mantine has a real
+        // prop for it, the adapter sets that prop so Mantine draws its own state.
+        disabled={disabled || forceState === "disabled"}
         defaultDropdownOpened={open}
         allowDeselect={false}
         withCheckIcon

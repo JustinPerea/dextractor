@@ -3,7 +3,8 @@
    tokens, the one custom-property shape the gate allows; shared.tsx points
    Mantine own variables at these names. The part classes below are attached
    to Mantine inner elements through classNames, so a heal can reach them. */
-.root {
+.root,
+.popup {
   --adapter-body: var(--semantic-bg-canvas);
   --adapter-text: var(--semantic-fg-primary);
   --adapter-dimmed: var(--semantic-fg-muted);
@@ -18,6 +19,9 @@
   --adapter-font-md: var(--ref-font-size-md);
   --adapter-radius: var(--ref-radius-md);
   --adapter-radius-sm: var(--ref-radius-sm);
+  --adapter-disabled-bg: var(--semantic-disabled-bg);
+  --adapter-disabled-fg: var(--semantic-disabled-fg);
+  --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
 .label {

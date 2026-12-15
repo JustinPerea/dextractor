@@ -28,7 +28,9 @@ export function Switch({ label, checked, disabled, forceState, id }: SwitchProps
         label={label}
         aria-label={label}
         defaultChecked={checked}
-        disabled={disabled}
+        // The grid forces a state with forceState; where Mantine has a real
+        // prop for it, the adapter sets that prop so Mantine draws its own state.
+        disabled={disabled || forceState === "disabled"}
         id={id}
       />
     </MantineShell>

@@ -1,0 +1,184 @@
+{
+  "what": "A heal round on Mantine 9.9.1 mounted in all ten rows, against justinperea.com tokens, December 15, 2026 (round 27, piece 3 of 4)",
+  "before": {
+    "red": 85,
+    "total": 1073
+  },
+  "afterRound1": {
+    "red": 57,
+    "total": 555
+  },
+  "final": {
+    "red": 14,
+    "total": 28
+  },
+  "total": 85,
+  "rounds": {
+    "round1": {
+      "fixers": 10,
+      "accepted": 14,
+      "refused": 7,
+      "note": "one fixer per Mantine look file"
+    },
+    "round2": {
+      "fixers": 6,
+      "accepted": 6,
+      "refused": 4,
+      "note": "second pass on six files; one accepted TextField patch (label, help and error line height on --ref-font-lineHeight-normal) was submitted directly through the same gate after the fixer's single-part patches were refused NO_IMPROVEMENT"
+    }
+  },
+  "healedRows": [
+    "Button",
+    "TextField",
+    "Select",
+    "Checkbox",
+    "Switch",
+    "Tabs",
+    "Card",
+    "Table",
+    "EmptyState"
+  ],
+  "notHealed": {
+    "Badge": "Mantine's Badge type is 11px at weight 700; the reference scale has neither. The gate's G5 freezes font-size and font-weight on Rest, so a heal cannot change Mantine's type identity; the engine lists Badge as needing a person.",
+    "orders": "the same two Badge findings, because the orders screen renders Badges"
+  },
+  "remainingFindings": {
+    "Badge: T1 font-size 11px is off the scale": 7,
+    "Badge: T1 font-weight 700 is off the scale": 7,
+    "orders: T1 font-size 11px is off the scale": 7,
+    "orders: T1 font-weight 700 is off the scale": 7
+  },
+  "patchNotes": [
+    "doubled local selectors (.root.root, .label.label) outrank Mantine's single-class rules; they are still anchored local classes, so AC11 accepts them",
+    "Switch reaches a Mantine inner element by its generated class (.root.root [class~=\"m_d3ea56bb\"]); it breaks if Mantine renames that class",
+    "EmptyState's title line-height is the literal 1.5, equal to --ref-font-lineHeight-normal; Card's title is line-height: normal, the same inherited value our own rows use",
+    "Checkbox grows to 24px through the adapter hook --adapter-checkbox-size, set in the look file to var(--ref-space-6)"
+  ],
+  "adapterFixesThisPiece": [
+    "--adapter-checkbox-size hook for Mantine's --checkbox-size (unset, it changes 0 tiles)",
+    "forced disabled and loading states set Mantine's real props, so Mantine draws its own disabled and loading look (they had looked enabled)",
+    "Mantine's disabled colours bridged to the reference's disabled tokens",
+    "Select's open list bridged (Mantine renders it beside the root, outside the bridge; it was white in the dark column)",
+    "Loader.css added for the loading Button's spinner"
+  ],
+  "probeFixesThisPiece": [
+    "visible() uses opacity through ancestors (a loading label under a transparent wrapper is not visible text)",
+    "H1 containment skips parts that are not drawn (a look file still cannot hide a part: AC1 and AC5)",
+    "disabled() also exempts text in a <label> naming a disabled control (WCAG 1.4.3)"
+  ],
+  "ourLibraryUnchanged": "15 red, total 536, 0 tiles different after the probe fixes",
+  "healedLookFiles": "docs/runs/2026-12-15/adapter/mantine-healed/",
+  "rows": {
+    "Button": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "TextField": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Select": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Checkbox": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Switch": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Tabs": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Badge": {
+      "rest": 2,
+      "w320": 2,
+      "zoom200": 2,
+      "long": 2,
+      "rtl": 2,
+      "dark": 2,
+      "maxdata": 2
+    },
+    "Card": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Table": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "EmptyState": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders": {
+      "rest": 2,
+      "w320": 2,
+      "zoom200": 2,
+      "long": 2,
+      "rtl": 2,
+      "dark": 2,
+      "maxdata": 2
+    },
+    "settings": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders-empty": {
+      "rest": 0
+    }
+  }
+}

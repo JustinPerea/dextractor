@@ -18,6 +18,9 @@
   --adapter-font-md: var(--ref-font-size-md);
   --adapter-radius: var(--ref-radius-md);
   --adapter-radius-sm: var(--ref-radius-sm);
+  --adapter-disabled-bg: var(--semantic-disabled-bg);
+  --adapter-disabled-fg: var(--semantic-disabled-fg);
+  --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
 .title {

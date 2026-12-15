@@ -43,7 +43,7 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 
 - A bounded crawl reads the start page plus up to three same-origin links that robots.txt allows: `npm run crawl:site -- https://vercel.com/ vercel-crawl --pages 4`.
 - `npm run adapter -- score <dir>` scores a team's own look file on the grid; `npm run adapter -- pr <owner/repo>` opens a pull request with the healed file.
-- `npm run adapter -- mount mantine` puts Mantine (MIT) in all ten rows and the grid scores it against the same tokens; `npm run adapter -- unmount` puts our rows back. A heal on the Mantine rows is the next piece.
+- `npm run adapter -- mount mantine` puts Mantine (MIT) in all ten rows and the grid scores it against the same tokens; `npm run adapter -- unmount` puts our rows back. A heal through the gate took Mantine from 85 red to 71 of 85 green; Badge stays red because its 11 px, 700-weight type is Mantine's design and the gate will not change a component's type (`docs/runs/2026-12-15/adapter/mantine-piece3.json`).
 
 ## What is measured, and where the numbers come from
 
