@@ -33,7 +33,7 @@ Measured from the filmed run on justinperea.com. Two different clocks are in the
 | Gate recheck per patch, median | 900 ms | `film-heal-A-grid.json`: 1204, 886, 883, 865, 1051, 933, 900 |
 | Gate recheck across later runs | 800 ms to 1,500 ms | `demo:heal` and the known-site heals |
 
-The gate's recheck is the fixed cost per patch: a Vite build, a per-instance pixel diff, the anti-cheat pass and a re-score of all 85 tiles. A fixer turn is the variable cost, and it is the turn Nexus Auto routes to an open Fireworks model.
+The gate's recheck is the fixed cost per patch: a Vite build, a per-instance pixel diff, the anti-cheat pass and a re-score of all 85 tiles. A fixer turn is the variable cost, and it is the turn Nexus Auto routes to an open Fireworks model on the Ultra-fast variant (measured below).
 
 `npm run demo:heal` replays the accepted patches through the same gate and reproduces the accepted side (six components, 85 of 85); it does not replay the refusals, which were the fixers' own wrong turns.
 
@@ -41,9 +41,26 @@ The gate's recheck is the fixed cost per patch: a Vite build, a per-instance pix
 
 The fixer packet gained four worked examples in round 2 (paired force states, `min-height`, logical padding, fixing contrast on the text side). Turns per file dropped: Checkbox needed 13 to 22 turns before (stripe.com 22, github.com 16) and 3 to 4 after, and a whole site now heals in 6 to 8 accepted patches with no refusals on the common cases.
 
+## Measuring Ultra-fast through Nexus
+
+Fireworks' own docs say how Ultra-fast is chosen: it is a model ID, not a header, parameter or account toggle. "To use Ultra-fast, change the `model` ID as listed below": `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast` against the standard `accounts/fireworks/models/deepseek-v4p1-flash-1017` (docs.fireworks.ai/serverless/serverless-modes; fireworks.ai/blog/ultra-fast-now-generally-available). A request reports no speed field; the model ID in the response is the evidence.
+
+**Direct calls to a model ID are refused on this account.** Asking `/v1/chat/completions` for any of the four DeepSeek IDs directly returns 403: "Your Nexus plan includes the Nexus router (firerouter, nexus or auto) and Claude and GPT models. Model ... is not included." So the entry cannot pick standard or ultra-fast itself; only the router can.
+
+**Through the router, measured.** Same prompt, `max_tokens: 400`, non-streaming, wall time from request to response, run on December 15, 2026 against `https://api.fireworks.ai/inference/v1/messages` with the profile's key:
+
+| Router alias | Served model | Requests | Tokens per second | Median |
+| --- | --- | --- | --- | --- |
+| `firerouter` | `deepseek-v4p1-flash-1214` (standard) | 6 | 128 to 166 | 143 |
+| `auto` or `nexus` | `deepseek-v4p1-flash-1214-ultrafast` | 12 | 186 to 366 | 283 |
+
+Every `auto` and `nexus` request was served by the `-ultrafast` model; every `firerouter` request by the standard one. The median is about 2.0 times higher for the Ultra-fast variant on these short, non-streaming requests. The numbers are well below the 1,200 tokens per second Fireworks quotes for streaming: this is a 400-token response measured end to end including the first token, and the server reports no per-request speed field (`usage.speed` is absent from the API response; the `standard` in Claude Code's transcript is Claude Code's own field).
+
+**What this means for the entry.** Nexus Auto served every fixer turn with a `-ultrafast` model ID, which is Fireworks' selection mechanism for Ultra-fast, and a router request through this account runs about twice as fast on the Ultra-fast variant as on the standard one. Nothing in the profile needs changing; nothing only Justin can turn on was missing. A head-to-head measurement of the two model IDs directly would need an account whose plan allows direct model calls.
+
 ## What this is not
 
-- Not a benchmark of model latency: no baseline at standard speed or on another model was run, so this table says how long the heal took, not how much faster Ultra-fast made it. The strongest evidence that the turns ran on Fireworks is the serving model ID (`deepseek-v4p1-flash-1017-ultrafast`, later `-1214-ultrafast`); the transcripts' `usage.speed` field reads `standard`, which is Claude Code's own field and says nothing about Fireworks' serving speed.
+- Not a benchmark of model latency: the heal table says how long the heal took. The Ultra-fast evidence is separate and is in the section above: the serving model ID, and a router measurement of 283 against 143 tokens per second.
 - Browser extraction and generation (about 35 s together) and the gate rechecks, not model latency, dominate the wall clock of a first build.
 - Not measured on another machine. A slower Mac moves the browser stages, not the gate arithmetic.
 

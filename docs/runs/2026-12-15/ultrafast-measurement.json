@@ -1,0 +1,36 @@
+{
+  "what": "Tokens per second through the Nexus router on identical requests, standard against Ultra-fast variants, measured December 15, 2026 against https://api.fireworks.ai/inference/v1/messages",
+  "request": {
+    "prompt": "Write a short paragraph (about 120 words) explaining what a design token is and why a design system uses them. Plain prose only.",
+    "max_tokens": 400,
+    "stream": false,
+    "timing": "wall time from request to response, including the first token"
+  },
+  "directModelIdsRefused": {
+    "status": 403,
+    "message": "Your Nexus plan includes the Nexus router (firerouter, nexus or auto) and Claude and GPT models. Model ... is not included.",
+    "tried": [
+      "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
+      "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast"
+    ]
+  },
+  "standard": {
+    "alias": "firerouter",
+    "served": "deepseek-v4p1-flash-1214",
+    "samplesTokPerSec": [151, 145, 141, 128, 136, 166],
+    "medianTokPerSec": 143
+  },
+  "ultrafast": {
+    "alias": "auto or nexus",
+    "served": "deepseek-v4p1-flash-1214-ultrafast",
+    "samplesTokPerSec": [233, 329, 186, 366, 257, 291, 260, 275, 358, 338, 360, 242],
+    "medianTokPerSec": 283
+  },
+  "ratio": 1.98,
+  "docs": [
+    "https://docs.fireworks.ai/serverless/serverless-modes",
+    "https://fireworks.ai/blog/ultra-fast-now-generally-available"
+  ]
+}

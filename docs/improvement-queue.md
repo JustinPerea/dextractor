@@ -196,3 +196,7 @@ The usage report's Fireworks-served count stopped at 1,837 while the total rose 
 3. **Four source scores and both swap pairs had no log.** Fixed: `known-sites/other-sources.json` and `known-sites/swap-pairs.json`, linked from `docs/runs/README.md`.
 4. **The README caption said "85 tiles: ten components and two screens under seven conditions"** and omitted the 13th row. Fixed: it now names the empty-orders case.
 5. **`implementation-notes.md` had the demo site's old numbers** (136 tokens, 57/28, 57 carried). Fixed to 137 tokens, 71/14, 71 carried.
+
+## Round 15 (Dec 15): the Ultra-fast question, answered with a measurement
+
+Fireworks selects Ultra-fast by model ID (`accounts/fireworks/routers/...-ultrafast`), not by a header, parameter or account toggle, per its own docs. Direct calls to any model ID from this Nexus account return 403 (the plan allows only the Nexus router and Claude/GPT models), so the comparison had to go through the router: `firerouter` served `deepseek-v4p1-flash-1214` at a median 143 tok/s, `auto` and `nexus` served `deepseek-v4p1-flash-1214-ultrafast` at a median 283 tok/s on identical non-streaming requests (about 2.0x). Every fixer turn was served with an `-ultrafast` model ID, so the turns ran on Ultra-fast; nothing needs turning on. Recorded in `docs/runs/speed.md` and `ultrafast-measurement.json`, and the overview page says the same.

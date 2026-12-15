@@ -24,7 +24,7 @@ The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it 
 
 The other sources (picture, vision read, merge, clip, token file) are scored in `2026-12-15/known-sites/other-sources.json`, and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
 
-Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, and the Nexus usage snapshot is `2026-12-15/nexus-split.json`.
+Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, the Nexus usage snapshot is `2026-12-15/nexus-split.json`, and the Ultra-fast tokens-per-second measurement is `2026-12-15/ultrafast-measurement.json`.
 
 ## The heal on justinperea.com (the run in the video)
 
