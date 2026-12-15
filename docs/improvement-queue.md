@@ -244,3 +244,15 @@ Queued for real-team use, ranked:
 
 1. **The cause, measured.** Mounting Mantine's Button moved exactly 15 non-Button tiles: orders (7), settings (7) and orders-empty (1). No other component tile moved (TextField, Checkbox, Select, Tabs, Badge, Card, Table, EmptyState all identical to the baseline). Those three screens render the Button component, so Mantine's own defects propagate into them. It is the screen cascade, not a global style leak: the earlier note "because its stylesheet touches the page" was wrong, and the README now states the measured cause in one line.
 2. **The mood board healed.** The first non-website source through a real heal round: the bundled mood board (image, 15 red at pass 1) reached 85 of 85 with six fixers, 6 patches accepted and 0 restored, median recheck 962 ms. The README Results row now reads "85 of 85 (6 patches accepted, 0 restored)" and `other-sources.json` records it.
+
+## Round 22 (Dec 15): a design-systems engineer with twenty minutes
+
+A seventh fresh subagent, a design-systems engineer evaluating adoption on their own product, read the README, JUDGE.md, the speed table and the preview page, and ran `npm ci` and `npm run demo:heal` (reproduced 15 red to 85 of 85 with 6 accepted patches in 68 s). What it tripped on, all fixed:
+
+1. **The quick starts contradicted each other.** JUDGE.md opened with `npm run demo`, the README's Run it list never mentioned it. The README now lists `npm run demo`, `demo:heal` and `demo:extract` in the same order as JUDGE.md, and JUDGE.md says so.
+2. **"about 50 s" for demo:heal** read as 68 s; now "about a minute".
+3. **A gate recheck of 6,553 ms** fell outside the stated 800 ms to 1,500 ms range; the speed table now says "800 ms to 1.5 s, with an outlier of 6.5 s on a cold run".
+4. **Words used before they were defined** (look file, the gate, dembrandt, Nexus/Ultra-fast). A short "Words this README uses" glossary now sits above the Results table.
+5. **The Results note** said only websites get a heal round while the mood board row shows one; corrected.
+
+Queued for later, not done this round: the headline heal is a replay (live fixers need a Claude Code session; a `demo:live` driven by an API key would change the model economics and needs Justin's call); scoring a whole team library rather than one look file; the docs read like an audit dossier; single author and one week old.

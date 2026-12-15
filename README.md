@@ -8,9 +8,16 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 *The heal loop, from the run in the demo video: the matrix fills as fixers patch the look files and the gate accepts or refuses each patch. 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case.*
 
+## Words this README uses
+
+- **look file**: the CSS module that styles one component's parts (for example `Button/look.module.css`); it is the file a heal patches.
+- **the gate**: the five checks and twelve anti-cheat rules every patch passes before a tile may turn green.
+- **dembrandt**: the MIT extractor that measures a website's colours, type, spacing and control geometry in a real browser.
+- **Nexus / Fireworks Ultra-fast**: the Fireworks routing layer this entry was built under; the measured numbers are in `docs/runs/speed.md`.
+
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites and the mood board then get one heal round with fixer subagents; the other sources stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -30,7 +37,7 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | a mood board clip, as a video | 15 of 85 | not healed |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
-To see the heal itself with no model: `npm run demo:heal` (about 50 s) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
+To see the heal itself with no model: `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
 
 How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 
@@ -56,7 +63,8 @@ npx playwright install chromium   # once per machine; npm install does not fetch
 Then:
 
 ```sh
-npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about 50 s)
+npm run demo            # the app and the full engine on ports of their own; prints the grid URL (about 30 s to start)
+npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about a minute)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles, swaps the tokens to

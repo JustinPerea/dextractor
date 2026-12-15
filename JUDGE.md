@@ -8,7 +8,7 @@ npx playwright install chromium
 npm run demo
 ```
 
-`npm run demo` starts the app and the full engine on ports of its own (about 30 seconds) and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls. If the site's robots.txt refuses the crawl, the page says so instead of failing.
+The README lists the same three commands in the same order: `npm run demo`, `npm run demo:heal` (the heal with no model, about a minute) and `npm run demo:extract` (the headless judge path). `npm run demo` starts the app and the full engine on ports of its own (about 30 seconds) and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls. If the site's robots.txt refuses the crawl, the page says so instead of failing.
 
 If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about 80 to 90 seconds and leaves the clone as it found it.
 
