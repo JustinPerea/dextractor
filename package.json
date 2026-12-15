@@ -42,7 +42,9 @@
     "make:mood-board": "tsx scripts/make-mood-board.ts",
     "extract:video": "tsx scripts/extract-video.ts",
     "check:determinism": "tsx scripts/check-determinism.ts",
-    "demo:heal": "tsx scripts/demo-heal.ts"
+    "demo:heal": "tsx scripts/demo-heal.ts",
+    "crawl:site": "tsx scripts/crawl-site.ts",
+    "adapter": "tsx scripts/adapter.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

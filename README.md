@@ -70,7 +70,11 @@ With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP serv
 
 Type any public `http(s)` URL into the grid page after `npm run demo`, or run `npm run extract:site -- <url> <slug>`. The extractor checks robots.txt first and refuses when the file disallows the crawler; the grid page shows that refusal as a card. It measures one page load per source, not a crawl.
 
-What it does not do yet: there is no way to supply login cookies, auth headers or a browser session, so a site behind SSO or on a staging domain is refused, and there is no robots override for a domain you own. Those are the first items in the improvement queue for real-team use.
+What it does not do yet: there is no way to supply login cookies, auth headers or a browser session, so a site behind SSO or on a staging domain is refused, and there is no robots override for a domain you own. Authenticated extraction is deliberately left out of this week: handling a team's credentials needs its own design and is not worth the risk before the deadline.
+
+`npm run crawl:site -- <url> <slug> --pages 4` reads the start page plus a few same-origin links that robots.txt allows, merges colours and type across pages by weight and writes `crawl.json` with each page it read. On vercel.com four pages took 46 s against 10 s for one, gave 47 measured tokens against 42, and scored the same 15 red of 85.
+
+`npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. It is the first slice: it scores a team's look file, not a whole foreign component library.
 
 The rest of the commands:
 

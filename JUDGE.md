@@ -41,6 +41,9 @@ npm run merge:tokens   -- merged mood-board token-source   # after those two ext
 
 Then build and score any extraction the way the engine does: `npm run generate:library -- <slug>`, or type its URL into the grid page after `npm run demo`.
 
+- A bounded crawl reads the start page plus up to three same-origin links that robots.txt allows: `npm run crawl:site -- https://vercel.com/ vercel-crawl --pages 4`.
+- `npm run adapter -- score <dir>` scores a team's own look file on the grid; `npm run adapter -- pr <owner/repo>` opens a pull request with the healed file.
+
 ## What is measured, and where the numbers come from
 
 Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), `inferred` (a vision pass read it), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token; on a fresh clone, before any extraction, it falls back to the shipped example document and says so.

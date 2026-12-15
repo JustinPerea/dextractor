@@ -267,3 +267,8 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 
 - **Re-cut** (`scripts/cut-60.ts`): opens on the before and after of the justinperea heal, names the pipeline, runs the approved opening line and the heal, then the eight-site table, six more source kinds (mood board, vision read, clip, merge, PDF, token export), the measured Ultra-fast speed (283 against 143 tokens per second), the swap and the approved end card. 62.6 s, published at `dextractor/preview` on the reviews site.
 - **Cold watch fixes:** "Five" over six rows corrected; the 0-red export explained; the "seeded" reading of the eight-site card answered by saying each site ran its own extraction and heal round; captions added to both halves of the before/after pair.
+
+## 2026-12-15, round 18: the crawl and the adapter's first slice
+
+- **Crawl.** `scripts/crawl-site.ts` fetches the start page, takes up to `--pages - 1` same-origin links that robots.txt allows (`generator/crawl.ts`), extracts each with dembrandt, merges palettes by summed counts and type styles by summed counts, keeps spacing, radii, borders and shadows from the start page, and writes `crawl.json`. On vercel.com: 4 pages, 46.1 s, 47 measured tokens against 42, same 15 red of 85.
+- **Adapter.** `scripts/adapter.ts` has two commands. `score <dir>` copies a team component's look file into the library and prints its failing tiles from the real grid; `pr <owner/repo>` copies the healed library file into a branch, commits, pushes and opens a PR with gh. Demonstrated on the private repo `JustinPerea/dextractor-adapter-demo`: Button 2 of 7 tiles failing, 3 hunks accepted through the gate, PR #1 opened.
