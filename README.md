@@ -8,17 +8,34 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Scaffold, the contract, the Button thin slice, the website route, the ten-component library with its showcase, the two demo screens and the full stress grid (pieces 1 to 7). The engine, the gate and the MCP tools for Button work; the normalizer turns a real extraction into tokens; `npm run dev` renders the showcase and the two screens; `npm run grid` scores all 85 tiles and writes the grid data and screenshot. The heal loop over all ten components arrives in piece 8.
+Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. The stretch sources (image, video, PDF, Figma) are not shipped.
 
 ## Run it
 
-Requires Node 22 or later.
+Requires Node 22 or later, and a Chromium build for Playwright (the extractor, the probes and the screenshots all run in a real browser):
 
 ```sh
 npm install
-npm run engine          # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change)
+npx playwright install chromium   # once per machine; npm install does not fetch it
+```
+
+Then:
+
+```sh
+npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
+                        # starts the full engine and the app, extracts reference A, builds the
+                        # system, generates the library, scores 85 tiles, swaps the tokens to
+                        # reference B and scores again. Restores the files it wrote.
+npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change):
+                        # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
-npm run demo:extract    # zero keys, zero accounts: extract, generate, score, swap (stub for now)
+```
+
+With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine:full` first, then open `/?page=grid`: the Source field runs a whole pipeline from the page, and the fixer subagents heal what it finds.
+
+The rest of the commands:
+
+```sh
 npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
 npm run contact-sheet   # HTML/Markdown sheet of every extraction under extractions/
 npm run grid            # score all 85 tiles, check determinism and recheck, write the grid data and screenshot
@@ -26,10 +43,9 @@ npm run check:fixtures  # every red rule fixture fails and every green one passe
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
+npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check
 npm test
 ```
-
-With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine` first.
 
 ## Defect policy
 
@@ -50,6 +66,36 @@ A value the extractor did not measure is labelled `derived`, never `measured`; `
 
 See `ARCHITECTURE.md` for how the pieces fit.
 
+## Prior work and AI assistance
+
+Dextractor was started on December 14, 2026, in a new repository, and every line of its code was written during the buildathon with Claude Code under `nexus claude` (Nexus Auto, open and closed models). Nothing before that date contains code, schemas or fixtures. The build plan in `docs/plan.md` was written before Dec 14 as planning only.
+
+Two agents outside Nexus helped as read-only planning and review agents: Prime, my planning agent, wrote the build plan and read results during the week, and Neon, an outside review agent, reviewed the plan, the scoring spec, the gate and the submission (`docs/reviews/`). Neither wrote any code in the repository. Any Claude review subagents that read code during the week ran inside the Nexus-connected profile.
+
+It borrows ideas, not code, from my own earlier project design-agent (private, Nov-Dec 2026), a brand and design layer for agents: the model of a component as a function plus a look made of visible pieces; slots with machine-checkable limits that the product sets itself; reasons stored in DTCG `$description` and `$extensions`; color roles that name the roles they sit on, for contrast pairs; spring tokens and how their settle time is measured; and a set of UI lint rules whose thresholds come from WCAG 2.2. The default motion springs are the ones on design.justinperea.com. If the image route ships, it follows the measure-or-abstain rule from my earlier screenshot-token prototype, ui-lab. Plan section 4 has the full statement and the concept-by-concept table.
+
 ## Third-party
 
-dembrandt (MIT), `@google/design.md` (Apache-2.0), Base UI (`@base-ui/react`, MIT), React and Vite (MIT), Playwright (Apache-2.0), `@modelcontextprotocol/sdk` (MIT). The full list with licenses is in `docs/plan.md` section 4.
+Everything the shipped code imports or calls, with its license:
+
+| Package or tool | License | Used for |
+|---|---|---|
+| dembrandt | MIT | Website measurement: colors, type, spacing, component geometry |
+| `@google/design.md` | Apache-2.0 | The DESIGN.md format and its lint |
+| Base UI (`@base-ui/react`) | MIT | Component behavior (Select, Checkbox, Switch, Tabs, Field, Input) |
+| React, `react-dom` | MIT | The app |
+| Vite, `@vitejs/plugin-react` | MIT | Dev server and build |
+| Playwright | Apache-2.0 | Extraction, probes, screenshots, video capture |
+| `@modelcontextprotocol/sdk` | MIT | The MCP adapter and server |
+| culori | MIT | OKLCH, WCAG contrast, ΔE2000 |
+| pixelmatch | ISC | Per-instance pixel diff in the gate |
+| pngjs | MIT | Reading and writing PNGs for that diff |
+| postcss | MIT | Anti-cheat: parsing every changed declaration |
+| ajv, ajv-formats | MIT | Schema validation for tokens, manifests and fixtures |
+| yaml | ISC | Front-matter and fixture parsing |
+| zod | MIT | Tool input schemas in the MCP adapter |
+| tsx | MIT | Running TypeScript without a build step |
+| ffmpeg | LGPL/GPL, called as a binary | Assembling the video |
+| TypeScript | Apache-2.0 | Types and typechecking |
+
+The plan's section 4 lists the same set with the reasoning for each.

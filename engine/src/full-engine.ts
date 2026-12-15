@@ -90,7 +90,14 @@ export class FullEngine {
       page.on("pageerror", (e) => this.consoleErrors.push(String(e)));
       await page.addInitScript("globalThis.__name = function (f) { return f; };");
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto(this.urlFor(job), { waitUntil: "networkidle" });
+      // Vite can be mid-restart right after a library is regenerated, which
+      // shows up as ERR_SOCKET_NOT_CONNECTED. One retry covers it.
+      try {
+        await page.goto(this.urlFor(job), { waitUntil: "networkidle" });
+      } catch {
+        await new Promise((r) => setTimeout(r, 750));
+        await page.goto(this.urlFor(job), { waitUntil: "networkidle" });
+      }
       await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
       await page.evaluate(async () => { await document.fonts.ready; });
       this.pages.set(job.key, page);

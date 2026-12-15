@@ -1,0 +1,16 @@
+/* Reference B for `npm run demo:extract`: the same page on a different brand.
+   Only tokens change, so the swap can be seen as tokens only. */
+:root {
+  --brand: #6b4eff;
+  --bg: #fbfaff;
+  --surface: #f2eeff;
+  --fg: #1b1730;
+  --muted: #5f5877;
+  --border: #ded8f5;
+  --radius: 14px;
+  --space: 22px;
+}
+h1 { font-size: 46px; }
+p { line-height: 1.65; }
+button { padding: 13px 22px; }
+.card { padding: 32px; }
