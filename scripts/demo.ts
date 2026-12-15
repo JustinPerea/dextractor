@@ -41,14 +41,43 @@ const stop = () => {
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
 
-const appPort = freePort();
-const appUrl = `http://127.0.0.1:${appPort}`;
-children.push(spawn("npm", ["run", "dev", "--", "--port", String(appPort), "--strictPort", "--bypass-lock"], { cwd: root, stdio: "ignore", detached: true }));
-await waitFor(appUrl, "the app");
+// A port picked and then released can be taken before Vite binds it, and Vite's
+// own error used to be swallowed. Try a few ports, keep the child's stderr, and
+// fail with it in view.
+async function startWithRetry<T>(label: string, attempts: number, start: () => { child: ChildProcess; url: string; ready: string }, onFail: (child: ChildProcess) => void): Promise<T> {
+  let lastErr = "";
+  for (let i = 0; i < attempts; i++) {
+    const { child, url, ready } = start();
+    let err = "";
+    child.stderr?.on("data", (d: Buffer) => { err += d.toString(); });
+    children.push(child);
+    try {
+      await waitFor(ready, label, 45000);
+      return { child, url } as T;
+    } catch (e) {
+      lastErr = `${e instanceof Error ? e.message : String(e)}${err ? `\n${err.trim().split("\n").slice(-4).join("\n")}` : ""}`;
+      onFail(child);
+      children.pop();
+    }
+  }
+  throw new Error(`${label} did not start after ${attempts} attempts: ${lastErr}`);
+}
 
-const enginePort = freePort();
-children.push(spawn("npx", ["tsx", "engine/src/full.ts"], { cwd: root, env: { ...process.env, DEXTRACTOR_ENGINE_PORT: String(enginePort), DEXTRACTOR_APP_URL: appUrl }, stdio: "ignore", detached: true }));
-await waitFor(`http://127.0.0.1:${enginePort}/health`, "the engine");
+const app = await startWithRetry<{ child: ChildProcess; url: string }>("the app", 3, () => {
+  const port = freePort();
+  const url = `http://127.0.0.1:${port}`;
+  const child = spawn("npm", ["run", "dev", "--", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: root, stdio: ["ignore", "ignore", "pipe"], detached: true });
+  return { child, url, ready: url };
+}, (c) => { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} });
+const appUrl = app.url;
+
+const engine = await startWithRetry<{ child: ChildProcess; url: string }>("the engine", 3, () => {
+  const port = freePort();
+  const url = `http://127.0.0.1:${port}`;
+  const child = spawn("npx", ["tsx", "engine/src/full.ts"], { cwd: root, env: { ...process.env, DEXTRACTOR_ENGINE_PORT: String(port), DEXTRACTOR_APP_URL: appUrl }, stdio: ["ignore", "ignore", "pipe"], detached: true });
+  return { child, url, ready: `${url}/health` };
+}, (c) => { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} });
+const enginePort = new URL(engine.url).port;
 
 console.log("");
 console.log(`  app      ${appUrl}`);

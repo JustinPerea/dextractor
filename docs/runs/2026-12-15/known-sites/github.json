@@ -5,10 +5,11 @@
  "polarity": "light",
  "density": "spacious",
  "redBefore": 15,
- "greenAfter": 70,
- "redAfter": 15,
+ "greenAfter": 85,
+ "redAfter": 0,
  "accepted": 6,
- "reverted": 1,
+ "reverted": 0,
  "needsYou": [],
- "medianRecheckMs": 0
+ "medianRecheckMs": 0,
+ "note": "Round-one heal of the second-round run; accepted and reverted come from second-round.json (github.round1). The earlier summary file had stale greenAfter 70 from a partial round."
 }

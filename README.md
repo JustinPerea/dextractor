@@ -10,7 +10,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Every row is the same pipeline: extract, build the system, generate the library, score 85 tiles, then one heal round with fixer subagents. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`.
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
