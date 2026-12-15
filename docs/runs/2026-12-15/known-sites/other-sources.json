@@ -33,7 +33,14 @@
       "mood-board": 5
     },
     "redAtPass1": 14,
-    "total": 85
+    "total": 85,
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 6,
+      "reverted": 1,
+      "medianRecheckMs": 1736,
+      "note": "one heal round with six fixers on the merged stripe.com + mood board tokens, December 15, 2026"
+    }
   },
   "moodBoardVideo": {
     "source": "video",

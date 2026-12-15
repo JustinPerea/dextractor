@@ -256,3 +256,5 @@ A seventh fresh subagent, a design-systems engineer evaluating adoption on their
 5. **The Results note** said only websites get a heal round while the mood board row shows one; corrected.
 
 Queued for later, not done this round: the headline heal is a replay (live fixers need a Claude Code session; a `demo:live` driven by an API key would change the model economics and needs Justin's call); scoring a whole team library rather than one look file; the docs read like an audit dossier; single author and one week old.
+
+3. **The merged source healed.** The next judge-visible row: stripe.com merged with the mood board (14 red at pass 1) reached 85 of 85 in one heal round with six fixers, 6 patches accepted and 1 restored, median recheck 1736 ms. The README row now reads 85 of 85 and other-sources.json records it.

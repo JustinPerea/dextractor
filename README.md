@@ -33,7 +33,7 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | not healed |
 | a mood board, as a picture | 15 of 85 | 85 of 85 (6 patches accepted, 0 restored) |
 | the stripe screenshot with a vision pass | 16 of 85 | not healed |
-| stripe.com merged with the mood board | 14 of 85 | not healed |
+| stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) |
 | a mood board clip, as a video | 15 of 85 | not healed |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
