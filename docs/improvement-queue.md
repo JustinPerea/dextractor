@@ -172,3 +172,9 @@ A second fresh subagent cloned the public repo and ran everything a judge runs. 
 1. **`npm run demo:heal`**: replay the accepted patches (the fixpack under `extractions/_fixpack/`) through the real gate on a fresh pass-1 of the bundled demo site, with no model, ending at 85 of 85. A judge could then watch the gate accept the patches themselves. Needs the fixpack checked in as a fixture.
 2. **The Sunday re-cut** (queued since round 7): open on one red tile, cut to the same tile green, caption the pipeline, then the approved opening line.
 3. The README's "the video is uploaded with the submission" line stays as is until the submission exists.
+
+## Round 11 (Dec 15)
+
+1. **`npm run demo:heal`** — DONE: extract justinperea.com, score pass 1 at 15 red, diff each component's pass-1 look file against the healed file in `spec/fixtures/fixpack/`, and submit those hunks through the engine's `submit_patch` (the real G1 to G5 gate, anti-cheat, Vite build, fidelity diff and tile recheck). Six accepted, 85 of 85 green, no model. Wired into JUDGE.md, the README, `check:judge` (nine steps now) and the overview page.
+2. **A bug the wiring caught:** `demo:heal` left the healed fixpack look files in `app/src/generated`, and the commit that added the replay carried them, so `check:motion` failed in a fresh clone (the fixpack predates the motion tokens). The shipped library is regenerated and `demo:heal` now restores what it changed, like `demo:extract`.
+3. **What is left for the stop:** the video re-cut (open on one red tile, cut to the same tile green, then the approved opening line) and the packet and tag refresh.
