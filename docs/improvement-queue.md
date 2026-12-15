@@ -188,3 +188,11 @@ A second fresh subagent cloned the public repo and ran everything a judge runs. 
 ## Round 13 (Dec 15): where the Fireworks requests went
 
 The usage report's Fireworks-served count stopped at 1,837 while the total rose to 2,218. The gap is a counting gap: Nexus Auto moved fixer turns to a newer DeepSeek build (`deepseek-v4p1-flash-1214-ultrafast`, 246 turns, plus 21 of `-1214`), and `nexus claude usage` has no price row for those IDs, so it marks them `priced:false`, `fireworks:false` and lists them under `unpriced`. Every turn still goes to `https://api.fireworks.ai/inference` (the profile's base URL); the only non-Fireworks turns are the 114 Claude Opus main-session turns. The engine's Nexus meter now attributes every non-Claude model to Fireworks, and `docs/runs/speed.md` records the split: 2,218 requests, 2,104 to Fireworks, 114 to Anthropic.
+
+## Round 13, third judge trial: what it found
+
+1. **`demo:heal` left the clone dirty** because it read the tree after starting the engine, which rewrites the feed on startup. Fixed: it reads the tree before spawning anything and stops the engine before restoring, and prints the result.
+2. **The speed table's recheck range was 800 to 950 ms**; the actual later runs print 987 to 1,201 ms. Fixed: 800 to 1,200 ms.
+3. **Four source scores and both swap pairs had no log.** Fixed: `known-sites/other-sources.json` and `known-sites/swap-pairs.json`, linked from `docs/runs/README.md`.
+4. **The README caption said "85 tiles: ten components and two screens under seven conditions"** and omitted the 13th row. Fixed: it now names the empty-orders case.
+5. **`implementation-notes.md` had the demo site's old numbers** (136 tokens, 57/28, 57 carried). Fixed to 137 tokens, 71/14, 71 carried.
