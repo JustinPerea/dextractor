@@ -2,7 +2,10 @@
 // install from the lockfile, and run what a judge runs. Prints a pass/fail table
 // and exits non-zero if any step fails.
 //
-//   npm run check:judge [--keep]
+//   npm run check:judge [--keep] [--remote]
+//
+// --remote clones the public repository instead of the local tree, so the check
+// tests what a judge actually fetches.
 //
 // This is the rule "the fresh-clone judge path must pass after every piece" as a
 // script instead of a habit. It needs network for npm ci and a Chromium build for
@@ -16,6 +19,8 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const keep = process.argv.includes("--keep");
+const remote = process.argv.includes("--remote");
+const SOURCE = remote ? "https://github.com/JustinPerea/dextractor" : `file://${root}`;
 const scratch = mkdtempSync(join(tmpdir(), "dex-judge-"));
 const repo = join(scratch, "repo");
 
@@ -34,7 +39,7 @@ function run(step: string, cmd: string, args: string[], env: NodeJS.ProcessEnv =
 }
 
 try {
-  const clone = spawnSync("git", ["clone", "--depth", "1", `file://${root}`, repo], { encoding: "utf8" });
+  const clone = spawnSync("git", ["clone", "--depth", "1", SOURCE, repo], { encoding: "utf8" });
   rows.push({ step: "clone", ok: clone.status === 0, ms: 0, note: clone.status === 0 ? "" : (clone.stderr ?? "").slice(0, 200) });
   console.log(`${clone.status === 0 ? "ok  " : "FAIL"} clone`);
 

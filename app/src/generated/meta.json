@@ -1,6 +1,6 @@
 {
-  "slug": "merged-light",
-  "generatedAt": "2026-12-15T16:54:39.688Z",
+  "slug": "roundtrip",
+  "generatedAt": "2026-12-15T16:59:24.750Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": null
+  "polarity": "light"
 }

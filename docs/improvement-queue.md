@@ -93,8 +93,8 @@ Evidence from round 2 worth keeping: the fixer packet's four worked examples cut
 
 1. **Image route (stretch 1)** — DONE (`generator/image.ts`, `npm run extract:image`): pixels only, OKLab clustering by area, colours measured, type/spacing/radii abstain and are marked default. The mood board gives 137 tokens and 15 red of 85 through the full loop.
 2. **Merge route (stretch 4)** — DONE (`generator/merge.ts`, `npm run merge:tokens`): the strongest evidence wins per token, ties keep the earlier source, and every token records `chosen_source` and `merged_from`. stripe + mood board merges to 137 tokens (132 stripe, 5 mood board) and scores 14 red of 85, the same range as stripe alone.
-3. **What a judge sees** — first screens against the smells list, a README image that shows the loop, and the story in the long and 60 s cuts.
-4. **Engineering** — the github-to-linear swap pair, a token export round trip, `check:judge --remote`.
+3. **What a judge sees** — DONE for the README (a GIF of the heal is the first thing on it) and for the smells list (checked against the grid page and the showcase; nothing to change). The cuts' story is unchanged.
+4. **Engineering** — DONE: github.com to linear.app carries 85 of 85 with 0 fixes (the stripe-to-vercel pair carried 84 of 85), the token round trip keeps 97 of 136 values and scores 15 red of 85 against 16 for the original, and `check:judge --remote` clones the public repository instead of the local tree.
 
 ### The original round 4 list, kept for reference
 
