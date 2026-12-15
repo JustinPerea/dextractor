@@ -278,3 +278,9 @@ Fewer than three judge-visible items are left. Every row of the Results table sh
 3. **Authenticated extraction and a deeper crawl.** Cookies, auth headers or a storage state, an explicit robots override for a domain the team owns, and a deeper crawl than one level. Cost: medium, about two rounds, and it needs a design for handling credentials that Justin should approve first.
 
 One further idea, only with Justin's call because it changes the model economics: a `demo:live` that drives real fixer turns through an API key instead of a Claude Code session, so the live heal runs without one.
+
+## Round 25 (Dec 15): bring your own components, piece 1 of 4
+
+Started the top item. Mantine 9.9.1 (MIT) is mounted in five rows by `npm run adapter -- mount mantine` under an `adapter.json` contract and scored on the grid against justinperea.com: 53 of 85 red against 15 for our library, unmapped rows unchanged (log `adapter/mantine-piece1.json`). Why Mantine and the contract are in `implementation-notes.md`. Also fixed: `main` had been shipping a healed supabase.com library since round 24; it is a fresh justinperea.com pass 1 again, with a test that guards it.
+
+Remaining, in order, one round each: (2) Select, Tabs, Card, Table, EmptyState on Mantine; (3) a heal round on the mounted Mantine rows; (4) the healed library as a pull request on the demo repository. Cut by Sunday 2 PM ET at the last green piece.

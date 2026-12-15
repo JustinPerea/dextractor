@@ -1,0 +1,21 @@
+{
+  "library": "Mantine",
+  "package": "@mantine/core",
+  "version": "9.9.1",
+  "license": "MIT",
+  "homepage": "https://mantine.dev",
+  "rows": {
+    "Button": "Button",
+    "TextField": "TextInput",
+    "Checkbox": "Checkbox",
+    "Switch": "Switch",
+    "Badge": "Badge"
+  },
+  "notYet": {
+    "Select": "Combobox-based Select; its dropdown portals out of the tile (next piece)",
+    "Tabs": "Tabs with Tabs.List and Tabs.Tab (next piece)",
+    "Card": "Card with Card.Section (next piece)",
+    "Table": "Table with Table.Caption, Thead, Tbody (next piece)",
+    "EmptyState": "no Mantine equivalent: composed from Stack, Title, Text and the mounted Button (next piece)"
+  }
+}

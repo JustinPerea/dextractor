@@ -1,8 +1,8 @@
-/* The token bridge for the Mantine button, in the look file where a heal can
-   reach it. Each --adapter-* variable is a single var() reference to one of the
-   reference's tokens: the gate's AC11 allows exactly that shape, and refuses a
-   custom property that redefines one of our tokens or carries a literal. The
-   component maps Mantine's own variables onto these (--mantine-*: var(--adapter-*)). */
+/* Checkbox from Mantine (MIT), mounted by the adapter. The bridge: each
+   --adapter-* variable is a single var() reference to one of the reference
+   tokens, the one custom-property shape the gate allows; shared.tsx points
+   Mantine own variables at these names. The part classes below are attached
+   to Mantine inner elements through classNames, so a heal can reach them. */
 .root {
   --adapter-body: var(--semantic-bg-canvas);
   --adapter-text: var(--semantic-fg-primary);
@@ -20,8 +20,11 @@
   --adapter-radius-sm: var(--ref-radius-sm);
 }
 
-/* Mantine's own label span carries white-space: nowrap; Mantine puts this
-   class on it through classNames, so the look file reaches it directly. */
+.box {
+}
+
 .label {
-  white-space: normal;
+}
+
+.description {
 }

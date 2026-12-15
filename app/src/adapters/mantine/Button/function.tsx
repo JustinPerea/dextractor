@@ -1,0 +1,43 @@
+// Button row from Mantine (MIT): Mantine's Button with our ButtonProps.
+// Mantine keeps its own markup, classes and behaviour; the look file's local
+// classes and the probes' part names reach its inner elements through
+// classNames and attributes.
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Button as MantineButton } from "@mantine/core";
+import "@mantine/core/styles/Button.css";
+import { MantineShell, bridge, part } from "../shared";
+import styles from "./look.module.css";
+
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  tone?: "primary" | "secondary" | "ghost" | "danger";
+  size?: "sm" | "md";
+  icon?: ReactNode;
+  loading?: boolean;
+  label: string;
+  forceState?: string;
+};
+
+export function Button({ tone = "primary", size = "md", icon, loading, label, forceState, disabled, style, ...rest }: ButtonProps) {
+  const variant = tone === "secondary" ? "default" : tone === "ghost" ? "subtle" : "filled";
+  return (
+    <MantineShell>
+      <MantineButton
+        classNames={{ root: styles.root, label: styles.label }}
+        attributes={{ label: part("label", "label") }}
+        style={bridge({}, style)}
+        data-component="Button"
+        data-variant={`${tone}-${size}`}
+        data-force-state={forceState}
+        variant={variant}
+        color={tone === "danger" ? "red" : undefined}
+        size={size === "sm" ? "xs" : "sm"}
+        disabled={disabled || loading}
+        loading={loading}
+        leftSection={icon}
+        {...rest}
+      >
+        {label}
+      </MantineButton>
+    </MantineShell>
+  );
+}

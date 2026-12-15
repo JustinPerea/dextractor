@@ -24,8 +24,8 @@ const LIB = join(root, "app/src/generated/library");
 const E = process.env.DEX_ENGINE ?? "http://127.0.0.1:4317";
 
 const [cmd, repoDir, ...rest] = process.argv.slice(2);
-if (!cmd || !["score", "pr", "mount"].includes(cmd)) {
-  console.error("usage: tsx scripts/adapter.ts mount <library> [Component]\n       tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <OWNER/REPO> --branch <name> --title <title> [Component ...]");
+if (!cmd || !["score", "pr", "mount", "unmount"].includes(cmd)) {
+  console.error("usage: tsx scripts/adapter.ts mount <library> [Row ...]\n       tsx scripts/adapter.ts unmount\n       tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <OWNER/REPO> --branch <name> --title <title> [Component ...]");
   process.exit(2);
 }
 
@@ -43,16 +43,33 @@ async function tool(name: string, input: Record<string, unknown> = {}) {
 }
 
 if (cmd === "mount") {
-  // mount <library>: copy an adapter component (function.tsx and its bridge
-  // look.module.css) into the library row it replaces.
+  // mount <library> [Row ...]: copy each row the library's adapter.json lists
+  // (function.tsx and its look.module.css) into the library row it replaces.
+  // A row's "../shared" import is rewritten to the adapter's shared module, so
+  // the mounted copy and the source use one provider and one bridge.
   const lib = repoDir;
-  const name = rest[0] ?? "Button";
-  const src = join(root, "app/src/adapters", lib, name + ".tsx");
-  const css = join(root, "app/src/adapters", lib, "look.module.css");
-  if (!existsSync(src)) throw new Error(`no adapter ${lib}/${name}.tsx`);
-  copyFileSync(src, join(LIB, name, "function.tsx"));
-  if (existsSync(css)) copyFileSync(css, join(LIB, name, "look.module.css"));
-  console.log(`adapter: mounted ${lib} ${name} into the library row`);
+  const dir = join(root, "app/src/adapters", lib);
+  const manifestPath = join(dir, "adapter.json");
+  if (!existsSync(manifestPath)) throw new Error(`no app/src/adapters/${lib}/adapter.json`);
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { library: string; version: string; rows: Record<string, string> };
+  const rows = rest.length ? rest : Object.keys(manifest.rows);
+  for (const row of rows) {
+    if (!manifest.rows[row]) throw new Error(`${lib} does not map the ${row} row (adapter.json)`);
+    const src = join(dir, row, "function.tsx");
+    const css = join(dir, row, "look.module.css");
+    if (!existsSync(src)) throw new Error(`no app/src/adapters/${lib}/${row}/function.tsx`);
+    const code = readFileSync(src, "utf8").replace(/from "\.\.\/shared"/g, `from "../../../adapters/${lib}/shared"`);
+    writeFileSync(join(LIB, row, "function.tsx"), code);
+    if (existsSync(css)) copyFileSync(css, join(LIB, row, "look.module.css"));
+  }
+  writeFileSync(join(LIB, ".adapter.json"), JSON.stringify({ library: manifest.library, version: manifest.version, rows }, null, 2) + "\n");
+  console.log(`adapter: mounted ${manifest.library} ${manifest.version} into ${rows.length} rows: ${rows.join(", ")}`);
+} else if (cmd === "unmount") {
+  // unmount: regenerate the library from tokens.json, which puts our own rows back.
+  await tool("generate_library");
+  rmSync(join(LIB, ".adapter.json"), { force: true });
+  await fetch(`${E}/reload`, { method: "POST" }).catch(() => {});
+  console.log("adapter: library regenerated; our own rows are back");
 } else if (cmd === "score") {
   const names = components.length ? components : ["Button"];
   for (const name of names) {

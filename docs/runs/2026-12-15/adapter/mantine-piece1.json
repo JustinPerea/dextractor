@@ -1,0 +1,385 @@
+{
+  "what": "Mantine 9.9.1 mounted in five rows of the grid by the adapter, scored against justinperea.com tokens, December 15, 2026 (round 25, piece 1)",
+  "reference": "justinperea",
+  "mappedRows": [
+    "Button",
+    "TextField",
+    "Checkbox",
+    "Switch",
+    "Badge"
+  ],
+  "redTiles": {
+    "ours": 15,
+    "mantine": 53,
+    "total": 85
+  },
+  "unmappedRowsUnchanged": true,
+  "rows": {
+    "Button": {
+      "rest": {
+        "ours": 0,
+        "mantine": 94
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 94
+      },
+      "zoom200": {
+        "ours": 10,
+        "mantine": 104
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 94
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 94
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 104
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 94
+      }
+    },
+    "TextField": {
+      "rest": {
+        "ours": 0,
+        "mantine": 164
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 114
+      },
+      "zoom200": {
+        "ours": 140,
+        "mantine": 154
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 154
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 154
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 204
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 164
+      }
+    },
+    "Select": {
+      "rest": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 2
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 0
+      }
+    },
+    "Checkbox": {
+      "rest": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "w320": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "zoom200": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "long": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "rtl": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "dark": {
+        "ours": 40,
+        "mantine": 74
+      },
+      "maxdata": {
+        "ours": 40,
+        "mantine": 74
+      }
+    },
+    "Switch": {
+      "rest": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 3
+      }
+    },
+    "Tabs": {
+      "rest": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "zoom200": {
+        "ours": 80,
+        "mantine": 80
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 0
+      }
+    },
+    "Badge": {
+      "rest": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 34
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 34
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "dark": {
+        "ours": 10,
+        "mantine": 4
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 4
+      }
+    },
+    "Card": {
+      "rest": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 0
+      }
+    },
+    "Table": {
+      "rest": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 0
+      }
+    },
+    "EmptyState": {
+      "rest": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 20
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 0
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 0
+      }
+    },
+    "orders": {
+      "rest": {
+        "ours": 0,
+        "mantine": 18
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 48
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 18
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 18
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 18
+      },
+      "dark": {
+        "ours": 10,
+        "mantine": 18
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 18
+      }
+    },
+    "settings": {
+      "rest": {
+        "ours": 0,
+        "mantine": 50
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 50
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 50
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 50
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 50
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 60
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 50
+      }
+    },
+    "orders-empty": {
+      "rest": {
+        "ours": 0,
+        "mantine": 23
+      }
+    }
+  }
+}
