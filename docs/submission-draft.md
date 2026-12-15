@@ -25,7 +25,7 @@ If that reads too long on screen, the shorter form is: "For the people who keep 
 | --- | --- |
 | Public repo | https://github.com/JustinPerea/dextractor |
 | Builders | Justin Perea (solo) |
-| Track | **Justin decides: Indie or Startup** |
+| Track | Indie (Justin, Dec 15) |
 | Coding agent | Claude Code |
 | Nexus model option | Nexus Auto, open and closed models (DeepSeek V4.1 Flash open, Claude Opus closed) |
 | Prior work and AI disclosure | README "Prior work and AI assistance", plan section 4 |
