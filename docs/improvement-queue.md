@@ -157,3 +157,18 @@ Next round, ranked: a `docs/runs` index page so a judge can find the evidence fo
 
 1. **A run-log index** — DONE: `docs/runs/README.md` maps every published figure to the file it came from (pass 1 per site, the filmed heal's counts and model mix, both swap pairs, the second round, the soak, the gate suite) and says what is not logged.
 2. **The 14 versus 15 red** — DONE, by making them agree: `npm run demo:extract` runs on a bundled demo site, which is a different site from justinperea.com. The README table now has a row for the demo site (14 of 85) and says why, rather than a footnote excusing a mismatch.
+
+## Round 10, second judge trial: what it found
+
+A second fresh subagent cloned the public repo and ran everything a judge runs. Its ranked findings:
+
+1. **`npm run demo` failed once after 90 s** — a port picked and released was taken before Vite bound it, and the child's stderr was discarded, so it hung silently. Fixed: the script now tries up to three ports for the app and for the engine, captures stderr, and reports it if all attempts fail.
+2. **`known-sites/github.json` and `vercel.json` contradicted the README** — they carried stale partial captures (70 green and 0 green) while the table said 85 of 85. Fixed: both carry the round-one results (85 of 85, 6 and 7 accepted) with a note on where the numbers come from.
+3. **The README said every row gets a heal round** while four rows say "not healed". Fixed: the sentence now says the websites get one heal round and the other sources stop at the score.
+4. **Not verifiable from the clone: the heal itself.** The heal numbers need a Claude Code session; `check:thin-slice` proves only one synthetic Button patch through the gate. Its suggestion: a no-model replay of the accepted patches through the real gate, so the core claim is runnable rather than only logged.
+
+## Round 11, ranked
+
+1. **`npm run demo:heal`**: replay the accepted patches (the fixpack under `extractions/_fixpack/`) through the real gate on a fresh pass-1 of the bundled demo site, with no model, ending at 85 of 85. A judge could then watch the gate accept the patches themselves. Needs the fixpack checked in as a fixture.
+2. **The Sunday re-cut** (queued since round 7): open on one red tile, cut to the same tile green, caption the pipeline, then the approved opening line.
+3. The README's "the video is uploaded with the submission" line stays as is until the submission exists.
