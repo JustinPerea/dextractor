@@ -268,3 +268,13 @@ Queued for later, not done this round: the headline heal is a replay (live fixer
 ## Round 24 (Dec 15): the last two unhealed rows
 
 Both remaining "not healed" website rows went through one heal round: excalidraw.com (heavy SPA) 15 red to 85 of 85 with 7 patches accepted and 0 restored, median recheck 930 ms; supabase.com 16 red to 85 of 85 with 7 patches accepted and 0 restored, median recheck 833 ms. Every row of the README Results table now shows 85 of 85 except the bundled demo site, which stops at pass 1 by design (it is the command a judge runs without a model). Logs in `2026-12-15/known-sites/robustness.json`.
+
+## Round 24: where the queue stands
+
+Fewer than three judge-visible items are left. Every row of the Results table shows 85 of 85 after one heal round except the bundled demo site, which stops at pass 1 by design; the README, JUDGE.md, speed table and run index are consistent and every claim traces to a log. What would most raise the entry's standing with a judge now, ranked, not started:
+
+1. **Bring your own components, whole library.** Today the adapter scores one team look file against our part classes and token names. A design-systems team would want their own library mounted in the seven columns: an adapter contract for foreign components (their framework, their class names), per-column mounting, and patches opening as reviewable pull requests. Cost: large, about three to four rounds.
+2. **CI and patch governance on the entry's own repo.** A GitHub Action that runs the grid on pull requests, diffs against a stored baseline, posts the result and requires a human approval before a healed look file merges; a version and changelog for exported tokens. Cost: medium, one to two rounds; the demo repo's workflow is written but its runs are blocked by the account's Actions billing, which is Justin's to resolve.
+3. **Authenticated extraction and a deeper crawl.** Cookies, auth headers or a storage state, an explicit robots override for a domain the team owns, and a deeper crawl than one level. Cost: medium, about two rounds, and it needs a design for handling credentials that Justin should approve first.
+
+One further idea, only with Justin's call because it changes the model economics: a `demo:live` that drives real fixer turns through an API key instead of a Claude Code session, so the live heal runs without one.
