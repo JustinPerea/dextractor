@@ -257,3 +257,8 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 - **`npm run demo:heal`** answers the second judge trial's strongest point: the heal was only logged. The script starts the app and the engine on free ports, extracts justinperea.com, generates the library and scores pass 1 (15 red), then for each failing component diffs its pass-1 look file against the healed file in `spec/fixtures/fixpack/` and submits the difference through `submit_patch`. The gate is the real one: six patches accepted, each about 800 to 950 ms, 85 of 85 green, no model called. The fixpack is the healed output of the filmed run.
 - **The bug the wiring caught.** Running `demo:heal` leaves the healed fixpack files in `app/src/generated`, and the first commit carried them; because the fixpack predates the motion tokens, `check:motion` failed in a fresh clone. The shipped library is regenerated from justinperea and `demo:heal` now restores the tree it changed.
 - **`check:judge`** is nine steps now, including `demo:heal`.
+
+## 2026-12-15, round 12: three more sites and the speed table
+
+- **developer.mozilla.org, figma.com and caniuse.com** ran the full pipeline and one heal round each: 15, 14 and 15 red at pass 1, all three at 85 of 85 after one round (8, 6 and 7 patches accepted; 1, 0 and 1 restored). The same six or seven defects appear on every site, which is the point: the library's recipes are where the failures live, not the sites.
+- **`docs/runs/speed.md`** gives the wall clock per stage and the Fireworks turns from the filmed run: 70 turns across six parallel fixers in 56 s, 169,631 output tokens (about 2,400 a turn), a 900 ms median gate recheck per patch, and extraction 9.8 to 24.4 s on a website against 1.5 to 3.7 s on the file routes.
