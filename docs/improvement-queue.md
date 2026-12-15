@@ -77,3 +77,12 @@ Ranked the same way. Nothing here re-proves the 85-tile grid unless it has to.
 4. **More source types through the full loop** — DONE (DTCG token JSON route). The PDF route is one; a design-token JSON (W3C DTCG export from Figma or Style Dictionary) is the next cheapest real input and every judge has one. Cost: an adapter and a fixture. Raises: originality, breadth.
 5. **The video's story.** The cut is 109 s and its middle is a grid filling in. A second cut that leads with the four-site table and the PDF source would show range in 60 s. Cost: a render, no model calls. Raises: how the work reads to a judge.
 6. **Figma (still skip).** Needs a personal token; a judge cannot run it.
+
+## Round 3 (round 2 emptied on Dec 15)
+
+Evidence from round 2 worth keeping: the fixer packet's four worked examples cut the turns per file. Checkbox needed 13 to 22 turns before (stripe.com 22, github.com 16); in this batch it took 3 turns on stripe.com and 4 on github.com, and the only refusals were the first `UNPAIRED_FORCE_STATE` attempts that the example now answers. Total turns per site fell by roughly half.
+
+1. **`npm run check:judge`.** One command that runs the judge path end to end in a scratch clone (npm ci, demo:extract, check:motion, tests) and prints a pass/fail table, so the "judge path passes after every piece" rule is a script instead of a habit. Cost: a script; no model calls.
+2. **A second swap pair.** The swap has only been shown on justinperea.com to goodmachines.ai. Run stripe.com to vercel.com (both healed) to show the carry-over generalizes beyond one pair. Cost: two heal rounds.
+3. **Refusals in the page.** When a URL's robots.txt refuses the crawl, the engine returns an error and the page shows it in the phase line; it should show the refusal reason as a card, because that is a feature judges will try (they will type a site that refuses).
+4. **The motion column.** Deferred twice because it renumbers every published figure. If the stop is still days away when 1 to 3 land, it becomes worth doing properly: 98 tiles, a re-render, and the numbers updated everywhere.
