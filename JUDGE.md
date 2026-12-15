@@ -24,11 +24,11 @@ Every route writes the same four artifacts under `extractions/<slug>/`, so the l
 
 ```sh
 npm run extract:image  -- spec/fixtures/mood-board/mood-board.png mood-board
-npm run extract:image  -- extractions/stripe/screenshot.png stripe-vision --vision extractions/stripe/vision.json
+npm run extract:image  -- spec/fixtures/stripe/screenshot.png stripe-vision --vision spec/fixtures/stripe/vision.json
 npm run extract:video  -- spec/fixtures/mood-board/mood-board.mp4 mood-board-video
 npm run extract:pdf    -- spec/fixtures/brand-guide/brand-guide.pdf brand-guide
 npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-source
-npm run merge:tokens   -- merged stripe mood-board
+npm run merge:tokens   -- merged mood-board token-source   # after those two extractions above
 ```
 
 - **A picture** is read from its pixels: colours clustered in OKLab and weighted by area. Type, spacing and radii cannot be read from pixels, so those abstain and the tokens say `default`.
