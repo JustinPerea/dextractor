@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { CARD_CSS, END_CARD } from "./cards.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RAW = join(root, "footage/raw");
@@ -22,19 +23,6 @@ type Seg =
   | { kind: "take"; src: string; start: number; dur: number; caption?: string; sub?: string; corner?: string }
   | { kind: "card"; html: string; dur: number };
 
-const CARD_CSS = `
-  html,body{margin:0;width:1920px;height:1080px;background:#0e0f12;color:#ececee;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif}
-  .wrap{box-sizing:border-box;height:100%;padding:120px 160px;display:flex;flex-direction:column;justify-content:center;gap:28px}
-  h1{margin:0;font-size:68px;font-weight:650;letter-spacing:-0.02em;line-height:1.08}
-  p{margin:0;font-size:34px;line-height:1.4;color:#b9bbc2;max-width:1500px}
-  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:10px}
-  .box{border:1px solid #2e323a;background:#16181c;border-radius:14px;padding:18px 24px;font-size:28px}
-  .arrow{color:#6f7380;font-size:30px}
-  .muted{color:#9a9ca4}
-  .big{font-size:120px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
-  .red{color:#ff9c93}.green{color:#7fd99a}
-  .placeholder{border:2px dashed #5a5d66;border-radius:18px;padding:56px 64px}
-`;
 const CAPTION_CSS = `
   html,body{margin:0;width:1920px;height:1080px;background:transparent;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif}
   .cap{position:absolute;inset-inline:0;bottom:64px;display:flex;justify-content:center}
@@ -70,7 +58,7 @@ const segs: Seg[] = [
   // 6. What you get, and Nexus (92-105 s)
   { kind: "take", src: "05-diff", start: 3.2, dur: 5.0, caption: "Every accepted patch, line by line, with its reason and the tiles it fixed." },
   { kind: "take", src: "06-export", start: 0.6, dur: 4.0, caption: "What you take away: tokens.json, DESIGN.md, components, lint policy." },
-  { kind: "card", dur: 5.0, html: `<div class="wrap"><div class="placeholder"><h1>“My favorite feature about Fireworks Nexus is…”</h1><p class="muted" style="margin-top:20px">Placeholder: Justin records this line.</p></div></div>` },
+  { kind: "card", dur: END_CARD.dur, html: END_CARD.html },
 ];
 
 async function main() {
