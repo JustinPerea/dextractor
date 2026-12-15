@@ -1,0 +1,306 @@
+{
+  "name": "Table",
+  "manifestVersion": 1,
+  "description": "Table composite generated from the extracted tokens, built from Checkbox and Badge.",
+  "tier": "composite",
+  "contains": [
+    "Checkbox",
+    "Badge"
+  ],
+  "function": {
+    "base": "composite",
+    "parts": [
+      {
+        "name": "scroller",
+        "element": "div"
+      },
+      {
+        "name": "table",
+        "element": "table"
+      },
+      {
+        "name": "caption",
+        "element": "caption"
+      },
+      {
+        "name": "th",
+        "element": "th"
+      },
+      {
+        "name": "row",
+        "element": "tr"
+      },
+      {
+        "name": "cell",
+        "element": "td"
+      }
+    ],
+    "apg": {
+      "pattern": null,
+      "note": "Composite layout; the contained controls carry their own behavior."
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "scroller",
+      "kind": "fill",
+      "part": "scroller",
+      "required": true
+    },
+    {
+      "name": "head",
+      "kind": "text",
+      "part": "th"
+    },
+    {
+      "name": "cell",
+      "kind": "text",
+      "part": "cell",
+      "required": true
+    },
+    {
+      "name": "row",
+      "kind": "fill",
+      "part": "row"
+    },
+    {
+      "name": "border",
+      "kind": "line",
+      "part": "row"
+    },
+    {
+      "name": "caption",
+      "kind": "text",
+      "part": "caption"
+    }
+  ],
+  "slots": [
+    {
+      "name": "caption",
+      "part": "caption",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 60
+      },
+      "rests_on": "Table caption on the Orders screen.",
+      "truncate": false
+    },
+    {
+      "name": "row",
+      "part": "row",
+      "takes": "text",
+      "required": false,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 40
+      },
+      "count": {
+        "min": 1,
+        "max": 8
+      },
+      "rests_on": "Orders page size is 8 rows.",
+      "truncate": false
+    }
+  ],
+  "variants": {
+    "selectable": {
+      "values": [
+        "default",
+        "selectable"
+      ],
+      "default": "selectable"
+    }
+  },
+  "states": [
+    "rest",
+    "hover",
+    "selected"
+  ],
+  "bindings": [
+    {
+      "quantum": "scroller",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.canvas"
+      ],
+      "combine": "direct",
+      "reason": "The table sits on the page color."
+    },
+    {
+      "quantum": "head",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "Column headers are muted."
+    },
+    {
+      "quantum": "head",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Headers are the small size."
+    },
+    {
+      "quantum": "cell",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Cells are body text color."
+    },
+    {
+      "quantum": "cell",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Cells are the small size."
+    },
+    {
+      "quantum": "row",
+      "property": "height",
+      "tokens": [
+        "component.table.row-height"
+      ],
+      "combine": "direct",
+      "reason": "Row height from the scale."
+    },
+    {
+      "quantum": "row",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.subtle"
+      ],
+      "combine": "direct",
+      "reason": "Hovered rows use the subtle background.",
+      "when": {
+        "state": "hover"
+      }
+    },
+    {
+      "quantum": "row",
+      "property": "background-color",
+      "tokens": [
+        "semantic.accent.subtle"
+      ],
+      "combine": "direct",
+      "reason": "Selected rows use the accent-subtle background.",
+      "when": {
+        "state": "selected"
+      }
+    },
+    {
+      "quantum": "border",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "Row rules are the default border."
+    },
+    {
+      "quantum": "border",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "caption",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "The caption is muted."
+    },
+    {
+      "quantum": "caption",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.xs"
+      ],
+      "combine": "direct",
+      "reason": "The caption is the smallest size."
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {
+          "selectable": "selectable"
+        },
+        "state": "rest",
+        "slots": {
+          "caption": "Orders",
+          "row": "Ada Lovelace"
+        }
+      },
+      {
+        "variant": {
+          "selectable": "selectable"
+        },
+        "state": "hover",
+        "slots": {
+          "caption": "Orders",
+          "row": "Grace Hopper"
+        }
+      },
+      {
+        "variant": {
+          "selectable": "selectable"
+        },
+        "state": "selected",
+        "slots": {
+          "caption": "Orders",
+          "row": "Alan Turing"
+        }
+      },
+      {
+        "variant": {
+          "selectable": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "caption": "Invoices",
+          "row": "Katherine Johnson"
+        }
+      },
+      {
+        "variant": {
+          "selectable": "selectable"
+        },
+        "state": "rest",
+        "slots": {
+          "caption": "Refunds",
+          "row": "Margaret Hamilton"
+        }
+      },
+      {
+        "variant": {
+          "selectable": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "caption": "Exports",
+          "row": "Barbara Liskov"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

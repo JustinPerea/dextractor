@@ -1,0 +1,231 @@
+{
+  "name": "Tabs",
+  "manifestVersion": 1,
+  "description": "Tabs component generated from the extracted tokens; behavior from @base-ui/react Tabs.",
+  "tier": "leaf",
+  "function": {
+    "base": "@base-ui/react Tabs",
+    "parts": [
+      {
+        "name": "root",
+        "element": "div"
+      },
+      {
+        "name": "list",
+        "element": "div"
+      },
+      {
+        "name": "tab",
+        "element": "button"
+      },
+      {
+        "name": "indicator",
+        "element": "span"
+      }
+    ],
+    "apg": {
+      "pattern": "tabs",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "list",
+      "kind": "line",
+      "part": "list"
+    },
+    {
+      "name": "tab",
+      "kind": "text",
+      "part": "tab",
+      "required": true
+    },
+    {
+      "name": "indicator",
+      "kind": "fill",
+      "part": "indicator"
+    },
+    {
+      "name": "focusRing",
+      "kind": "line",
+      "part": "tab",
+      "required": true
+    }
+  ],
+  "slots": [
+    {
+      "name": "tab",
+      "part": "tab",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 24
+      },
+      "count": {
+        "min": 2,
+        "max": 5
+      },
+      "rests_on": "Orders has three tabs (All, Open, Refunded); 24 leaves room for German.",
+      "truncate": false
+    }
+  ],
+  "variants": {},
+  "states": [
+    "rest",
+    "selected",
+    "focus-visible"
+  ],
+  "bindings": [
+    {
+      "quantum": "list",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "The tab list has a default border rule."
+    },
+    {
+      "quantum": "list",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "tab",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "Unselected tabs are muted."
+    },
+    {
+      "quantum": "tab",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Tabs are the small body size."
+    },
+    {
+      "quantum": "tab",
+      "property": "font-weight",
+      "tokens": [
+        "ref.font.weight.medium"
+      ],
+      "combine": "direct",
+      "reason": "Tabs are medium weight."
+    },
+    {
+      "quantum": "tab",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Selected tab is body text color.",
+      "when": {
+        "state": "selected"
+      }
+    },
+    {
+      "quantum": "indicator",
+      "property": "background-color",
+      "tokens": [
+        "semantic.accent.primary"
+      ],
+      "combine": "direct",
+      "reason": "The indicator is the accent color."
+    },
+    {
+      "quantum": "indicator",
+      "property": "height",
+      "tokens": [
+        "ref.border.width.thick"
+      ],
+      "combine": "direct",
+      "reason": "The indicator is 2px tall."
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-color",
+      "tokens": [
+        "semantic.focus.ring"
+      ],
+      "combine": "direct",
+      "reason": "Focus ring uses the focus role.",
+      "when": {
+        "state": "focus-visible"
+      }
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-width",
+      "tokens": [
+        "ref.border.width.thick"
+      ],
+      "combine": "direct",
+      "reason": "A 2px ring.",
+      "when": {
+        "state": "focus-visible"
+      }
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "tab": "All"
+        }
+      },
+      {
+        "variant": {},
+        "state": "selected",
+        "slots": {
+          "tab": "Open"
+        }
+      },
+      {
+        "variant": {},
+        "state": "focus-visible",
+        "slots": {
+          "tab": "Refunded"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "tab": "Open"
+        }
+      },
+      {
+        "variant": {},
+        "state": "selected",
+        "slots": {
+          "tab": "All"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "tab": "Refunded"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

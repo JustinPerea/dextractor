@@ -1,0 +1,3227 @@
+{
+  "Button": {
+    "$schema": "../manifest.schema.json",
+    "name": "Button",
+    "manifestVersion": 1,
+    "description": "Hand-written example manifest for the contract tests (piece 2): the Button as the generator's first pass would emit it, before any heal.",
+    "tier": "leaf",
+    "function": {
+      "base": "native button",
+      "parts": [
+        {
+          "name": "root",
+          "element": "button",
+          "description": "The native button; owns focus, disabled and the click."
+        },
+        {
+          "name": "stateLayer",
+          "element": "::before",
+          "description": "currentColor layer whose opacity shows hover and pressed."
+        },
+        {
+          "name": "icon",
+          "element": "span",
+          "description": "Optional leading icon, aria-hidden."
+        },
+        {
+          "name": "label",
+          "element": "span",
+          "description": "The visible label; also the accessible name."
+        },
+        {
+          "name": "spinner",
+          "element": "span",
+          "description": "Shown in the loading state; the label stays for the accessible name."
+        }
+      ],
+      "apg": {
+        "pattern": "button",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "container",
+        "kind": "fill",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "part": "label",
+        "required": true
+      },
+      {
+        "name": "icon",
+        "kind": "symbol",
+        "part": "icon"
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "root"
+      },
+      {
+        "name": "stateLayer",
+        "kind": "fill",
+        "part": "stateLayer"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "shadow",
+        "kind": "shadow",
+        "part": "root"
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "label",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "rests_on": "The longest label on the two screens is 'Delete account' (14 characters); 24 leaves room for its German translation, 'Konto löschen', and for 'Änderungen speichern' (20).",
+        "truncate": false
+      },
+      {
+        "name": "icon",
+        "part": "icon",
+        "takes": "icon",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "enum": [
+            "download",
+            "plus",
+            "trash",
+            "check"
+          ]
+        },
+        "rests_on": "The icons the two screens use on buttons.",
+        "truncate": false
+      }
+    ],
+    "variants": {
+      "tone": {
+        "values": [
+          "primary",
+          "secondary",
+          "ghost",
+          "danger"
+        ],
+        "default": "primary"
+      },
+      "size": {
+        "values": [
+          "sm",
+          "md"
+        ],
+        "default": "md"
+      },
+      "icon": {
+        "values": [
+          "none",
+          "leading"
+        ],
+        "default": "none"
+      }
+    },
+    "states": [
+      "rest",
+      "hover",
+      "focus-visible",
+      "pressed",
+      "disabled",
+      "loading"
+    ],
+    "bindings": [
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "when": {
+          "tone": "primary"
+        },
+        "tokens": [
+          "semantic.accent.primary"
+        ],
+        "combine": "direct",
+        "reason": "Measured: the reference's primary button fill is its accent color."
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "when": {
+          "tone": "secondary"
+        },
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "Measured: secondary buttons sit on the page color with an outline."
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "when": {
+          "tone": "ghost"
+        },
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "A ghost button has no fill of its own; it shows the page color."
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "when": {
+          "tone": "danger"
+        },
+        "tokens": [
+          "semantic.status.danger.fg"
+        ],
+        "combine": "direct",
+        "reason": "A destructive action uses the danger role as its fill."
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "when": {
+          "state": "disabled"
+        },
+        "tokens": [
+          "semantic.disabled.bg"
+        ],
+        "combine": "direct",
+        "reason": "Disabled fills use the disabled role in every tone."
+      },
+      {
+        "quantum": "container",
+        "property": "height",
+        "when": {
+          "size": "md"
+        },
+        "tokens": [
+          "component.button.height.md"
+        ],
+        "combine": "direct",
+        "reason": "Measured: the reference's md button renders 36px tall; pass 1 copies it as a height."
+      },
+      {
+        "quantum": "container",
+        "property": "height",
+        "when": {
+          "size": "sm"
+        },
+        "tokens": [
+          "component.button.height.sm"
+        ],
+        "combine": "direct",
+        "reason": "Measured: the reference's small button renders 32px tall."
+      },
+      {
+        "quantum": "container",
+        "property": "padding-inline",
+        "tokens": [
+          "component.button.padding-inline.md"
+        ],
+        "combine": "direct",
+        "reason": "Measured horizontal padding of the primary button."
+      },
+      {
+        "quantum": "container",
+        "property": "padding-block",
+        "tokens": [
+          "component.button.padding-block.md"
+        ],
+        "combine": "direct",
+        "reason": "Measured vertical padding of the primary button."
+      },
+      {
+        "quantum": "container",
+        "property": "gap",
+        "tokens": [
+          "ref.space.2"
+        ],
+        "combine": "direct",
+        "reason": "Space between the icon and the label: the scale step nearest the measured 8px."
+      },
+      {
+        "quantum": "container",
+        "property": "border-radius",
+        "tokens": [
+          "component.button.radius"
+        ],
+        "combine": "direct",
+        "reason": "Measured button corner radius."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "when": {
+          "tone": "primary"
+        },
+        "tokens": [
+          "semantic.accent.on-primary"
+        ],
+        "combine": "direct",
+        "reason": "Text on the accent fill uses its on-role."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "when": {
+          "tone": "secondary"
+        },
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Secondary label is body text color."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "when": {
+          "tone": "ghost"
+        },
+        "tokens": [
+          "semantic.accent.primary"
+        ],
+        "combine": "direct",
+        "reason": "Measured: the reference's text buttons use the accent color."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "when": {
+          "tone": "danger"
+        },
+        "tokens": [
+          "semantic.accent.on-primary"
+        ],
+        "combine": "direct",
+        "reason": "Text on the danger fill uses the light on-color."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "when": {
+          "state": "disabled"
+        },
+        "tokens": [
+          "semantic.disabled.fg"
+        ],
+        "combine": "direct",
+        "reason": "Disabled text uses the disabled role; exempt from contrast."
+      },
+      {
+        "quantum": "label",
+        "property": "font-family",
+        "tokens": [
+          "ref.font.family.sans"
+        ],
+        "combine": "direct",
+        "reason": "Measured button font family."
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "when": {
+          "size": "md"
+        },
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Measured button font size, 14px."
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "when": {
+          "size": "sm"
+        },
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "One scale step below md for the small size."
+      },
+      {
+        "quantum": "label",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.medium"
+        ],
+        "combine": "direct",
+        "reason": "Measured button font weight."
+      },
+      {
+        "quantum": "label",
+        "property": "line-height",
+        "tokens": [
+          "component.button.line-height"
+        ],
+        "combine": "direct",
+        "reason": "Measured button label line height."
+      },
+      {
+        "quantum": "icon",
+        "property": "width",
+        "tokens": [
+          "ref.font.size.md"
+        ],
+        "combine": "direct",
+        "reason": "Icons are one em of body text, 16px."
+      },
+      {
+        "quantum": "icon",
+        "property": "color",
+        "tokens": [
+          "semantic.accent.on-primary"
+        ],
+        "when": {
+          "tone": "primary"
+        },
+        "combine": "direct",
+        "reason": "The icon takes the label color."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "when": {
+          "tone": "secondary"
+        },
+        "tokens": [
+          "semantic.border.strong"
+        ],
+        "combine": "direct",
+        "reason": "Measured: secondary buttons have a visible border."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "stateLayer",
+        "property": "opacity",
+        "when": {
+          "state": "hover"
+        },
+        "tokens": [
+          "ref.state.hover.opacity"
+        ],
+        "combine": "direct",
+        "reason": "Hover shows a currentColor layer at the hover opacity."
+      },
+      {
+        "quantum": "stateLayer",
+        "property": "opacity",
+        "when": {
+          "state": "pressed"
+        },
+        "tokens": [
+          "ref.state.pressed.opacity"
+        ],
+        "combine": "direct",
+        "reason": "Pressed shows a currentColor layer at the pressed opacity."
+      },
+      {
+        "quantum": "stateLayer",
+        "property": "motion",
+        "tokens": [
+          "ref.motion.spring.quick"
+        ],
+        "combine": "direct",
+        "reason": "State changes move on the quick spring."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "when": {
+          "state": "focus-visible"
+        },
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "The focus ring uses the focus role, 3:1 against canvas and surface."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "when": {
+          "state": "focus-visible"
+        },
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-offset",
+        "when": {
+          "state": "focus-visible"
+        },
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px gap so the ring reads against the fill."
+      },
+      {
+        "quantum": "shadow",
+        "property": "box-shadow",
+        "when": {
+          "tone": "primary"
+        },
+        "tokens": [
+          "ref.shadow.sm"
+        ],
+        "combine": "direct",
+        "reason": "Measured: the primary button carries a small shadow."
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "md",
+            "icon": "none"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Save changes"
+          }
+        },
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "md",
+            "icon": "none"
+          },
+          "state": "hover",
+          "slots": {
+            "label": "Save changes"
+          }
+        },
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "md",
+            "icon": "none"
+          },
+          "state": "pressed",
+          "slots": {
+            "label": "Save changes"
+          }
+        },
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "md",
+            "icon": "none"
+          },
+          "state": "focus-visible",
+          "slots": {
+            "label": "Save changes"
+          }
+        },
+        {
+          "variant": {
+            "tone": "secondary",
+            "size": "md",
+            "icon": "leading"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Export",
+            "icon": "download"
+          }
+        },
+        {
+          "variant": {
+            "tone": "ghost",
+            "size": "sm",
+            "icon": "none"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Cancel"
+          }
+        },
+        {
+          "variant": {
+            "tone": "danger",
+            "size": "md",
+            "icon": "leading"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Delete account",
+            "icon": "trash"
+          }
+        },
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "md",
+            "icon": "none"
+          },
+          "state": "disabled",
+          "slots": {
+            "label": "Save changes"
+          }
+        },
+        {
+          "variant": {
+            "tone": "primary",
+            "size": "sm",
+            "icon": "none"
+          },
+          "state": "loading",
+          "slots": {
+            "label": "Saving"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "TextField": {
+    "name": "TextField",
+    "manifestVersion": 1,
+    "description": "TextField component generated from the extracted tokens; behavior from @base-ui/react Field.",
+    "tier": "leaf",
+    "function": {
+      "base": "@base-ui/react Field",
+      "parts": [
+        {
+          "name": "root",
+          "element": "div"
+        },
+        {
+          "name": "label",
+          "element": "label"
+        },
+        {
+          "name": "control",
+          "element": "input"
+        },
+        {
+          "name": "help",
+          "element": "p"
+        },
+        {
+          "name": "error",
+          "element": "p"
+        }
+      ],
+      "apg": {
+        "pattern": "textbox",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/textbox/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "field",
+        "kind": "fill",
+        "part": "control",
+        "required": true
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "part": "label",
+        "required": true
+      },
+      {
+        "name": "value",
+        "kind": "text",
+        "part": "control"
+      },
+      {
+        "name": "help",
+        "kind": "text",
+        "part": "help"
+      },
+      {
+        "name": "error",
+        "kind": "text",
+        "part": "error"
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "control"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "control",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "label",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 40
+        },
+        "rests_on": "Longest form label on the screens is 'VAT number' (10); 40 leaves room for its German form.",
+        "truncate": false
+      },
+      {
+        "name": "value",
+        "part": "control",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Email and name fields fit 60 characters at the field width.",
+        "truncate": false
+      },
+      {
+        "name": "help",
+        "part": "help",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 80
+        },
+        "rests_on": "Help text one line under the field.",
+        "truncate": false
+      },
+      {
+        "name": "error",
+        "part": "error",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 80
+        },
+        "rests_on": "Error text one line under the field.",
+        "truncate": false
+      }
+    ],
+    "variants": {},
+    "states": [
+      "rest",
+      "focus-visible",
+      "invalid",
+      "disabled"
+    ],
+    "bindings": [
+      {
+        "quantum": "field",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "The field sits on the page color."
+      },
+      {
+        "quantum": "field",
+        "property": "height",
+        "tokens": [
+          "component.input.height"
+        ],
+        "combine": "direct",
+        "reason": "Measured input height."
+      },
+      {
+        "quantum": "field",
+        "property": "padding-inline",
+        "tokens": [
+          "component.input.padding-inline"
+        ],
+        "combine": "direct",
+        "reason": "Measured input padding."
+      },
+      {
+        "quantum": "field",
+        "property": "border-radius",
+        "tokens": [
+          "component.input.radius"
+        ],
+        "combine": "direct",
+        "reason": "Measured input radius."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Field label is body text color."
+      },
+      {
+        "quantum": "label",
+        "property": "font-family",
+        "tokens": [
+          "ref.font.family.sans"
+        ],
+        "combine": "direct",
+        "reason": "Measured family."
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Label is the small body size."
+      },
+      {
+        "quantum": "label",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.medium"
+        ],
+        "combine": "direct",
+        "reason": "Labels are medium weight."
+      },
+      {
+        "quantum": "value",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Input text is body text color."
+      },
+      {
+        "quantum": "value",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Input text is the small body size."
+      },
+      {
+        "quantum": "help",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "Help text is muted."
+      },
+      {
+        "quantum": "help",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "Help text is the smallest size."
+      },
+      {
+        "quantum": "error",
+        "property": "color",
+        "tokens": [
+          "semantic.status.danger.fg"
+        ],
+        "combine": "direct",
+        "reason": "Error text uses the danger role."
+      },
+      {
+        "quantum": "error",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "Error text is the smallest size."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "Default field border is the default border role."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.status.danger.fg"
+        ],
+        "combine": "direct",
+        "reason": "Invalid fields use the danger border.",
+        "when": {
+          "state": "invalid"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "Focus ring uses the focus role.",
+        "when": {
+          "state": "focus-visible"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring.",
+        "when": {
+          "state": "focus-visible"
+        }
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Full name",
+            "value": "Ada Lovelace"
+          }
+        },
+        {
+          "variant": {},
+          "state": "focus-visible",
+          "slots": {
+            "label": "Email",
+            "value": "ada@example.com"
+          }
+        },
+        {
+          "variant": {},
+          "state": "invalid",
+          "slots": {
+            "label": "VAT number",
+            "value": "GB",
+            "error": "Enter a full VAT number."
+          }
+        },
+        {
+          "variant": {},
+          "state": "disabled",
+          "slots": {
+            "label": "Account ID",
+            "value": "acct_1042"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Email",
+            "value": "",
+            "help": "We only use this for receipts."
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Country",
+            "value": "United Kingdom"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Select": {
+    "name": "Select",
+    "manifestVersion": 1,
+    "description": "Select component generated from the extracted tokens; behavior from @base-ui/react Select.",
+    "tier": "leaf",
+    "function": {
+      "base": "@base-ui/react Select",
+      "parts": [
+        {
+          "name": "root",
+          "element": "div"
+        },
+        {
+          "name": "label",
+          "element": "span"
+        },
+        {
+          "name": "trigger",
+          "element": "button"
+        },
+        {
+          "name": "value",
+          "element": "span"
+        },
+        {
+          "name": "icon",
+          "element": "span"
+        },
+        {
+          "name": "popup",
+          "element": "div"
+        },
+        {
+          "name": "item",
+          "element": "div"
+        }
+      ],
+      "apg": {
+        "pattern": "listbox",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "trigger",
+        "kind": "fill",
+        "part": "trigger",
+        "required": true
+      },
+      {
+        "name": "value",
+        "kind": "text",
+        "part": "value"
+      },
+      {
+        "name": "icon",
+        "kind": "symbol",
+        "part": "icon"
+      },
+      {
+        "name": "popup",
+        "kind": "fill",
+        "part": "popup"
+      },
+      {
+        "name": "popupShadow",
+        "kind": "shadow",
+        "part": "popup"
+      },
+      {
+        "name": "item",
+        "kind": "text",
+        "part": "item"
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "trigger"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "trigger",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "label",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 40
+        },
+        "rests_on": "Filter label on the Orders toolbar.",
+        "truncate": false
+      },
+      {
+        "name": "option",
+        "part": "item",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 40
+        },
+        "rests_on": "Longest filter option is 'Refunded' (8); 40 leaves room for German.",
+        "truncate": false
+      }
+    ],
+    "variants": {},
+    "states": [
+      "rest",
+      "focus-visible",
+      "open",
+      "disabled"
+    ],
+    "bindings": [
+      {
+        "quantum": "trigger",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "The trigger sits on the page color."
+      },
+      {
+        "quantum": "trigger",
+        "property": "height",
+        "tokens": [
+          "component.input.height"
+        ],
+        "combine": "direct",
+        "reason": "Select trigger matches input height."
+      },
+      {
+        "quantum": "trigger",
+        "property": "padding-inline",
+        "tokens": [
+          "component.input.padding-inline"
+        ],
+        "combine": "direct",
+        "reason": "Matches input padding."
+      },
+      {
+        "quantum": "trigger",
+        "property": "border-radius",
+        "tokens": [
+          "component.input.radius"
+        ],
+        "combine": "direct",
+        "reason": "Matches input radius."
+      },
+      {
+        "quantum": "value",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Selected value is body text color."
+      },
+      {
+        "quantum": "value",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Value is the small body size."
+      },
+      {
+        "quantum": "icon",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "The chevron is muted."
+      },
+      {
+        "quantum": "icon",
+        "property": "width",
+        "tokens": [
+          "ref.font.size.md"
+        ],
+        "combine": "direct",
+        "reason": "Chevron is one em of body text."
+      },
+      {
+        "quantum": "popup",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.surface"
+        ],
+        "combine": "direct",
+        "reason": "The popup is a raised surface."
+      },
+      {
+        "quantum": "popup",
+        "property": "border-radius",
+        "tokens": [
+          "ref.radius.md"
+        ],
+        "combine": "direct",
+        "reason": "Popup uses the medium radius."
+      },
+      {
+        "quantum": "popupShadow",
+        "property": "box-shadow",
+        "tokens": [
+          "ref.shadow.md"
+        ],
+        "combine": "direct",
+        "reason": "The popup lifts with the medium shadow."
+      },
+      {
+        "quantum": "item",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Items are body text color."
+      },
+      {
+        "quantum": "item",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Items are the small body size."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "Trigger border is the default border role."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "Focus ring uses the focus role.",
+        "when": {
+          "state": "focus-visible"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring.",
+        "when": {
+          "state": "focus-visible"
+        }
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Status",
+            "option": "All"
+          }
+        },
+        {
+          "variant": {},
+          "state": "focus-visible",
+          "slots": {
+            "label": "Status",
+            "option": "Open"
+          }
+        },
+        {
+          "variant": {},
+          "state": "open",
+          "slots": {
+            "label": "Status",
+            "option": "Open"
+          }
+        },
+        {
+          "variant": {},
+          "state": "disabled",
+          "slots": {
+            "label": "Status",
+            "option": "All"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Country",
+            "option": "United Kingdom"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Sort by",
+            "option": "Newest"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Checkbox": {
+    "name": "Checkbox",
+    "manifestVersion": 1,
+    "description": "Checkbox component generated from the extracted tokens; behavior from @base-ui/react Checkbox.",
+    "tier": "leaf",
+    "function": {
+      "base": "@base-ui/react Checkbox",
+      "parts": [
+        {
+          "name": "root",
+          "element": "label"
+        },
+        {
+          "name": "box",
+          "element": "button"
+        },
+        {
+          "name": "indicator",
+          "element": "span"
+        },
+        {
+          "name": "label",
+          "element": "span"
+        },
+        {
+          "name": "description",
+          "element": "span"
+        }
+      ],
+      "apg": {
+        "pattern": "checkbox",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "box",
+        "kind": "fill",
+        "part": "box",
+        "required": true
+      },
+      {
+        "name": "indicator",
+        "kind": "symbol",
+        "part": "indicator"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "part": "label",
+        "required": true
+      },
+      {
+        "name": "description",
+        "kind": "text",
+        "part": "description"
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "box"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "box",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "label",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Terms checkbox label on the settings screen.",
+        "truncate": false
+      },
+      {
+        "name": "description",
+        "part": "description",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 100
+        },
+        "rests_on": "One line under the checkbox.",
+        "truncate": false
+      }
+    ],
+    "variants": {
+      "description": {
+        "values": [
+          "default",
+          "with-description"
+        ],
+        "default": "default"
+      }
+    },
+    "states": [
+      "rest",
+      "checked",
+      "focus-visible",
+      "disabled"
+    ],
+    "bindings": [
+      {
+        "quantum": "box",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "Unchecked box sits on the page color."
+      },
+      {
+        "quantum": "box",
+        "property": "height",
+        "tokens": [
+          "ref.space.4"
+        ],
+        "combine": "direct",
+        "reason": "The box is 16px, one spacing step."
+      },
+      {
+        "quantum": "box",
+        "property": "border-radius",
+        "tokens": [
+          "ref.radius.sm"
+        ],
+        "combine": "direct",
+        "reason": "The box uses the small radius."
+      },
+      {
+        "quantum": "box",
+        "property": "background-color",
+        "tokens": [
+          "semantic.accent.primary"
+        ],
+        "combine": "direct",
+        "reason": "Checked box takes the accent fill.",
+        "when": {
+          "state": "checked"
+        }
+      },
+      {
+        "quantum": "indicator",
+        "property": "color",
+        "tokens": [
+          "semantic.accent.on-primary"
+        ],
+        "combine": "direct",
+        "reason": "The check mark is the on-accent color."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Label is body text color."
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Label is the small body size."
+      },
+      {
+        "quantum": "description",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "Description is muted."
+      },
+      {
+        "quantum": "description",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "Description is the smallest size."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.strong"
+        ],
+        "combine": "direct",
+        "reason": "Unchecked box border is the strong border role."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "Focus ring uses the focus role.",
+        "when": {
+          "state": "focus-visible"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring.",
+        "when": {
+          "state": "focus-visible"
+        }
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {
+            "description": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Email me receipts"
+          }
+        },
+        {
+          "variant": {
+            "description": "default"
+          },
+          "state": "checked",
+          "slots": {
+            "label": "Email me receipts"
+          }
+        },
+        {
+          "variant": {
+            "description": "default"
+          },
+          "state": "focus-visible",
+          "slots": {
+            "label": "Email me receipts"
+          }
+        },
+        {
+          "variant": {
+            "description": "with-description"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "I accept the terms",
+            "description": "You can change this later."
+          }
+        },
+        {
+          "variant": {
+            "description": "with-description"
+          },
+          "state": "checked",
+          "slots": {
+            "label": "I accept the terms",
+            "description": "You can change this later."
+          }
+        },
+        {
+          "variant": {
+            "description": "default"
+          },
+          "state": "disabled",
+          "slots": {
+            "label": "Use legacy billing"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Switch": {
+    "name": "Switch",
+    "manifestVersion": 1,
+    "description": "Switch component generated from the extracted tokens; behavior from @base-ui/react Switch.",
+    "tier": "leaf",
+    "function": {
+      "base": "@base-ui/react Switch",
+      "parts": [
+        {
+          "name": "root",
+          "element": "label"
+        },
+        {
+          "name": "track",
+          "element": "button"
+        },
+        {
+          "name": "thumb",
+          "element": "span"
+        },
+        {
+          "name": "label",
+          "element": "span"
+        }
+      ],
+      "apg": {
+        "pattern": "switch",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "track",
+        "kind": "fill",
+        "part": "track",
+        "required": true
+      },
+      {
+        "name": "thumb",
+        "kind": "fill",
+        "part": "thumb",
+        "required": true
+      },
+      {
+        "name": "thumbShadow",
+        "kind": "shadow",
+        "part": "thumb"
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "part": "label",
+        "required": true
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "track"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "track",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "label",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Notification toggle label on the settings screen.",
+        "truncate": false
+      }
+    ],
+    "variants": {},
+    "states": [
+      "rest",
+      "checked",
+      "focus-visible",
+      "disabled"
+    ],
+    "bindings": [
+      {
+        "quantum": "track",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.subtle"
+        ],
+        "combine": "direct",
+        "reason": "Off track is the subtle background."
+      },
+      {
+        "quantum": "track",
+        "property": "background-color",
+        "tokens": [
+          "semantic.accent.primary"
+        ],
+        "combine": "direct",
+        "reason": "On track takes the accent fill.",
+        "when": {
+          "state": "checked"
+        }
+      },
+      {
+        "quantum": "track",
+        "property": "border-radius",
+        "tokens": [
+          "ref.radius.pill"
+        ],
+        "combine": "direct",
+        "reason": "The track is a pill."
+      },
+      {
+        "quantum": "thumb",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "The thumb is the page color."
+      },
+      {
+        "quantum": "thumb",
+        "property": "border-radius",
+        "tokens": [
+          "ref.radius.pill"
+        ],
+        "combine": "direct",
+        "reason": "The thumb is a pill."
+      },
+      {
+        "quantum": "thumbShadow",
+        "property": "box-shadow",
+        "tokens": [
+          "ref.shadow.sm"
+        ],
+        "combine": "direct",
+        "reason": "The thumb lifts with the small shadow."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Label is body text color."
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Label is the small body size."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.strong"
+        ],
+        "combine": "direct",
+        "reason": "Track border is the strong border role."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "Focus ring uses the focus role.",
+        "when": {
+          "state": "focus-visible"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring.",
+        "when": {
+          "state": "focus-visible"
+        }
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Product updates"
+          }
+        },
+        {
+          "variant": {},
+          "state": "checked",
+          "slots": {
+            "label": "Product updates"
+          }
+        },
+        {
+          "variant": {},
+          "state": "focus-visible",
+          "slots": {
+            "label": "Product updates"
+          }
+        },
+        {
+          "variant": {},
+          "state": "disabled",
+          "slots": {
+            "label": "Two-factor auth"
+          }
+        },
+        {
+          "variant": {},
+          "state": "checked",
+          "slots": {
+            "label": "Weekly summary"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "label": "Weekly summary"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Tabs": {
+    "name": "Tabs",
+    "manifestVersion": 1,
+    "description": "Tabs component generated from the extracted tokens; behavior from @base-ui/react Tabs.",
+    "tier": "leaf",
+    "function": {
+      "base": "@base-ui/react Tabs",
+      "parts": [
+        {
+          "name": "root",
+          "element": "div"
+        },
+        {
+          "name": "list",
+          "element": "div"
+        },
+        {
+          "name": "tab",
+          "element": "button"
+        },
+        {
+          "name": "indicator",
+          "element": "span"
+        }
+      ],
+      "apg": {
+        "pattern": "tabs",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "list",
+        "kind": "line",
+        "part": "list"
+      },
+      {
+        "name": "tab",
+        "kind": "text",
+        "part": "tab",
+        "required": true
+      },
+      {
+        "name": "indicator",
+        "kind": "fill",
+        "part": "indicator"
+      },
+      {
+        "name": "focusRing",
+        "kind": "line",
+        "part": "tab",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "tab",
+        "part": "tab",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 24
+        },
+        "count": {
+          "min": 2,
+          "max": 5
+        },
+        "rests_on": "Orders has three tabs (All, Open, Refunded); 24 leaves room for German.",
+        "truncate": false
+      }
+    ],
+    "variants": {},
+    "states": [
+      "rest",
+      "selected",
+      "focus-visible"
+    ],
+    "bindings": [
+      {
+        "quantum": "list",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "The tab list has a default border rule."
+      },
+      {
+        "quantum": "list",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "tab",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "Unselected tabs are muted."
+      },
+      {
+        "quantum": "tab",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Tabs are the small body size."
+      },
+      {
+        "quantum": "tab",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.medium"
+        ],
+        "combine": "direct",
+        "reason": "Tabs are medium weight."
+      },
+      {
+        "quantum": "tab",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Selected tab is body text color.",
+        "when": {
+          "state": "selected"
+        }
+      },
+      {
+        "quantum": "indicator",
+        "property": "background-color",
+        "tokens": [
+          "semantic.accent.primary"
+        ],
+        "combine": "direct",
+        "reason": "The indicator is the accent color."
+      },
+      {
+        "quantum": "indicator",
+        "property": "height",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "The indicator is 2px tall."
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-color",
+        "tokens": [
+          "semantic.focus.ring"
+        ],
+        "combine": "direct",
+        "reason": "Focus ring uses the focus role.",
+        "when": {
+          "state": "focus-visible"
+        }
+      },
+      {
+        "quantum": "focusRing",
+        "property": "outline-width",
+        "tokens": [
+          "ref.border.width.thick"
+        ],
+        "combine": "direct",
+        "reason": "A 2px ring.",
+        "when": {
+          "state": "focus-visible"
+        }
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "tab": "All"
+          }
+        },
+        {
+          "variant": {},
+          "state": "selected",
+          "slots": {
+            "tab": "Open"
+          }
+        },
+        {
+          "variant": {},
+          "state": "focus-visible",
+          "slots": {
+            "tab": "Refunded"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "tab": "Open"
+          }
+        },
+        {
+          "variant": {},
+          "state": "selected",
+          "slots": {
+            "tab": "All"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "tab": "Refunded"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Badge": {
+    "name": "Badge",
+    "manifestVersion": 1,
+    "description": "Badge component generated from the extracted tokens; behavior from native span.",
+    "tier": "leaf",
+    "function": {
+      "base": "native span",
+      "parts": [
+        {
+          "name": "root",
+          "element": "span"
+        }
+      ],
+      "apg": {
+        "pattern": null,
+        "note": "Non-interactive status label."
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "container",
+        "kind": "fill",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "label",
+        "kind": "text",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "root"
+      }
+    ],
+    "slots": [
+      {
+        "name": "label",
+        "part": "root",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 24
+        },
+        "rests_on": "Status words: Paid, Refunded, Open, Failed.",
+        "truncate": false
+      }
+    ],
+    "variants": {
+      "tone": {
+        "values": [
+          "neutral",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ],
+        "default": "neutral"
+      }
+    },
+    "states": [
+      "rest"
+    ],
+    "bindings": [
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.subtle"
+        ],
+        "combine": "direct",
+        "reason": "Neutral badge background.",
+        "when": {
+          "tone": "neutral"
+        }
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "tokens": [
+          "semantic.status.success.bg"
+        ],
+        "combine": "direct",
+        "reason": "Success badge background.",
+        "when": {
+          "tone": "success"
+        }
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "tokens": [
+          "semantic.status.warning.bg"
+        ],
+        "combine": "direct",
+        "reason": "Warning badge background.",
+        "when": {
+          "tone": "warning"
+        }
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "tokens": [
+          "semantic.status.danger.bg"
+        ],
+        "combine": "direct",
+        "reason": "Danger badge background.",
+        "when": {
+          "tone": "danger"
+        }
+      },
+      {
+        "quantum": "container",
+        "property": "background-color",
+        "tokens": [
+          "semantic.status.info.bg"
+        ],
+        "combine": "direct",
+        "reason": "Info badge background.",
+        "when": {
+          "tone": "info"
+        }
+      },
+      {
+        "quantum": "container",
+        "property": "padding-inline",
+        "tokens": [
+          "component.badge.padding-inline"
+        ],
+        "combine": "direct",
+        "reason": "Measured badge padding."
+      },
+      {
+        "quantum": "container",
+        "property": "border-radius",
+        "tokens": [
+          "component.badge.radius"
+        ],
+        "combine": "direct",
+        "reason": "Measured badge radius."
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Neutral badge text.",
+        "when": {
+          "tone": "neutral"
+        }
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.status.success.fg"
+        ],
+        "combine": "direct",
+        "reason": "Success badge text.",
+        "when": {
+          "tone": "success"
+        }
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.status.warning.fg"
+        ],
+        "combine": "direct",
+        "reason": "Warning badge text.",
+        "when": {
+          "tone": "warning"
+        }
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.status.danger.fg"
+        ],
+        "combine": "direct",
+        "reason": "Danger badge text.",
+        "when": {
+          "tone": "danger"
+        }
+      },
+      {
+        "quantum": "label",
+        "property": "color",
+        "tokens": [
+          "semantic.status.info.fg"
+        ],
+        "combine": "direct",
+        "reason": "Info badge text.",
+        "when": {
+          "tone": "info"
+        }
+      },
+      {
+        "quantum": "label",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "Badges use the smallest size."
+      },
+      {
+        "quantum": "label",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.medium"
+        ],
+        "combine": "direct",
+        "reason": "Badges are medium weight."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "Neutral badge border."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {
+            "tone": "neutral"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Draft"
+          }
+        },
+        {
+          "variant": {
+            "tone": "success"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Paid"
+          }
+        },
+        {
+          "variant": {
+            "tone": "warning"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Pending"
+          }
+        },
+        {
+          "variant": {
+            "tone": "danger"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Failed"
+          }
+        },
+        {
+          "variant": {
+            "tone": "info"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Refunded"
+          }
+        },
+        {
+          "variant": {
+            "tone": "success"
+          },
+          "state": "rest",
+          "slots": {
+            "label": "Shipped"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Card": {
+    "name": "Card",
+    "manifestVersion": 1,
+    "description": "Card component generated from the extracted tokens; behavior from native section.",
+    "tier": "leaf",
+    "function": {
+      "base": "native section",
+      "parts": [
+        {
+          "name": "root",
+          "element": "section"
+        },
+        {
+          "name": "title",
+          "element": "h2"
+        },
+        {
+          "name": "body",
+          "element": "div"
+        },
+        {
+          "name": "footer",
+          "element": "div"
+        }
+      ],
+      "apg": {
+        "pattern": null,
+        "note": "A grouped surface; not an interactive control."
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "surface",
+        "kind": "fill",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "title",
+        "kind": "text",
+        "part": "title",
+        "required": true
+      },
+      {
+        "name": "body",
+        "kind": "text",
+        "part": "body"
+      },
+      {
+        "name": "outline",
+        "kind": "line",
+        "part": "root"
+      },
+      {
+        "name": "footer",
+        "kind": "line",
+        "part": "footer"
+      }
+    ],
+    "slots": [
+      {
+        "name": "title",
+        "part": "title",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Section titles on the settings screen.",
+        "truncate": false
+      },
+      {
+        "name": "body",
+        "part": "body",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 200
+        },
+        "rests_on": "Body copy within a card.",
+        "truncate": false
+      }
+    ],
+    "variants": {
+      "footer": {
+        "values": [
+          "default",
+          "with-footer"
+        ],
+        "default": "default"
+      }
+    },
+    "states": [
+      "rest"
+    ],
+    "bindings": [
+      {
+        "quantum": "surface",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.surface"
+        ],
+        "combine": "direct",
+        "reason": "Cards are a raised surface."
+      },
+      {
+        "quantum": "surface",
+        "property": "border-radius",
+        "tokens": [
+          "ref.radius.lg"
+        ],
+        "combine": "direct",
+        "reason": "Cards use the large radius."
+      },
+      {
+        "quantum": "surface",
+        "property": "padding-inline",
+        "tokens": [
+          "component.card.padding"
+        ],
+        "combine": "direct",
+        "reason": "Card padding from the scale."
+      },
+      {
+        "quantum": "title",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Card title is body text color."
+      },
+      {
+        "quantum": "title",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.lg"
+        ],
+        "combine": "direct",
+        "reason": "Card titles are the large size."
+      },
+      {
+        "quantum": "title",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.semibold"
+        ],
+        "combine": "direct",
+        "reason": "Card titles are semibold."
+      },
+      {
+        "quantum": "body",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Card body is body text color."
+      },
+      {
+        "quantum": "body",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Card body is the small size."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "Cards have a default border."
+      },
+      {
+        "quantum": "outline",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "footer",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "The footer rule is the default border."
+      },
+      {
+        "quantum": "footer",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {
+            "footer": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Profile",
+            "body": "Your name and email."
+          }
+        },
+        {
+          "variant": {
+            "footer": "with-footer"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Billing",
+            "body": "VAT number and address."
+          }
+        },
+        {
+          "variant": {
+            "footer": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Notifications",
+            "body": "Choose what we send."
+          }
+        },
+        {
+          "variant": {
+            "footer": "with-footer"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Security",
+            "body": "Password and two-factor."
+          }
+        },
+        {
+          "variant": {
+            "footer": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Team",
+            "body": "People with access."
+          }
+        },
+        {
+          "variant": {
+            "footer": "with-footer"
+          },
+          "state": "rest",
+          "slots": {
+            "title": "Danger zone",
+            "body": "Delete this account."
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "Table": {
+    "name": "Table",
+    "manifestVersion": 1,
+    "description": "Table composite generated from the extracted tokens, built from Checkbox and Badge.",
+    "tier": "composite",
+    "contains": [
+      "Checkbox",
+      "Badge"
+    ],
+    "function": {
+      "base": "composite",
+      "parts": [
+        {
+          "name": "scroller",
+          "element": "div"
+        },
+        {
+          "name": "table",
+          "element": "table"
+        },
+        {
+          "name": "caption",
+          "element": "caption"
+        },
+        {
+          "name": "th",
+          "element": "th"
+        },
+        {
+          "name": "row",
+          "element": "tr"
+        },
+        {
+          "name": "cell",
+          "element": "td"
+        }
+      ],
+      "apg": {
+        "pattern": null,
+        "note": "Composite layout; the contained controls carry their own behavior."
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "scroller",
+        "kind": "fill",
+        "part": "scroller",
+        "required": true
+      },
+      {
+        "name": "head",
+        "kind": "text",
+        "part": "th"
+      },
+      {
+        "name": "cell",
+        "kind": "text",
+        "part": "cell",
+        "required": true
+      },
+      {
+        "name": "row",
+        "kind": "fill",
+        "part": "row"
+      },
+      {
+        "name": "border",
+        "kind": "line",
+        "part": "row"
+      },
+      {
+        "name": "caption",
+        "kind": "text",
+        "part": "caption"
+      }
+    ],
+    "slots": [
+      {
+        "name": "caption",
+        "part": "caption",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Table caption on the Orders screen.",
+        "truncate": false
+      },
+      {
+        "name": "row",
+        "part": "row",
+        "takes": "text",
+        "required": false,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 40
+        },
+        "count": {
+          "min": 1,
+          "max": 8
+        },
+        "rests_on": "Orders page size is 8 rows.",
+        "truncate": false
+      }
+    ],
+    "variants": {
+      "selectable": {
+        "values": [
+          "default",
+          "selectable"
+        ],
+        "default": "selectable"
+      }
+    },
+    "states": [
+      "rest",
+      "hover",
+      "selected"
+    ],
+    "bindings": [
+      {
+        "quantum": "scroller",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "The table sits on the page color."
+      },
+      {
+        "quantum": "head",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "Column headers are muted."
+      },
+      {
+        "quantum": "head",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Headers are the small size."
+      },
+      {
+        "quantum": "cell",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "Cells are body text color."
+      },
+      {
+        "quantum": "cell",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "Cells are the small size."
+      },
+      {
+        "quantum": "row",
+        "property": "height",
+        "tokens": [
+          "component.table.row-height"
+        ],
+        "combine": "direct",
+        "reason": "Row height from the scale."
+      },
+      {
+        "quantum": "row",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.subtle"
+        ],
+        "combine": "direct",
+        "reason": "Hovered rows use the subtle background.",
+        "when": {
+          "state": "hover"
+        }
+      },
+      {
+        "quantum": "row",
+        "property": "background-color",
+        "tokens": [
+          "semantic.accent.subtle"
+        ],
+        "combine": "direct",
+        "reason": "Selected rows use the accent-subtle background.",
+        "when": {
+          "state": "selected"
+        }
+      },
+      {
+        "quantum": "border",
+        "property": "border-color",
+        "tokens": [
+          "semantic.border.default"
+        ],
+        "combine": "direct",
+        "reason": "Row rules are the default border."
+      },
+      {
+        "quantum": "border",
+        "property": "border-width",
+        "tokens": [
+          "ref.border.width.thin"
+        ],
+        "combine": "direct",
+        "reason": "Measured border width."
+      },
+      {
+        "quantum": "caption",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "The caption is muted."
+      },
+      {
+        "quantum": "caption",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.xs"
+        ],
+        "combine": "direct",
+        "reason": "The caption is the smallest size."
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {
+            "selectable": "selectable"
+          },
+          "state": "rest",
+          "slots": {
+            "caption": "Orders",
+            "row": "Ada Lovelace"
+          }
+        },
+        {
+          "variant": {
+            "selectable": "selectable"
+          },
+          "state": "hover",
+          "slots": {
+            "caption": "Orders",
+            "row": "Grace Hopper"
+          }
+        },
+        {
+          "variant": {
+            "selectable": "selectable"
+          },
+          "state": "selected",
+          "slots": {
+            "caption": "Orders",
+            "row": "Alan Turing"
+          }
+        },
+        {
+          "variant": {
+            "selectable": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "caption": "Invoices",
+            "row": "Katherine Johnson"
+          }
+        },
+        {
+          "variant": {
+            "selectable": "selectable"
+          },
+          "state": "rest",
+          "slots": {
+            "caption": "Refunds",
+            "row": "Margaret Hamilton"
+          }
+        },
+        {
+          "variant": {
+            "selectable": "default"
+          },
+          "state": "rest",
+          "slots": {
+            "caption": "Exports",
+            "row": "Barbara Liskov"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  },
+  "EmptyState": {
+    "name": "EmptyState",
+    "manifestVersion": 1,
+    "description": "EmptyState composite generated from the extracted tokens, built from Button.",
+    "tier": "composite",
+    "contains": [
+      "Button"
+    ],
+    "function": {
+      "base": "composite",
+      "parts": [
+        {
+          "name": "root",
+          "element": "div"
+        },
+        {
+          "name": "title",
+          "element": "h3"
+        },
+        {
+          "name": "body",
+          "element": "p"
+        }
+      ],
+      "apg": {
+        "pattern": null,
+        "note": "Composite layout; the contained controls carry their own behavior."
+      }
+    },
+    "files": {
+      "function": "function.tsx",
+      "look": "look.module.css"
+    },
+    "quanta": [
+      {
+        "name": "surface",
+        "kind": "fill",
+        "part": "root",
+        "required": true
+      },
+      {
+        "name": "title",
+        "kind": "text",
+        "part": "title",
+        "required": true
+      },
+      {
+        "name": "body",
+        "kind": "text",
+        "part": "body",
+        "required": true
+      }
+    ],
+    "slots": [
+      {
+        "name": "title",
+        "part": "title",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 60
+        },
+        "rests_on": "Empty-state heading on the Orders screen.",
+        "truncate": false
+      },
+      {
+        "name": "body",
+        "part": "body",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 160
+        },
+        "rests_on": "One line of guidance under the heading.",
+        "truncate": false
+      },
+      {
+        "name": "actionLabel",
+        "part": "body",
+        "takes": "text",
+        "required": true,
+        "slots_by": "product",
+        "limit": {
+          "maxLength": 24
+        },
+        "rests_on": "The empty-state action is a Button label.",
+        "truncate": false
+      }
+    ],
+    "variants": {},
+    "states": [
+      "rest"
+    ],
+    "bindings": [
+      {
+        "quantum": "surface",
+        "property": "background-color",
+        "tokens": [
+          "semantic.bg.canvas"
+        ],
+        "combine": "direct",
+        "reason": "The empty state sits on the page color."
+      },
+      {
+        "quantum": "surface",
+        "property": "padding-inline",
+        "tokens": [
+          "component.card.padding"
+        ],
+        "combine": "direct",
+        "reason": "Padding from the scale."
+      },
+      {
+        "quantum": "title",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.primary"
+        ],
+        "combine": "direct",
+        "reason": "The title is body text color."
+      },
+      {
+        "quantum": "title",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.lg"
+        ],
+        "combine": "direct",
+        "reason": "The title is the large size."
+      },
+      {
+        "quantum": "title",
+        "property": "font-weight",
+        "tokens": [
+          "ref.font.weight.semibold"
+        ],
+        "combine": "direct",
+        "reason": "The title is semibold."
+      },
+      {
+        "quantum": "body",
+        "property": "color",
+        "tokens": [
+          "semantic.fg.muted"
+        ],
+        "combine": "direct",
+        "reason": "The body is muted."
+      },
+      {
+        "quantum": "body",
+        "property": "font-size",
+        "tokens": [
+          "ref.font.size.sm"
+        ],
+        "combine": "direct",
+        "reason": "The body is the small size."
+      }
+    ],
+    "showcase": {
+      "instances": [
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No orders yet",
+            "body": "When you make a sale, it shows here.",
+            "actionLabel": "Create order"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No refunds",
+            "body": "Refunds you issue will appear here.",
+            "actionLabel": "Back to orders"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No exports",
+            "body": "Run an export to see it here.",
+            "actionLabel": "New export"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No invoices",
+            "body": "Invoices are created automatically.",
+            "actionLabel": "Settings"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No team members",
+            "body": "Invite someone to collaborate.",
+            "actionLabel": "Invite"
+          }
+        },
+        {
+          "variant": {},
+          "state": "rest",
+          "slots": {
+            "title": "No results",
+            "body": "Try a different search.",
+            "actionLabel": "Clear search"
+          }
+        }
+      ]
+    },
+    "reasons": []
+  }
+}

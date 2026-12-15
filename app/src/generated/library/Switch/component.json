@@ -1,0 +1,258 @@
+{
+  "name": "Switch",
+  "manifestVersion": 1,
+  "description": "Switch component generated from the extracted tokens; behavior from @base-ui/react Switch.",
+  "tier": "leaf",
+  "function": {
+    "base": "@base-ui/react Switch",
+    "parts": [
+      {
+        "name": "root",
+        "element": "label"
+      },
+      {
+        "name": "track",
+        "element": "button"
+      },
+      {
+        "name": "thumb",
+        "element": "span"
+      },
+      {
+        "name": "label",
+        "element": "span"
+      }
+    ],
+    "apg": {
+      "pattern": "switch",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "track",
+      "kind": "fill",
+      "part": "track",
+      "required": true
+    },
+    {
+      "name": "thumb",
+      "kind": "fill",
+      "part": "thumb",
+      "required": true
+    },
+    {
+      "name": "thumbShadow",
+      "kind": "shadow",
+      "part": "thumb"
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "part": "label",
+      "required": true
+    },
+    {
+      "name": "outline",
+      "kind": "line",
+      "part": "track"
+    },
+    {
+      "name": "focusRing",
+      "kind": "line",
+      "part": "track",
+      "required": true
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "part": "label",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 60
+      },
+      "rests_on": "Notification toggle label on the settings screen.",
+      "truncate": false
+    }
+  ],
+  "variants": {},
+  "states": [
+    "rest",
+    "checked",
+    "focus-visible",
+    "disabled"
+  ],
+  "bindings": [
+    {
+      "quantum": "track",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.subtle"
+      ],
+      "combine": "direct",
+      "reason": "Off track is the subtle background."
+    },
+    {
+      "quantum": "track",
+      "property": "background-color",
+      "tokens": [
+        "semantic.accent.primary"
+      ],
+      "combine": "direct",
+      "reason": "On track takes the accent fill.",
+      "when": {
+        "state": "checked"
+      }
+    },
+    {
+      "quantum": "track",
+      "property": "border-radius",
+      "tokens": [
+        "ref.radius.pill"
+      ],
+      "combine": "direct",
+      "reason": "The track is a pill."
+    },
+    {
+      "quantum": "thumb",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.canvas"
+      ],
+      "combine": "direct",
+      "reason": "The thumb is the page color."
+    },
+    {
+      "quantum": "thumb",
+      "property": "border-radius",
+      "tokens": [
+        "ref.radius.pill"
+      ],
+      "combine": "direct",
+      "reason": "The thumb is a pill."
+    },
+    {
+      "quantum": "thumbShadow",
+      "property": "box-shadow",
+      "tokens": [
+        "ref.shadow.sm"
+      ],
+      "combine": "direct",
+      "reason": "The thumb lifts with the small shadow."
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Label is body text color."
+    },
+    {
+      "quantum": "label",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Label is the small body size."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.strong"
+      ],
+      "combine": "direct",
+      "reason": "Track border is the strong border role."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-color",
+      "tokens": [
+        "semantic.focus.ring"
+      ],
+      "combine": "direct",
+      "reason": "Focus ring uses the focus role.",
+      "when": {
+        "state": "focus-visible"
+      }
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-width",
+      "tokens": [
+        "ref.border.width.thick"
+      ],
+      "combine": "direct",
+      "reason": "A 2px ring.",
+      "when": {
+        "state": "focus-visible"
+      }
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "label": "Product updates"
+        }
+      },
+      {
+        "variant": {},
+        "state": "checked",
+        "slots": {
+          "label": "Product updates"
+        }
+      },
+      {
+        "variant": {},
+        "state": "focus-visible",
+        "slots": {
+          "label": "Product updates"
+        }
+      },
+      {
+        "variant": {},
+        "state": "disabled",
+        "slots": {
+          "label": "Two-factor auth"
+        }
+      },
+      {
+        "variant": {},
+        "state": "checked",
+        "slots": {
+          "label": "Weekly summary"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "label": "Weekly summary"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

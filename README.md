@@ -8,7 +8,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Scaffold plus the contract and the Button thin slice (pieces 1 to 3). The engine, the gate and the MCP tools for Button work; the showcase, the two screens and the full grid arrive in later pieces.
+Scaffold, the contract, the Button thin slice, the website route and the ten-component library with its showcase (pieces 1 to 5). The engine, the gate and the MCP tools for Button work; the normalizer turns a real extraction into tokens; `npm run dev` renders the ten components generated from one extracted site. The two screens and the full grid arrive in later pieces.
 
 ## Run it
 
@@ -19,6 +19,8 @@ npm install
 npm run engine          # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change)
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run demo:extract    # zero keys, zero accounts: extract, generate, score, swap (stub for now)
+npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
+npm run contact-sheet   # HTML/Markdown sheet of every extraction under extractions/
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm test
@@ -33,9 +35,10 @@ With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP serv
 | `engine/` | The engine daemon: Playwright pages, probes, scores, the gate, the grid feed |
 | `mcp/` | The stdio MCP adapter each Claude Code process spawns |
 | `shared/` | The engine and adapter contract |
-| `generator/` | Normalizer, recipes and the component generator |
+| `generator/` | Normalizer, website route (robots gate), recipes and the component generator |
 | `app/` | Vite + React app: showcase, two screens, the grid UI |
-| `scripts/` | `demo:extract` and repo checks |
+| `scripts/` | `demo:extract`, `extract:site`, `contact-sheet` and repo checks |
+| `extractions/` | Per-site extraction output from the website route (gitignored) |
 | `workspace/` | Generated tokens and component files, written only by the engine (not committed) |
 
 See `ARCHITECTURE.md` for how the pieces fit.

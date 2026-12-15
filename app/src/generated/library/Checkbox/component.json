@@ -1,0 +1,304 @@
+{
+  "name": "Checkbox",
+  "manifestVersion": 1,
+  "description": "Checkbox component generated from the extracted tokens; behavior from @base-ui/react Checkbox.",
+  "tier": "leaf",
+  "function": {
+    "base": "@base-ui/react Checkbox",
+    "parts": [
+      {
+        "name": "root",
+        "element": "label"
+      },
+      {
+        "name": "box",
+        "element": "button"
+      },
+      {
+        "name": "indicator",
+        "element": "span"
+      },
+      {
+        "name": "label",
+        "element": "span"
+      },
+      {
+        "name": "description",
+        "element": "span"
+      }
+    ],
+    "apg": {
+      "pattern": "checkbox",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/"
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "box",
+      "kind": "fill",
+      "part": "box",
+      "required": true
+    },
+    {
+      "name": "indicator",
+      "kind": "symbol",
+      "part": "indicator"
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "part": "label",
+      "required": true
+    },
+    {
+      "name": "description",
+      "kind": "text",
+      "part": "description"
+    },
+    {
+      "name": "outline",
+      "kind": "line",
+      "part": "box"
+    },
+    {
+      "name": "focusRing",
+      "kind": "line",
+      "part": "box",
+      "required": true
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "part": "label",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 60
+      },
+      "rests_on": "Terms checkbox label on the settings screen.",
+      "truncate": false
+    },
+    {
+      "name": "description",
+      "part": "description",
+      "takes": "text",
+      "required": false,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 100
+      },
+      "rests_on": "One line under the checkbox.",
+      "truncate": false
+    }
+  ],
+  "variants": {
+    "description": {
+      "values": [
+        "default",
+        "with-description"
+      ],
+      "default": "default"
+    }
+  },
+  "states": [
+    "rest",
+    "checked",
+    "focus-visible",
+    "disabled"
+  ],
+  "bindings": [
+    {
+      "quantum": "box",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.canvas"
+      ],
+      "combine": "direct",
+      "reason": "Unchecked box sits on the page color."
+    },
+    {
+      "quantum": "box",
+      "property": "height",
+      "tokens": [
+        "ref.space.4"
+      ],
+      "combine": "direct",
+      "reason": "The box is 16px, one spacing step."
+    },
+    {
+      "quantum": "box",
+      "property": "border-radius",
+      "tokens": [
+        "ref.radius.sm"
+      ],
+      "combine": "direct",
+      "reason": "The box uses the small radius."
+    },
+    {
+      "quantum": "box",
+      "property": "background-color",
+      "tokens": [
+        "semantic.accent.primary"
+      ],
+      "combine": "direct",
+      "reason": "Checked box takes the accent fill.",
+      "when": {
+        "state": "checked"
+      }
+    },
+    {
+      "quantum": "indicator",
+      "property": "color",
+      "tokens": [
+        "semantic.accent.on-primary"
+      ],
+      "combine": "direct",
+      "reason": "The check mark is the on-accent color."
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Label is body text color."
+    },
+    {
+      "quantum": "label",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Label is the small body size."
+    },
+    {
+      "quantum": "description",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "Description is muted."
+    },
+    {
+      "quantum": "description",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.xs"
+      ],
+      "combine": "direct",
+      "reason": "Description is the smallest size."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.strong"
+      ],
+      "combine": "direct",
+      "reason": "Unchecked box border is the strong border role."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-color",
+      "tokens": [
+        "semantic.focus.ring"
+      ],
+      "combine": "direct",
+      "reason": "Focus ring uses the focus role.",
+      "when": {
+        "state": "focus-visible"
+      }
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-width",
+      "tokens": [
+        "ref.border.width.thick"
+      ],
+      "combine": "direct",
+      "reason": "A 2px ring.",
+      "when": {
+        "state": "focus-visible"
+      }
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {
+          "description": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Email me receipts"
+        }
+      },
+      {
+        "variant": {
+          "description": "default"
+        },
+        "state": "checked",
+        "slots": {
+          "label": "Email me receipts"
+        }
+      },
+      {
+        "variant": {
+          "description": "default"
+        },
+        "state": "focus-visible",
+        "slots": {
+          "label": "Email me receipts"
+        }
+      },
+      {
+        "variant": {
+          "description": "with-description"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "I accept the terms",
+          "description": "You can change this later."
+        }
+      },
+      {
+        "variant": {
+          "description": "with-description"
+        },
+        "state": "checked",
+        "slots": {
+          "label": "I accept the terms",
+          "description": "You can change this later."
+        }
+      },
+      {
+        "variant": {
+          "description": "default"
+        },
+        "state": "disabled",
+        "slots": {
+          "label": "Use legacy billing"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

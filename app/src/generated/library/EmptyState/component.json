@@ -1,0 +1,220 @@
+{
+  "name": "EmptyState",
+  "manifestVersion": 1,
+  "description": "EmptyState composite generated from the extracted tokens, built from Button.",
+  "tier": "composite",
+  "contains": [
+    "Button"
+  ],
+  "function": {
+    "base": "composite",
+    "parts": [
+      {
+        "name": "root",
+        "element": "div"
+      },
+      {
+        "name": "title",
+        "element": "h3"
+      },
+      {
+        "name": "body",
+        "element": "p"
+      }
+    ],
+    "apg": {
+      "pattern": null,
+      "note": "Composite layout; the contained controls carry their own behavior."
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "surface",
+      "kind": "fill",
+      "part": "root",
+      "required": true
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "part": "title",
+      "required": true
+    },
+    {
+      "name": "body",
+      "kind": "text",
+      "part": "body",
+      "required": true
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "part": "title",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 60
+      },
+      "rests_on": "Empty-state heading on the Orders screen.",
+      "truncate": false
+    },
+    {
+      "name": "body",
+      "part": "body",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 160
+      },
+      "rests_on": "One line of guidance under the heading.",
+      "truncate": false
+    },
+    {
+      "name": "actionLabel",
+      "part": "body",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 24
+      },
+      "rests_on": "The empty-state action is a Button label.",
+      "truncate": false
+    }
+  ],
+  "variants": {},
+  "states": [
+    "rest"
+  ],
+  "bindings": [
+    {
+      "quantum": "surface",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.canvas"
+      ],
+      "combine": "direct",
+      "reason": "The empty state sits on the page color."
+    },
+    {
+      "quantum": "surface",
+      "property": "padding-inline",
+      "tokens": [
+        "component.card.padding"
+      ],
+      "combine": "direct",
+      "reason": "Padding from the scale."
+    },
+    {
+      "quantum": "title",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "The title is body text color."
+    },
+    {
+      "quantum": "title",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.lg"
+      ],
+      "combine": "direct",
+      "reason": "The title is the large size."
+    },
+    {
+      "quantum": "title",
+      "property": "font-weight",
+      "tokens": [
+        "ref.font.weight.semibold"
+      ],
+      "combine": "direct",
+      "reason": "The title is semibold."
+    },
+    {
+      "quantum": "body",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "The body is muted."
+    },
+    {
+      "quantum": "body",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "The body is the small size."
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No orders yet",
+          "body": "When you make a sale, it shows here.",
+          "actionLabel": "Create order"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No refunds",
+          "body": "Refunds you issue will appear here.",
+          "actionLabel": "Back to orders"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No exports",
+          "body": "Run an export to see it here.",
+          "actionLabel": "New export"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No invoices",
+          "body": "Invoices are created automatically.",
+          "actionLabel": "Settings"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No team members",
+          "body": "Invite someone to collaborate.",
+          "actionLabel": "Invite"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "title": "No results",
+          "body": "Try a different search.",
+          "actionLabel": "Clear search"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

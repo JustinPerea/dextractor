@@ -1,0 +1,306 @@
+{
+  "name": "Badge",
+  "manifestVersion": 1,
+  "description": "Badge component generated from the extracted tokens; behavior from native span.",
+  "tier": "leaf",
+  "function": {
+    "base": "native span",
+    "parts": [
+      {
+        "name": "root",
+        "element": "span"
+      }
+    ],
+    "apg": {
+      "pattern": null,
+      "note": "Non-interactive status label."
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "container",
+      "kind": "fill",
+      "part": "root",
+      "required": true
+    },
+    {
+      "name": "label",
+      "kind": "text",
+      "part": "root",
+      "required": true
+    },
+    {
+      "name": "outline",
+      "kind": "line",
+      "part": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "part": "root",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 24
+      },
+      "rests_on": "Status words: Paid, Refunded, Open, Failed.",
+      "truncate": false
+    }
+  ],
+  "variants": {
+    "tone": {
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "default": "neutral"
+    }
+  },
+  "states": [
+    "rest"
+  ],
+  "bindings": [
+    {
+      "quantum": "container",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.subtle"
+      ],
+      "combine": "direct",
+      "reason": "Neutral badge background.",
+      "when": {
+        "tone": "neutral"
+      }
+    },
+    {
+      "quantum": "container",
+      "property": "background-color",
+      "tokens": [
+        "semantic.status.success.bg"
+      ],
+      "combine": "direct",
+      "reason": "Success badge background.",
+      "when": {
+        "tone": "success"
+      }
+    },
+    {
+      "quantum": "container",
+      "property": "background-color",
+      "tokens": [
+        "semantic.status.warning.bg"
+      ],
+      "combine": "direct",
+      "reason": "Warning badge background.",
+      "when": {
+        "tone": "warning"
+      }
+    },
+    {
+      "quantum": "container",
+      "property": "background-color",
+      "tokens": [
+        "semantic.status.danger.bg"
+      ],
+      "combine": "direct",
+      "reason": "Danger badge background.",
+      "when": {
+        "tone": "danger"
+      }
+    },
+    {
+      "quantum": "container",
+      "property": "background-color",
+      "tokens": [
+        "semantic.status.info.bg"
+      ],
+      "combine": "direct",
+      "reason": "Info badge background.",
+      "when": {
+        "tone": "info"
+      }
+    },
+    {
+      "quantum": "container",
+      "property": "padding-inline",
+      "tokens": [
+        "component.badge.padding-inline"
+      ],
+      "combine": "direct",
+      "reason": "Measured badge padding."
+    },
+    {
+      "quantum": "container",
+      "property": "border-radius",
+      "tokens": [
+        "component.badge.radius"
+      ],
+      "combine": "direct",
+      "reason": "Measured badge radius."
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Neutral badge text.",
+      "when": {
+        "tone": "neutral"
+      }
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.status.success.fg"
+      ],
+      "combine": "direct",
+      "reason": "Success badge text.",
+      "when": {
+        "tone": "success"
+      }
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.status.warning.fg"
+      ],
+      "combine": "direct",
+      "reason": "Warning badge text.",
+      "when": {
+        "tone": "warning"
+      }
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.status.danger.fg"
+      ],
+      "combine": "direct",
+      "reason": "Danger badge text.",
+      "when": {
+        "tone": "danger"
+      }
+    },
+    {
+      "quantum": "label",
+      "property": "color",
+      "tokens": [
+        "semantic.status.info.fg"
+      ],
+      "combine": "direct",
+      "reason": "Info badge text.",
+      "when": {
+        "tone": "info"
+      }
+    },
+    {
+      "quantum": "label",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.xs"
+      ],
+      "combine": "direct",
+      "reason": "Badges use the smallest size."
+    },
+    {
+      "quantum": "label",
+      "property": "font-weight",
+      "tokens": [
+        "ref.font.weight.medium"
+      ],
+      "combine": "direct",
+      "reason": "Badges are medium weight."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "Neutral badge border."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {
+          "tone": "neutral"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Draft"
+        }
+      },
+      {
+        "variant": {
+          "tone": "success"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Paid"
+        }
+      },
+      {
+        "variant": {
+          "tone": "warning"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Pending"
+        }
+      },
+      {
+        "variant": {
+          "tone": "danger"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Failed"
+        }
+      },
+      {
+        "variant": {
+          "tone": "info"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Refunded"
+        }
+      },
+      {
+        "variant": {
+          "tone": "success"
+        },
+        "state": "rest",
+        "slots": {
+          "label": "Shipped"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

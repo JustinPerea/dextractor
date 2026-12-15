@@ -1,0 +1,277 @@
+{
+  "name": "Card",
+  "manifestVersion": 1,
+  "description": "Card component generated from the extracted tokens; behavior from native section.",
+  "tier": "leaf",
+  "function": {
+    "base": "native section",
+    "parts": [
+      {
+        "name": "root",
+        "element": "section"
+      },
+      {
+        "name": "title",
+        "element": "h2"
+      },
+      {
+        "name": "body",
+        "element": "div"
+      },
+      {
+        "name": "footer",
+        "element": "div"
+      }
+    ],
+    "apg": {
+      "pattern": null,
+      "note": "A grouped surface; not an interactive control."
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "surface",
+      "kind": "fill",
+      "part": "root",
+      "required": true
+    },
+    {
+      "name": "title",
+      "kind": "text",
+      "part": "title",
+      "required": true
+    },
+    {
+      "name": "body",
+      "kind": "text",
+      "part": "body"
+    },
+    {
+      "name": "outline",
+      "kind": "line",
+      "part": "root"
+    },
+    {
+      "name": "footer",
+      "kind": "line",
+      "part": "footer"
+    }
+  ],
+  "slots": [
+    {
+      "name": "title",
+      "part": "title",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 60
+      },
+      "rests_on": "Section titles on the settings screen.",
+      "truncate": false
+    },
+    {
+      "name": "body",
+      "part": "body",
+      "takes": "text",
+      "required": false,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 200
+      },
+      "rests_on": "Body copy within a card.",
+      "truncate": false
+    }
+  ],
+  "variants": {
+    "footer": {
+      "values": [
+        "default",
+        "with-footer"
+      ],
+      "default": "default"
+    }
+  },
+  "states": [
+    "rest"
+  ],
+  "bindings": [
+    {
+      "quantum": "surface",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.surface"
+      ],
+      "combine": "direct",
+      "reason": "Cards are a raised surface."
+    },
+    {
+      "quantum": "surface",
+      "property": "border-radius",
+      "tokens": [
+        "ref.radius.lg"
+      ],
+      "combine": "direct",
+      "reason": "Cards use the large radius."
+    },
+    {
+      "quantum": "surface",
+      "property": "padding-inline",
+      "tokens": [
+        "component.card.padding"
+      ],
+      "combine": "direct",
+      "reason": "Card padding from the scale."
+    },
+    {
+      "quantum": "title",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Card title is body text color."
+    },
+    {
+      "quantum": "title",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.lg"
+      ],
+      "combine": "direct",
+      "reason": "Card titles are the large size."
+    },
+    {
+      "quantum": "title",
+      "property": "font-weight",
+      "tokens": [
+        "ref.font.weight.semibold"
+      ],
+      "combine": "direct",
+      "reason": "Card titles are semibold."
+    },
+    {
+      "quantum": "body",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Card body is body text color."
+    },
+    {
+      "quantum": "body",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Card body is the small size."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "Cards have a default border."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "footer",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "The footer rule is the default border."
+    },
+    {
+      "quantum": "footer",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {
+          "footer": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Profile",
+          "body": "Your name and email."
+        }
+      },
+      {
+        "variant": {
+          "footer": "with-footer"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Billing",
+          "body": "VAT number and address."
+        }
+      },
+      {
+        "variant": {
+          "footer": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Notifications",
+          "body": "Choose what we send."
+        }
+      },
+      {
+        "variant": {
+          "footer": "with-footer"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Security",
+          "body": "Password and two-factor."
+        }
+      },
+      {
+        "variant": {
+          "footer": "default"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Team",
+          "body": "People with access."
+        }
+      },
+      {
+        "variant": {
+          "footer": "with-footer"
+        },
+        "state": "rest",
+        "slots": {
+          "title": "Danger zone",
+          "body": "Delete this account."
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

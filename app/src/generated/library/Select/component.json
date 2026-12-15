@@ -1,0 +1,338 @@
+{
+  "name": "Select",
+  "manifestVersion": 1,
+  "description": "Select component generated from the extracted tokens; behavior from @base-ui/react Select.",
+  "tier": "leaf",
+  "function": {
+    "base": "@base-ui/react Select",
+    "parts": [
+      {
+        "name": "root",
+        "element": "div"
+      },
+      {
+        "name": "label",
+        "element": "span"
+      },
+      {
+        "name": "trigger",
+        "element": "button"
+      },
+      {
+        "name": "value",
+        "element": "span"
+      },
+      {
+        "name": "icon",
+        "element": "span"
+      },
+      {
+        "name": "popup",
+        "element": "div"
+      },
+      {
+        "name": "item",
+        "element": "div"
+      }
+    ],
+    "apg": {
+      "pattern": "listbox",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
+    }
+  },
+  "files": {
+    "function": "function.tsx",
+    "look": "look.module.css"
+  },
+  "quanta": [
+    {
+      "name": "trigger",
+      "kind": "fill",
+      "part": "trigger",
+      "required": true
+    },
+    {
+      "name": "value",
+      "kind": "text",
+      "part": "value"
+    },
+    {
+      "name": "icon",
+      "kind": "symbol",
+      "part": "icon"
+    },
+    {
+      "name": "popup",
+      "kind": "fill",
+      "part": "popup"
+    },
+    {
+      "name": "popupShadow",
+      "kind": "shadow",
+      "part": "popup"
+    },
+    {
+      "name": "item",
+      "kind": "text",
+      "part": "item"
+    },
+    {
+      "name": "outline",
+      "kind": "line",
+      "part": "trigger"
+    },
+    {
+      "name": "focusRing",
+      "kind": "line",
+      "part": "trigger",
+      "required": true
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "part": "label",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 40
+      },
+      "rests_on": "Filter label on the Orders toolbar.",
+      "truncate": false
+    },
+    {
+      "name": "option",
+      "part": "item",
+      "takes": "text",
+      "required": true,
+      "slots_by": "product",
+      "limit": {
+        "maxLength": 40
+      },
+      "rests_on": "Longest filter option is 'Refunded' (8); 40 leaves room for German.",
+      "truncate": false
+    }
+  ],
+  "variants": {},
+  "states": [
+    "rest",
+    "focus-visible",
+    "open",
+    "disabled"
+  ],
+  "bindings": [
+    {
+      "quantum": "trigger",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.canvas"
+      ],
+      "combine": "direct",
+      "reason": "The trigger sits on the page color."
+    },
+    {
+      "quantum": "trigger",
+      "property": "height",
+      "tokens": [
+        "component.input.height"
+      ],
+      "combine": "direct",
+      "reason": "Select trigger matches input height."
+    },
+    {
+      "quantum": "trigger",
+      "property": "padding-inline",
+      "tokens": [
+        "component.input.padding-inline"
+      ],
+      "combine": "direct",
+      "reason": "Matches input padding."
+    },
+    {
+      "quantum": "trigger",
+      "property": "border-radius",
+      "tokens": [
+        "component.input.radius"
+      ],
+      "combine": "direct",
+      "reason": "Matches input radius."
+    },
+    {
+      "quantum": "value",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Selected value is body text color."
+    },
+    {
+      "quantum": "value",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Value is the small body size."
+    },
+    {
+      "quantum": "icon",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.muted"
+      ],
+      "combine": "direct",
+      "reason": "The chevron is muted."
+    },
+    {
+      "quantum": "icon",
+      "property": "width",
+      "tokens": [
+        "ref.font.size.md"
+      ],
+      "combine": "direct",
+      "reason": "Chevron is one em of body text."
+    },
+    {
+      "quantum": "popup",
+      "property": "background-color",
+      "tokens": [
+        "semantic.bg.surface"
+      ],
+      "combine": "direct",
+      "reason": "The popup is a raised surface."
+    },
+    {
+      "quantum": "popup",
+      "property": "border-radius",
+      "tokens": [
+        "ref.radius.md"
+      ],
+      "combine": "direct",
+      "reason": "Popup uses the medium radius."
+    },
+    {
+      "quantum": "popupShadow",
+      "property": "box-shadow",
+      "tokens": [
+        "ref.shadow.md"
+      ],
+      "combine": "direct",
+      "reason": "The popup lifts with the medium shadow."
+    },
+    {
+      "quantum": "item",
+      "property": "color",
+      "tokens": [
+        "semantic.fg.primary"
+      ],
+      "combine": "direct",
+      "reason": "Items are body text color."
+    },
+    {
+      "quantum": "item",
+      "property": "font-size",
+      "tokens": [
+        "ref.font.size.sm"
+      ],
+      "combine": "direct",
+      "reason": "Items are the small body size."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-color",
+      "tokens": [
+        "semantic.border.default"
+      ],
+      "combine": "direct",
+      "reason": "Trigger border is the default border role."
+    },
+    {
+      "quantum": "outline",
+      "property": "border-width",
+      "tokens": [
+        "ref.border.width.thin"
+      ],
+      "combine": "direct",
+      "reason": "Measured border width."
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-color",
+      "tokens": [
+        "semantic.focus.ring"
+      ],
+      "combine": "direct",
+      "reason": "Focus ring uses the focus role.",
+      "when": {
+        "state": "focus-visible"
+      }
+    },
+    {
+      "quantum": "focusRing",
+      "property": "outline-width",
+      "tokens": [
+        "ref.border.width.thick"
+      ],
+      "combine": "direct",
+      "reason": "A 2px ring.",
+      "when": {
+        "state": "focus-visible"
+      }
+    }
+  ],
+  "showcase": {
+    "instances": [
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "label": "Status",
+          "option": "All"
+        }
+      },
+      {
+        "variant": {},
+        "state": "focus-visible",
+        "slots": {
+          "label": "Status",
+          "option": "Open"
+        }
+      },
+      {
+        "variant": {},
+        "state": "open",
+        "slots": {
+          "label": "Status",
+          "option": "Open"
+        }
+      },
+      {
+        "variant": {},
+        "state": "disabled",
+        "slots": {
+          "label": "Status",
+          "option": "All"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "label": "Country",
+          "option": "United Kingdom"
+        }
+      },
+      {
+        "variant": {},
+        "state": "rest",
+        "slots": {
+          "label": "Sort by",
+          "option": "Newest"
+        }
+      }
+    ]
+  },
+  "reasons": []
+}

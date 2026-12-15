@@ -13,6 +13,10 @@
     "engine": "tsx engine/src/index.ts",
     "mcp": "tsx mcp/adapter.ts",
     "demo:extract": "tsx scripts/demo-extract.ts",
+    "extract:site": "tsx scripts/extract-site.ts",
+    "contact-sheet": "tsx scripts/contact-sheet.ts",
+    "generate:library": "tsx scripts/generate-library.ts",
+    "check:library": "tsx scripts/check-library.ts",
     "check:roundtrip": "tsx scripts/check-roundtrip.ts",
     "check:thin-slice": "tsx scripts/check-thin-slice.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -21,6 +25,7 @@
     "build:tokens-example": "tsx scripts/build-tokens-example.ts spec/examples/tokens.example.json"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "dembrandt": "^0.47.0",
     "react": "^19.3.1",
