@@ -10,7 +10,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -29,6 +29,8 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | stripe.com merged with the mood board | 14 of 85 | not healed |
 | a mood board clip, as a video | 15 of 85 | not healed |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
+
+To see the heal itself with no model: `npm run demo:heal` (about 50 s) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
 
 How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 
@@ -54,7 +56,7 @@ npx playwright install chromium   # once per machine; npm install does not fetch
 Then:
 
 ```sh
-npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85
+npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about 50 s)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles, swaps the tokens to

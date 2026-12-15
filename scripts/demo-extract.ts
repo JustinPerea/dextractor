@@ -122,7 +122,7 @@ async function main(): Promise<void> {
   const gridB = await tool(enginePort, "run_grid");
   const redB = (gridB.tiles ?? []).filter((t: any) => t.score > 0).length;
   log(`  swap to B    ${siteB}`);
-  log(`  score B      ${gridB.total} tiles · ${gridB.total - redB} green · ${redB} red · ${swap.carriedOver?.length ?? 0} tiles carried over`);
+  log(`  score B      ${gridB.total} tiles · ${gridB.total - redB} green · ${redB} red · ${swap.carriedOver?.length ?? 0} of 85 tiles stayed green through the swap`);
   log("\nThis is pass 1 of a real site: no keys, no accounts, no model call. The heal loop");
   log("(six fixers through the gate) needs Claude Code under Nexus; it is in the video.");
 
