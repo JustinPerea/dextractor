@@ -16,7 +16,7 @@ Every field below is the exact text to paste into the HackerSquad form, plus wha
 
 A fresh clone runs the whole pipeline with no keys and no accounts (`npm run demo:extract`), and the video shows a real run from extraction to 85 of 85 green.
 
-The same pipeline ran on four public sites after the video was cut: linear.app, stripe.com, vercel.com and github.com. Three went from their first build to 85 of 85 in one heal round; linear.app stopped on a white-on-white button pair in its own measured tokens, which turned out to be our normalizer keeping an unreadable pair, now repaired.
+The same pipeline ran on four public sites after the video was cut: linear.app, stripe.com, vercel.com and github.com. All four went from their first build to 85 of 85 in one heal round. The first attempt on linear.app stopped on a white-on-white measured button pair, which turned out to be our normalizer keeping an unreadable pair; it is repaired, and the re-run reached 85 of 85.
 
 ## 3. Builders, track, agent, model option
 

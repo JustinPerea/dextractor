@@ -1,6 +1,6 @@
 {
-  "slug": "justinperea",
-  "generatedAt": "2026-12-15T05:10:44.909Z",
+  "slug": "linear-app",
+  "generatedAt": "2026-12-15T15:33:14.380Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "dark"
+  "polarity": "light"
 }
