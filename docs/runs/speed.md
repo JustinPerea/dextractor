@@ -25,7 +25,7 @@ Measured from the filmed run on justinperea.com (`film-heal-A-*.json`):
 | --- | --- | --- |
 | Wall clock, 15 red to 85 of 85 | 56 s | the video's own caption and the round-end log |
 | Fixer turns | 70, across six fixer subagents in parallel | `film-heal-A-model-mix.json` |
-| Model that served every fixer turn | `deepseek-v4p1-flash-1017-ultrafast` (Fireworks, via Nexus Auto) | `film-heal-A-model-mix.json` |
+
 | Output tokens across those turns | 169,631 | `film-heal-A-model-mix.json` |
 | Output tokens per turn | about 2,400 | 169,631 / 70 |
 | Wall clock per turn, six fixers in parallel | about 4.8 s | 56 s / (70 / 6) |
@@ -44,3 +44,13 @@ The fixer packet gained four worked examples in round 2 (paired force states, `m
 
 - Not a benchmark of model latency: the per-turn wall clock includes the fixer's tool calls and the gate wait.
 - Not measured on another machine. A slower Mac moves the browser stages, not the gate arithmetic.
+
+## Where the fixer turns ran, and how the usage report counts them
+
+Nexus's usage report showed 1,837 Fireworks-served requests and 2,218 in total for this session, and the Fireworks count stopped moving while the total kept climbing. The gap is a counting gap, not a routing change.
+
+- **Every turn goes to Fireworks.** The Nexus profile's `ANTHROPIC_BASE_URL` is `https://api.fireworks.ai/inference` with `authMode: customHeader`, so Claude Code sends every request to Fireworks' gateway. The only requests that are not Fireworks-served are the 114 Claude Opus turns of the main session, which go to Anthropic under the same profile.
+- **What changed is the model name.** Nexus Auto served the filmed run's 70 fixer turns with `deepseek-v4p1-flash-1017-ultrafast`. From round 9 onward Auto served fixer turns with `deepseek-v4p1-flash-1214-ultrafast` (a newer DeepSeek V4.1 Flash Ultra-fast build): 246 turns, plus 21 of `deepseek-v4p1-flash-1214`.
+- **The report has no price row for the 1214 IDs.** `nexus claude usage` marks those rows `priced: false`, `rates: null`, `fireworks: false` and lists them under `unpriced` (267 rows when this was checked). The engine's Nexus meter now attributes every non-Claude model to Fireworks, because the model IDs are Fireworks models and the gateway is Fireworks'.
+
+The honest split for this session: 2,218 requests, of which 2,104 went to Fireworks (1,837 priced plus 267 unpriced DeepSeek) and 114 were Claude Opus. The end card's line, "DeepSeek V4.1 Flash on Ultra-fast", holds for both DeepSeek builds.

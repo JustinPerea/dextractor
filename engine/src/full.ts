@@ -57,10 +57,16 @@ function refreshNexus(): void {
       const j = JSON.parse(stdout);
       const byModel: Record<string, { requests: number; output: number; fireworks: boolean }> = {};
       let fixerRequests = 0;
+      // The usage report marks a model it has no price row for as fireworks:false
+      // and lists it under unpriced, even when it is a Fireworks model served from
+      // api.fireworks.ai (deepseek-v4p1-flash-1214-ultrafast was the first one).
+      // Every turn that is not a Claude model goes through the Fireworks gateway.
+      const servedByFireworks = (r: any) => !!r.fireworks || !/opus|sonnet|haiku|fable/i.test(String(r.displayModel ?? r.model ?? ""));
       const add = (r: any, fixer: boolean) => {
         const k = r.displayModel ?? r.model;
-        byModel[k] ??= { requests: 0, output: 0, fireworks: !!r.fireworks };
+        byModel[k] ??= { requests: 0, output: 0, fireworks: servedByFireworks(r) };
         byModel[k].requests++;
+        byModel[k].fireworks = byModel[k].fireworks || servedByFireworks(r);
         byModel[k].output += r.output ?? 0;
         if (fixer) fixerRequests++;
       };
