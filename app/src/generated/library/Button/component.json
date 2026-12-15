@@ -155,10 +155,10 @@
         "tone": "primary"
       },
       "tokens": [
-        "semantic.accent.primary"
+        "component.button.fill.primary"
       ],
       "combine": "direct",
-      "reason": "Measured: the reference's primary button fill is its accent color."
+      "reason": "Measured: the reference's primary button fill, used as measured on pass 1 (plan 3.2)."
     },
     {
       "quantum": "container",
@@ -275,10 +275,10 @@
         "tone": "primary"
       },
       "tokens": [
-        "semantic.accent.on-primary"
+        "component.button.text.primary"
       ],
       "combine": "direct",
-      "reason": "Text on the accent fill uses its on-role."
+      "reason": "Measured: the reference's primary button label color on pass 1 (plan 3.2)."
     },
     {
       "quantum": "label",

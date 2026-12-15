@@ -19,6 +19,9 @@
 .tier { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .strip { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ref-space-4); }
 .tile { display: flex; align-items: center; min-height: var(--ref-space-10); max-width: 100%; min-width: 0; }
+/* The 200% column's product context (plan 3.6, piece 3): a card at 25% of the
+   viewport. At 640 px that is 160 px; at 1280 px it is 320 px, the same card. */
+.productContext { inline-size: 25vw; min-inline-size: 0; align-items: flex-start; }
 .docs { margin-top: var(--ref-space-4); font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }
 .docs summary { cursor: pointer; }
 .docsBody { padding-top: var(--ref-space-2); }

@@ -109,10 +109,10 @@
       "quantum": "container",
       "property": "background-color",
       "tokens": [
-        "semantic.status.danger.bg"
+        "component.badge.fill.danger"
       ],
       "combine": "direct",
-      "reason": "Danger badge background.",
+      "reason": "Measured: the reference's danger badge fill, used as measured on pass 1 (plan 3.2).",
       "when": {
         "tone": "danger"
       }

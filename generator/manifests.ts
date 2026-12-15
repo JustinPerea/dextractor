@@ -49,6 +49,18 @@ const text = (name: string, part: string, maxLength: number, required: boolean, 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const Button = JSON.parse(readFileSync(fileURLToPath(new URL("../spec/examples/button.component.json", import.meta.url)), "utf8")) as M;
+// Plan 3.2: the pass-1 bindings use the measured component fill and text; the
+// AA-repaired semantic roles are what healing moves toward.
+for (const bnd of (Button.bindings as any[])) {
+  if (bnd.quantum === "container" && bnd.property === "background-color" && bnd.when?.tone === "primary") {
+    bnd.tokens = ["component.button.fill.primary"];
+    bnd.reason = "Measured: the reference's primary button fill, used as measured on pass 1 (plan 3.2).";
+  }
+  if (bnd.quantum === "label" && bnd.property === "color" && bnd.when?.tone === "primary") {
+    bnd.tokens = ["component.button.text.primary"];
+    bnd.reason = "Measured: the reference's primary button label color on pass 1 (plan 3.2).";
+  }
+}
 
 // ---- TextField -------------------------------------------------------------
 const TextField = leaf(
@@ -279,7 +291,7 @@ const Badge = leaf(
     b("container", "background-color", ["semantic.bg.subtle"], "Neutral badge background.", { tone: "neutral" }),
     b("container", "background-color", ["semantic.status.success.bg"], "Success badge background.", { tone: "success" }),
     b("container", "background-color", ["semantic.status.warning.bg"], "Warning badge background.", { tone: "warning" }),
-    b("container", "background-color", ["semantic.status.danger.bg"], "Danger badge background.", { tone: "danger" }),
+    b("container", "background-color", ["component.badge.fill.danger"], "Measured: the reference's danger badge fill, used as measured on pass 1 (plan 3.2).", { tone: "danger" }),
     b("container", "background-color", ["semantic.status.info.bg"], "Info badge background.", { tone: "info" }),
     b("container", "padding-inline", ["component.badge.padding-inline"], "Measured badge padding."),
     b("container", "border-radius", ["component.badge.radius"], "Measured badge radius."),

@@ -3078,6 +3078,64 @@
             "reason_kind": "measured"
           }
         }
+      },
+      "fill": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5051,
+              0.2028,
+              263.88
+            ],
+            "hex": "#2457d6"
+          },
+          "$description": "Measured as the primary button background on the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-primary",
+                  "confidence": 0.85,
+                  "instances": 10
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "text": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              0
+            ],
+            "hex": "#ffffff"
+          },
+          "$description": "Measured as the primary button label color on the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-primary .label",
+                  "confidence": 0.85,
+                  "instances": 10
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
       }
     },
     "input": {

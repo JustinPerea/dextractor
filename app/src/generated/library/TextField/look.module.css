@@ -3,7 +3,8 @@
 .label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }
 .control {
   height: var(--component-input-height);
-  padding-inline: var(--component-input-padding-inline);
+  padding-left: var(--component-input-padding-inline);
+  padding-right: var(--component-input-padding-inline);
   padding-block: var(--ref-space-2);
   border: var(--ref-border-width-thin) solid var(--semantic-border-default);
   border-radius: var(--component-input-radius);

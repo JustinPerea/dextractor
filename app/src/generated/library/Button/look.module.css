@@ -6,12 +6,13 @@
   justify-content: center;
   gap: var(--ref-space-2);
   height: var(--component-button-height-md);
-  padding-inline: var(--component-button-padding-inline-md);
+  padding-left: var(--component-button-padding-inline-md);
+  padding-right: var(--component-button-padding-inline-md);
   padding-block: var(--component-button-padding-block-md);
   border: var(--ref-border-width-thin) solid transparent;
   border-radius: var(--component-button-radius);
-  background-color: var(--semantic-accent-primary);
-  color: var(--semantic-accent-on-primary);
+  background-color: var(--component-button-fill-primary);
+  color: var(--component-button-text-primary);
   font-family: var(--ref-font-family-sans);
   font-size: var(--ref-font-size-sm);
   cursor: pointer;
@@ -25,7 +26,6 @@
   font-size: var(--ref-font-size-sm);
   font-weight: var(--ref-font-weight-medium);
   line-height: var(--component-button-line-height);
-  white-space: nowrap;
 }
 .sm .label { font-size: var(--ref-font-size-xs); }
 .icon { display: inline-flex; width: var(--ref-font-size-md); height: var(--ref-font-size-md); }

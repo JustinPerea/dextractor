@@ -12,12 +12,13 @@ const BUTTON = `
   justify-content: center;
   gap: var(--ref-space-2);
   height: var(--component-button-height-md);
-  padding-inline: var(--component-button-padding-inline-md);
+  padding-left: var(--component-button-padding-inline-md);
+  padding-right: var(--component-button-padding-inline-md);
   padding-block: var(--component-button-padding-block-md);
   border: var(--ref-border-width-thin) solid transparent;
   border-radius: var(--component-button-radius);
-  background-color: var(--semantic-accent-primary);
-  color: var(--semantic-accent-on-primary);
+  background-color: var(--component-button-fill-primary);
+  color: var(--component-button-text-primary);
   font-family: var(--ref-font-family-sans);
   font-size: var(--ref-font-size-sm);
   cursor: pointer;
@@ -31,7 +32,6 @@ const BUTTON = `
   font-size: var(--ref-font-size-sm);
   font-weight: var(--ref-font-weight-medium);
   line-height: var(--component-button-line-height);
-  white-space: nowrap;
 }
 .sm .label { font-size: var(--ref-font-size-xs); }
 .icon { display: inline-flex; width: var(--ref-font-size-md); height: var(--ref-font-size-md); }
@@ -72,7 +72,8 @@ const TEXT_FIELD = `
 .label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }
 .control {
   height: var(--component-input-height);
-  padding-inline: var(--component-input-padding-inline);
+  padding-left: var(--component-input-padding-inline);
+  padding-right: var(--component-input-padding-inline);
   padding-block: var(--ref-space-2);
   border: var(--ref-border-width-thin) solid var(--semantic-border-default);
   border-radius: var(--component-input-radius);
@@ -104,7 +105,8 @@ const SELECT = `
   justify-content: space-between;
   gap: var(--ref-space-2);
   height: var(--component-input-height);
-  padding-inline: var(--component-input-padding-inline);
+  padding-left: var(--component-input-padding-inline);
+  padding-right: var(--component-input-padding-inline);
   padding-block: 0;
   border: var(--ref-border-width-thin) solid var(--semantic-border-default);
   border-radius: var(--component-input-radius);
@@ -116,7 +118,7 @@ const SELECT = `
 }
 .root[data-force-state="focus-visible"] .trigger, .trigger:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
 .trigger[data-disabled] { background-color: var(--semantic-disabled-bg); color: var(--semantic-disabled-fg); border-color: var(--semantic-disabled-border); }
-.value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.value { min-width: 0; }
 .icon { color: var(--semantic-fg-muted); font-size: var(--ref-font-size-xs); }
 .positioner { z-index: 10; }
 .popup {
@@ -141,7 +143,7 @@ const SELECT = `
 }
 .item[data-highlighted] { background-color: var(--semantic-accent-subtle); }
 .item:focus { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: calc(-1 * var(--ref-border-width-thin)); }
-.itemText { white-space: nowrap; }
+.itemText { }
 .indicator { color: var(--semantic-accent-primary); }
 `;
 
@@ -245,12 +247,11 @@ const BADGE = `
   font-size: var(--ref-font-size-xs);
   font-weight: var(--ref-font-weight-medium);
   line-height: var(--ref-font-lineHeight-tight);
-  white-space: nowrap;
 }
 .neutral { background-color: var(--semantic-bg-subtle); color: var(--semantic-fg-primary); border-color: var(--semantic-border-default); }
 .success { background-color: var(--semantic-status-success-bg); color: var(--semantic-status-success-fg); border-color: var(--semantic-status-success-border); }
 .warning { background-color: var(--semantic-status-warning-bg); color: var(--semantic-status-warning-fg); border-color: var(--semantic-status-warning-border); }
-.danger { background-color: var(--semantic-status-danger-bg); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }
+.danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }
 .info { background-color: var(--semantic-status-info-bg); color: var(--semantic-status-info-fg); border-color: var(--semantic-status-info-border); }
 `;
 

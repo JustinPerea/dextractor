@@ -97,6 +97,8 @@
   --component-button-padding-inline-md: var(--ref-space-4);
   --component-button-padding-block-md: var(--ref-space-2);
   --component-button-radius: var(--ref-radius-md);
+  --component-button-fill-primary: #2457d6;
+  --component-button-text-primary: #ffffff;
   --component-input-height: 36px;
   --component-input-padding-inline: var(--ref-space-3);
   --component-input-radius: var(--ref-radius-sm);

@@ -15,6 +15,7 @@ const page = params.get("page") ?? "showcase";
 const fixtureName = params.get("fixture") ?? "en";
 const mode = params.get("mode") ?? meta.polarity ?? "light";
 const dir = params.get("dir") ?? "ltr";
+const column = params.get("column") ?? undefined;
 
 document.documentElement.dataset.mode = mode === "dark" ? "dark" : "light";
 document.documentElement.dir = dir;
@@ -26,7 +27,8 @@ function App() {
   if (page === "orders") return <Orders data={fixture.orders} />;
   if (page === "settings") return <Settings data={fixture.settings} />;
   if (page === "grid") return <GridView />;
-  return <Showcase />;
+  const locale = fixtureName === "demax" ? "de" : fixtureName === "empty" ? "en" : (fixtureName as "en" | "de" | "ar" | "max");
+  return <Showcase locale={locale} column={column} />;
 }
 
 createRoot(document.getElementById("root")!).render(

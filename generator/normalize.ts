@@ -153,6 +153,19 @@ function firstPx(...vals: unknown[]): number | null {
   return null;
 }
 
+/** Parse a computed CSS color (rgb/rgba/hex) to a six-digit hex, or null when transparent. */
+function hexFromCss(css: string | undefined): string | null {
+  if (!css) return null;
+  const s = css.trim();
+  if (s === "transparent" || /rgba?\(0,\s*0,\s*0,\s*0\)/.test(s)) return null;
+  if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
+  const rgb = toRgb(s);
+  if (!rgb) return null;
+  if (typeof rgb.alpha === "number" && rgb.alpha === 0) return null;
+  const hex = formatHex(rgb);
+  return hex ? hex.toLowerCase() : null;
+}
+
 /** First horizontal and vertical component of a CSS padding/border shorthand. */
 function paddingParts(padding: string | undefined): { block: number; inline: number } | null {
   if (!padding) return null;
@@ -512,7 +525,7 @@ export function normalize(signal: Signal): NormalizeResult {
   }
 
   // --- component tokens -----------------------------------------------------
-  addComponents(b, signal, src);
+  addComponents(b, signal, src, primaryHex, refNeutral[0]);
 
   // --- validate and assemble ------------------------------------------------
   const doc = (b as unknown as { __flat: Map<string, any> }).__flat;
@@ -538,7 +551,7 @@ export function normalize(signal: Signal): NormalizeResult {
 
 // ---- components ------------------------------------------------------------
 
-function addComponents(b: Builder, signal: Signal, src: string) {
+function addComponents(b: Builder, signal: Signal, src: string, accentHex: string, onAccentHex: string) {
   const comp = signal.result.components;
   const buttons = Array.isArray(comp.buttons) ? comp.buttons : [];
   const inputsRaw = comp.inputs;
@@ -562,6 +575,12 @@ function addComponents(b: Builder, signal: Signal, src: string) {
   b.set("component.button.padding-inline.md", "dimension", { value: pad?.inline ?? 16, unit: "px" }, pad ? `Measured button inline padding on ${signal.sourceLabel}.` : "Button inline padding, a default where the source had none.", inlineExt);
   b.set("component.button.padding-block.md", "dimension", { value: pad?.block ?? 8, unit: "px" }, pad ? `Measured button block padding on ${signal.sourceLabel}.` : "Button block padding, a default where the source had none.", pad ? measured(src, `button padding "${btn?.states?.default?.padding}"`, 0.8) : deflt("default block padding 8px"));
   b.set("component.button.radius", "dimension", { value: btnRadius, unit: "px" }, `Button corner radius, measured from the reference button.`, btn?.states?.default?.borderRadius ? measured(src, `button border-radius ${btnRadius}px`, 0.8) : deflt("default button radius 8px"));
+  // Measured component fills (plan 3.2): the pass-1 button uses the fill the
+  // reference actually painted, not the AA-repaired semantic role.
+  const btnFill = hexFromCss(btn?.states?.default?.backgroundColor);
+  const btnText = hexFromCss(btn?.states?.default?.color);
+  b.set("component.button.fill.primary", "color", colorValue(btnFill ?? accentHex), btnFill ? `Measured primary button fill on ${signal.sourceLabel}.` : `Primary button fill: the extractor gave no button background, so the measured accent ${accentHex} stands in.`, btnFill ? measured(src, `button background ${btnFill}`, 0.85, buttons.length) : derived(`no measured button fill; the measured accent ${accentHex} stands in`, 0.6));
+  b.set("component.button.text.primary", "color", colorValue(btnText ?? onAccentHex), btnText ? `Measured primary button text color on ${signal.sourceLabel}.` : "Primary button text color: the extractor gave none, so the on-accent neutral stands in.", btnText ? measured(src, `button color ${btnText}`, 0.85, buttons.length) : derived("no measured button text; the on-accent neutral stands in", 0.55));
 
   const input = inputs.find((x) => x.box?.height) ?? inputs[0];
   const inputPad = paddingParts(input?.padding);

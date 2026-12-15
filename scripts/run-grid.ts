@@ -49,7 +49,8 @@ function urlFor(job: PageJob): string {
   const fixture = job.kind === "orders-empty" ? "empty" : FIXTURE[job.column.fixture] ?? "en";
   const page = job.kind === "showcase" ? "showcase" : job.kind === "orders-empty" ? "orders" : job.kind;
   const pageName = job.kind === "showcase" ? "showcase" : page;
-  return `${base}/?page=${pageName}&fixture=${fixture}&mode=${job.column.mode}&dir=${job.column.dir}`;
+  const column = job.kind === "showcase" ? `&column=${job.column.id}` : "";
+  return `${base}/?page=${pageName}&fixture=${fixture}&mode=${job.column.mode}&dir=${job.column.dir}${column}`;
 }
 
 async function probe(page: Page, kind: PageJob["kind"]): Promise<Finding[]> {
