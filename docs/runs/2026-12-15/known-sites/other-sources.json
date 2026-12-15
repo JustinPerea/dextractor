@@ -5,7 +5,14 @@
     "file": "spec/fixtures/mood-board/mood-board.png",
     "tokens": 137,
     "redAtPass1": 15,
-    "total": 85
+    "total": 85,
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 6,
+      "reverted": 0,
+      "medianRecheckMs": 962,
+      "note": "one heal round with six fixers on the mood board tokens, December 15, 2026"
+    }
   },
   "stripeVision": {
     "source": "image with a vision read",
@@ -16,9 +23,15 @@
   },
   "mergedLight": {
     "source": "merge",
-    "files": ["stripe", "mood-board"],
+    "files": [
+      "stripe",
+      "mood-board"
+    ],
     "tokens": 137,
-    "chosenBySource": { "stripe": 132, "mood-board": 5 },
+    "chosenBySource": {
+      "stripe": 132,
+      "mood-board": 5
+    },
     "redAtPass1": 14,
     "total": 85
   },

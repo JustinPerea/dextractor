@@ -24,7 +24,7 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | caniuse.com, a dense app-like page | 15 of 85 | 85 of 85 |
 | excalidraw.com, a heavy single-page app | 15 of 85 | not healed |
 | supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | not healed |
-| a mood board, as a picture | 15 of 85 | not healed: the picture route is a colour and rhythm read |
+| a mood board, as a picture | 15 of 85 | 85 of 85 (6 patches accepted, 0 restored) |
 | the stripe screenshot with a vision pass | 16 of 85 | not healed |
 | stripe.com merged with the mood board | 14 of 85 | not healed |
 | a mood board clip, as a video | 15 of 85 | not healed |
@@ -78,7 +78,7 @@ What it does not do yet: there is no way to supply login cookies, auth headers o
 
 `npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. It is the first slice: it scores a team's look file, not a whole foreign component library.
 
-The adapter's first outside library is Mantine (MIT). Its token bridge lives in the look file as `--adapter-*` variables, each a single `var()` reference to one of our tokens, which is the one custom-property shape the gate's AC11 allows (any other custom property is still refused); Mantine's own variables point at those from the component, and Mantine's inner parts get local classes through its `classNames` prop so the look file can style them. Still open: a bridge value that Mantine resolves at provider level did not move a tile when tried (refused as NO_IMPROVEMENT), and mounting an outside component still moves other tiles (34 red against 15 for our library) because its stylesheet touches the page.
+The adapter's first outside library is Mantine (MIT). Its token bridge lives in the look file as `--adapter-*` variables, each a single `var()` reference to one of our tokens, which is the one custom-property shape the gate's AC11 allows (any other custom property is still refused); Mantine's own variables point at those from the component, and Mantine's inner parts get local classes through its `classNames` prop so the look file can style them. Still open: a bridge value that Mantine resolves at provider level did not move a tile when tried (refused as NO_IMPROVEMENT), and mounting an outside component moves the screen tiles that embed it, not a leak: 15 tiles moved (orders 7, settings 7, orders-empty 1, 34 red against 15) because those screens render the Button, and no other component tile moved.
 
 The rest of the commands:
 
