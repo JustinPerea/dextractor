@@ -18,6 +18,7 @@ test("the shipped library is justinperea.com at pass 1", () => {
   assert.equal(feed.summary.total, 85);
   assert.equal(feed.summary.failing, 15, "the shipped feed is pass 1, not a healed state");
   assert.equal(feed.summary.accepted, 0, "the shipped feed records no accepted patches");
+  assert.equal(feed.events.length, 0, "the shipped feed carries no patch events (a heal or the gate suite ran in the tree)");
 });
 
 test("no outside library is mounted in the shipped library", () => {
