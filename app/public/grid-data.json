@@ -43,10 +43,12 @@
       "rules": {}
     },
     "Checkbox@rest": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@rest": {
       "score": 0,
@@ -115,10 +117,12 @@
       "rules": {}
     },
     "Checkbox@w320": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@w320": {
       "score": 0,
@@ -169,16 +173,22 @@
       "rules": {}
     },
     "Button@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H2": 1
+      }
     },
     "TextField@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 140,
+      "hard": 14,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H1": 4,
+        "H2": 6,
+        "H3": 4
+      }
     },
     "Select@zoom200": {
       "score": 0,
@@ -187,10 +197,12 @@
       "rules": {}
     },
     "Checkbox@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@zoom200": {
       "score": 0,
@@ -199,10 +211,14 @@
       "rules": {}
     },
     "Tabs@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 80,
+      "hard": 8,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H1": 3,
+        "H2": 3,
+        "H3": 2
+      }
     },
     "Badge@zoom200": {
       "score": 0,
@@ -259,10 +275,12 @@
       "rules": {}
     },
     "Checkbox@long": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@long": {
       "score": 0,
@@ -313,28 +331,36 @@
       "rules": {}
     },
     "Button@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "TextField@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "Select@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "Checkbox@rtl": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@rtl": {
       "score": 0,
@@ -403,10 +429,12 @@
       "rules": {}
     },
     "Checkbox@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@dark": {
       "score": 0,
@@ -421,10 +449,12 @@
       "rules": {}
     },
     "Badge@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H4": 1
+      }
     },
     "Card@dark": {
       "score": 0,
@@ -445,10 +475,12 @@
       "rules": {}
     },
     "orders@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H4": 1
+      }
     },
     "settings@dark": {
       "score": 0,
@@ -475,10 +507,12 @@
       "rules": {}
     },
     "Checkbox@maxdata": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@maxdata": {
       "score": 0,
@@ -535,11 +569,11 @@
       "rules": {}
     }
   },
-  "source": "vercel",
+  "source": "justinperea",
   "summary": {
     "total": 85,
-    "green": 85,
-    "failing": 0,
+    "green": 70,
+    "failing": 15,
     "deterministic": true,
     "medianRecheckMs": 0,
     "accepted": 0,
@@ -547,16 +581,8 @@
   },
   "events": [],
   "nexus": null,
-  "run": {
-    "ref": "http://127.0.0.1:48222/",
-    "sourceId": "127-0-0-1",
-    "phase": "Stopped: robots.txt refuses this crawl: robots.txt disallows / for DextractorBot/0.1 (+design-token research; respects robots.txt",
-    "startedAt": 1797352898005,
-    "steps": [],
-    "done": true,
-    "error": "robots.txt refuses this crawl: robots.txt disallows / for DextractorBot/0.1 (+design-token research; respects robots.txt)"
-  },
+  "run": null,
   "engine": {
-    "url": "http://127.0.0.1:50146"
+    "url": "http://127.0.0.1:4317"
   }
 }
