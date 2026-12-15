@@ -61,7 +61,7 @@ npm run check:roundtrip     # the MCP adapter reaches the engine
 
 ## Limits a judge should know
 
-- Extraction needs network access to the site you type; the bundled demo site and every fixture above do not.
+- Extraction needs network access to the site you type; the bundled demo site and every fixture above do not. It reads public pages only: no cookies or auth headers, one page load, and robots.txt is respected (a refusal is shown, not bypassed).
 - The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents.
 - Figma variables are not shipped: they need a personal access token, so a judge could not run them.
 - The vision pass needs a Claude Code turn to produce its file; there is no model call inside the extraction itself.

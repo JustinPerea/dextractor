@@ -206,3 +206,18 @@ Fireworks selects Ultra-fast by model ID (`accounts/fireworks/routers/...-ultraf
 `scripts/cut-60.ts` rewritten and rendered to `footage/dextractor-cut-60.mp4` (62.6 s, 11 segments), published for review at https://reviews.justinperea.com/dextractor/preview/. The order: title, one heal before and after (70/85 red, then 85/85 green, each captioned), a pipeline card, the approved opening line, the heal, the eight-site table, six more source kinds, the measured Ultra-fast speed (283 against 143 tok/s), the swap, the approved end card.
 
 A cold watch by a subagent that had never seen the work read the frames and flagged: the source card said "Five" over six rows and the 0-red token export looked like a failed check; the eight-site card read as seeded ("the same six or seven defects on every site"); and the before/after frames carried no labels. All three are fixed in the re-render: "Six more source kinds" with a line saying a clean export passes, the site card saying each site ran its own extraction and heal round, and captions on both halves of the pair.
+
+## Round 17 (Dec 15): a design-systems lead decides whether to adopt it
+
+A fifth fresh subagent, briefed as a design-systems lead at an 80-engineer company, ran the quick start (everything worked first try: demo:extract 61 s, demo:heal 49 s, demo, extract:tokens, extract:image, extract:site) and judged the output as an artifact. Its findings, and what happened to them:
+
+Fixed in the round:
+1. **The generated Button CSS had a duplicate `font-weight` declaration** (from the round-14 weight fix). Deduped in the recipe.
+2. **The generated header said "Do not edit by hand" while the heal edits the file.** Reworded: "The heal edits this file; npm run generate:library rebuilds it from scratch."
+3. **The README never said what running on your own site does and does not do.** Added a "Run it on your own site" section: public pages only, robots.txt respected and shown, one page load, and an explicit list of what is missing (cookies/auth headers, multi-page crawl, robots override for owned domains).
+
+Queued for real-team use, ranked:
+1. **Authenticated extraction.** Cookies, auth headers or a storage state, plus an explicit robots override for a domain the team owns, plus a multi-page crawl (start URL and one level of links) so one run covers a site rather than one page. Cost: medium; no model calls.
+2. **Bring your own components.** The grid and the heal score ten generated Base UI components. A design-systems team wants them to score their own library: an adapter that mounts the team's components into the same seven columns, and an export that opens patches as a pull request instead of a folder. Cost: large.
+3. **CI and patch governance.** A GitHub Action that runs the grid on pull requests and diffs against a baseline; a human approver step before a healed look file is merged; a version and changelog for the exported tokens. Cost: medium.
+4. **How much is measured, stated up front.** On justinperea.com 30 of 137 tokens are measured, 77 derived and 30 default; the README says values carry a reason but not the ratio. A line in the README with the measured share per source would set a team's expectations honestly.

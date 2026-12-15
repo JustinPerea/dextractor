@@ -6,7 +6,6 @@
 
 const BUTTON = `
 .root {
-  font-weight: var(--ref-font-weight-regular);
   position: relative;
   display: inline-flex;
   align-items: center;
