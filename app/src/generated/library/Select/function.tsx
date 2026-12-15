@@ -26,7 +26,7 @@ export function Select({ label, options, value, disabled, forceState, open, id }
           <BaseSelect.Icon className={styles.icon} data-part="icon" aria-hidden="true">▾</BaseSelect.Icon>
         </BaseSelect.Trigger>
         <BaseSelect.Portal container={tileRef}>
-          <BaseSelect.Positioner className={styles.positioner} side="bottom" alignItemWithTrigger={false} sideOffset={4} collisionBoundary="clipping-ancestors">
+          <BaseSelect.Positioner className={styles.positioner} side="bottom" alignItemWithTrigger={false} sideOffset={4}>
             <BaseSelect.Popup className={styles.popup} data-part="popup">
               <BaseSelect.List>
                 {options.map((o) => (

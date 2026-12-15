@@ -10,7 +10,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Every row is the same pipeline: extract, build the system, generate the library, score 85 tiles, then one heal round with fixer subagents.
+Every row is the same pipeline: extract, build the system, generate the library, score 85 tiles, then one heal round with fixer subagents. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`.
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Every row is the same pipeline: extract, build the system, generate the library,
 | the stripe screenshot with a vision pass | 16 of 85 | not healed |
 | stripe.com merged with the mood board | 14 of 85 | not healed |
 | a mood board clip, as a video | 15 of 85 | not healed |
+| the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
 Swapping the reference is the other half: the healed library keeps its fixes, so a new brand's tokens run on it with no new patches (85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com).
 

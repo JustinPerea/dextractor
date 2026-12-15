@@ -1,6 +1,6 @@
 {
-  "slug": "justinperea",
-  "generatedAt": "2026-12-15T17:39:49.730Z",
+  "slug": "demo-b",
+  "generatedAt": "2026-12-15T17:56:16.507Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,6 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "dark"
+  "polarity": "light",
+  "swappedAt": "2026-12-15T17:56:39.430Z"
 }

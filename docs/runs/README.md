@@ -1,0 +1,60 @@
+# Run logs: where every number comes from
+
+Each figure in the README, the overview page and the video has a file here. The logs are the engine's own output, written during the runs on December 15, 2026.
+
+## Pass 1: the first build of each site, before any heal
+
+| Site | Red of 85 | File |
+| --- | --- | --- |
+| justinperea.com | 15 | `2026-12-15/pass1-justinperea.json` |
+| goodmachines.ai | 14 | `2026-12-15/pass1-goodmachines.json` |
+| gov.uk | 15 | `2026-12-15/pass1-govuk.json` |
+| wikipedia.org | 15 | `2026-12-15/pass1-wikipedia.json` |
+| linear.app | 16 | `2026-12-15/known-sites/linear-app.json` |
+| stripe.com | 14 | `2026-12-15/known-sites/stripe.json` |
+| vercel.com | 15 | `2026-12-15/known-sites/vercel.json` |
+| github.com | 15 | `2026-12-15/known-sites/github.json` |
+
+The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
+
+## The heal on justinperea.com (the run in the video)
+
+| Number | Value | File |
+| --- | --- | --- |
+| Tiles green at the end | 85 of 85 | `2026-12-15/film-heal-A-grid.json` (`summary`) |
+| Patches accepted | 7 | `2026-12-15/film-heal-A-round-end.json` |
+| Patches refused | 8 | `2026-12-15/film-heal-A-grid.json` (events with `accepted: false`) |
+| Files restored | 3 | `2026-12-15/film-heal-A-round-end.json` (`reverted`) |
+| Fixer turns, by model | 70, all `deepseek-v4p1-flash-1017-ultrafast` | `2026-12-15/film-heal-A-model-mix.json` |
+| Main-session turns during the same window | 32, all `claude-opus-5-5` | `2026-12-15/film-heal-A-main-session.json` |
+| Median recheck | 900 ms | `2026-12-15/film-heal-A-grid.json` (`summary.medianRecheckMs`) |
+
+The 56 seconds from 15 red to 85 green is the span the video states; the round-end log carries the before and after counts.
+
+## Swaps
+
+| Run | Result | File |
+| --- | --- | --- |
+| justinperea to goodmachines | 85 of 85 carried, 0 new failures, 0 fixes | `2026-12-15/swap-A-to-B.json` |
+| goodmachines back to justinperea | 85 of 85, 0 new failures | `2026-12-15/swap-B-to-A.json` |
+| the same pair, filmed | same numbers | `2026-12-15/film-swap-A-to-B.json`, `film-swap-B-to-A.json` |
+| github.com to linear.app | 85 of 85 carried, 0 fixes | `2026-12-15/known-sites/` (github heal) and the overview page |
+| stripe.com to vercel.com | 84 of 85 carried, one patch to 85 | `2026-12-15/known-sites/` |
+
+## Known sites, second round
+
+`2026-12-15/known-sites/second-round.json`: after stripe.com and github.com reached 85 of 85 in round one, a second round returned an empty file list on both.
+
+## The soak
+
+`2026-12-15/soak/`: ten replays each on justinperea.com (`soak_jp_1..10.txt`) and goodmachines.ai (`soak_gm_1..10.txt`), then three each on gov.uk (`soak3_govuk_*`) and wikipedia.org (`soak3_wikipedia_*`) after the Card fix those two sites exposed. Every replay is 85 of 85.
+
+## The gate
+
+`2026-12-15/gate-suite-51.txt`: the adversarial suite, 51 cases.
+
+## What is not logged here
+
+- The heals of the four known sites are summarised in `2026-12-15/known-sites/*.json` (red before and after, accepted, restored), not stored as full event logs.
+- A picture, a clip, a PDF and a token file produce tokens only; their scores are printed by the commands that run them.
+- The vision read of the stripe screenshot is `spec/fixtures/stripe/vision.json`; its comparison with stripe.com's computed styles is in `implementation-notes.md` under round 5.
