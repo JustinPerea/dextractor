@@ -83,6 +83,25 @@ function RunBar({ run, source, engine }: { run?: Run | null; source?: string; en
   );
 }
 
+function Intro() {
+  const [gone, setGone] = useState(() => {
+    try { return localStorage.getItem("dex-intro-dismissed") === "1"; } catch { return false; }
+  });
+  if (gone) return null;
+  const dismiss = () => {
+    try { localStorage.setItem("dex-intro-dismissed", "1"); } catch {}
+    setGone(true);
+  };
+  return (
+    <section className={styles.intro} aria-label="What you are looking at">
+      <div className={styles.introText}>
+        <strong>What you are looking at.</strong> The matrix is 85 tiles: ten components and two screens under seven conditions. Red carries the rule that failed. The pane on the right previews the component a fixer last touched, and the gate log lists every patch with the reason it was accepted or refused.
+      </div>
+      <button type="button" className={styles.introBtn} onClick={dismiss}>Got it</button>
+    </section>
+  );
+}
+
 function shortModel(m: string): string {
   if (m.includes("deepseek")) return m.includes("ultrafast") ? "DeepSeek V4.1 Flash · Ultra-fast" : "DeepSeek V4.1 Flash";
   if (m.includes("glm")) return "GLM";
@@ -187,6 +206,7 @@ export function GridView() {
       </header>
 
       <RunBar run={data.run} source={data.source} engine={data.engine?.url} />
+      <Intro />
 
       <section className={styles.layout}>
         <div className={styles.left}>

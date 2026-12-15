@@ -34,7 +34,8 @@
     "make:brand-guide": "tsx scripts/make-brand-guide.ts",
     "record:motion": "tsx scripts/record-motion.ts",
     "extract:motion": "tsx scripts/extract-motion.ts",
-    "check:motion": "tsx scripts/check-motion.ts"
+    "check:motion": "tsx scripts/check-motion.ts",
+    "extract:tokens": "tsx scripts/extract-tokens.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

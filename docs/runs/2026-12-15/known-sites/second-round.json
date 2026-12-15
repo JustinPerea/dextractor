@@ -1,0 +1,29 @@
+{
+ "what": "a second heal round after the first reached 85 of 85",
+ "stripe": {
+  "round1": {
+   "accepted": 7,
+   "reverted": 0,
+   "greenBefore": 0,
+   "greenAfter": 85,
+   "needsYou": []
+  },
+  "round2": {
+   "files": 0,
+   "needsYou": []
+  }
+ },
+ "github": {
+  "round1": {
+   "accepted": 6,
+   "reverted": 0,
+   "greenBefore": 0,
+   "greenAfter": 85,
+   "needsYou": []
+  },
+  "round2": {
+   "files": 0,
+   "needsYou": []
+  }
+ }
+}

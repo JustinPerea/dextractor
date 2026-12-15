@@ -108,3 +108,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cell, .event, .drawer, .green, .barFw, .barClaude { transition: none; animation: none; }
 }
+
+.intro { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 16px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.intro strong { color: var(--fg); font-weight: 600; }
+.introText { min-width: 0; }
+.introBtn { flex: none; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; font-size: 12px; font-size: 12px; cursor: pointer; }
+.introBtn:hover { background: var(--fill); }

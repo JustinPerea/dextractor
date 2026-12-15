@@ -1,6 +1,6 @@
 {
-  "slug": "justinperea",
-  "generatedAt": "2026-12-15T16:13:42.315Z",
+  "slug": "token-source",
+  "generatedAt": "2026-12-15T16:21:41.179Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "dark"
+  "polarity": "light"
 }

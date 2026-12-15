@@ -1,0 +1,33 @@
+{
+  "$description": "A small DTCG export in the shape a Figma variables plugin or Style Dictionary build produces. Used by the token-file route and its tests.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "primary": { "$value": "#5b3df5" },
+      "primary-hover": { "$value": "#4526e0" }
+    },
+    "ink": {
+      "900": { "$value": "#111318" },
+      "600": { "$value": "#5c6270" },
+      "100": { "$value": "#e8eaef" }
+    },
+    "surface": {
+      "canvas": { "$value": "#ffffff" },
+      "muted": { "$value": "#f4f5f8" }
+    },
+    "status": {
+      "danger": { "$value": "#b3261e" },
+      "success": { "$value": "#1f7a3d" }
+    }
+  },
+  "type": {
+    "size": {
+      "$type": "dimension",
+      "display": { "$value": { "value": 40, "unit": "px" } },
+      "title": { "$value": { "value": 24, "unit": "px" } },
+      "body": { "$value": { "value": 16, "unit": "px" } },
+      "small": { "$value": { "value": 14, "unit": "px" } },
+      "caption": { "$value": { "value": 12, "unit": "px" } }
+    }
+  }
+}
