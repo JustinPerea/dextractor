@@ -8,40 +8,59 @@ npx playwright install chromium
 npm run demo
 ```
 
-`npm run demo` starts the app and the full engine on ports of its own and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls.
+`npm run demo` starts the app and the full engine on ports of its own and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls. If the site's robots.txt refuses the crawl, the page says so instead of failing.
 
-If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers.
+If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about a minute and leaves the clone as it found it.
 
 ## What to look at
 
-1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed. The page says how many tiles are green and how many the gate accepted or refused.
-2. **A tile.** Hover one to see its score and rules; the preview pane follows the last component a fixer touched.
-3. **The heal.** With a Claude Code session attached through `.mcp.json`, the fixer subagents patch the failing look files and every patch goes through the gate. The gate log shows each decision, and the Diff button shows the accepted hunks line by line.
+1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; the legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused.
+2. **A tile.** Hover one to see its score and rules; the preview pane on the right follows the last component a fixer touched.
+3. **The heal.** With a Claude Code session attached through `.mcp.json`, the fixer subagents patch the failing look files and every patch goes through the gate. The gate log shows each decision, and the Diff button shows the accepted hunks line by line. Without a session, the grid still extracts and scores.
+
+## Other sources you can try
+
+Every route writes the same four artifacts under `extractions/<slug>/`, so the library, the grid and the heal run on all of them unchanged.
+
+```sh
+npm run extract:image  -- spec/fixtures/mood-board/mood-board.png mood-board
+npm run extract:image  -- extractions/stripe/screenshot.png stripe-vision --vision extractions/stripe/vision.json
+npm run extract:video  -- spec/fixtures/mood-board/mood-board.mp4 mood-board-video
+npm run extract:pdf    -- spec/fixtures/brand-guide/brand-guide.pdf brand-guide
+npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-source
+npm run merge:tokens   -- merged stripe mood-board
+```
+
+- **A picture** is read from its pixels: colours clustered in OKLab and weighted by area. Type, spacing and radii cannot be read from pixels, so those abstain and the tokens say `default`.
+- **A vision pass** fills what a picture abstains on: type scale, radii and spacing rhythm become `inferred` tokens at 0.45 confidence. The file it reads is written by a Claude Code turn looking at the picture.
+- **A clip** gives colours from six keyframes and its transition duration and easing from the clip itself.
+- **A brand-guide PDF** is measured with pdf.js; **a DTCG token JSON export** (Figma variables, Style Dictionary) is read into the same shape.
+- **A merge** picks the strongest evidence per token, and every token records the source it came from (`chosen_source`, `merged_from`).
+
+Then build and score any extraction the way the engine does: `npm run generate:library -- <slug>`, or type its URL into the grid page after `npm run demo`.
 
 ## What is measured, and where the numbers come from
 
-Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token.
+Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), `inferred` (a vision pass read it), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token.
 
 The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 
 ## The checks
 
 ```sh
-npm test                 # 131 tests
-npm run check:fixtures   # every red rule fixture fails and every green one passes
-npm run check:screens    # the two screens use only library parts
-npm run check:motion     # transitions name the motion tokens, not literals
-npm run check:roundtrip  # the MCP adapter reaches the engine
+npm test                    # 154 tests
+npm run check:judge         # the judge path in a scratch clone, as a pass/fail table (--remote clones GitHub)
+npm run check:determinism   # extract the same site twice; compare tokens and tiles
+npm run check:motion        # every transition names the motion tokens, not a literal
+npm run check:fixtures      # every red rule fixture fails and every green one passes
+npm run check:screens       # the two screens use only library parts
+npm run check:roundtrip     # the MCP adapter reaches the engine
 ```
 
 ## Limits a judge should know
 
-- Extraction needs network access to the site you type; the bundled demo site in `npm run demo:extract` does not.
-- The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents. Without one, the grid still extracts and scores.
-- A brand-guide PDF is a source too: `npm run extract:pdf -- spec/fixtures/brand-guide/brand-guide.pdf brand-guide`, then build and score it like any extraction.
-- A screen recording is a source: `npm run extract:video -- spec/fixtures/mood-board/mood-board.mp4 mood-board-video` takes colours from six keyframes and the transition from the clip.
-- A vision pass can fill what a picture abstains on: pass `--vision extractions/stripe/vision.json` to `extract:image` and the type scale, radii and spacing rhythm become inferred tokens at 0.45 confidence instead of defaults.
-- A screenshot or mood board is a source: `npm run extract:image -- spec/fixtures/mood-board/mood-board.png mood-board`. Colours are measured from the pixels; type, spacing and radii cannot be, so they abstain and the tokens say default.
-- Several sources merge into one system: `npm run merge:tokens -- merged stripe mood-board` writes every token with the source it came from (`chosen_source`, `merged_from`).
-- A design-token JSON export is a third source: `npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-source`, then build and score it like any extraction. A clean export passes the grid at pass 1, which is the right answer for a clean source.
-- Motion is measured from a recording: `npm run record:motion` writes `footage/raw/motion-harness.mp4`, `npm run extract:motion -- footage/raw/motion-harness.mp4 motion-demo` measures its duration and easing, and passing `--motion extractions/motion-demo/motion.json` to an extraction puts those values in the tokens. The image and Figma sources are not shipped.
+- Extraction needs network access to the site you type; the bundled demo site and every fixture above do not.
+- The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents.
+- Figma variables are not shipped: they need a personal access token, so a judge could not run them.
+- The vision pass needs a Claude Code turn to produce its file; there is no model call inside the extraction itself.
+- A picture or a clip abstains on typography, spacing and radii unless a vision read fills them, and those values are marked `inferred`, never `measured`.

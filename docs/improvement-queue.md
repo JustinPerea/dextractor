@@ -133,3 +133,9 @@ A subagent that had never seen the work read the showcase screenshots and five f
 1. **The README quick start, as a check.** `check:judge` covered the headless path but not `npm run demo`, which is the first command the README gives a judge. The check now starts it in the clone, waits for the app and the engine to answer, and stops it: eight steps, all green.
 2. **Accuracy on the known sites, re-measured.** The four-site table was measured before the easing token, the contrast repair and the mean-colour change. Re-running pass 1 on all five sites on the current code gives exactly the published numbers: justinperea 15, stripe 14, vercel 15, github 15, linear 16 of 85.
 3. **Next**: the showcase phone popup, and anything a second fresh-eyes pass finds in JUDGE.md.
+
+
+## Round 9 (Dec 15): the queued pair, then a judge tries the repo
+
+1. **The showcase phone popup** — DONE: the Select positioner now takes `collisionBoundary="clipping-ancestors"`, so at 390 px the open popup opens downward inside its own strip instead of flipping over the section above.
+2. **A second fresh-eyes read of JUDGE.md** — DONE: the file said "131 tests" and "The image and Figma sources are not shipped" while the image route shipped two rounds earlier; the limits list had turned into a source list. Rewritten: run it, what to look at, other sources you can try, what is measured, the checks with the real count, and a short limits list.
