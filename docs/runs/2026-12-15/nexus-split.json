@@ -1,0 +1,42 @@
+{
+ "what": "nexus claude usage --session <this session> --json, read on December 15, 2026",
+ "totalRequests": 2298,
+ "byModel": {
+  "deepseek-v4p1-flash-1017-ultrafast": {
+   "requests": 1818,
+   "fireworks": true,
+   "priced": true
+  },
+  "claude-opus-5-5": {
+   "requests": 114,
+   "fireworks": false,
+   "priced": true
+  },
+  "glm-5p3-flash": {
+   "requests": 17,
+   "fireworks": true,
+   "priced": true
+  },
+  "deepseek-v4p1-flash-1214": {
+   "requests": 21,
+   "fireworks": false,
+   "priced": false
+  },
+  "deepseek-v4p1-flash-1214-ultrafast": {
+   "requests": 313,
+   "fireworks": false,
+   "priced": false
+  },
+  "kimi-k3p1-pro": {
+   "requests": 13,
+   "fireworks": true,
+   "priced": true
+  },
+  "kimi-k3p1-pro-ultrafast": {
+   "requests": 2,
+   "fireworks": true,
+   "priced": true
+  }
+ },
+ "note": "deepseek-v4p1-flash-1214 and -1214-ultrafast are marked priced:false and fireworks:false because the report has no price row for them; every turn goes to the profile base URL https://api.fireworks.ai/inference"
+}

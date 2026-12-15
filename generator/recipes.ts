@@ -6,11 +6,16 @@
 
 const BUTTON = `
 .root {
+  font-weight: var(--ref-font-weight-regular);
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--ref-space-2);
+  /* The root names the regular weight from the scale instead of inheriting the
+     browser default of 400, which is off the scale on a site whose regular
+     weight is measured at 450 (supabase.com). */
+  font-weight: var(--ref-font-weight-regular);
   height: var(--component-button-height-md);
   padding-left: var(--component-button-padding-inline-md);
   padding-right: var(--component-button-padding-inline-md);
@@ -68,9 +73,11 @@ const BUTTON = `
 `;
 
 const TEXT_FIELD = `
-.root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); }
+.root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }
 .label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }
 .control {
+  /* Form controls do not inherit font-weight from their parent; name the scale. */
+  font-weight: var(--ref-font-weight-regular);
   height: var(--component-input-height);
   padding-left: var(--component-input-padding-inline);
   padding-right: var(--component-input-padding-inline);
@@ -96,13 +103,14 @@ const TEXT_FIELD = `
 `;
 
 const SELECT = `
-.root { position: relative; display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); }
+.root { position: relative; display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }
 .root[data-force-state="open"] { min-height: calc(var(--ref-space-10) * 6); align-items: flex-start; }
 .label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }
 .trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  font-weight: var(--ref-font-weight-regular);
   gap: var(--ref-space-2);
   height: var(--component-input-height);
   padding-left: var(--component-input-padding-inline);
@@ -148,7 +156,7 @@ const SELECT = `
 `;
 
 const CHECKBOX = `
-.root { display: inline-flex; align-items: flex-start; gap: var(--ref-space-2); font-family: var(--ref-font-family-sans); cursor: pointer; }
+.root { display: inline-flex; align-items: flex-start; gap: var(--ref-space-2); font-family: var(--ref-font-family-sans); cursor: pointer; font-weight: var(--ref-font-weight-regular); }
 .box {
   flex: none;
   display: inline-flex;
@@ -174,7 +182,7 @@ const CHECKBOX = `
 `;
 
 const SWITCH = `
-.root { display: inline-flex; align-items: center; gap: var(--ref-space-2); font-family: var(--ref-font-family-sans); cursor: pointer; }
+.root { display: inline-flex; align-items: center; gap: var(--ref-space-2); font-family: var(--ref-font-family-sans); cursor: pointer; font-weight: var(--ref-font-weight-regular); }
 .track {
   position: relative;
   flex: none;
@@ -208,7 +216,7 @@ const SWITCH = `
 `;
 
 const TABS = `
-.root { font-family: var(--ref-font-family-sans); }
+.root { font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }
 .list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }
 .tab {
   padding-inline: var(--ref-space-3);
@@ -236,6 +244,7 @@ const TABS = `
 
 const BADGE = `
 .root {
+  font-weight: var(--ref-font-weight-regular);
   display: inline-flex;
   align-items: center;
   gap: var(--ref-space-1);
@@ -257,6 +266,7 @@ const BADGE = `
 
 const CARD = `
 .root {
+  font-weight: var(--ref-font-weight-regular);
   display: flex;
   flex-direction: column;
   gap: var(--ref-space-3);
@@ -273,7 +283,7 @@ const CARD = `
 `;
 
 const TABLE = `
-.scroller { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; font-family: var(--ref-font-family-sans); }
+.scroller { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; font-weight: var(--ref-font-weight-regular); font-family: var(--ref-font-family-sans); }
 .table { width: 100%; border-collapse: collapse; font-size: var(--ref-font-size-sm); }
 .caption { text-align: start; font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); padding-bottom: var(--ref-space-2); }
 .th { text-align: start; padding-inline: var(--ref-space-3); padding-block: var(--ref-space-2); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-strong); color: var(--semantic-fg-muted); font-weight: var(--ref-font-weight-semibold); }
@@ -284,7 +294,7 @@ const TABLE = `
 `;
 
 const EMPTY_STATE = `
-.root { display: flex; flex-direction: column; align-items: center; gap: var(--ref-space-2); padding: var(--component-card-padding); text-align: center; font-family: var(--ref-font-family-sans); }
+.root { display: flex; flex-direction: column; align-items: center; gap: var(--ref-space-2); padding: var(--component-card-padding); text-align: center; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }
 .title { margin: 0; font-size: var(--ref-font-size-lg); font-weight: var(--ref-font-weight-semibold); color: var(--semantic-fg-primary); }
 .body { margin: 0; max-width: 100%; font-size: var(--ref-font-size-sm); color: var(--semantic-fg-muted); line-height: var(--ref-font-lineHeight-normal); }
 `;

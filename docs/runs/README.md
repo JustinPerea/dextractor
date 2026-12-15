@@ -17,12 +17,14 @@ Each figure in the README, the overview page and the video has a file here. The 
 | developer.mozilla.org | 15 | `2026-12-15/known-sites/mdn.json` |
 | figma.com | 14 | `2026-12-15/known-sites/figma.json` |
 | caniuse.com | 15 | `2026-12-15/known-sites/caniuse.json` |
+| excalidraw.com | 15 | `2026-12-15/known-sites/robustness.json` |
+| supabase.com | 16 after the weight fix (79 before) | `2026-12-15/known-sites/robustness.json` |
 
 The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
 
 The other sources (picture, vision read, merge, clip, token file) are scored in `2026-12-15/known-sites/other-sources.json`, and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
 
-Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`.
+Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, and the Nexus usage snapshot is `2026-12-15/nexus-split.json`.
 
 ## The heal on justinperea.com (the run in the video)
 

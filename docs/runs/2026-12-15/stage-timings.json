@@ -1,0 +1,76 @@
+{
+ "what": "Per-stage wall clock measured on December 15, 2026: extraction from the extractor meta, generation and scoring from the engine's own timings",
+ "websiteExtraction": {
+  "justinperea": {
+   "extractMs": 9970,
+   "tokens": 137
+  },
+  "goodmachines": {
+   "extractMs": 9923,
+   "tokens": 136
+  },
+  "stripe": {
+   "extractMs": 17824,
+   "tokens": 137
+  },
+  "vercel": {
+   "extractMs": 10198,
+   "tokens": 137
+  },
+  "github": {
+   "extractMs": 24424,
+   "tokens": 137
+  },
+  "linear-app": {
+   "extractMs": 21756,
+   "tokens": 137
+  },
+  "mdn": {
+   "extractMs": 10122,
+   "tokens": 137
+  },
+  "figma": {
+   "extractMs": 19990,
+   "tokens": 137
+  },
+  "caniuse": {
+   "extractMs": 10531,
+   "tokens": 137
+  },
+  "supabase": {
+   "extractMs": 10754,
+   "tokens": 137
+  },
+  "excalidraw": {
+   "extractMs": 9311,
+   "tokens": 137
+  }
+ },
+ "otherRoutes": {
+  "pdf": {
+   "file": "spec/fixtures/brand-guide/brand-guide.pdf",
+   "extractMs": 1744
+  },
+  "image": {
+   "file": "spec/fixtures/mood-board/mood-board.png",
+   "extractMs": 1476
+  },
+  "video": {
+   "file": "spec/fixtures/mood-board/mood-board.mp4",
+   "extractMs": 3710
+  },
+  "tokens": {
+   "file": "spec/fixtures/tokens-source/design-tokens.json",
+   "extractMs": 1727
+  }
+ },
+ "generateMsRange": [
+  13600,
+  14250
+ ],
+ "scoreMs": 300,
+ "buildSystemMsRange": [
+  200,
+  1000
+ ]
+}

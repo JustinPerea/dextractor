@@ -1,0 +1,22 @@
+{
+  "what": "Two sites chosen to break the pipeline, run on December 15, 2026",
+  "excalidraw": {
+    "url": "https://excalidraw.com/",
+    "kind": "heavy single-page app",
+    "polarity": "light",
+    "tokens": 137,
+    "extractMs": 9311,
+    "redAtPass1": 15,
+    "note": "no crash; the same fifteen tiles as the marketing sites"
+  },
+  "supabase": {
+    "url": "https://supabase.com/",
+    "kind": "variable font whose regular weight measures 450, dark sections on a light page",
+    "polarity": "light",
+    "tokens": 137,
+    "extractMs": 10806,
+    "redAtPass1BeforeFix": 79,
+    "redAtPass1AfterFix": 16,
+    "note": "79 of 85 failed T1 font-weight: the library's roots and form controls inherited the browser default 400, which is off a measured scale of 450, 500 and 600. Every recipe root and the two form controls now name var(--ref-font-weight-regular); the site drops to the usual 16. The other sites are unchanged at 15 to 16 because their regular weight is 400."
+  }
+}

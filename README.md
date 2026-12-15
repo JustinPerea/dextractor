@@ -22,6 +22,8 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | developer.mozilla.org, a docs site | 15 of 85 | 85 of 85 |
 | figma.com, a design-heavy marketing site | 14 of 85 | 85 of 85 |
 | caniuse.com, a dense app-like page | 15 of 85 | 85 of 85 |
+| excalidraw.com, a heavy single-page app | 15 of 85 | not healed |
+| supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | not healed |
 | a mood board, as a picture | 15 of 85 | not healed: the picture route is a colour and rhythm read |
 | the stripe screenshot with a vision pass | 16 of 85 | not healed |
 | stripe.com merged with the mood board | 14 of 85 | not healed |
