@@ -116,8 +116,14 @@ function Section({ name, locale, column }: { name: string; locale: Locale; colum
       </header>
       <div className={styles.strip}>
         {m.showcase.instances.map((inst, i) => (
-          <div className={`${styles.tile}${column === "zoom200" ? ` ${styles.productContext}` : ""}`} data-tile data-component={name} data-variant={Object.values(inst.variant).join("-") || "default"} data-state={inst.state} key={i}>
-            {render(name, inst, i, locale)}
+          <div className={styles.tileWrap} key={i}>
+            <div className={`${styles.tile}${column === "zoom200" ? ` ${styles.productContext}` : ""}`} data-tile data-component={name} data-variant={Object.values(inst.variant).join("-") || "default"} data-state={inst.state}>
+              {render(name, inst, i, locale)}
+            </div>
+            {/* The state is named under every instance: a still cannot show which
+                treatment is focus and which is disabled, and a judge should not
+                have to guess. */}
+            <span className={styles.stateLabel}>{inst.state}</span>
           </div>
         ))}
       </div>

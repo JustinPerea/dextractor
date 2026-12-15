@@ -117,3 +117,6 @@
 
 .refusal { margin: 0; padding: 10px 12px; border-radius: 9px; background: var(--no-bg); color: var(--no-fg); border: 1px solid var(--no-line); font-size: 13px; line-height: 1.45; }
 .refusal strong { font-weight: 600; }
+
+.legend { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.legend strong { color: var(--fg); font-weight: 600; }

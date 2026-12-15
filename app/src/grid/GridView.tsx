@@ -240,8 +240,12 @@ export function GridView() {
             </tbody>
           </table>
 
+          <p className={styles.legend}>
+            <strong>Rule badges</strong> H1 reflow · H2 text cut off · H3 overlap · H4 text contrast · H5 non-text contrast · H6 focus visible · H7 target size · H8 accessible name · H9 main landmark · T1 off the scale · T2 raw value · RTL physical
+          </p>
+
           <section className={styles.nexus} aria-label="Nexus">
-            <h2 className={styles.h2}>Nexus · who served the turns</h2>
+            <h2 className={styles.h2}>Nexus routing</h2>
             {mix.length ? (
               <>
                 <div className={styles.bar}>
@@ -252,7 +256,7 @@ export function GridView() {
                     <li key={m.model}><span className={m.fireworks ? styles.dotFw : styles.dotClaude} aria-hidden="true" />{shortModel(m.model)}<span className={styles.mixNum}>{m.requests} turns</span></li>
                   ))}
                 </ul>
-                <p className={styles.muted}>From <code>nexus claude usage</code> for this session, fixers included.</p>
+                <p className={styles.muted}>Fireworks Nexus Auto picks the model for each fixer turn. This is the split from <code>nexus claude usage</code> for this session, fixers included.</p>
               </>
             ) : <p className={styles.muted}>Waiting for the Nexus meter…</p>}
           </section>
