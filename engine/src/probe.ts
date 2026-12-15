@@ -186,7 +186,12 @@ export function collectFindingsInPage(opts: ProbeOptions): Finding[] {
       const own = [...el.childNodes].filter((n) => n.nodeType === 3 && (n.textContent || "").trim());
       if (own.length) return true;
       const tag = el.tagName.toLowerCase();
-      if ((tag === "input" || tag === "textarea") && ((el as HTMLInputElement).value || (el as HTMLInputElement).placeholder)) return true;
+      // An input's value counts as text only where the browser renders it: a
+      // native checkbox's value ("on") or a radio's is never drawn, so those
+      // are not text (a library that styles a native checkbox, like Mantine,
+      // would otherwise be read as text in the browser's default black).
+      const nonText = tag === "input" && /^(checkbox|radio|range|color|file|hidden)$/i.test((el as HTMLInputElement).type);
+      if ((tag === "input" || tag === "textarea") && !nonText && ((el as HTMLInputElement).value || (el as HTMLInputElement).placeholder)) return true;
       return false;
     });
 

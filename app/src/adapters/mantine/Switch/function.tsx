@@ -2,7 +2,7 @@
 import { Switch as MantineSwitch } from "@mantine/core";
 import "@mantine/core/styles/Switch.css";
 import "@mantine/core/styles/InlineInput.css";
-import { MantineShell, bridge, part } from "../shared";
+import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 
 export type SwitchProps = {
@@ -24,9 +24,7 @@ export function Switch({ label, checked, disabled, forceState, id }: SwitchProps
           label: part("label", "label"),
         }}
         style={bridge({ "--switch-color": "var(--adapter-accent)" })}
-        data-component="Switch"
-        data-variant="default"
-        data-force-state={forceState}
+        wrapperProps={rowMarks("Switch", "default", forceState)}
         label={label}
         aria-label={label}
         defaultChecked={checked}

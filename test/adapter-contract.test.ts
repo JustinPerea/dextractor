@@ -32,7 +32,7 @@ for (const lib of readdirSync(ADAPTERS)) {
       const fn = readFileSync(join(ADAPTERS, lib, row, "function.tsx"), "utf8");
       const ours = readFileSync(join(LIB, row, "function.tsx"), "utf8");
       assert.deepEqual(exportsOf(fn), exportsOf(ours));
-      assert.match(fn, new RegExp(`data-component="${row}"`));
+      assert.match(fn, new RegExp(`data-component="${row}"|rowMarks\\("${row}"`), `${row}: no data-component on its root`);
       const css = readFileSync(join(ADAPTERS, lib, row, "look.module.css"), "utf8");
       for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
         assert.match(m[1], /^--adapter-[a-z0-9-]+$/i, `${row}: ${m[1]} is not an --adapter-* name`);

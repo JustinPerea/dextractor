@@ -4,6 +4,8 @@
 // classNames and attributes.
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Button as MantineButton } from "@mantine/core";
+// Mantine builds this on UnstyledButton, whose stylesheet is a dependency.
+import "@mantine/core/styles/UnstyledButton.css";
 import "@mantine/core/styles/Button.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
@@ -24,7 +26,8 @@ export function Button({ tone = "primary", size = "md", icon, loading, label, fo
       <MantineButton
         classNames={{ root: styles.root, label: styles.label }}
         attributes={{ label: part("label", "label") }}
-        style={bridge({}, style)}
+        // A filled Button's label: Mantine's white, or the reference's own on-accent colour.
+        style={bridge(variant === "filled" ? { "--button-color": "var(--adapter-on-accent)" } : {}, style)}
         data-component="Button"
         data-variant={`${tone}-${size}`}
         data-force-state={forceState}

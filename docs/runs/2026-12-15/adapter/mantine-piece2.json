@@ -1,0 +1,417 @@
+{
+  "what": "Mantine 9.9.1 in all ten rows of the grid, scored against justinperea.com tokens, December 15, 2026 (round 26, piece 2 of 4)",
+  "reference": "justinperea",
+  "mappedRows": [
+    "Button",
+    "TextField",
+    "Checkbox",
+    "Switch",
+    "Badge",
+    "Select",
+    "Tabs",
+    "Card",
+    "Table",
+    "EmptyState"
+  ],
+  "redTiles": {
+    "ours": 15,
+    "mantine": 85,
+    "total": 85
+  },
+  "totalScore": {
+    "ours": 536,
+    "mantine": 1073
+  },
+  "findingsByRule": {
+    "T1": 413,
+    "H6": 14,
+    "H7": 42,
+    "H2": 10
+  },
+  "hardFindings": {
+    "H6 TextField.control: focus indicator none Npx at N:1": 7,
+    "H6 Select.trigger: focus indicator none Npx at N:1": 7,
+    "H7 Checkbox.box: hit target Npx x Npx": 42,
+    "H2 Badge.label: ellipsis truncates without permission": 8,
+    "H2 Button.label: text protrudes Npx beyond label": 1,
+    "H2 Card.title: text protrudes Npx beyond title": 1
+  },
+  "adapterFixesFoundByMeasuring": [
+    "the primary colour bridge never reached Mantine: it resolves colours by palette name (--mantine-color-blue-filled), so the blue and red families are now mapped; the earlier 3.56:1 label contrast was Mantine default blue, not the reference accent",
+    "Mantine light-scheme white and black (surfaces, inputs, the dropdown, tab text) mapped to the reference surface and text",
+    "input components: row marks moved to wrapperProps (Mantine sends unknown props to the inner input)",
+    "Mantine baseline scoped to the mounted subtree (box-sizing, font inherit on controls, font and colour on each root at zero specificity); global.css (focus ring) loaded as is; UnstyledButton.css added as a dependency of Button and Tabs",
+    "forced focus mirrored in the look files with Mantine own treatment (ring on Button, Tabs, Checkbox; border colour on TextInput and Select)",
+    "Select: no portal, no flip, list height fitted to the tile; its options list marked as a scroll container because it scrolls",
+    "Table: Mantine Table.ScrollContainer (native) as the scroll container"
+  ],
+  "probeFix": "H4 no longer reads a native checkbox or radio input value (\"on\") as text; our own rows are unaffected",
+  "rows": {
+    "Button": {
+      "rest": {
+        "ours": 0,
+        "mantine": 2
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 2
+      },
+      "zoom200": {
+        "ours": 10,
+        "mantine": 12
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 2
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 2
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 2
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 2
+      }
+    },
+    "TextField": {
+      "rest": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "zoom200": {
+        "ours": 140,
+        "mantine": 13
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 13
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 13
+      }
+    },
+    "Select": {
+      "rest": {
+        "ours": 0,
+        "mantine": 15
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 15
+      },
+      "rtl": {
+        "ours": 2,
+        "mantine": 15
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 15
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 15
+      }
+    },
+    "Checkbox": {
+      "rest": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "w320": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "zoom200": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "long": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "rtl": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "dark": {
+        "ours": 40,
+        "mantine": 63
+      },
+      "maxdata": {
+        "ours": 40,
+        "mantine": 63
+      }
+    },
+    "Switch": {
+      "rest": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 3
+      }
+    },
+    "Tabs": {
+      "rest": {
+        "ours": 0,
+        "mantine": 1
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 1
+      },
+      "zoom200": {
+        "ours": 80,
+        "mantine": 1
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 1
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 1
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 1
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 1
+      }
+    },
+    "Badge": {
+      "rest": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 34
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 34
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "dark": {
+        "ours": 10,
+        "mantine": 4
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 4
+      }
+    },
+    "Card": {
+      "rest": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 3
+      }
+    },
+    "Table": {
+      "rest": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 3
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 3
+      }
+    },
+    "EmptyState": {
+      "rest": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 4
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 4
+      }
+    },
+    "orders": {
+      "rest": {
+        "ours": 0,
+        "mantine": 14
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 34
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 14
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 14
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 14
+      },
+      "dark": {
+        "ours": 10,
+        "mantine": 14
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 14
+      }
+    },
+    "settings": {
+      "rest": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "w320": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "zoom200": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "long": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "rtl": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "dark": {
+        "ours": 0,
+        "mantine": 13
+      },
+      "maxdata": {
+        "ours": 0,
+        "mantine": 13
+      }
+    },
+    "orders-empty": {
+      "rest": {
+        "ours": 0,
+        "mantine": 11
+      }
+    }
+  }
+}

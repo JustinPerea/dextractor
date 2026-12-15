@@ -31,3 +31,9 @@
 
 .error {
 }
+
+/* The grid forces the focus state with data-force-state; this mirrors
+   Mantine's own focus treatment (the border turns the primary colour; no ring) for it, paired with the real state. */
+.root[data-force-state="focus-visible"] .control, .control:focus-visible {
+  border-color: var(--semantic-accent-primary);
+}

@@ -22,3 +22,10 @@
 
 .label {
 }
+
+/* The grid forces the focus state with data-force-state; this mirrors
+   Mantine's own focus treatment (a 2px ring in the primary colour) for it, paired with the real state. */
+.root[data-force-state="focus-visible"], .root:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
+  outline-offset: var(--ref-border-width-thick);
+}

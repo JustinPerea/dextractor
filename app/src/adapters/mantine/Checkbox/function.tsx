@@ -2,7 +2,7 @@
 import { Checkbox as MantineCheckbox } from "@mantine/core";
 import "@mantine/core/styles/Checkbox.css";
 import "@mantine/core/styles/InlineInput.css";
-import { MantineShell, bridge, part } from "../shared";
+import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 
 export type CheckboxProps = {
@@ -27,9 +27,7 @@ export function Checkbox({ label, checked, description, disabled, forceState, id
           description: part("description", "description"),
         }}
         style={bridge({ "--checkbox-color": "var(--adapter-accent)", "--checkbox-icon-color": "var(--adapter-on-accent)" })}
-        data-component="Checkbox"
-        data-variant={description ? "with-description" : "default"}
-        data-force-state={forceState}
+        wrapperProps={rowMarks("Checkbox", description ? "with-description" : "default", forceState)}
         label={hideLabel ? undefined : label}
         aria-label={label}
         description={hideLabel ? undefined : description}

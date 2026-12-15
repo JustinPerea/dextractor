@@ -49,7 +49,8 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 | the same pair, filmed | same numbers | `2026-12-15/film-swap-A-to-B.json`, `film-swap-B-to-A.json` |
 | github.com to linear.app | 85 of 85 carried, 0 fixes | `2026-12-15/known-sites/` (github heal) and the overview page |
 | stripe.com to vercel.com | 84 of 85 carried, one patch to 85 | `2026-12-15/known-sites/` |
-| Mantine on the grid, five rows (round 25) | 53 of 85 red against 15; unmapped rows unchanged | `2026-12-15/adapter/mantine-piece1.json` |
+| Mantine on the grid, five rows (round 25) | 53 of 85 red against 15; unmapped rows unchanged (its label-contrast finding was Mantine's default blue, corrected in round 26) | `2026-12-15/adapter/mantine-piece1.json` |
+| Mantine on the grid, all ten rows (round 26) | 85 of 85 red, total 1,073 against 536; remaining hard findings are Mantine's design | `2026-12-15/adapter/mantine-piece2.json` |
 
 ## Known sites, second round
 

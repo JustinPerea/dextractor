@@ -1,7 +1,7 @@
 // TextField row from Mantine (MIT): Mantine's TextInput with our TextFieldProps.
 import { TextInput } from "@mantine/core";
 import "@mantine/core/styles/Input.css";
-import { MantineShell, bridge, part } from "../shared";
+import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 
 export type TextFieldProps = {
@@ -27,9 +27,7 @@ export function TextField({ label, value, placeholder, help, error, disabled, fo
           error: part("error", "error"),
         }}
         style={bridge()}
-        data-component="TextField"
-        data-variant={error ? "error" : help ? "help" : "default"}
-        data-force-state={forceState ?? (error ? "invalid" : undefined)}
+        wrapperProps={rowMarks("TextField", error ? "error" : help ? "help" : "default", forceState ?? (error ? "invalid" : undefined))}
         label={label}
         placeholder={placeholder}
         defaultValue={value}
