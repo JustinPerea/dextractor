@@ -590,9 +590,15 @@ function addComponents(b: Builder, signal: Signal, src: string, accentHex: strin
   const btnFill = hexFromCss(btn?.states?.default?.backgroundColor);
   const btnText = hexFromCss(btn?.states?.default?.color);
   const fillHex = btnFill ?? accentHex;
-  const labelHex = btnFill ? (btnText ?? bestLabel(btnFill)) : bestLabel(accentHex);
+  // A measured fill with a measured label that cannot be read (under 4.5:1) is
+  // repaired to the better-contrast label of that same fill and marked derived.
+  // linear.app reports a #ffffff button with a #f7f8f8 label (1.06:1); keeping
+  // both would report the site pair as our contrast defect and leave no patch a
+  // fixer could make, because G5 pins the Rest instance to those token values.
+  const pairUnreadable = !!(btnFill && btnText && wcagContrast(btnFill, btnText) < 4.5);
+  const labelHex = btnFill ? (btnText && !pairUnreadable ? btnText : bestLabel(btnFill)) : bestLabel(accentHex);
   const fillKind = btnFill ? "measured" : "derived";
-  const labelKind = btnFill && btnText ? "measured" : "derived";
+  const labelKind = btnFill && btnText && !pairUnreadable ? "measured" : "derived";
   b.set("component.button.fill.primary", "color", colorValue(fillHex), btnFill ? `Measured primary button fill on ${signal.sourceLabel}.` : `Primary button fill: the extractor gave no button background, so the measured accent ${accentHex} stands in (derived).`, btnFill ? measured(src, `button background ${btnFill}`, 0.85, buttons.length) : derived(`no measured button fill; the measured accent ${accentHex} stands in`, 0.6));
   b.set("component.button.text.primary", "color", colorValue(labelHex), labelKind === "measured" ? `Measured primary button text color on ${signal.sourceLabel}.` : `Primary button text color: derived from the ${fillKind} fill ${fillHex} as the better-contrast of black and white.`, labelKind === "measured" ? measured(src, `button color ${labelHex}`, 0.85, buttons.length) : derived(`derived from the ${fillKind} fill ${fillHex}`, 0.6));
 

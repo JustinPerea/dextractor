@@ -1,0 +1,34 @@
+{
+ "site": "linear.app",
+ "sourceId": "linear-app",
+ "tokens": 136,
+ "polarity": "light",
+ "density": "spacious",
+ "redBefore": 29,
+ "greenAfter": 70,
+ "redAfter": 15,
+ "accepted": 0,
+ "reverted": 0,
+ "needsYou": [
+  "Button"
+ ],
+ "medianRecheckMs": 0,
+ "redTilesAfter": [
+  "Checkbox@rest",
+  "Checkbox@w320",
+  "Button@zoom200",
+  "TextField@zoom200",
+  "Checkbox@zoom200",
+  "Tabs@zoom200",
+  "Checkbox@long",
+  "Button@rtl",
+  "TextField@rtl",
+  "Select@rtl",
+  "Checkbox@rtl",
+  "Checkbox@dark",
+  "Badge@dark",
+  "orders@dark",
+  "Checkbox@maxdata"
+ ],
+ "note": "Button fill measured #ffffff with label #f7f8f8 (1.06:1); G5 pins the Rest instance, so no look-file fix can raise it. Token-level, normalizer repair did not fire."
+}

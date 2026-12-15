@@ -1,0 +1,14 @@
+{
+ "site": "github.com",
+ "sourceId": "github",
+ "tokens": 136,
+ "polarity": "light",
+ "density": "spacious",
+ "redBefore": 15,
+ "greenAfter": 70,
+ "redAfter": 15,
+ "accepted": 6,
+ "reverted": 1,
+ "needsYou": [],
+ "medianRecheckMs": 0
+}

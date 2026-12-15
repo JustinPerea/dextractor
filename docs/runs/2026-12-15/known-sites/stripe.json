@@ -1,0 +1,14 @@
+{
+ "site": "stripe.com",
+ "sourceId": "stripe",
+ "tokens": 136,
+ "polarity": "light",
+ "density": "compact",
+ "redBefore": 14,
+ "greenAfter": 85,
+ "redAfter": 0,
+ "accepted": 5,
+ "reverted": 1,
+ "needsYou": [],
+ "medianRecheckMs": 883
+}

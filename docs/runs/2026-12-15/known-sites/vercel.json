@@ -1,0 +1,14 @@
+{
+ "site": "vercel.com",
+ "sourceId": "vercel",
+ "tokens": 136,
+ "polarity": "light",
+ "density": "compact",
+ "redBefore": 15,
+ "greenAfter": 0,
+ "redAfter": 0,
+ "accepted": 7,
+ "reverted": 1,
+ "needsYou": [],
+ "medianRecheckMs": 0
+}

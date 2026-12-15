@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { CARD_CSS, END_CARD } from "./cards.ts";
+import { CARD_CSS, CAPTION_CSS, END_CARD } from "./cards.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RAW = join(root, "footage/raw");
@@ -22,14 +22,6 @@ mkdirSync(WORK, { recursive: true });
 type Seg =
   | { kind: "take"; src: string; start: number; dur: number; caption?: string; sub?: string; corner?: string }
   | { kind: "card"; html: string; dur: number };
-
-const CAPTION_CSS = `
-  html,body{margin:0;width:1920px;height:1080px;background:transparent;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif}
-  .cap{position:absolute;inset-inline:0;bottom:64px;display:flex;justify-content:center}
-  .box{max-width:1500px;background:rgba(8,9,11,0.86);color:#f2f2f4;border-radius:16px;padding:20px 30px;font-size:38px;line-height:1.3;text-align:center}
-  .sub{display:block;margin-top:8px;font-size:26px;color:#b9bbc2}
-  .corner{position:absolute;top:34px;inset-inline-end:40px;background:rgba(8,9,11,0.86);color:#f2f2f4;border-radius:12px;padding:10px 18px;font-size:26px;font-variant-numeric:tabular-nums}
-`;
 
 const segs: Seg[] = [
   // 1. The problem (0-10 s)
