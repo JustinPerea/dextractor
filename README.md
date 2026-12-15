@@ -75,6 +75,7 @@ npm run check:fixtures  # every red rule fixture fails and every green one passe
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
 npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub)
+npm run check:determinism # extract the same site twice and compare tokens and tiles
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check

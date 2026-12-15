@@ -4,7 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { extractImage } from "../generator/image.ts";
+import { PNG } from "pngjs";
+import { clusterColors, extractImage } from "../generator/image.ts";
 
 const board = fileURLToPath(new URL("../spec/fixtures/mood-board/mood-board.png", import.meta.url));
 
@@ -33,4 +34,21 @@ test("type, spacing, radii and components abstain rather than guess", () => {
   assert.deepEqual(r.spacing.commonValues, []);
   assert.deepEqual(r.borderRadius.values, []);
   assert.deepEqual(r.meta.abstained, ["typography", "spacing", "borderRadius", "components"]);
+});
+
+test("a cluster reports the mean of its pixels, not a bucket centre", () => {
+  // Two neighbouring greys 6 apart merge; the reported colour is their mean.
+  const png = new PNG({ width: 40, height: 10 });
+  for (let y = 0; y < 10; y++) {
+    for (let x = 0; x < 40; x++) {
+      const i = (40 * y + x) << 2;
+      const v = x < 20 ? 0xf0 : 0xf6;
+      png.data[i] = v; png.data[i + 1] = v; png.data[i + 2] = v; png.data[i + 3] = 255;
+    }
+  }
+  const out = clusterColors(png, { step: 1 });
+  assert.equal(out.length, 1);
+  const hex = out[0].hex;
+  const v = parseInt(hex.slice(1, 3), 16);
+  assert.ok(v > 0xf0 && v < 0xf6, `expected a mean between f0 and f6, got ${hex}`);
 });
