@@ -111,3 +111,10 @@ Evidence from round 2 worth keeping: the fixer packet's four worked examples cut
 3. **A stranger's read of the README, JUDGE.md and the 60 s cut** — DONE for the README: it now opens with the loop GIF and a results table across six sources, and its Status paragraph was two routes stale (it still said images were not shipped). JUDGE.md gained the video and vision lines. The 60 s cut's story did not change.
 
 The video re-render at the stop should show at least four source kinds: the website run, the mood board with its vision read, the clip with its motion, and the merge.
+
+## Round 6 (Dec 15, reranked by what a judge would notice most)
+
+1. **Palette accuracy on pictures.** The image route quantizes to 5 bits per channel and reports a bucket's centre, not the mean of the pixels in it, so the mood board's cream `#f3efe6` came back as `#f8f8f8`. A judge comparing the palette to the picture would see it. Fix: weight the cluster by its pixels and report the mean.
+2. **Determinism, measured.** The README and the plan say the grid is deterministic. Two runs of the same site gave 15 and 16 red, which is either extraction drift or a real hole in the claim. Run the same extraction through the grid twice and, separately, two extractions of the same site, and say which part varies and by how much.
+3. **Fireworks cost per heal.** The fixer packet carries every token in the file plus five gate rules and four worked examples. Trimming the token list to the custom properties the file actually names should cut input tokens per turn without losing anything a fixer uses. Measure the turns and tokens before and after.
+4. **A judge's second look at the demo.** The showcase at rest, the grid page on a phone, and the first ten seconds of the 60 s cut.
