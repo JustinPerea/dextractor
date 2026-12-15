@@ -1,6 +1,6 @@
 {
-  "slug": "justinperea",
-  "generatedAt": "2026-12-15T16:45:37.225Z",
+  "slug": "merged-light",
+  "generatedAt": "2026-12-15T16:54:39.688Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "dark"
+  "polarity": null
 }

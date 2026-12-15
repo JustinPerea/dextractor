@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mood board</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 900px; background: #f3efe6; font-family: Helvetica, Arial, sans-serif; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 2fr 1fr; gap: 0; }
+  .hero { background: #1d3b6e; color: #f3efe6; padding: 56px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero h1 { font-size: 64px; margin: 0; letter-spacing: -0.02em; }
+  .hero p { font-size: 20px; margin: 12px 0 0; color: #c9d4e6; }
+  .swatches { background: #d94f30; display: grid; grid-template-rows: repeat(4, 1fr); }
+  .swatches div:nth-child(1) { background: #d94f30; }
+  .swatches div:nth-child(2) { background: #f2b441; }
+  .swatches div:nth-child(3) { background: #7fae8c; }
+  .swatches div:nth-child(4) { background: #2b2b2b; }
+  .type { background: #ffffff; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .type b { font-size: 34px; color: #2b2b2b; }
+  .type span { font-size: 17px; color: #6a6a6a; }
+  .photo { background: linear-gradient(140deg, #7fae8c 0%, #1d3b6e 100%); }
+</style></head>
+<body>
+  <div class="hero"><h1>Northline</h1><p>Field notes for the coast road.</p></div>
+  <div class="swatches"><div></div><div></div><div></div><div></div></div>
+  <div class="type"><b>Set in a humanist sans</b><span>Body copy at 17 px, captions at 13 px.</span></div>
+  <div class="photo"></div>
+</body>
+</html>

@@ -8,7 +8,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. Three stretch sources ship: a brand-guide PDF is measured with pdf.js into the same tokens and runs the same grid, a DTCG design-token JSON export (Figma variables, Style Dictionary) is read into the same shape, and a screen recording is measured for its transition duration and easing, which become `ref.motion.duration.fast` and `ref.motion.easing.standard` on any extraction that passes `--motion`. The image and Figma sources are not shipped.
+Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. Five sources ship: a website, a brand-guide PDF, a DTCG design-token JSON export, a screenshot or mood board, and several of them merged with every choice traced to its source. Two of those are stretch routes: a brand-guide PDF is measured with pdf.js into the same tokens and runs the same grid, a DTCG design-token JSON export (Figma variables, Style Dictionary) is read into the same shape, and a screen recording is measured for its transition duration and easing, which become `ref.motion.duration.fast` and `ref.motion.easing.standard` on any extraction that passes `--motion`. The image and Figma sources are not shipped.
 
 ## Run it
 
@@ -39,6 +39,8 @@ The rest of the commands:
 npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
 npm run extract:pdf -- <file.pdf> <slug>  # PDF route: a brand guide measured with pdf.js -> the same four artifacts
 npm run extract:tokens -- <file.json> <slug>  # token-file route: a DTCG export (Figma variables, Style Dictionary)
+npm run extract:image -- <image> <slug>  # image route: a screenshot or mood board, colours measured and the rest abstained
+npm run merge:tokens -- <slug> <a> <b>  # merge route: several sources into one system, each token traced to its source
 npm run make:brand-guide # rebuild the bundled sample brand guide PDF from its HTML source
 npm run record:motion  # record the motion harness: one click, one animation, 60 fps
 npm run extract:motion -- <video.mp4> <slug>   # measure duration and easing -> extractions/<slug>/motion.json

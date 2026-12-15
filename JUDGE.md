@@ -39,5 +39,7 @@ npm run check:roundtrip  # the MCP adapter reaches the engine
 - Extraction needs network access to the site you type; the bundled demo site in `npm run demo:extract` does not.
 - The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents. Without one, the grid still extracts and scores.
 - A brand-guide PDF is a source too: `npm run extract:pdf -- spec/fixtures/brand-guide/brand-guide.pdf brand-guide`, then build and score it like any extraction.
+- A screenshot or mood board is a source: `npm run extract:image -- spec/fixtures/mood-board/mood-board.png mood-board`. Colours are measured from the pixels; type, spacing and radii cannot be, so they abstain and the tokens say default.
+- Several sources merge into one system: `npm run merge:tokens -- merged stripe mood-board` writes every token with the source it came from (`chosen_source`, `merged_from`).
 - A design-token JSON export is a third source: `npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-source`, then build and score it like any extraction. A clean export passes the grid at pass 1, which is the right answer for a clean source.
 - Motion is measured from a recording: `npm run record:motion` writes `footage/raw/motion-harness.mp4`, `npm run extract:motion -- footage/raw/motion-harness.mp4 motion-demo` measures its duration and easing, and passing `--motion extractions/motion-demo/motion.json` to an extraction puts those values in the tokens. The image and Figma sources are not shipped.

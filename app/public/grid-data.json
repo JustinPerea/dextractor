@@ -173,12 +173,10 @@
       "rules": {}
     },
     "Button@zoom200": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H2": 1
-      }
+      "rules": {}
     },
     "TextField@zoom200": {
       "score": 140,
@@ -569,11 +567,11 @@
       "rules": {}
     }
   },
-  "source": "justinperea",
+  "source": "merged-light",
   "summary": {
     "total": 85,
-    "green": 70,
-    "failing": 15,
+    "green": 71,
+    "failing": 14,
     "deterministic": true,
     "medianRecheckMs": 0,
     "accepted": 0,

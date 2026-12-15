@@ -171,6 +171,8 @@
       "properties": {
         "provenance": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/provenanceEntry" } },
         "reason_kind": { "enum": ["measured", "derived", "inferred", "default"] },
+        "chosen_source": { "type": "string", "description": "For a merged document: the source whose value won this token." },
+        "merged_from": { "type": "array", "items": { "type": "string" }, "description": "For a merged document: every source that offered this token." },
         "adjusted": {
           "type": "object",
           "required": ["forAA"],

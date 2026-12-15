@@ -87,7 +87,16 @@ Evidence from round 2 worth keeping: the fixer packet's four worked examples cut
 3. **Refusals in the page** — DONE: the engine returns a robots refusal as an answer and the page shows it as a card. When a URL's robots.txt refuses the crawl, the engine returns an error and the page shows it in the phase line; it should show the refusal reason as a card, because that is a feature judges will try (they will type a site that refuses).
 4. **The motion column** — NOT DONE, and it stays that way unless the published numbers are re-rendered: 85 tiles to 98 renumbers the video captions, the page and the packet. Deferred twice because it renumbers every published figure. If the stop is still days away when 1 to 3 land, it becomes worth doing properly: 98 tiles, a re-render, and the numbers updated everywhere.
 
-## Round 4 (round 3 done on Dec 15)
+## Round 4 (reranked on Prime's steer: sources first, then what a judge sees, then engineering)
+
+**The rerank, and why.** Justin's original ask was extraction from many sources, and the plan had website and image first. The image route did not exist (the plan's stretch 1) and neither did the merge route (stretch 4), so both moved to the top. What a judge sees comes next: the first screens, the README's first image, and the story in the cuts. The engineering items come last.
+
+1. **Image route (stretch 1)** — DONE (`generator/image.ts`, `npm run extract:image`): pixels only, OKLab clustering by area, colours measured, type/spacing/radii abstain and are marked default. The mood board gives 137 tokens and 15 red of 85 through the full loop.
+2. **Merge route (stretch 4)** — DONE (`generator/merge.ts`, `npm run merge:tokens`): the strongest evidence wins per token, ties keep the earlier source, and every token records `chosen_source` and `merged_from`. stripe + mood board merges to 137 tokens (132 stripe, 5 mood board) and scores 14 red of 85, the same range as stripe alone.
+3. **What a judge sees** — first screens against the smells list, a README image that shows the loop, and the story in the long and 60 s cuts.
+4. **Engineering** — the github-to-linear swap pair, a token export round trip, `check:judge --remote`.
+
+### The original round 4 list, kept for reference
 
 1. **The other swap pair.** stripe.com to vercel.com carried 84 of 85. Run github.com to linear.app (both healed) to see whether the same holds on a pair with very different type scales, and report the carried count. Cost: two heal rounds.
 2. **A token round trip.** `npm run export` writes `tokens.json`; feed that file back through `extract:tokens` and score it. The library should come out at the same red count, which proves the export and the token route agree. Cost: no model calls.

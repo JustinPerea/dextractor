@@ -36,7 +36,10 @@
     "extract:motion": "tsx scripts/extract-motion.ts",
     "check:motion": "tsx scripts/check-motion.ts",
     "extract:tokens": "tsx scripts/extract-tokens.ts",
-    "check:judge": "tsx scripts/check-judge.ts"
+    "check:judge": "tsx scripts/check-judge.ts",
+    "extract:image": "tsx scripts/extract-image.ts",
+    "merge:tokens": "tsx scripts/merge-tokens.ts",
+    "make:mood-board": "tsx scripts/make-mood-board.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
