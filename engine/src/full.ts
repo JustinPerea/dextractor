@@ -148,6 +148,11 @@ const handlers: Partial<Record<ToolName, Handler>> = {
     const id = sources[0]?.sourceId ?? slug();
     const dir = join(root, "extractions", id);
     const tokensPath = join(dir, "tokens.json");
+    // The next generate_library builds for the source that was just built, not
+    // for whichever one the library happened to hold before.
+    const metaPath = join(root, "app/src/generated/meta.json");
+    const prev = (() => { try { return JSON.parse(readFileSync(metaPath, "utf8")); } catch { return {}; } })();
+    writeFileSync(metaPath, JSON.stringify({ ...prev, slug: id }, null, 2) + "\n");
     const doc = JSON.parse(readFileSync(tokensPath, "utf8"));
     const flat: [string, any][] = [];
     const walk = (node: any, path: string[]) => { if (node && typeof node === "object" && "$value" in node) { flat.push([path.join("."), node]); return; } if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) if (!k.startsWith("$")) walk(v, [...path, k]); };
