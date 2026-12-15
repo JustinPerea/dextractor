@@ -11,7 +11,7 @@
 // script instead of a habit. It needs network for npm ci and a Chromium build for
 // Playwright, exactly like a judge does.
 
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -52,6 +52,36 @@ try {
     run("check:motion", "npm", ["run", "check:motion"]);
     run("extract:tokens", "npx", ["--no-install", "tsx", "scripts/extract-tokens.ts", "spec/fixtures/tokens-source/design-tokens.json", "token-source"]);
     run("npm test", "npm", ["test"]);
+
+    // The README's quick start, not only the headless path: start the app and the
+    // engine the way a judge does, and check both answer.
+    const started = Date.now();
+    const demo = spawn("npm", ["run", "demo"], { cwd: repo, env: noKeys, stdio: ["ignore", "pipe", "pipe"], detached: true });
+    let out = "";
+    const collect = (d: Buffer) => { out += d.toString(); };
+    demo.stdout?.on("data", collect);
+    demo.stderr?.on("data", collect);
+    const ok = await new Promise<boolean>((resolve) => {
+      const until = Date.now() + 90000;
+      const tick = async () => {
+        const grid = /grid\s+(http:\/\/127\.0\.0\.1:\d+\/\?page=grid)/.exec(out)?.[1];
+        const engine = /engine\s+(http:\/\/127\.0\.0\.1:\d+)/.exec(out)?.[1];
+        if (grid && engine) {
+          try {
+            const page = await fetch(grid);
+            const health = await fetch(`${engine}/health`);
+            resolve(page.ok && health.ok);
+            return;
+          } catch {}
+        }
+        if (Date.now() > until) { resolve(false); return; }
+        setTimeout(tick, 300);
+      };
+      tick();
+    });
+    try { if (demo.pid) process.kill(-demo.pid, "SIGTERM"); } catch { try { demo.kill("SIGTERM"); } catch {} }
+    rows.push({ step: "npm run demo (app and engine)", ok, ms: Date.now() - started, note: ok ? "" : out.trim().split("\n").slice(-3).join(" / ").slice(0, 220) });
+    console.log(`${ok ? "ok  " : "FAIL"} npm run demo (app and engine) (${((Date.now() - started) / 1000).toFixed(1)} s)`);
   }
 } finally {
   const failed = rows.filter((r) => !r.ok);

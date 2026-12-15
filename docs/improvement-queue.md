@@ -127,3 +127,9 @@ A subagent that had never seen the work read the showcase screenshots and five f
 2. **Rule badges and the Nexus panel** — DONE: the grid carries a one-line legend for all twelve rule ids, the Nexus panel is titled "Nexus routing" and says in a sentence that Nexus Auto picks the model for each fixer turn.
 3. **The video's first ten seconds** — NOT DONE, and it is a re-cut, which the stop owns. The plan for the Sunday render: open on one red tile with its badge, hold it, cut to the same tile green, with a two-line caption naming the pipeline (site to 10 components to 85 tiles to 15 failed to patched), then the existing opening line. The 60 s cut reorders the same way.
 4. **The phone showcase** — an open Select popup can still sit over a neighbouring field at 390 px. Minor; Base UI places it where it fits.
+
+## Round 8 (Dec 15): what a judge sees first
+
+1. **The README quick start, as a check.** `check:judge` covered the headless path but not `npm run demo`, which is the first command the README gives a judge. The check now starts it in the clone, waits for the app and the engine to answer, and stops it: eight steps, all green.
+2. **Accuracy on the known sites, re-measured.** The four-site table was measured before the easing token, the contrast repair and the mean-colour change. Re-running pass 1 on all five sites on the current code gives exactly the published numbers: justinperea 15, stripe 14, vercel 15, github 15, linear 16 of 85.
+3. **Next**: the showcase phone popup, and anything a second fresh-eyes pass finds in JUDGE.md.
