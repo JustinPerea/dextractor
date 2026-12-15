@@ -26,6 +26,16 @@ function inConditional(node: postcss.Node): boolean {
   }
   return false;
 }
+/** A declaration inside `@media (prefers-reduced-motion: ...)`: the probe runs
+ * with reduced motion, so such a fix would green the probe but not real users. */
+function inReducedMotion(node: postcss.Node): boolean {
+  let n: postcss.Node | undefined = node;
+  while (n && n.type !== "root") {
+    if (n.type === "atrule" && (n as postcss.AtRule).name === "media" && /prefers-reduced-motion/.test((n as postcss.AtRule).params)) return true;
+    n = n.parent as postcss.Node | undefined;
+  }
+  return false;
+}
 function ruleSelectors(node: postcss.Node): string[] {
   let n: postcss.Node | undefined = node;
   while (n && n.type !== "root") {
@@ -107,6 +117,10 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     const prop = d.prop.toLowerCase();
     const value = d.value.toLowerCase().trim();
     const selectors = sel(d);
+
+    // AC12: the probe runs with reduced motion; a fix under that query only
+    // greens the probe, not real users.
+    if (inReducedMotion(d)) add("AC12", d, "a fix that only applies under reduced motion");
 
     // AC1 clipping overflow
     if (/^overflow(-(x|y|inline|block))?$/.test(prop) && /(^|\s)(hidden|clip|auto|scroll)(\s|$)/.test(value)) {

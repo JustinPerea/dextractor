@@ -9,7 +9,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ENGINE_HOST, enginePort, ENGINE_VERSION, TOOL_NAMES, type ToolName } from "../../shared/protocol.ts";
@@ -104,16 +104,22 @@ const handlers: Partial<Record<ToolName, Handler>> = {
     if (!id) return { error: "sourceId required" };
     if (engine.healMode) return { refused: "swap_reference is refused while heal mode is on" };
     return engine.enqueue(async () => {
-    const before = await engine.scoreAll();
-    await tsx("scripts/generate-library.ts", [id]);
-    await engine.close();
-    await engine.start();
-    const after = await engine.scoreAll();
-    await writeGridFeed();
-    const failing = Object.entries(after).filter(([, t]) => t.score > 0).map(([id2]) => id2);
-    const newlyFailing = Object.entries(after).filter(([t, s]) => s.score > 0 && (before[t]?.score ?? 0) === 0).map(([t]) => t);
-    const stillGreen = Object.entries(after).filter(([t, s]) => s.score === 0 && (before[t]?.score ?? 1) === 0).map(([t]) => t);
-    return { tokensPath: join(root, "extractions", id, "tokens.json"), failingTiles: failing, newlyFailing, stillGreen, carriedOver: [], addedForThisSource: newlyFailing };
+      const before = await engine.scoreAll();
+      const fixesBefore = engine.accepted;
+      // Plan 3.9: the swap rewrites tokens only; the healed look files stay.
+      copyFileSync(join(root, "extractions", id, "tokens.css"), join(root, "app/src/generated/tokens.css"));
+      const metaPath = join(root, "app/src/generated/meta.json");
+      const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+      meta.slug = id;
+      meta.swappedAt = new Date().toISOString();
+      writeFileSync(metaPath, JSON.stringify(meta, null, 2) + "\n");
+      await engine.start();
+      const after = await engine.scoreAll();
+      await writeGridFeed();
+      const failing = Object.entries(after).filter(([, t]) => t.score > 0).map(([id2]) => id2);
+      const newlyFailing = Object.entries(after).filter(([t, s]) => s.score > 0 && (before[t]?.score ?? 0) === 0).map(([t]) => t);
+      const stillGreen = Object.entries(after).filter(([t, s]) => s.score === 0 && (before[t]?.score ?? 1) === 0).map(([t]) => t);
+      return { sourceId: id, tokensPath: join(root, "extractions", id, "tokens.json"), failingTiles: failing, newlyFailing, stillGreen, carriedOver: stillGreen, addedForThisSource: newlyFailing, fixesThisSwap: engine.accepted - fixesBefore, patchesKept: engine.accepted };
     });
   },
 };

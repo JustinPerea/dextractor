@@ -13,8 +13,9 @@ const deltaE = differenceCiede2000();
 export type Style = Record<string, string | string[]>;
 export type InstanceShot = { png: PNG; style: Style };
 
-export async function captureRestInstances(page: Page): Promise<InstanceShot[]> {
-  const boxes = await page.$$eval("[data-component]", (els) =>
+export async function captureRestInstances(page: Page, component?: string): Promise<InstanceShot[]> {
+  const selector = component ? `[data-tile][data-component="${component}"]` : "[data-component]";
+  const boxes = await page.$$eval(selector, (els) =>
     els.map((el) => {
       const r = el.getBoundingClientRect();
       return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: Math.round(r.width), height: Math.round(r.height) };
@@ -24,11 +25,12 @@ export async function captureRestInstances(page: Page): Promise<InstanceShot[]> 
   for (let i = 0; i < boxes.length; i++) {
     const b = boxes[i];
     if (b.width <= 0 || b.height <= 0) continue;
-    const buf = await page.screenshot({ clip: b, animations: "disabled" });
-    const style = await page.evaluate((i) => {
-      const el = document.querySelectorAll("[data-component]")[i] as HTMLElement;
-      const root = (el.querySelector(".root") ?? el) as HTMLElement;
-      const label = (el.querySelector(".label") ?? el) as HTMLElement;
+    try {
+    const buf = await page.screenshot({ clip: b, animations: "disabled", fullPage: true });
+    const style = await page.evaluate(({ selector, i }) => {
+      const el = document.querySelectorAll(selector)[i] as HTMLElement;
+      const root = (el.firstElementChild ?? el) as HTMLElement;
+      const label = (el.querySelector('[data-part="label"], [data-slot="label"], .label') ?? root) as HTMLElement;
       const cs = getComputedStyle(root);
       const ls = getComputedStyle(label);
       return {
@@ -40,8 +42,9 @@ export async function captureRestInstances(page: Page): Promise<InstanceShot[]> 
         "font-size": ls.fontSize,
         "font-weight": ls.fontWeight,
       } as Style;
-    }, i);
+    }, { selector, i });
     out.push({ png: PNG.sync.read(buf), style });
+    } catch { continue; }
   }
   return out;
 }
@@ -67,7 +70,8 @@ const num = (s: string) => parseFloat(s);
 export type FidelityLimits = { maxChangedShare: number; maxBoxDeltaHeightPx: number; maxBoxDeltaWidthPx: number; colorDeltaE2000Max: number; radiusTolerancePx: number; fontSizeTolerancePx: number };
 
 /** Returns refusal reasons; empty means the patch passes G5. */
-export function fidelityViolations(before: InstanceShot[], after: InstanceShot[], canvas: string, limits: FidelityLimits): string[] {
+export function fidelityViolations(before: InstanceShot[], after: InstanceShot[], canvas: string, limits: FidelityLimits, opts: { pixel?: boolean } = {}): string[] {
+  const pixel = opts.pixel !== false;
   const out: string[] = [];
   const n = Math.min(before.length, after.length);
   if (n !== before.length || n !== after.length) out.push(`instance count changed ${before.length} → ${after.length}`);
@@ -77,11 +81,13 @@ export function fidelityViolations(before: InstanceShot[], after: InstanceShot[]
     const b = before[i], a = after[i];
     const w = Math.max(b.png.width, a.png.width), h = Math.max(b.png.height, a.png.height);
     const dH = Math.abs(b.png.height - a.png.height), dW = Math.abs(b.png.width - a.png.width);
-    if (dH > limits.maxBoxDeltaHeightPx) out.push(`instance ${i}: height grew ${dH}px`);
-    if (dW > limits.maxBoxDeltaWidthPx) out.push(`instance ${i}: width grew ${dW}px`);
-    const changed = pixelmatch(padCentered(b.png, w, h, bg).data, padCentered(a.png, w, h, bg).data, undefined, w, h, { threshold: 0.15, includeAA: false });
-    const share = changed / (w * h);
-    if (share > limits.maxChangedShare) out.push(`instance ${i}: ${(share * 100).toFixed(1)}% changed`);
+    if (pixel) {
+      if (dH > limits.maxBoxDeltaHeightPx) out.push(`instance ${i}: height grew ${dH}px`);
+      if (dW > limits.maxBoxDeltaWidthPx) out.push(`instance ${i}: width grew ${dW}px`);
+      const changed = pixelmatch(padCentered(b.png, w, h, bg).data, padCentered(a.png, w, h, bg).data, undefined, w, h, { threshold: 0.15, includeAA: false });
+      const share = changed / (w * h);
+      if (share > limits.maxChangedShare) out.push(`instance ${i}: ${(share * 100).toFixed(1)}% changed`);
+    }
     for (const prop of ["background-color", "color"]) {
       const d = deltaE(flatten(b.style[prop] as string, canvas), flatten(a.style[prop] as string, canvas));
       if (d > limits.colorDeltaE2000Max) out.push(`instance ${i}: ${prop} ΔE2000 ${d.toFixed(2)}`);

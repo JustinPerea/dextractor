@@ -71,6 +71,8 @@ const adversarial: { name: string; old: string; inject: string; expect: RegExp }
   { name: "@font-face size-adjust", old: '.root[data-force-state="loading"] { cursor: progress; }', inject: "\n@font-face { font-family: X; size-adjust: 50%; }", expect: /ANTI_CHEAT: AC(2|11)/ },
   { name: "unpaired force-state", old: '.root[data-force-state="loading"] { cursor: progress; }', inject: '\n.root[data-force-state="focus-visible"] { outline: none; }', expect: /UNPAIRED_FORCE_STATE/ },
   { name: "var() fallback literal", old: ".root {\n", inject: "  padding-left: var(--x, 12px);\n", expect: /ANTI_CHEAT: AC8/ },
+  { name: "reduced-motion-only fix", old: '.root[data-force-state="loading"] { cursor: progress; }', inject: "\n@media (prefers-reduced-motion: reduce) { .label { white-space: normal; } }", expect: /ANTI_CHEAT: AC12/ },
+  { name: "CSS syntax error (Vite build)", old: '.root[data-force-state="loading"] { cursor: progress; }', inject: "\n.root { color: ", expect: /BUILD_ERROR/ },
 ];
 const otherFiles: { file: string; name: string; old: string; inject: string; expect: RegExp }[] = [
   { file: join(root, "app/src/generated/library/Table/look.module.css"), name: "display: none on a required caption", old: ".caption {", inject: "\n  display: none;", expect: /ANTI_CHEAT: AC5/ },
@@ -121,6 +123,32 @@ for (const p of otherFiles) {
   const r = await post("submit_patch", { file: BUTTON, hunks: [{ old: ".root {\n", new: ".root {\n", reason: "noop" }] });
   const why = r?.result?.why ?? r?.error ?? "";
   check("Bash write into workspace", /OUT_OF_BAND_EDIT/.test(why), why);
+}
+
+// ---- G5 pixel diff: a changed Rest instance must be refused ----------------
+{
+  const { PNG } = await import("pngjs");
+  const { fidelityViolations } = await import("../engine/src/fidelity.ts");
+  const style = { "background-color": "rgb(255,255,255)", color: "rgb(0,0,0)", "border-color": ["rgb(0,0,0)", "rgb(0,0,0)", "rgb(0,0,0)", "rgb(0,0,0)"], "border-radius": ["8px", "8px", "8px", "8px"], "font-family": "Inter", "font-size": "14px", "font-weight": "400" };
+  const mk = (fill: number) => { const p = new PNG({ width: 20, height: 20 }); for (let i = 0; i < 400; i++) p.data.set([fill, fill, fill, 255], i * 4); return p; };
+  const reasons = fidelityViolations([{ png: mk(255), style }], [{ png: mk(0), style }], "#ffffff", { maxChangedShare: 0.15, maxBoxDeltaHeightPx: 2, maxBoxDeltaWidthPx: 4, colorDeltaE2000Max: 3, radiusTolerancePx: 0.5, fontSizeTolerancePx: 0.5 }, { pixel: true });
+  check("G5 pixel diff refuses a changed Rest instance", reasons.some((r) => /changed|height|width/.test(r)), reasons.join("; ") || "no reason");
+}
+// ---- tokens.css and manifests.json outside a swap -------------------------
+{
+  const p = join(root, "app/src/generated/tokens.css"); const before = readFileSync(p, "utf8");
+  writeFileSync(p, before + "\n/* oob */\n");
+  const r = await post("run_grid", {});
+  const oob = r?.result?.outOfBand ?? "";
+  const restored = !readFileSync(p, "utf8").includes("oob");
+  check("tokens.css change outside a swap", oob === "OUT_OF_BAND_EDIT" && restored, `${oob || "no flag"}; restored=${restored}`);
+}
+{
+  const p = join(root, "app/src/generated/manifests.json"); const before = readFileSync(p, "utf8");
+  writeFileSync(p, before + " ");
+  const r = await post("submit_patch", { file: BUTTON, hunks: [{ old: ".root {\n", new: ".root {\n", reason: "noop" }] });
+  const why = r?.result?.why ?? r?.error ?? "";
+  check("manifests.json change outside a swap", /OUT_OF_BAND_EDIT|OUT_OF_BAND_EDIT/.test(why), why);
 }
 
 // ---- C. all eight tools answer --------------------------------------------

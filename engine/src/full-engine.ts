@@ -4,6 +4,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
@@ -13,6 +14,7 @@ import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } fr
 import { buildTokenTable, t2Findings, rtlFindings } from "./css-rules.ts";
 import { applyHunks, tileGate, type Hunk, type TileScore as GateTileScore } from "./gate/decide.ts";
 import { checkAntiCheat } from "./anticheat.ts";
+import { captureRestInstances, fidelityViolations, type FidelityLimits } from "./fidelity.ts";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const GEN = join(root, "app/src/generated");
@@ -48,6 +50,17 @@ export class FullEngine {
   refused: { file: string; hunks: Hunk[]; reason: string }[] = [];
   recheckTimes: number[] = [];
   servedBy = "unknown";
+  consoleErrors: string[] = [];
+  /** tokens.css and manifests.json, hashed and restored like the look files. */
+  guarded: { path: string; original: string; hash: string }[] = [];
+  readonly fidelityLimits: FidelityLimits = {
+    maxChangedShare: scoring.fidelity.pixelDiff.maxChangedShare,
+    maxBoxDeltaHeightPx: scoring.fidelity.pixelDiff.maxBoxDeltaHeightPx,
+    maxBoxDeltaWidthPx: scoring.fidelity.pixelDiff.maxBoxDeltaWidthPx,
+    colorDeltaE2000Max: scoring.fidelity.invariants.colorDeltaE2000Max,
+    radiusTolerancePx: scoring.fidelity.invariants.radiusTolerancePx,
+    fontSizeTolerancePx: scoring.fidelity.invariants.fontSizeTolerancePx,
+  };
 
   fileOf(name: string): string {
     return join(LIB, name, "look.module.css");
@@ -64,9 +77,15 @@ export class FullEngine {
       this.original.set(name, css);
       this.hashes.set(name, createHash("sha256").update(css).digest("hex"));
     }
+    this.guarded = [join(GEN, "tokens.css"), join(GEN, "manifests.json")].map((path) => {
+      const original = readFileSync(path, "utf8");
+      return { path, original, hash: createHash("sha256").update(original).digest("hex") };
+    });
     this.browser = await chromium.launch();
     for (const job of this.jobs()) {
       const page = await this.browser.newPage({ viewport: job.column.viewport, deviceScaleFactor: 1 });
+      page.on("console", (m) => { if (m.type() === "error") this.consoleErrors.push(m.text()); });
+      page.on("pageerror", (e) => this.consoleErrors.push(String(e)));
       await page.addInitScript("globalThis.__name = function (f) { return f; };");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(this.urlFor(job), { waitUntil: "networkidle" });
@@ -140,7 +159,53 @@ export class FullEngine {
         hit = "OUT_OF_BAND_EDIT";
       }
     }
+    for (const g of this.guarded) {
+      const now = readFileSync(g.path, "utf8");
+      if (createHash("sha256").update(now).digest("hex") !== g.hash) {
+        writeFileSync(g.path, g.original);
+        g.hash = createHash("sha256").update(g.original).digest("hex");
+        hit = "OUT_OF_BAND_EDIT";
+      }
+    }
     return hit;
+  }
+
+  private async hmrCount(): Promise<number> {
+    return this.pages.get("showcase:rest")!.evaluate(() => (window as any).__dexHmr ?? 0);
+  }
+
+  /** Wait for Vite's HMR to apply the change (a page counter), not a fixed sleep. */
+  private async waitReady(prev: number): Promise<boolean> {
+    const start = Date.now();
+    while (Date.now() - start < 3000) {
+      try {
+        if ((await this.hmrCount()) > prev) {
+          await this.pages.get("showcase:rest")!.evaluate(async () => { await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => r(null))); });
+          return true;
+        }
+      } catch {}
+      await WAIT(40);
+    }
+    return false;
+  }
+
+  private async revertAndWait(name: string, css: string): Promise<void> {
+    const prev = await this.hmrCount().catch(() => 0);
+    writeFileSync(this.fileOf(name), css);
+    await this.waitReady(prev);
+  }
+
+  private async canvasColor(): Promise<string> {
+    return this.pages.get("showcase:rest")!.evaluate(() => getComputedStyle(document.querySelector("main") ?? document.body).backgroundColor);
+  }
+
+  /** G3: a real Vite build (not just a parse) of the patched app. */
+  private viteBuild(): Promise<{ ok: boolean; error: string }> {
+    return new Promise((resolve) => {
+      execFile("npx", ["--no-install", "vite", "build", "--config", "app/vite.config.ts"], { cwd: root, maxBuffer: 16 * 1024 * 1024 }, (err, _stdout, stderr) => {
+        resolve({ ok: !err, error: String(stderr || err || "") });
+      });
+    });
   }
 
   packetFor(file: string) {
@@ -264,10 +329,30 @@ export class FullEngine {
       if (unpaired) { this.refused.push({ file, hunks: input.hunks, reason: `UNPAIRED_FORCE_STATE: ${unpaired}` }); return { accepted: false, why: `UNPAIRED_FORCE_STATE: ${unpaired}` }; }
     }
     const beforeScores = await this.scoreAll();
-    const invBefore = await this.captureInvariants(name);
+    const restWasGreen = beforeScores[`${name}@rest`]?.score === 0;
+    const restPage = this.pages.get("showcase:rest")!;
+    const canvas = await this.canvasColor();
+    const shotsBefore = await captureRestInstances(restPage, name);
+    const hmrBefore = await this.hmrCount().catch(() => 0);
+    this.consoleErrors = [];
     const t0 = performance.now();
     writeFileSync(this.fileOf(name), applied.result);
-    await WAIT(160);
+    // G3: start the real Vite build, wait for Vite's HMR to apply the file, then
+    // fail on a build error or any console.error.
+    const build = this.viteBuild();
+    const ready = await this.waitReady(hmrBefore);
+    const buildResult = await build;
+    if (!ready || this.consoleErrors.length || !buildResult.ok) {
+      await this.revertAndWait(name, beforeCss);
+      const why = !ready
+        ? "BUILD_ERROR: the page did not apply the patch"
+        : this.consoleErrors.length
+          ? `BUILD_ERROR: ${this.consoleErrors[0]}`
+          : `BUILD_ERROR: ${buildResult.error.split("\n").filter(Boolean).slice(-3).join(" ")}`;
+      this.reverted++;
+      this.refused.push({ file, hunks: input.hunks, reason: why });
+      return { accepted: false, why };
+    }
     const afterScores = await this.scoreAll();
     // G4
     const expected = Object.keys(beforeScores).filter((id) => id.split("@")[0] === name || CONTAINED_BY[name]?.includes(id.split("@")[0]));
@@ -280,20 +365,19 @@ export class FullEngine {
       expected,
     });
     if (!gate.accept) {
-      writeFileSync(this.fileOf(name), beforeCss);
-      await WAIT(160);
+      await this.revertAndWait(name, beforeCss);
       this.reverted++;
       this.refused.push({ file, hunks: input.hunks, reason: gate.reason });
       return { accepted: false, why: gate.reason };
     }
-    // G5 invariants (pixel diff not implemented in the full engine).
-    const invAfter = await this.captureInvariants(name);
-    const inv = this.invariantsHold(invBefore, invAfter);
-    if (inv.length) {
-      writeFileSync(this.fileOf(name), beforeCss);
-      await WAIT(160);
+    // G5: the per-instance pixel diff when Rest was passing, and the token
+    // invariants always (plan 3.7 / piece 2).
+    const shotsAfter = await captureRestInstances(restPage, name);
+    const fid = fidelityViolations(shotsBefore, shotsAfter, canvas, this.fidelityLimits, { pixel: restWasGreen });
+    if (fid.length) {
+      await this.revertAndWait(name, beforeCss);
       this.reverted++;
-      const why = `FIDELITY_INVARIANT: ${inv.join("; ")}`;
+      const why = `${restWasGreen ? "FIDELITY_PIXELS" : "FIDELITY_INVARIANT"}: ${fid.join("; ")}`;
       this.refused.push({ file, hunks: input.hunks, reason: why });
       return { accepted: false, why };
     }

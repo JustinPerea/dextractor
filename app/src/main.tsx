@@ -23,6 +23,15 @@ document.documentElement.lang = fixtureName === "ar" ? "ar" : fixtureName === "d
 
 const fixture = getFixture(fixtureName);
 
+// A readiness signal for the engine's G3: count Vite HMR updates so a patch can
+// wait for the page to actually apply the change instead of a fixed sleep.
+const hot = (import.meta as unknown as { hot?: { on: (event: string, cb: () => void) => void } }).hot;
+if (hot) {
+  hot.on("vite:afterUpdate", () => {
+    (window as unknown as { __dexHmr?: number }).__dexHmr = ((window as unknown as { __dexHmr?: number }).__dexHmr ?? 0) + 1;
+  });
+}
+
 function App() {
   if (page === "orders") return <Orders data={fixture.orders} />;
   if (page === "settings") return <Settings data={fixture.settings} />;

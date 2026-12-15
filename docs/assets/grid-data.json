@@ -1376,7 +1376,7 @@
     "green": 70,
     "failing": 15,
     "deterministic": true,
-    "medianRecheckMs": 367,
+    "medianRecheckMs": 361,
     "derivedFills": [
       "component.button.fill.primary (#4ade80)",
       "component.button.text.primary (#000000)"
