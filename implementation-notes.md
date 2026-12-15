@@ -272,3 +272,7 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 
 - **Crawl.** `scripts/crawl-site.ts` fetches the start page, takes up to `--pages - 1` same-origin links that robots.txt allows (`generator/crawl.ts`), extracts each with dembrandt, merges palettes by summed counts and type styles by summed counts, keeps spacing, radii, borders and shadows from the start page, and writes `crawl.json`. On vercel.com: 4 pages, 46.1 s, 47 measured tokens against 42, same 15 red of 85.
 - **Adapter.** `scripts/adapter.ts` has two commands. `score <dir>` copies a team component's look file into the library and prints its failing tiles from the real grid; `pr <owner/repo>` copies the healed library file into a branch, commits, pushes and opens a PR with gh. Demonstrated on the private repo `JustinPerea/dextractor-adapter-demo`: Button 2 of 7 tiles failing, 3 hunks accepted through the gate, PR #1 opened.
+
+## 2026-12-15, round 24: the last two rows healed
+
+excalidraw.com and supabase.com each reached 85 of 85 in one heal round (7 patches each, 0 restored; median recheck 930 and 833 ms). The README Results table now shows 85 of 85 on every row except the bundled demo site, which stops at pass 1 by design.

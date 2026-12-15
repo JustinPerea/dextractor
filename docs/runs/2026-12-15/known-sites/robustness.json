@@ -7,7 +7,14 @@
     "tokens": 137,
     "extractMs": 9311,
     "redAtPass1": 15,
-    "note": "no crash; the same fifteen tiles as the marketing sites"
+    "note": "no crash; the same fifteen tiles as the marketing sites",
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 7,
+      "reverted": 0,
+      "medianRecheckMs": 930,
+      "note": "one heal round with six fixers on the excalidraw.com tokens, December 15, 2026"
+    }
   },
   "supabase": {
     "url": "https://supabase.com/",
@@ -17,6 +24,13 @@
     "extractMs": 10806,
     "redAtPass1BeforeFix": 79,
     "redAtPass1AfterFix": 16,
-    "note": "79 of 85 failed T1 font-weight: the library's roots and form controls inherited the browser default 400, which is off a measured scale of 450, 500 and 600. Every recipe root and the two form controls now name var(--ref-font-weight-regular); the site drops to the usual 16. The other sites are unchanged at 15 to 16 because their regular weight is 400."
+    "note": "79 of 85 failed T1 font-weight: the library's roots and form controls inherited the browser default 400, which is off a measured scale of 450, 500 and 600. Every recipe root and the two form controls now name var(--ref-font-weight-regular); the site drops to the usual 16. The other sites are unchanged at 15 to 16 because their regular weight is 400.",
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 7,
+      "reverted": 0,
+      "medianRecheckMs": 833,
+      "note": "one heal round with seven fixers on the supabase.com tokens (after the weight fix), December 15, 2026"
+    }
   }
 }

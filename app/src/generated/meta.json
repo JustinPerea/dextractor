@@ -1,6 +1,6 @@
 {
-  "slug": "mood-board",
-  "generatedAt": "2026-12-15T20:26:45.804Z",
+  "slug": "supabase",
+  "generatedAt": "2026-12-15T20:58:43.930Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "dark"
+  "polarity": "light"
 }

@@ -17,7 +17,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 got one heal round with fixer subagents; the rows that say not healed stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 got one heal round with fixer subagents; the bundled demo site row stops at pass 1 by design, and excalidraw.com and supabase.com were healed in later runs of the same pipeline. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -29,8 +29,8 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | developer.mozilla.org, a docs site | 15 of 85 | 85 of 85 |
 | figma.com, a design-heavy marketing site | 14 of 85 | 85 of 85 |
 | caniuse.com, a dense app-like page | 15 of 85 | 85 of 85 |
-| excalidraw.com, a heavy single-page app | 15 of 85 | not healed |
-| supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | not healed |
+| excalidraw.com, a heavy single-page app | 15 of 85 | 85 of 85 (7 patches accepted, 0 restored) |
+| supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | 85 of 85 (7 patches accepted, 0 restored) |
 | a mood board, as a picture | 15 of 85 | 85 of 85 (6 patches accepted, 0 restored) |
 | the stripe screenshot with a vision pass | 16 of 85 | 85 of 85 (8 patches accepted, 0 restored) |
 | stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) |
