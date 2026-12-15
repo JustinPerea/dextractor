@@ -1,5 +1,5 @@
 {
-  "$comment": "The two reference sources for the swap and the soak. Justin has not locked them yet: changing a or b here is the only edit a different lock needs.",
+  "$comment": "The two reference sources for the swap and the soak. Locked by Justin on Dec 15, 2026: justinperea.com (a) and goodmachines.ai (b). Changing a or b here is the only edit a different lock needs.",
   "a": "justinperea",
   "b": "goodmachines",
   "soak": ["govuk", "wikipedia"]

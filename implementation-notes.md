@@ -133,7 +133,7 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 
 ## 2026-12-15, piece 9: the swap (A then B then A) and the soak
 
-- **Sources** are one config change away: `references.json` holds `a` (justinperea), `b` (goodmachines) and the soak pair; Justin has not locked them.
+- **Sources** are one config change away: `references.json` holds `a` (justinperea), `b` (goodmachines) and the soak pair; Justin locked them on Dec 15, 2026: justinperea.com and goodmachines.ai.
 - **Swap tool.** `swap_reference` now rewrites tokens only (plan 3.9): it copies the source's `tokens.css` over the library's, updates `meta.json`, restarts the pages and re-scores; the healed look files are kept, never regenerated. It is refused in heal mode and runs through the serial queue.
 - **A (justinperea), heal.** Pass-1 15 red → 85/85 green. Six fixers in round 1; Button, TextField, Select accepted at once; Checkbox, Tabs and Badge hit the capture bug above and were re-healed in round 2 (all accepted). Fix count for A: 7 accepted patches (Button 1, TextField 2, Select 1, Tabs 1, Checkbox 1, Badge 1); 2 reverted earlier in round 1 (a TextField `NO_IMPROVEMENT` and a Badge `FIDELITY_PIXELS` refusal that the pixel diff caught: the semantic rebind moved the light danger fill by ΔE 10.3). Wall time 188 s including the restart.
 - **Swap to B (goodmachines).** 85/85 green, 0 newly failing, 0 fixes needed. The tokens changed (font Figtree, button height 42 px, light polarity) and every A fix carried over: the healed looks use min-height, logical padding, wrapping and token-relative sizes, so they hold under B's larger type, padding and radius. Patches kept: 7; rewritten: 0.
