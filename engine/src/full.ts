@@ -251,6 +251,13 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/grid.json") return send(res, 200, { rows: Object.keys(engine.lastScores), tiles: engine.lastScores });
     // The app runs on a different localhost port and posts JSON to these tools.
     if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type" }); return res.end(); }
+    if (req.method === "POST" && url.pathname === "/reload") {
+      // Re-read the look files and restart the pages: an adapter that copies a
+      // component into the library needs the engine to pick it up.
+      await engine.start();
+      await writeGridFeed();
+      return send(res, 200, { ok: true, reloaded: true });
+    }
     if (req.method === "POST" && url.pathname === "/run") {
       const body = await readJson(req);
       const ref = String(body.ref ?? "");

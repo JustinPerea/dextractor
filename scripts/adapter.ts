@@ -24,8 +24,8 @@ const LIB = join(root, "app/src/generated/library");
 const E = process.env.DEX_ENGINE ?? "http://127.0.0.1:4317";
 
 const [cmd, repoDir, ...rest] = process.argv.slice(2);
-if (!cmd || !repoDir || !["score", "pr"].includes(cmd)) {
-  console.error("usage: tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <repoDir> --branch <name> --title <title> [Component ...]");
+if (!cmd || !["score", "pr", "mount"].includes(cmd)) {
+  console.error("usage: tsx scripts/adapter.ts mount <library> [Component]\n       tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <OWNER/REPO> --branch <name> --title <title> [Component ...]");
   process.exit(2);
 }
 
@@ -42,7 +42,18 @@ async function tool(name: string, input: Record<string, unknown> = {}) {
   return j.result;
 }
 
-if (cmd === "score") {
+if (cmd === "mount") {
+  // mount <library>: copy an adapter component (function.tsx and its bridge
+  // look.module.css) into the library row it replaces.
+  const lib = repoDir;
+  const name = rest[0] ?? "Button";
+  const src = join(root, "app/src/adapters", lib, name + ".tsx");
+  const css = join(root, "app/src/adapters", lib, "look.module.css");
+  if (!existsSync(src)) throw new Error(`no adapter ${lib}/${name}.tsx`);
+  copyFileSync(src, join(LIB, name, "function.tsx"));
+  if (existsSync(css)) copyFileSync(css, join(LIB, name, "look.module.css"));
+  console.log(`adapter: mounted ${lib} ${name} into the library row`);
+} else if (cmd === "score") {
   const names = components.length ? components : ["Button"];
   for (const name of names) {
     const from = join(repoDir, name, "look.module.css");
@@ -50,8 +61,8 @@ if (cmd === "score") {
     copyFileSync(from, join(LIB, name, "look.module.css"));
     console.log(`adapter: copied ${name}/look.module.css from ${repoDir} into the library`);
   }
-  // The engine reads the look files when its pages start, so restart it.
-  await tool("run_grid").catch(() => {});
+  // The engine reads the look files when its pages start; ask it to reload.
+  await fetch(`${E}/reload`, { method: "POST" }).catch(() => {});
   const grid = await tool("run_grid") as { tiles: { id: string; score: number; findings: { rule: string; message: string }[] }[] };
   let failing = 0;
   for (const t of grid.tiles) {

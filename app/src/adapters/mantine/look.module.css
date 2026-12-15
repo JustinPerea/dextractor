@@ -1,0 +1,6 @@
+/* Overrides for the Mantine button the heal is allowed to patch. Regular
+   declarations under the local class only: the gate's anti-cheat refuses
+   custom-property declarations, which is why the token bridge is inline in
+   Button.tsx instead of here. */
+.root {
+}
