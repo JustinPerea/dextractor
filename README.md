@@ -8,11 +8,31 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 *The heal loop, from the run in the demo video: the matrix fills as fixers patch the look files and the gate accepts or refuses each patch. 85 tiles: ten components and two screens under seven conditions.*
 
+## Results
+
+Every row is the same pipeline: extract, build the system, generate the library, score 85 tiles, then one heal round with fixer subagents.
+
+| Source | Red at pass 1 | After one heal round |
+| --- | --- | --- |
+| justinperea.com, a website | 15 of 85 | 85 of 85 |
+| stripe.com, a website | 14 of 85 | 85 of 85 |
+| vercel.com, a website | 15 of 85 | 85 of 85 |
+| github.com, a website | 15 of 85 | 85 of 85 |
+| linear.app, a website | 16 of 85 | 85 of 85 |
+| a mood board, as a picture | 15 of 85 | not healed: the picture route is a colour and rhythm read |
+| the stripe screenshot with a vision pass | 16 of 85 | not healed |
+| stripe.com merged with the mood board | 14 of 85 | not healed |
+| a mood board clip, as a video | 15 of 85 | not healed |
+
+Swapping the reference is the other half: the healed library keeps its fixes, so a new brand's tokens run on it with no new patches (85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com).
+
 The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no code; disclosed as prior work in its section 4). The pre-week research notes are in `docs/research-2026-12-10.md`. The kickoff check answers are in `docs/kickoff-checks-2026-12-14.md`.
 
 ## Status
 
-Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. Five sources ship: a website, a brand-guide PDF, a DTCG design-token JSON export, a screenshot or mood board, and several of them merged with every choice traced to its source. Two of those are stretch routes: a brand-guide PDF is measured with pdf.js into the same tokens and runs the same grid, a DTCG design-token JSON export (Figma variables, Style Dictionary) is read into the same shape, and a screen recording is measured for its transition duration and easing, which become `ref.motion.duration.fast` and `ref.motion.easing.standard` on any extraction that passes `--motion`. The image and Figma sources are not shipped.
+Everything in the plan's core is built: the contract and its fixtures; the website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; the 109 s demo video and a 60 s cut.
+
+Six source kinds run the same loop. A website is measured with dembrandt behind a robots.txt gate. A screenshot or mood board is read from its pixels: colours clustered in OKLab and weighted by area, with an optional vision pass filling the type scale, radii and spacing rhythm at lower confidence, marked inferred. A screen recording gives colours from its keyframes and its transition from the clip itself. A brand-guide PDF is measured with pdf.js. A DTCG token JSON export is read into the same shape. Several of them merge into one system, with every token recording the source it came from. Figma variables are not shipped: they need a personal access token, so a judge could not run them.
 
 ## Run it
 

@@ -102,3 +102,12 @@ Evidence from round 2 worth keeping: the fixer packet's four worked examples cut
 2. **A token round trip.** `npm run export` writes `tokens.json`; feed that file back through `extract:tokens` and score it. The library should come out at the same red count, which proves the export and the token route agree. Cost: no model calls.
 3. **`check:judge --remote`.** The check clones the local tree; judges clone GitHub. Add a flag that clones `https://github.com/JustinPerea/dextractor` so the check tests what they fetch. Cost: network, about the same time.
 4. **The motion column**, only at the stop, when the video, page and packet are being re-rendered anyway: 98 tiles, a new probe that plays the transition with reduced motion off and compares the duration to the token.
+
+
+## Round 5 (Dec 15, on Prime's steer: the vision pass, then video as a source, then a stranger's read)
+
+1. **The vision pass the plan had for pictures** — DONE. `--vision <file>` on the image route fills the type scale, radii and spacing rhythm as `inferred` tokens at 0.45 confidence, with `method: vision-read`. Measured against stripe.com's computed styles from its own screenshot: 8 of 12 values exact (every radius and every spacing step, plus the two body sizes), the larger type steps 2 to 8 px high. The palette is untouched by the vision pass.
+2. **Video as a full source** — DONE. `npm run extract:video` takes colours from six keyframes through the image route and the transition from the clip itself, so one clip gives a whole system (137 tokens, 15 red of 85). The motion reading is exact on the harness fixture (233 ms for 240 ms) and overstates a compressed multi-element clip; the notes say so.
+3. **A stranger's read of the README, JUDGE.md and the 60 s cut** — DONE for the README: it now opens with the loop GIF and a results table across six sources, and its Status paragraph was two routes stale (it still said images were not shipped). JUDGE.md gained the video and vision lines. The 60 s cut's story did not change.
+
+The video re-render at the stop should show at least four source kinds: the website run, the mood board with its vision read, the clip with its motion, and the merge.

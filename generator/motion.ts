@@ -117,25 +117,37 @@ const CANDIDATES: { name: string; bezier: [number, number, number, number] }[] =
 
 export function measureMotion(frames: string[], fps: number, box?: Box): MotionMeasurement {
   if (frames.length < 3) throw new Error("need at least three frames");
-  const first = readPng(frames[0]);
+  const pngs = frames.map(readPng);
+  const first = pngs[0];
   const area = box ?? { x: 0, y: 0, w: first.width, h: first.height };
+  // The baseline is the first stable frame, not frame zero: a recording often
+  // opens while the page is still painting, and a moving baseline inverts the
+  // curve. Search the first third of the clip for the frame that barely differs
+  // from the two after it.
+  const scan = Math.max(1, Math.min(Math.floor(frames.length / 3), frames.length - 3));
+  let base = 0;
+  let bestStable = Infinity;
+  for (let i = 0; i <= scan; i++) {
+    const d = frameDiff(pngs[i], pngs[i + 1], area) + frameDiff(pngs[i], pngs[i + 2], area);
+    if (d < bestStable) { bestStable = d; base = i; }
+  }
   // Two metrics. A moving object is tracked by the centroid of its ink, which is
   // linear in position; an object that only fades is tracked by the distance from
   // the first frame, which is linear in opacity. Whichever moves more wins, and
   // the report says which one was used.
-  const centroids = frames.map((f) => inkCentroid(readPng(f), area));
+  const centroids = pngs.map((p) => inkCentroid(p, area));
   const travel = Math.max(...centroids.map((c) => Math.hypot(c.x - centroids[0].x, c.y - centroids[0].y)));
   const useCentroid = travel > Math.max(2, area.w * 0.02) && centroids.every((c) => c.mass > 0);
   const curve = useCentroid
-    ? centroids.map((c) => Math.hypot(c.x - centroids[0].x, c.y - centroids[0].y))
-    : frames.map((f) => frameDiff(first, readPng(f), area));
+    ? centroids.map((c) => Math.hypot(c.x - centroids[base].x, c.y - centroids[base].y))
+    : pngs.map((p) => frameDiff(pngs[base], p, area));
   const peak = Math.max(...curve);
   if (peak < 2) throw new Error("no measurable change in the region");
   const progressOf = (v: number) => Math.min(1, Math.max(0, v / peak));
 
   // Start at the first frame that has left 5% of the way; end at the last frame
   // before the curve settles within 2% of its peak.
-  const start = curve.findIndex((v) => progressOf(v) > 0.05);
+  const start = Math.max(0, curve.findIndex((v) => progressOf(v) > 0.05));
   let end = curve.length - 1;
   while (end > start && progressOf(curve[end]) > 0.98) end--;
   end = Math.min(curve.length - 1, end + 1);

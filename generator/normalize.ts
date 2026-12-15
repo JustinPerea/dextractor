@@ -96,11 +96,18 @@ function prov(source: string, method: Provenance["method"], evidence: string, co
   return p;
 }
 
+// How this extraction measured its source; the palette of a screenshot is a
+// pixel cluster, not a computed style, and the provenance says which.
+let measuredMethod: "computed-style" | "pixel-cluster" | "pdf-text" = "computed-style";
 function measured(source: string, evidence: string, confidence = 0.85, instances?: number): DextractorExt {
-  return { provenance: [prov(source, "computed-style", evidence, confidence, instances)], reason_kind: "measured" };
+  return { provenance: [prov(source, measuredMethod, evidence, confidence, instances)], reason_kind: "measured" };
 }
 function derived(evidence: string, confidence = 0.6): DextractorExt {
   return { provenance: [prov("dextractor", "derived", evidence, confidence)], reason_kind: "derived" };
+}
+/** A value a vision pass read from a picture: evidence, but weaker than a measurement. */
+function inferred(evidence: string, confidence = 0.45): DextractorExt {
+  return { provenance: [prov("dextractor", "vision-read", evidence, confidence)], reason_kind: "inferred" };
 }
 function deflt(evidence: string): DextractorExt {
   return { provenance: [prov("dextractor", "default", evidence, 0.4)], reason_kind: "default" };
@@ -109,7 +116,21 @@ function deflt(evidence: string): DextractorExt {
 // ---- input shape -----------------------------------------------------------
 
 type Style = { family: string; size: string; weight: string | number; lineHeight?: string; count?: number; context?: string; fallbacks?: string[] | string };
+/** What a vision pass can read from a picture, with a confidence per group. */
+export type VisionRead = {
+  typeSizes?: Record<string, number>;
+  radius?: Record<string, number>;
+  spacing?: Record<string, number>;
+  density?: "compact" | "spacious";
+  confidence?: number;
+  note?: string;
+};
+
 export type Signal = {
+  /** Optional vision read, from a Claude Code turn looking at the picture. */
+  vision?: VisionRead;
+  /** How the source was measured: a live page, pixels, or a PDF. */
+  method?: "computed-style" | "pixel-cluster" | "pdf-text";
   /** Optional measured transition, from the motion route. */
   motion?: { durationMs: number; easing: { name: string; bezier: [number, number, number, number]; rms: number } };
   sourceId: string;
@@ -195,6 +216,7 @@ const DEFAULT_SPRINGS: Record<string, [number, number, number]> = { smooth: [180
 export type NormalizeResult = { tokens: TokenDoc; stats: { total: number; measured: number; derived: number; default: number; inferred: number; repaired: number } };
 
 export function normalize(signal: Signal): NormalizeResult {
+  measuredMethod = signal.method ?? "computed-style";
   const b = makeBuilder();
   const src = signal.sourceId;
   const palette = (signal.result.colors.palette ?? []).filter((c) => c.count > 0 && /^#[0-9a-fA-F]{6}$/.test(c.normalized));
@@ -303,8 +325,14 @@ export function normalize(signal: Signal): NormalizeResult {
   for (const [name, target] of SIZE_STEPS) {
     const near = measuredSizes.reduce<number | null>((best, n) => (best === null || Math.abs(n - target) < Math.abs(best - target) ? n : best), null);
     const useMeasured = near !== null && Math.abs(near - target) <= 1;
-    const value = useMeasured ? near! : target;
-    b.set(`ref.font.size.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured type size near ${target}px on ${signal.sourceLabel}.` : `Type size ${name}, a default where the source had no matching measured size.`, useMeasured ? measured(src, `computed font-size ${value}px`, 0.85, measuredSizes.filter((n) => n === value).length) : deflt(`default size ${target}px`));
+    const seen = signal.vision?.typeSizes?.[name];
+    const value = useMeasured ? near! : seen ?? target;
+    const prov = useMeasured
+      ? measured(src, `computed font-size ${value}px`, 0.85, measuredSizes.filter((n) => n === value).length)
+      : seen !== undefined
+        ? inferred(`vision read of the type scale: ${name} at ${seen}px${signal.vision?.note ? ` (${signal.vision.note})` : ""}`, signal.vision?.confidence ?? 0.45)
+        : deflt(`default size ${target}px`);
+    b.set(`ref.font.size.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured type size near ${target}px on ${signal.sourceLabel}.` : seen !== undefined ? `Type size ${name} read from the picture by a vision pass; lower confidence than a measurement.` : `Type size ${name}, a default where the source had no matching measured size.`, prov);
   }
   const measuredWeights = styles.map((s) => (typeof s.weight === "number" ? s.weight : Number(s.weight))).filter((n) => Number.isFinite(n));
   for (const [name, target] of [["regular", 400], ["medium", 500], ["semibold", 600]] as [string, number][]) {
@@ -331,8 +359,14 @@ export function normalize(signal: Signal): NormalizeResult {
   for (const [name, target] of SPACE_STEPS) {
     const near = measuredSpace.reduce<number | null>((best, n) => (best === null || Math.abs(n - target) < Math.abs(best - target) ? n : best), null);
     const useMeasured = near !== null && Math.abs(near - target) <= 1;
-    const value = useMeasured ? near! : target;
-    b.set(`ref.space.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured spacing step near ${target}px on ${signal.sourceLabel}.` : `Spacing step ${name}, a default where the source had no matching measured value.`, useMeasured ? measured(src, `computed spacing ${value}px`, 0.8, measuredSpace.filter((n) => n === value).length) : deflt(`default spacing ${target}px`));
+    const seen = signal.vision?.spacing?.[name];
+    const value = useMeasured ? near! : seen ?? target;
+    const prov = useMeasured
+      ? measured(src, `computed spacing ${value}px`, 0.8, measuredSpace.filter((n) => n === value).length)
+      : seen !== undefined
+        ? inferred(`vision read of the spacing rhythm: step ${name} at ${seen}px`, signal.vision?.confidence ?? 0.45)
+        : deflt(`default spacing ${target}px`);
+    b.set(`ref.space.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured spacing step near ${target}px on ${signal.sourceLabel}.` : seen !== undefined ? `Spacing step ${name} read from the picture by a vision pass; lower confidence than a measurement.` : `Spacing step ${name}, a default where the source had no matching measured value.`, prov);
   }
 
   // --- radius ---------------------------------------------------------------
@@ -341,8 +375,14 @@ export function normalize(signal: Signal): NormalizeResult {
   for (const [name, target] of radiusTargets) {
     const near = measuredRadius.reduce<number | null>((best, n) => (best === null || Math.abs(n - target) < Math.abs(best - target) ? n : best), null);
     const useMeasured = near !== null && Math.abs(near - target) <= 1.5;
-    const value = useMeasured ? near! : target;
-    b.set(`ref.radius.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured corner radius near ${target}px on ${signal.sourceLabel}.` : `Corner radius ${name}, a default where the source had no matching measured value.`, useMeasured ? measured(src, `computed border-radius ${value}px`, 0.8) : deflt(`default radius ${target}px`));
+    const seen = signal.vision?.radius?.[name];
+    const value = useMeasured ? near! : seen ?? target;
+    const prov = useMeasured
+      ? measured(src, `computed border-radius ${value}px`, 0.8)
+      : seen !== undefined
+        ? inferred(`vision read of the corner radius: ${name} at ${seen}px`, signal.vision?.confidence ?? 0.45)
+        : deflt(`default radius ${target}px`);
+    b.set(`ref.radius.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured corner radius near ${target}px on ${signal.sourceLabel}.` : seen !== undefined ? `Corner radius ${name} read from the picture by a vision pass; lower confidence than a measurement.` : `Corner radius ${name}, a default where the source had no matching measured value.`, prov);
   }
   // A measured pill (any radius at or above 999px) makes the pill token measured.
   const pillMeasured = (signal.result.borderRadius.values ?? []).some((v) => (pxOf(v.value) ?? 0) >= 999);

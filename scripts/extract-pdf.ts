@@ -38,7 +38,7 @@ async function main() {
   const result = await extractPdfBranding(file);
   const motionPath = arg("--motion");
   const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
-  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}) };
+  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}), method: "pdf-text" };
   const { tokens, stats } = normalize(signal);
 
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");

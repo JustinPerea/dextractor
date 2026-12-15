@@ -1,7 +1,11 @@
 // Image route: a screenshot, brand card or mood board into the same four
 // artifacts the other routes write, under extractions/<slug>/.
 //
-//   tsx scripts/extract-image.ts <image> <slug> [--label "Name"] [--motion file.json]
+//   tsx scripts/extract-image.ts <image> <slug> [--label "Name"] [--motion file.json] [--vision file.json]
+//
+// --vision takes what a Claude Code turn read from the picture: type sizes, radii
+// and a spacing rhythm with a confidence. Those become inferred tokens, never
+// measured ones.
 //
 // Colours are measured from the pixels; type, spacing and radii abstain and the
 // normalizer marks its defaults. Everything downstream is unchanged.
@@ -38,7 +42,9 @@ async function main() {
   const result = extractImage(file);
   const motionPath = arg("--motion");
   const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
-  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}) };
+  const visionPath = arg("--vision");
+  const vision = visionPath ? JSON.parse(readFileSync(visionPath, "utf8")) : undefined;
+  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}), ...(vision ? { vision } : {}), method: "pixel-cluster" };
   const { tokens, stats } = normalize(signal);
 
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
@@ -69,7 +75,7 @@ async function main() {
   }, null, 2) + "\n");
 
   console.log(`${slug}: ${flat.size} tokens (${stats.measured} measured, ${stats.derived} derived, ${stats.default} default) from ${result.meta.clusters} colour clusters, ${polarity}, ${((Date.now() - started) / 1000).toFixed(2)}s`);
-  console.log(`  abstained: ${result.meta.abstained.join(", ")} (defaults, marked default)`);
+  console.log(`  abstained: ${result.meta.abstained.join(", ")}${vision ? " (filled by the vision read, marked inferred)" : " (defaults, marked default)"}`);
 }
 
 main().catch((err) => {
