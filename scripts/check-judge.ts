@@ -52,6 +52,7 @@ try {
     run("check:motion", "npm", ["run", "check:motion"]);
     run("extract:tokens", "npx", ["--no-install", "tsx", "scripts/extract-tokens.ts", "spec/fixtures/tokens-source/design-tokens.json", "token-source"]);
     run("npm test", "npm", ["test"]);
+    run("demo:heal (no model)", "npm", ["run", "demo:heal"], noKeys);
 
     // The README's quick start, not only the headless path: start the app and the
     // engine the way a judge does, and check both answer.

@@ -47,6 +47,7 @@ npx playwright install chromium   # once per machine; npm install does not fetch
 Then:
 
 ```sh
+npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles, swaps the tokens to

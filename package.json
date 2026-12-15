@@ -41,7 +41,8 @@
     "merge:tokens": "tsx scripts/merge-tokens.ts",
     "make:mood-board": "tsx scripts/make-mood-board.ts",
     "extract:video": "tsx scripts/extract-video.ts",
-    "check:determinism": "tsx scripts/check-determinism.ts"
+    "check:determinism": "tsx scripts/check-determinism.ts",
+    "demo:heal": "tsx scripts/demo-heal.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

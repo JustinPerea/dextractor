@@ -12,6 +12,8 @@ npm run demo
 
 If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about 80 seconds and leaves the clone as it found it.
 
+To see the heal itself without a Claude Code session, `npm run demo:heal` extracts justinperea.com, scores pass 1 (15 red of 85), then replays the patches the fixer subagents submitted in the filmed run through the same gate: 6 accepted, 85 of 85 green, no model called. The patches are the diff between pass 1 and the healed look files in `spec/fixtures/fixpack/`.
+
 ## What to look at
 
 1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; the legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused.
