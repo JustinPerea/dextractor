@@ -4,3 +4,5 @@ node_modules/
 *.key
 workspace/
 .DS_Store
+
+extractions/
