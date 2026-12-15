@@ -19,7 +19,14 @@
     "file": "spec/fixtures/stripe/screenshot.png + vision.json",
     "tokens": 137,
     "redAtPass1": 16,
-    "total": 85
+    "total": 85,
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 8,
+      "reverted": 0,
+      "medianRecheckMs": 1098,
+      "note": "one heal round with seven fixers on the stripe screenshot with a vision read, December 15, 2026"
+    }
   },
   "mergedLight": {
     "source": "merge",
@@ -47,7 +54,14 @@
     "file": "spec/fixtures/mood-board/mood-board.mp4",
     "tokens": 137,
     "redAtPass1": 15,
-    "total": 85
+    "total": 85,
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 7,
+      "reverted": 1,
+      "medianRecheckMs": 1000,
+      "note": "one heal round with six fixers on the mood board clip tokens, December 15, 2026"
+    }
   },
   "tokenSource": {
     "source": "tokens",

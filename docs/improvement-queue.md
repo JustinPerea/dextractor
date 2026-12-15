@@ -258,3 +258,9 @@ A seventh fresh subagent, a design-systems engineer evaluating adoption on their
 Queued for later, not done this round: the headline heal is a replay (live fixers need a Claude Code session; a `demo:live` driven by an API key would change the model economics and needs Justin's call); scoring a whole team library rather than one look file; the docs read like an audit dossier; single author and one week old.
 
 3. **The merged source healed.** The next judge-visible row: stripe.com merged with the mood board (14 red at pass 1) reached 85 of 85 in one heal round with six fixers, 6 patches accepted and 1 restored, median recheck 1736 ms. The README row now reads 85 of 85 and other-sources.json records it.
+
+## Round 23 (Dec 15): the Ultra-fast countdown, and two more sources healed
+
+1. **What "Ultra-fast 3h 26m left" is.** The account's Ultra-fast boost window: the Nexus Claude Code mod reads it from the Fireworks gateway (`nexusUltrafastStatus`), and the cached record shows it active from 2026-12-15T03:04:27Z to 2026-12-15T23:59:59Z. Fireworks' promotion gives a share of Pro accounts Ultra-fast for 24 hours each day while it runs; a Fireworks team member's post that day said "To start things off X is 100". After it closes, Auto routes the same turns to the same DeepSeek models at standard speed until the next window; nothing changes for judges (`demo:extract`, `demo:heal`, `npm run demo` make no model calls), and the Sunday re-cut of existing takes is unaffected. `docs/runs/speed.md` records the window and the README points at it.
+2. **The mood board clip (video source) healed**: 15 red to 85 of 85, 7 patches accepted, 1 restored, median recheck 1000 ms.
+3. **The stripe screenshot with a vision read healed**: 16 red to 85 of 85, 8 patches accepted, 0 restored, median recheck 1098 ms. The README rows and `other-sources.json` record both, and the Results note now says every row showing 85 of 85 got one heal round.

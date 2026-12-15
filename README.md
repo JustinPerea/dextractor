@@ -17,7 +17,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites and the mood board then get one heal round with fixer subagents; the other sources stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 got one heal round with fixer subagents; the rows that say not healed stop at the score. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -32,9 +32,9 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | excalidraw.com, a heavy single-page app | 15 of 85 | not healed |
 | supabase.com, a 450 regular weight | 16 of 85 (79 before the weight fix) | not healed |
 | a mood board, as a picture | 15 of 85 | 85 of 85 (6 patches accepted, 0 restored) |
-| the stripe screenshot with a vision pass | 16 of 85 | not healed |
+| the stripe screenshot with a vision pass | 16 of 85 | 85 of 85 (8 patches accepted, 0 restored) |
 | stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) |
-| a mood board clip, as a video | 15 of 85 | not healed |
+| a mood board clip, as a video | 15 of 85 | 85 of 85 (7 patches accepted, 1 restored) |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
 To see the heal itself with no model: `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
