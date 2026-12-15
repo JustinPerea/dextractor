@@ -86,3 +86,10 @@ Evidence from round 2 worth keeping: the fixer packet's four worked examples cut
 2. **A second swap pair** — DONE: stripe.com healed (7 patches) then swapped to vercel.com carried 84 of 85; the one that broke (Button@zoom200) took one patch, and the library was 85 of 85 again. The swap has only been shown on justinperea.com to goodmachines.ai. Run stripe.com to vercel.com (both healed) to show the carry-over generalizes beyond one pair. Cost: two heal rounds.
 3. **Refusals in the page** — DONE: the engine returns a robots refusal as an answer and the page shows it as a card. When a URL's robots.txt refuses the crawl, the engine returns an error and the page shows it in the phase line; it should show the refusal reason as a card, because that is a feature judges will try (they will type a site that refuses).
 4. **The motion column** — NOT DONE, and it stays that way unless the published numbers are re-rendered: 85 tiles to 98 renumbers the video captions, the page and the packet. Deferred twice because it renumbers every published figure. If the stop is still days away when 1 to 3 land, it becomes worth doing properly: 98 tiles, a re-render, and the numbers updated everywhere.
+
+## Round 4 (round 3 done on Dec 15)
+
+1. **The other swap pair.** stripe.com to vercel.com carried 84 of 85. Run github.com to linear.app (both healed) to see whether the same holds on a pair with very different type scales, and report the carried count. Cost: two heal rounds.
+2. **A token round trip.** `npm run export` writes `tokens.json`; feed that file back through `extract:tokens` and score it. The library should come out at the same red count, which proves the export and the token route agree. Cost: no model calls.
+3. **`check:judge --remote`.** The check clones the local tree; judges clone GitHub. Add a flag that clones `https://github.com/JustinPerea/dextractor` so the check tests what they fetch. Cost: network, about the same time.
+4. **The motion column**, only at the stop, when the video, page and packet are being re-rendered anyway: 98 tiles, a new probe that plays the transition with reduced motion off and compares the duration to the token.
