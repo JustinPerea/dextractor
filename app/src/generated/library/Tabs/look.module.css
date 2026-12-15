@@ -13,11 +13,11 @@
   cursor: pointer;
 }
 .tab[data-selected] { color: var(--semantic-fg-primary); }
-.tab[data-force-state="focus-visible"], .tab:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: calc(-1 * var(--ref-border-width-thick)); }
+.root[data-force-state="focus-visible"] .tab:first-of-type, .tab:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: calc(-1 * var(--ref-border-width-thick)); }
 .indicator {
   position: absolute;
   bottom: calc(-1 * var(--ref-border-width-thin));
-  left: var(--active-tab-left, 0);
+  inset-inline-start: var(--active-tab-left, 0);
   width: var(--active-tab-width, 0);
   height: var(--ref-border-width-thick);
   background-color: var(--semantic-accent-primary);

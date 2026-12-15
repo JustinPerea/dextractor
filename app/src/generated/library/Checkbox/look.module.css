@@ -14,7 +14,7 @@
   font-size: var(--ref-font-size-xs);
 }
 .box[data-checked], .root[data-force-state="checked"] .box { background-color: var(--semantic-accent-primary); border-color: var(--semantic-accent-primary); }
-.box[data-force-state="focus-visible"], .box:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
+.root[data-force-state="focus-visible"] .box, .box:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
 .box[data-disabled], .root[data-force-state="disabled"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }
 .indicator { line-height: var(--ref-font-lineHeight-tight); }
 .text { display: flex; flex-direction: column; gap: var(--ref-space-1); }

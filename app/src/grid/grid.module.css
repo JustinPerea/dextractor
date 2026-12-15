@@ -1,0 +1,13 @@
+/* Grid viewer. Tile state is the only colour; no accent bars. */
+.page { max-width: 1180px; margin: 0 auto; padding: var(--ref-space-6); background-color: var(--semantic-bg-canvas); color: var(--semantic-fg-primary); font-family: var(--ref-font-family-sans); }
+.header { margin-bottom: var(--ref-space-4); }
+.title { margin: 0 0 var(--ref-space-2); font-size: var(--ref-font-size-2xl); font-weight: var(--ref-font-weight-semibold); }
+.summary { margin: 0; color: var(--semantic-fg-muted); font-size: var(--ref-font-size-sm); }
+.error { color: var(--semantic-status-danger-fg); font-size: var(--ref-font-size-sm); }
+.matrix { border-collapse: separate; border-spacing: var(--ref-space-1); width: 100%; }
+.matrix th { font-size: var(--ref-font-size-xs); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-muted); text-align: left; padding: var(--ref-space-1); }
+.rowHead { min-width: calc(var(--ref-space-10) * 2.5); color: var(--semantic-fg-primary); }
+.cell { width: var(--ref-space-8); height: var(--ref-space-8); text-align: center; border-radius: var(--ref-radius-sm); font-size: var(--ref-font-size-xs); font-weight: var(--ref-font-weight-medium); }
+.green { background-color: var(--semantic-status-success-bg); color: var(--semantic-status-success-fg); border: var(--ref-border-width-thin) solid var(--semantic-status-success-border); }
+.failing { background-color: var(--semantic-status-danger-bg); color: var(--semantic-status-danger-fg); border: var(--ref-border-width-thin) solid var(--semantic-status-danger-border); }
+.missing { background-color: var(--semantic-bg-subtle); color: var(--semantic-fg-muted); border: var(--ref-border-width-thin) solid var(--semantic-border-default); }

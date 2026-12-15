@@ -13,6 +13,7 @@
   background-color: var(--semantic-accent-primary);
   color: var(--semantic-accent-on-primary);
   font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-sm);
   cursor: pointer;
 }
 .sm { height: var(--component-button-height-sm); }
@@ -53,7 +54,7 @@
   width: var(--ref-font-size-sm);
   height: var(--ref-font-size-sm);
   border: var(--ref-border-width-thick) solid currentColor;
-  border-right-color: transparent;
+  border-inline-end-color: transparent;
   border-radius: var(--ref-radius-pill);
   animation: spin var(--ref-motion-duration-normal) linear infinite;
 }

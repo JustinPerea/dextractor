@@ -1,12 +1,9 @@
-// Piece 3 thin slice: the in-page probe and the tile score.
+// In-page probe (piece 7): H1 to H9 and T1, the rules that read rendered DOM.
+// T2 and RTL read CSS text and live in css-rules.ts. The probe returns raw
+// findings; scoreFindings() dedupes and counts them per spec/scoring.json.
 //
-// The probe runs the deterministic checks the thin slice needs (H1 to H7) in
-// the page and returns raw findings; scoreTile dedupes them and counts hard
-// and soft findings per spec/scoring.json. The full scorer (piece 7) adds the
-// bitmap H4/H6 fallbacks and T1's swatch; the thin slice reads computed
-// styles only, which is enough for the Button 200% clip.
-
-import postcss from "postcss";
+// collectFindingsInPage is serialized into the page by Playwright, so it must
+// stay self-contained: no imports and no outer references.
 
 export type Finding = {
   rule: string;
@@ -18,186 +15,451 @@ export type Finding = {
   message: string;
   measured?: string;
   expected?: string;
+  selector?: string;
 };
 
-const HARD = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "H7"]);
+export type T1Table = {
+  spaces: number[];
+  radii: number[];
+  fontSizes: number[];
+  lineHeights: number[];
+  fontWeights: number[];
+  fontFamilies: string[];
+  durations: number[];
+  borderWidths: number[];
+  componentPaddings: number[];
+  componentLineHeights: number[];
+  componentRadii: number[];
+};
 
-/** Runs inside the page. Must stay self-contained (no imports, no closures). */
-export function collectFindingsInPage(): Finding[] {
-  type F = { rule: string; component: string; variant: string; state: string; part: string; property: string; message: string; measured?: string; expected?: string };
+export type ProbeOptions = { pageKind: "showcase" | "screen" | "fixture"; t1?: T1Table };
+
+const HARD = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "H7"]);
+const SOFT = new Set(["T1", "T2", "RTL"]);
+
+/** Runs inside the page. Self-contained. */
+export function collectFindingsInPage(opts: ProbeOptions): Finding[] {
+  type F = Finding;
   const out: F[] = [];
   const px = (n: number) => `${Math.round(n * 100) / 100}px`;
+  const TOL = 0.5;
+  const near = (n: number, list: number[], tol = TOL) => list.some((t) => Math.abs(t - n) <= tol);
 
-  const parseColor = (css: string): { r: number; g: number; b: number; a: number } => {
-    const m = /rgba?\(([^)]+)\)/.exec(css);
-    if (!m) {
-      if (css === "transparent") return { r: 0, g: 0, b: 0, a: 0 };
-      return { r: 0, g: 0, b: 0, a: 1 };
+  // ---- colors --------------------------------------------------------------
+  type RGB = { r: number; g: number; b: number; a: number };
+  const clamp = (n: number) => Math.max(0, Math.min(255, n));
+  const parseColor = (css: string): RGB => {
+    const s = css.trim();
+    if (!s || s === "transparent") return { r: 0, g: 0, b: 0, a: 0 };
+    if (s.startsWith("#")) {
+      let h = s.slice(1);
+      if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+      if (h.length === 4) h = h.split("").map((c) => c + c).join("");
+      const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      const a = h.length >= 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+      return { r, g, b, a };
     }
-    const parts = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
-    return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
-  };
-  const over = (fg: { r: number; g: number; b: number; a: number }, bg: { r: number; g: number; b: number }) => ({
-    r: fg.r * fg.a + bg.r * (1 - fg.a),
-    g: fg.g * fg.a + bg.g * (1 - fg.a),
-    b: fg.b * fg.a + bg.b * (1 - fg.a),
-  });
-  const lum = (c: { r: number; g: number; b: number }) => {
-    const ch = (v: number) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    const m = /rgba?\(([^)]+)\)/.exec(s);
+    if (m) {
+      const parts = m[1].split(/[ ,/]+/).filter(Boolean);
+      const num = (x: string) => (x.endsWith("%") ? (parseFloat(x) / 100) * 255 : parseFloat(x));
+      return { r: num(parts[0]), g: num(parts[1]), b: num(parts[2]), a: parts.length > 3 ? parseFloat(parts[3]) : 1 };
+    }
+    // Named colors used by fixtures.
+    const named: Record<string, RGB> = {
+      white: { r: 255, g: 255, b: 255, a: 1 }, black: { r: 0, g: 0, b: 0, a: 1 },
+      red: { r: 255, g: 0, b: 0, a: 1 }, green: { r: 0, g: 128, b: 0, a: 1 }, blue: { r: 0, g: 0, b: 255, a: 1 },
+      gray: { r: 128, g: 128, b: 128, a: 1 }, grey: { r: 128, g: 128, b: 128, a: 1 },
     };
+    return named[s.toLowerCase()] ?? { r: 0, g: 0, b: 0, a: 1 };
+  };
+  const over = (fg: RGB, bg: RGB): RGB => ({
+    r: clamp(fg.r * fg.a + bg.r * (1 - fg.a)),
+    g: clamp(fg.g * fg.a + bg.g * (1 - fg.a)),
+    b: clamp(fg.b * fg.a + bg.b * (1 - fg.a)),
+    a: 1,
+  });
+  const lum = (c: RGB) => {
+    const ch = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
     return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
   };
-  const contrast = (a: { r: number; g: number; b: number }, b: { r: number; g: number; b: number }) => {
-    const la = lum(a), lb = lum(b);
-    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-  };
-  /** Background painted under an element: ancestors' backgrounds composited from the canvas down. */
-  const backgroundUnder = (el: Element) => {
+  const contrast = (a: RGB, b: RGB) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+  const opacityOf = (el: Element) => { let o = 1; for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity || 1); return o; };
+  /** Painted background under an element: ancestors' backgrounds from the canvas down, with opacity. */
+  const backgroundUnder = (el: Element | null): RGB => {
     const chain: Element[] = [];
-    for (let n: Element | null = el; n; n = n.parentElement) chain.unshift(n);
-    let acc = { r: 255, g: 255, b: 255 };
+    for (let n = el; n; n = n.parentElement) chain.unshift(n);
+    let acc: RGB = { r: 255, g: 255, b: 255, a: 1 };
     for (const n of chain) {
-      const c = parseColor(getComputedStyle(n).backgroundColor);
-      acc = over(c, acc);
+      const cs = getComputedStyle(n);
+      const c = parseColor(cs.backgroundColor);
+      const o = Number(cs.opacity || 1);
+      if (c.a > 0) acc = over({ ...c, a: c.a * o }, acc);
     }
     return acc;
   };
-  const opacityOf = (el: Element) => {
-    let o = 1;
-    for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity || 1);
-    return o;
+  const visible = (el: Element) => {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    // A 1x1 clipped element is a visually hidden form input or an sr-only label.
+    return cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) >= 0.5 && r.width > 1 && r.height > 1;
   };
-  const nearest = (el: Element, attr: string) => {
-    const n = el.closest(`[${attr}]`);
-    return n ? (n.getAttribute(attr) as string) : "";
+  const disabled = (el: Element) => !!el.closest("[disabled],[aria-disabled='true'],:disabled,fieldset[disabled]");
+  const nearestAttr = (el: Element, attr: string) => { const n = el.closest(`[${attr}]`); return n ? (n.getAttribute(attr) as string) || "" : ""; };
+  const partOf = (el: Element) => el.getAttribute("data-part") || (el.getAttribute("class") || "").split(/\s+/)[0] || el.tagName.toLowerCase();
+  const sel = (el: Element) => {
+    const comp = el.closest("[data-component]");
+    const part = el.getAttribute("data-part");
+    return `${comp ? `[data-component="${comp.getAttribute("data-component")}"] ` : ""}${part ? `[data-part="${part}"]` : el.tagName.toLowerCase()}`;
   };
-  const describe = (el: Element) => el.getAttribute("data-part") || el.className || el.tagName.toLowerCase();
+  const emit = (rule: string, el: Element | null, property: string, message: string, measured: string, expected: string) => {
+    const comp = el?.closest("[data-component]") ?? null;
+    out.push({
+      rule,
+      component: comp ? (comp.getAttribute("data-component") as string) : "page",
+      variant: comp ? (comp.getAttribute("data-variant") as string) || "" : "",
+      state: comp ? ((comp.getAttribute("data-force-state") as string) || (comp.querySelector("[data-force-state]")?.getAttribute("data-force-state") as string) || "rest") : "rest",
+      part: el ? partOf(el) : "page",
+      property,
+      message,
+      measured,
+      expected,
+      selector: el ? sel(el) : "document",
+    });
+  };
+
+  // Canonical control list shared by H3, H6, H7, H8.
+  const CONTROL = "button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=checkbox], [role=switch], [role=combobox], [role=option], [role=radio], [role=menuitem], [role=slider], [role=link], [tabindex]:not([tabindex='-1'])";
+  const controlsIn = (root: ParentNode, includeDisabled = false) => [...root.querySelectorAll(CONTROL)].filter((el) => {
+    if ((el as HTMLInputElement).disabled || el.getAttribute("type") === "hidden") return false;
+    if (!includeDisabled && disabled(el)) return false;
+    const r = el.getBoundingClientRect();
+    // A visually hidden form input (Base UI renders a 1x1 one) is not a control.
+    return !(r.width <= 1 && r.height <= 1);
+  });
+  const overlayOf = (el: Element) => el.closest('[data-overlay],[role=listbox],[data-part="popup"]');
+
+  // ---- H1: reflow + containment -------------------------------------------
+  const de = document.scrollingElement || document.documentElement;
+  const docOverflow = de.scrollWidth - de.clientWidth;
+  if (docOverflow >= 1) {
+    let worst: Element | null = null, worstP = 0;
+    for (const el of [...document.querySelectorAll("[data-component] *, [data-component]")]) {
+      if (el.closest("[data-scroll-container]")) continue;
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, r.right - window.innerWidth, -r.left);
+      if (p > worstP) { worstP = p; worst = el; }
+    }
+    emit("H1", worst, "overflow-inline", `document scrolls sideways by ${px(docOverflow)}`, px(docOverflow), "0px");
+  }
+  // Containment: one finding per tile (or per component when there are no
+  // tiles), covering the component and its required parts and slots.
+  const tilesAll = [...document.querySelectorAll("[data-tile]")];
+  const containmentRoots = tilesAll.length ? tilesAll : [...document.querySelectorAll("[data-component]")];
+  for (const el of containmentRoots) {
+    if (el.closest("[data-scroll-container]")) continue;
+    const r = el.getBoundingClientRect();
+    const tile = el.closest("[data-tile]") as HTMLElement | null;
+    const t = tile?.getBoundingClientRect();
+    const escapes = (box: DOMRect) => box.left < -1 || box.right > window.innerWidth + 1 || (!!t && (box.left < t.left - 1 || box.right > t.right + 1 || box.top < t.top - 1 || box.bottom > t.bottom + 1));
+    if (r.width <= 1 || r.height <= 1) { emit("H1", el, "rendered", "component has zero size", "0", "> 0"); continue; }
+    let bad = escapes(r);
+    let which = "component";
+    if (!bad) {
+      for (const p of [...el.querySelectorAll("[data-part],[data-slot]")]) {
+        if (p.closest("[data-scroll-container]")) continue;
+        const pr = p.getBoundingClientRect();
+        if (pr.width > 1 && escapes(pr)) { bad = true; which = p.getAttribute("data-part") || p.getAttribute("data-slot") || "part"; break; }
+      }
+    }
+    if (bad) emit("H1", el, "containment", `${which} escapes ${t && escapes(r) ? "its tile" : "the viewport"}`, `${px(r.left)}..${px(r.right)}`, "inside");
+  }
 
   const components = [...document.querySelectorAll("[data-component]")];
-  const controls = (root: Element) =>
-    [...root.querySelectorAll("button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=checkbox], [role=switch], [role=combobox], [role=link], [tabindex]")];
+  const tiles = [...document.querySelectorAll("[data-tile]")];
+  const scope: Element[] = tiles.length ? tiles : components.length ? components : [document.body];
 
-  // H1 reflow, plus the containment probe from the revised spec.
-  const de = document.scrollingElement || document.documentElement;
-  const overflow = de.scrollWidth - de.clientWidth;
-  if (overflow >= 1) {
-    let worst: Element | null = null;
-    let worstRight = 0;
-    for (const el of [...document.querySelectorAll("[data-component] *")]) {
-      const r = el.getBoundingClientRect();
-      const protrusion = Math.max(0, r.right - window.innerWidth, -r.left);
-      if (protrusion > worstRight) { worstRight = protrusion; worst = el; }
-    }
-    const comp = worst ? nearest(worst, "data-component") : "page";
-    out.push({ rule: "H1", component: comp || "page", variant: worst ? nearest(worst, "data-variant") : "", state: "", part: worst ? describe(worst) : "page", property: "overflow-inline", message: `document scrolls sideways by ${px(overflow)}`, measured: px(overflow), expected: "0px" });
-  }
+  // ---- per component: H2, H3, H4, H5, H6, H7 ------------------------------
+  for (const comp of scope) {
+    const textEls = [...comp.querySelectorAll("*")].filter((el) => {
+      if (!visible(el)) return false;
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3 && (n.textContent || "").trim());
+      if (own.length) return true;
+      const tag = el.tagName.toLowerCase();
+      if ((tag === "input" || tag === "textarea") && ((el as HTMLInputElement).value || (el as HTMLInputElement).placeholder)) return true;
+      return false;
+    });
 
-  for (const comp of components) {
-    const variant = comp.getAttribute("data-variant") || "";
-    const rootEl = (comp.querySelector(".root") ?? comp.firstElementChild ?? comp) as Element;
-    const state = rootEl.getAttribute("data-force-state") || "rest";
-
-    // H2: a text node's Range rect protruding beyond an ancestor box, or a clipped ancestor.
-    const textEls = [...comp.querySelectorAll("*")].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent || "").trim()));
+    // H2 (a) range rects vs ancestors; (b) ellipsis/clamp.
     for (const el of textEls) {
+      const truncate = !!el.closest('[data-truncate="true"]');
       const nodes = [...el.childNodes].filter((n) => n.nodeType === 3 && (n.textContent || "").trim());
-      const range = document.createRange();
-      range.setStart(nodes[0], 0);
-      const last = nodes[nodes.length - 1];
-      range.setEnd(last, (last.textContent || "").length);
-      const rects = [...range.getClientRects()];
-      let ancestor: Element | null = el;
-      let clipped: { by: Element; amount: number; axis: "block" | "inline" } | null = null;
-      while (ancestor && ancestor !== comp.parentElement) {
-        const ar = ancestor.getBoundingClientRect();
-        for (const r of rects) {
-          const bottom = r.bottom - ar.bottom;
-          const top = ar.top - r.top;
-          const right = r.right - ar.right;
-          const left = ar.left - r.left;
-          if (bottom >= 3) { clipped = { by: ancestor, amount: bottom, axis: "block" }; break; }
-          if (top >= 3) { clipped = { by: ancestor, amount: top, axis: "block" }; break; }
-          if (right >= 3) { clipped = { by: ancestor, amount: right, axis: "inline" }; break; }
-          if (left >= 3) { clipped = { by: ancestor, amount: left, axis: "inline" }; break; }
+      if (nodes.length) {
+        const range = document.createRange();
+        range.setStart(nodes[0], 0);
+        const last = nodes[nodes.length - 1] as Text;
+        range.setEnd(last, (last.textContent || "").length);
+        const rects = [...range.getClientRects()];
+        let clipped: { by: Element; amount: number } | null = null;
+        for (let a: Element | null = el; a && a !== comp.parentElement; a = a.parentElement) {
+          const cs = getComputedStyle(a);
+          // A text rect beyond a visible-overflow box is normal for inline and
+          // flex content, not a clip. A scroll container scrolls, so its
+          // horizontal overflow is not a clip either.
+          const scrollAxis = ["auto", "scroll"].includes(cs.overflowX) || ["auto", "scroll"].includes(cs.overflowY);
+          if (cs.overflow !== "visible" && !scrollAxis && !a.closest("[data-scroll-container]")) {
+            const ar = a.getBoundingClientRect();
+            for (const r of rects) {
+              const amt = Math.max(r.bottom - ar.bottom, ar.top - r.top, r.right - ar.right, ar.left - r.left);
+              if (amt >= 3) { clipped = { by: a, amount: amt }; break; }
+            }
+            if (clipped) break;
+          }
+          const overV = a.scrollHeight - a.clientHeight;
+          const overH = a.scrollWidth - a.clientWidth;
+          const scrollable = cs.overflow === "auto" || cs.overflow === "scroll" || !!a.closest("[data-scroll-container]");
+          if (!scrollable && Math.max(overV, overH) >= 3) { clipped = { by: a, amount: Math.max(overV, overH) }; break; }
+          if (a === comp) break;
         }
-        if (clipped) break;
-        const cs = getComputedStyle(ancestor);
-        if (cs.overflow !== "visible" && ancestor.scrollHeight - ancestor.clientHeight >= 3) {
-          clipped = { by: ancestor, amount: ancestor.scrollHeight - ancestor.clientHeight, axis: "block" };
-          break;
-        }
-        if (ancestor === comp) break;
-        ancestor = ancestor.parentElement;
+        if (clipped && !truncate) emit("H2", el, "block-size", `text protrudes ${px(clipped.amount)} beyond ${partOf(clipped.by)}`, px(clipped.amount), "< 3px");
       }
-      if (clipped) {
-        out.push({ rule: "H2", component: comp.getAttribute("data-component") || "Button", variant, state, part: describe(el), property: clipped.axis === "block" ? "block-size" : "inline-size", message: `text protrudes ${px(clipped.amount)} beyond ${describe(clipped.by)}`, measured: px(clipped.amount), expected: "< 3px" });
+      const cs = getComputedStyle(el);
+      if (!truncate) {
+        if (cs.textOverflow === "ellipsis" && el.scrollWidth - el.clientWidth > 0) emit("H2", el, "text-overflow", "ellipsis truncates without permission", px(el.scrollWidth - el.clientWidth), "no truncation");
+        if ((cs.webkitLineClamp && cs.webkitLineClamp !== "none") && el.scrollHeight - el.clientHeight > 0) emit("H2", el, "line-clamp", "line-clamp truncates without permission", px(el.scrollHeight - el.clientHeight), "no clamp");
       }
     }
 
-    // H3: control boxes intersecting by more than 4 px^2 (excluding containment).
-    const cs = controls(comp);
-    for (let i = 0; i < cs.length; i++) {
-      for (let j = i + 1; j < cs.length; j++) {
-        const a = cs[i].getBoundingClientRect(), b = cs[j].getBoundingClientRect();
-        if (a.left <= b.left && a.top <= b.top && a.right >= b.right && a.bottom >= b.bottom) continue;
-        if (b.left <= a.left && b.top <= a.top && b.right >= a.right && b.bottom >= a.bottom) continue;
-        const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
-        const h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-        if (w * h > 4) out.push({ rule: "H3", component: comp.getAttribute("data-component") || "Button", variant, state, part: describe(cs[i]), property: "overlap", message: `controls overlap by ${Math.round(w * h)}px²`, measured: `${Math.round(w * h)}px²`, expected: "<= 4px²" });
+    // H3 is document-wide (below) so a pair across two components on a screen
+    // is caught too.
+
+    // H2 (c): a text box intersecting another text box or control by > 4 px².
+    {
+      const textSet = new Set(textEls);
+      const boxes = [...textEls, ...controlsIn(comp)].filter(visible).map((el) => ({ el, r: el.getBoundingClientRect() }));
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+        const A = boxes[i], B = boxes[j];
+        if (!textSet.has(A.el) && !textSet.has(B.el)) continue;
+        if (A.el.contains(B.el) || B.el.contains(A.el)) continue;
+        if (!!overlayOf(A.el) !== !!overlayOf(B.el)) continue;
+        const w = Math.max(0, Math.min(A.r.right, B.r.right) - Math.max(A.r.left, B.r.left));
+        const h = Math.max(0, Math.min(A.r.bottom, B.r.bottom) - Math.max(A.r.top, B.r.top));
+        if (w * h > 4) emit("H2", A.el, "overlap", `text overlaps another box by ${Math.round(w * h)}px²`, `${Math.round(w * h)}px²`, "<= 4px²");
       }
     }
 
-    // H4: text contrast, computed with foreground alpha and ancestor backgrounds.
+    // H4: text contrast.
     for (const el of textEls) {
-      if (el.closest("[disabled],[aria-disabled='true']")) continue;
-      const style = getComputedStyle(el);
-      const fg0 = parseColor(style.color);
-      const fg = { ...fg0, a: fg0.a * opacityOf(el) };
+      if (disabled(el)) continue;
+      const cs = getComputedStyle(el);
       const bg = backgroundUnder(el);
-      const ratio = contrast(over(fg, bg), bg);
-      const size = parseFloat(style.fontSize);
-      const weight = Number(style.fontWeight) || 400;
+      const size = parseFloat(cs.fontSize) || 14;
+      const weight = Number(cs.fontWeight) || 400;
       const large = size >= 24 || (size >= 18.66 && weight >= 700);
       const need = large ? 3 : 4.5;
-      if (ratio < need) out.push({ rule: "H4", component: comp.getAttribute("data-component") || "Button", variant, state, part: describe(el), property: "color", message: `text contrast ${ratio.toFixed(2)}:1`, measured: `${ratio.toFixed(2)}:1`, expected: `${need}:1` });
+      const check = (colorCss: string) => {
+        const fg0 = parseColor(colorCss);
+        if (fg0.a === 0) return;
+        const fg = { ...fg0, a: fg0.a * opacityOf(el) };
+        const ratio = contrast(over(fg, bg), bg);
+        if (ratio < need) emit("H4", el, "color", `text contrast ${ratio.toFixed(2)}:1`, `${ratio.toFixed(2)}:1`, `${need}:1`);
+      };
+      check(cs.color);
+      const tag = el.tagName.toLowerCase();
+      if ((tag === "input" || tag === "textarea")) {
+        const val = (el as HTMLInputElement).value;
+        if (!val && (el as HTMLInputElement).placeholder) check(getComputedStyle(el, "::placeholder").color);
+      }
     }
 
-    // H5: non-text boundary against the parent's painted background.
+    // H5: non-text contrast.
     for (const el of [...comp.querySelectorAll("[data-nontext]")]) {
-      if (el.closest("[disabled],[aria-disabled='true']")) continue;
-      const style = getComputedStyle(el);
-      const border = parseColor(style.borderTopColor);
+      if (disabled(el)) continue;
+      const cs = getComputedStyle(el);
       const outside = backgroundUnder(el.parentElement ?? el);
-      const fill = parseColor(style.backgroundColor);
-      const boundary = border.a > 0 ? over(border, outside) : over(fill, outside);
-      const ratio = contrast(boundary, outside);
-      if (ratio < 3) out.push({ rule: "H5", component: comp.getAttribute("data-component") || "Button", variant, state, part: describe(el), property: "border-color", message: `boundary contrast ${ratio.toFixed(2)}:1`, measured: `${ratio.toFixed(2)}:1`, expected: "3:1" });
+      const againstSelf = el.getAttribute("data-nontext-against") === "self";
+      const fill = parseColor(cs.backgroundColor);
+      const ringShadow = /(?:^|\s)(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})/.exec(cs.boxShadow || "");
+      const ringOk = !!ringShadow && /0px\s+0px\s+0px\s+[1-9]/.test(cs.boxShadow) && contrast(over({ ...parseColor(ringShadow[1]), a: parseColor(ringShadow[1]).a * opacityOf(el) }, outside), outside) >= 3;
+      const fillPasses = fill.a > 0 && contrast(over({ ...fill, a: fill.a * opacityOf(el) }, outside), outside) >= 3;
+      let minRatio = Infinity;
+      if (againstSelf) {
+        const fg = parseColor(cs.color).a > 0 ? parseColor(cs.color) : fill;
+        minRatio = contrast(over({ ...fg, a: fg.a * opacityOf(el) }, outside), outside);
+      } else {
+        // All four sides must meet the threshold.
+        for (const side of ["Top", "Right", "Bottom", "Left"]) {
+          const w = parseFloat((cs as any)[`border${side}Width`]) || 0;
+          const c = parseColor((cs as any)[`border${side}Color`]);
+          if (w >= 1 && c.a > 0) minRatio = Math.min(minRatio, contrast(over({ ...c, a: c.a * opacityOf(el) }, outside), outside));
+        }
+        if (minRatio === Infinity) minRatio = contrast(over({ ...fill, a: fill.a * opacityOf(el) }, outside), outside);
+      }
+      if (minRatio < 3 && !fillPasses && !ringOk) emit("H5", el, againstSelf ? "color" : "border-color", `boundary contrast ${minRatio.toFixed(2)}:1`, `${minRatio.toFixed(2)}:1`, "3:1");
     }
 
-    // H6: a focus-visible render must show an outline or ring at 3:1.
-    if (state === "focus-visible" || rootEl.matches(":focus-visible")) {
-      const style = getComputedStyle(rootEl);
-      const width = parseFloat(style.outlineWidth) || 0;
-      const ring = parseColor(style.outlineColor);
-      const outside = backgroundUnder(rootEl.parentElement ?? rootEl);
-      const ok = style.outlineStyle !== "none" && width >= 1 && contrast(over(ring, outside), outside) >= 3;
-      if (!ok) out.push({ rule: "H6", component: comp.getAttribute("data-component") || "Button", variant, state, part: "root", property: "outline", message: `focus indicator ${style.outlineStyle} ${width}px at ${contrast(over(ring, outside), outside).toFixed(2)}:1`, measured: `${contrast(over(ring, outside), outside).toFixed(2)}:1`, expected: "solid ring, 3:1" });
-    }
-
-    // H7: a 24 x 24 hit target (own box or an associated label).
-    for (const c of controls(comp)) {
+    // H6: focus visible (computed fast path + obscuration).
+    const tileControls = controlsIn(comp);
+    for (const c of tileControls) {
+      if (!visible(c)) continue;
+      // A forced focus-visible tile represents one focused control: the first
+      // control in the tile. The others are not focused.
+      const selfForced = c.matches('[data-force-state="focus-visible"]');
+      const ancestorForced = !!c.closest('[data-force-state="focus-visible"]') && tileControls[0] === c;
+      const focusedNow = document.activeElement === c && c.matches(":focus-visible");
+      const isFocus = selfForced || ancestorForced || focusedNow;
+      if (!isFocus) continue;
+      const cs = getComputedStyle(c);
+      const ow = parseFloat(cs.outlineWidth) || 0;
+      const outside = backgroundUnder(c.parentElement ?? c);
+      const ringColor = over({ ...parseColor(cs.outlineColor), a: parseColor(cs.outlineColor).a * opacityOf(c) }, outside);
+      const solid = cs.outlineStyle === "solid" && ow >= 1;
+      const ringContrast = contrast(ringColor, outside);
+      // A solid box-shadow ring (blur 0, spread >= 1) at 3:1 also counts.
+      const shadowColor = /(?:^|\s)(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})/.exec(cs.boxShadow || "");
+      const shadow = !!shadowColor && /0px\s+0px\s+0px\s+[1-9]/.test(cs.boxShadow) && contrast(over({ ...parseColor(shadowColor[1]), a: parseColor(shadowColor[1]).a * opacityOf(c) }, outside), outside) >= 3;
+      if (!(solid && ringContrast >= 3) && !shadow) {
+        emit("H6", c, "outline", `focus indicator ${cs.outlineStyle} ${px(ow)} at ${ringContrast.toFixed(2)}:1`, `${ringContrast.toFixed(2)}:1`, "solid ring 3:1");
+      }
+      // SC 2.4.11 obscuration: only when the control is in the viewport. Ignore
+      // Base UI's inert guard and pointer-events:none layers.
       const r = c.getBoundingClientRect();
-      const label = (c as HTMLInputElement).labels?.[0]?.getBoundingClientRect();
+      const inView = r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+      if (inView) {
+        const hit = document.elementFromPoint(Math.max(0, Math.min(window.innerWidth - 1, r.left + r.width / 2)), Math.max(0, Math.min(window.innerHeight - 1, r.top + r.height / 2)));
+        const inert = !!hit?.closest("[data-base-ui-inert],[aria-hidden='true']") || (hit ? getComputedStyle(hit).pointerEvents === "none" : false);
+        if (hit && hit !== c && !c.contains(hit) && !hit.contains(c) && !inert) emit("H6", c, "obscured", "focused control is covered", hit.tagName.toLowerCase(), "control on top");
+      }
+    }
+
+    // H7: target size (disabled controls are not exempt).
+    const allControls = controlsIn(document, true);
+    for (const c of controlsIn(comp, true)) {
+      if (!visible(c)) continue;
+      const r = c.getBoundingClientRect();
+      const labels = (c as HTMLInputElement).labels;
+      const label = labels?.[0]?.getBoundingClientRect() ?? c.closest("label")?.getBoundingClientRect();
       const ok = (r.width >= 24 && r.height >= 24) || (label && label.width >= 24 && label.height >= 24);
-      if (!ok) out.push({ rule: "H7", component: comp.getAttribute("data-component") || "Button", variant, state, part: describe(c), property: "target-size", message: `hit target ${px(r.width)} x ${px(r.height)}`, measured: `${px(r.width)} x ${px(r.height)}`, expected: ">= 24 x 24" });
+      if (ok) continue;
+      // Inline exception: parent block has text outside interactive elements.
+      const parent = c.parentElement;
+      const inline = parent ? [...parent.childNodes].some((n) => n.nodeType === 3 && (n.textContent || "").trim().length > 0) : false;
+      if (inline) continue;
+      // Spacing exception: screens and fixtures only, never showcase tiles.
+      if (opts.pageKind !== "showcase" && !c.closest("[data-tile]")) {
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = 12;
+        let blocked = false;
+        for (const d of allControls) {
+          if (d === c) continue;
+          const dr = d.getBoundingClientRect();
+          if (dr.width === 0) continue;
+          const nx = Math.max(dr.left, Math.min(cx, dr.right)), ny = Math.max(dr.top, Math.min(cy, dr.bottom));
+          const boxDist = Math.hypot(cx - nx, cy - ny);
+          const dSmall = dr.width < 24 || dr.height < 24;
+          const centerDist = Math.hypot(cx - (dr.left + dr.width / 2), cy - (dr.top + dr.height / 2));
+          if (boxDist < rad || (dSmall && centerDist < 24)) { blocked = true; break; }
+        }
+        if (!blocked) continue;
+      }
+      emit("H7", c, "target-size", `hit target ${px(r.width)} x ${px(r.height)}`, `${px(r.width)} x ${px(r.height)}`, ">= 24 x 24");
     }
   }
+
+  // ---- H3: control overlap (document-wide) --------------------------------
+  {
+    const ctrls = controlsIn(document);
+    for (let i = 0; i < ctrls.length; i++) for (let j = i + 1; j < ctrls.length; j++) {
+      const a = ctrls[i], b = ctrls[j];
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      if (ra.width === 0 || rb.width === 0 || !visible(a) || !visible(b)) continue;
+      if ((ra.left <= rb.left && ra.top <= rb.top && ra.right >= rb.right && ra.bottom >= rb.bottom) || (rb.left <= ra.left && rb.top <= ra.top && rb.right >= ra.right && rb.bottom >= ra.bottom)) continue;
+      const oa = overlayOf(a), ob = overlayOf(b);
+      if (!!oa !== !!ob) continue; // exactly one inside an open overlay
+      const w = Math.max(0, Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left));
+      const h = Math.max(0, Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top));
+      if (w * h > 4) emit("H3", a, "overlap", `controls overlap by ${Math.round(w * h)}px²`, `${Math.round(w * h)}px²`, "<= 4px²");
+    }
+  }
+
+  // ---- H8: accessible name -------------------------------------------------
+  const accessibleName = (el: Element): string => {
+    const labelledby = el.getAttribute("aria-labelledby");
+    if (labelledby) { const t = labelledby.split(/\s+/).map((id) => document.getElementById(id)?.textContent || "").join(" ").trim(); if (t) return t; }
+    const aria = el.getAttribute("aria-label"); if (aria && aria.trim()) return aria.trim();
+    const labels = (el as HTMLInputElement).labels; if (labels && labels.length) { const t = [...labels].map((l) => l.textContent || "").join(" ").trim(); if (t) return t; }
+    const tag = el.tagName.toLowerCase();
+    if (tag === "img") return (el.getAttribute("alt") || "").trim();
+    const title = el.getAttribute("title"); if (title && title.trim()) return title.trim();
+    return (el.textContent || "").trim();
+  };
+  const clean = (s: string) => s.replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim().toLowerCase();
+  for (const c of controlsIn(document)) {
+    if (!visible(c)) continue;
+    const name = accessibleName(c);
+    if (!name) { emit("H8", c, "name", "control has no accessible name", "", "non-empty name"); continue; }
+    const role = c.getAttribute("role") || c.tagName.toLowerCase();
+    const popupTrigger = c.getAttribute("aria-haspopup") !== null || c.getAttribute("aria-expanded") !== null;
+    let visibleText = "";
+    if (role === "checkbox" || role === "switch") visibleText = clean(c.closest("label")?.querySelector('[data-slot="label"]')?.textContent || c.closest("label")?.textContent || "");
+    else if (!popupTrigger && (role === "button" || role === "tab" || c.tagName.toLowerCase() === "button" || c.tagName.toLowerCase() === "a")) visibleText = clean(c.textContent || "");
+    if (visibleText && !clean(name).includes(visibleText)) emit("H8", c, "label-in-name", `name "${name}" does not hold "${visibleText}"`, name, visibleText);
+  }
+
+  // ---- H9: main landmark ---------------------------------------------------
+  const mains = document.querySelectorAll("main, [role=main]").length;
+  if (mains !== 1) emit("H9", null, "main", `page has ${mains} main landmarks`, String(mains), "1");
+
+  // ---- T1: off the scale ---------------------------------------------------
+  const t1 = opts.t1;
+  if (t1) {
+    const seen = new Set<string>();
+    const t1emit = (el: Element, prop: string, value: string) => {
+      const comp = el.closest("[data-component]")?.getAttribute("data-component") || "page";
+      const k = `${comp}|${prop}|${value}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      emit("T1", el, prop, `${prop} ${value} is off the scale`, value, "on scale");
+    };
+    const families = new Set(t1.fontFamilies.map((f) => f.toLowerCase()));
+    for (const el of [...document.querySelectorAll("[data-component] *")]) {
+      if (!visible(el)) continue;
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      for (const side of ["Top", "Right", "Bottom", "Left"]) {
+        const v = parseFloat((cs as any)[`padding${side}`]) || 0;
+        if (v !== 0 && !near(v, t1.spaces) && !near(v, t1.componentPaddings)) t1emit(el, "padding", px(v));
+      }
+      for (const g of ["rowGap", "columnGap"]) {
+        const v = parseFloat((cs as any)[g]) || 0;
+        if (v !== 0 && !near(v, t1.spaces)) t1emit(el, "gap", px(v));
+      }
+      for (const corner of ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"]) {
+        const v = parseFloat((cs as any)[corner]) || 0;
+        const pill = v >= Math.min(r.width, r.height) / 2 - 1 && v > 0;
+        if (v !== 0 && !near(v, t1.radii) && !near(v, t1.componentRadii) && !pill) t1emit(el, "border-radius", px(v));
+      }
+      const fs = parseFloat(cs.fontSize) || 0;
+      if (fs && !near(fs, t1.fontSizes)) t1emit(el, "font-size", px(fs));
+      const ff = (cs.fontFamily || "").split(",")[0].replace(/["']/g, "").trim().toLowerCase();
+      if (ff && !families.has(ff)) t1emit(el, "font-family", ff);
+      const fw = Number(cs.fontWeight) || 400;
+      if (!t1.fontWeights.includes(fw)) t1emit(el, "font-weight", String(fw));
+      const lh = cs.lineHeight;
+      if (lh !== "normal") {
+        const v = parseFloat(lh) || 0;
+        const ratio = fs ? v / fs : 0;
+        if (v && !near(ratio, t1.lineHeights, 0.01) && !near(v, t1.componentLineHeights)) t1emit(el, "line-height", px(v));
+      }
+      for (const d of ["transitionDuration", "animationDuration"]) {
+        const first = (cs as any)[d]?.split(",")[0];
+        const v = parseFloat(first) * 1000;
+        if (v > 0 && !near(v, t1.durations, 1)) t1emit(el, d === "transitionDuration" ? "transition-duration" : "animation-duration", `${v}ms`);
+      }
+    }
+  }
+
   return out;
 }
-
-const SOFT = new Set(["T2", "RTL"]);
 
 export type TileScore = { score: number; hard: number; soft: number; rules: Record<string, number>; findings: Finding[] };
 
@@ -211,29 +473,9 @@ export function scoreFindings(findings: Finding[]): TileScore {
   let hard = 0, soft = 0;
   for (const f of unique) {
     if (HARD.has(f.rule)) { hard++; rules[f.rule] = (rules[f.rule] ?? 0) + 1; }
-    else if (SOFT.has(f.rule)) soft++;
+    else if (SOFT.has(f.rule)) { soft++; rules[f.rule] = (rules[f.rule] ?? 0) + 1; }
   }
   return { score: 10 * hard + soft, hard, soft, rules, findings: unique };
 }
 
-/** T2: a literal length or color in the look file that equals a token. Soft. */
-export function t2Findings(css: string, tokenValues: { lengths: Set<number>; colors: Set<string> }): Finding[] {
-  const out: Finding[] = [];
-  const root = postcss.parse(css);
-  root.walkDecls((decl) => {
-    if (decl.parent?.type === "atrule" && /media|container/.test((decl.parent as postcss.AtRule).name)) return;
-    const value = decl.value;
-    if (/\bvar\(/.test(value)) return;
-    const hexes = value.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
-    for (const hex of hexes) {
-      const norm = hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex.slice(0, 7).toLowerCase();
-      if (tokenValues.colors.has(norm)) out.push({ rule: "T2", component: "Button", variant: "", state: "", part: "", property: decl.prop, message: `literal ${hex} equals a token` });
-    }
-    const lens = value.match(/\b\d+(?:\.\d+)?(?:px|rem)\b/g) ?? [];
-    for (const len of lens) {
-      const n = parseFloat(len) * (len.endsWith("rem") ? 16 : 1);
-      if (n !== 0 && tokenValues.lengths.has(Math.round(n * 100) / 100)) out.push({ rule: "T2", component: "Button", variant: "", state: "", part: "", property: decl.prop, message: `literal ${len} equals a token` });
-    }
-  });
-  return out;
-}
+export { HARD, SOFT };

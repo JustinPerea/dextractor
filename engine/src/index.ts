@@ -12,7 +12,8 @@ import { extname, join } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { ENGINE_HOST, enginePort, ENGINE_VERSION, TOOL_NAMES, type ToolName } from "../../shared/protocol.ts";
 import { applyHunks, tileGate, type Hunk, type TileScore as GateTileScore } from "./gate/decide.ts";
-import { collectFindingsInPage, scoreFindings, t2Findings, type Finding, type TileScore } from "./probe.ts";
+import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } from "./probe.ts";
+import { buildTokenTable, t2Findings } from "./css-rules.ts";
 import { checkAntiCheat } from "./anticheat.ts";
 import { captureRestInstances, fidelityViolations, type InstanceShot } from "./fidelity.ts";
 import {
@@ -104,10 +105,10 @@ async function reloadAll(): Promise<void> {
 }
 
 async function probePage(page: Page, tileId: string): Promise<TileScore> {
-  const raw = await page.evaluate(collectFindingsInPage);
+  const raw = await page.evaluate(collectFindingsInPage as any, { pageKind: "showcase" });
   const findings: Finding[] = raw as Finding[];
   if (tileId === "button@rest") {
-    findings.push(...t2Findings(readWorkspace(BUTTON_LOOK), tokenValues()));
+    findings.push(...t2Findings(readWorkspace(BUTTON_LOOK), buildTokenTable(readWorkspace(TOKENS_CSS))));
   }
   return scoreFindings(findings);
 }

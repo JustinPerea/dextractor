@@ -18,7 +18,7 @@
 .title { margin: 0; font-size: var(--ref-font-size-lg); font-weight: var(--ref-font-weight-semibold); }
 .tier { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .strip { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ref-space-4); }
-.tile { display: flex; align-items: center; min-height: var(--ref-space-10); }
+.tile { display: flex; align-items: center; min-height: var(--ref-space-10); max-width: 100%; min-width: 0; }
 .docs { margin-top: var(--ref-space-4); font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }
 .docs summary { cursor: pointer; }
 .docsBody { padding-top: var(--ref-space-2); }

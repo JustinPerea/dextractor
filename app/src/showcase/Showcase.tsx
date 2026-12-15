@@ -93,13 +93,13 @@ function render(name: string, inst: { variant: Record<string, string>; state: st
 function Section({ name }: { name: string }) {
   const m = M[name];
   return (
-    <section className={styles.section} data-component={name} aria-labelledby={`h-${name}`}>
+    <section className={styles.section} aria-labelledby={`h-${name}`}>
       <header className={styles.header}>
         <h2 id={`h-${name}`} className={styles.title}>{name}</h2>
       </header>
       <div className={styles.strip}>
         {m.showcase.instances.map((inst, i) => (
-          <div className={styles.tile} data-component={name} data-variant={Object.values(inst.variant).join("-") || "default"} data-state={inst.state} key={i}>
+          <div className={styles.tile} data-tile data-component={name} data-variant={Object.values(inst.variant).join("-") || "default"} data-state={inst.state} key={i}>
             {render(name, inst, i)}
           </div>
         ))}

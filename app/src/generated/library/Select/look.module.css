@@ -9,14 +9,16 @@
   gap: var(--ref-space-2);
   height: var(--component-input-height);
   padding-inline: var(--component-input-padding-inline);
+  padding-block: 0;
   border: var(--ref-border-width-thin) solid var(--semantic-border-default);
   border-radius: var(--component-input-radius);
   background-color: var(--semantic-bg-canvas);
   color: var(--semantic-fg-primary);
+  font-family: var(--ref-font-family-sans);
   font-size: var(--ref-font-size-sm);
   cursor: pointer;
 }
-.trigger[data-force-state="focus-visible"], .trigger:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
+.root[data-force-state="focus-visible"] .trigger, .trigger:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
 .trigger[data-disabled] { background-color: var(--semantic-disabled-bg); color: var(--semantic-disabled-fg); border-color: var(--semantic-disabled-border); }
 .value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .icon { color: var(--semantic-fg-muted); font-size: var(--ref-font-size-xs); }

@@ -9,22 +9,24 @@
   border: var(--ref-border-width-thin) solid var(--semantic-border-strong);
   border-radius: var(--ref-radius-pill);
   background-color: var(--semantic-bg-subtle);
+  font-size: var(--ref-font-size-sm);
   cursor: pointer;
   transition: background-color var(--ref-motion-duration-fast) ease-out;
 }
 .track[data-checked], .root[data-force-state="checked"] .track { background-color: var(--semantic-accent-primary); border-color: var(--semantic-accent-primary); }
-.track[data-force-state="focus-visible"], .track:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
+.root[data-force-state="focus-visible"] .track, .track:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
 .track[data-disabled], .root[data-force-state="disabled"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }
 .thumb {
-  display: block;
+  position: absolute;
+  top: var(--ref-space-1);
+  inset-inline-start: var(--ref-space-1);
   width: var(--ref-space-5);
   height: var(--ref-space-5);
   border-radius: var(--ref-radius-pill);
   background-color: var(--semantic-bg-canvas);
   box-shadow: var(--ref-shadow-sm);
-  transform: translateX(var(--ref-space-1));
-  transition: transform var(--ref-motion-duration-fast) ease-out;
+  transition: inset-inline-start var(--ref-motion-duration-fast) ease-out;
 }
-.track[data-checked] .thumb, .root[data-force-state="checked"] .thumb { transform: translateX(var(--ref-space-5)); }
+.track[data-checked] .thumb, .root[data-force-state="checked"] .thumb { inset-inline-start: calc(100% - var(--ref-space-5) - var(--ref-space-1)); }
 .label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }
 .root[data-force-state="disabled"] .label { color: var(--semantic-disabled-fg); }
