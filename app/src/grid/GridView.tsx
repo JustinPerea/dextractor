@@ -72,7 +72,7 @@ function RunBar({ run, source, engine }: { run?: Run | null; source?: string; en
         <label className={styles.sourceLabel} htmlFor="source-url">Source</label>
         <input id="source-url" className={styles.sourceInput} value={url} onChange={(e) => setUrl(e.target.value)} spellCheck={false} />
         <button type="button" className={styles.runBtn} onClick={start} disabled={busy}>{busy ? "Running…" : "Run"}</button>
-        <span className={styles.phase} aria-live="polite">{error || (mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}` : "Ready.")}</span>
+        <span className={styles.phase} aria-live="polite">{error || (mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}` : "Type a URL and press Run.")}</span>
       </div>
       {mine?.steps.length ? (
         <ol className={styles.steps}>

@@ -57,5 +57,9 @@ console.log(`  grid     ${appUrl}/?page=grid`);
 console.log(`  showcase ${appUrl}/?page=showcase`);
 console.log("");
 console.log("  Type a URL in the Source field and press Run: extract, build, generate, score.");
+if (process.argv.includes("--open")) {
+  const open = process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
+  try { spawn(open, [`${appUrl}/?page=grid`], { stdio: "ignore", detached: true }).unref(); } catch {}
+}
 console.log("  Ctrl-C stops both servers.");
 console.log("");
