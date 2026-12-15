@@ -1,0 +1,10 @@
+/* Layout primitives. Token-only values. */
+.stack { display: flex; flex-direction: column; }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; }
+.grid { display: grid; }
+.sm { gap: var(--ref-space-2); }
+.md { gap: var(--ref-space-4); }
+.lg { gap: var(--ref-space-6); }
+.grid.sm { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+.grid.md { grid-template-columns: repeat(auto-fit, minmax(calc(var(--ref-space-10) * 6), 1fr)); }
+.grid.lg { grid-template-columns: repeat(auto-fit, minmax(calc(var(--ref-space-10) * 9), 1fr)); }

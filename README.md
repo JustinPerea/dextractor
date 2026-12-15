@@ -8,7 +8,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Scaffold, the contract, the Button thin slice, the website route and the ten-component library with its showcase (pieces 1 to 5). The engine, the gate and the MCP tools for Button work; the normalizer turns a real extraction into tokens; `npm run dev` renders the ten components generated from one extracted site. The two screens and the full grid arrive in later pieces.
+Scaffold, the contract, the Button thin slice, the website route, the ten-component library with its showcase, the two demo screens and the full stress grid (pieces 1 to 7). The engine, the gate and the MCP tools for Button work; the normalizer turns a real extraction into tokens; `npm run dev` renders the showcase and the two screens; `npm run grid` scores all 85 tiles and writes the grid data and screenshot. The heal loop over all ten components arrives in piece 8.
 
 ## Run it
 
@@ -21,6 +21,9 @@ npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run demo:extract    # zero keys, zero accounts: extract, generate, score, swap (stub for now)
 npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
 npm run contact-sheet   # HTML/Markdown sheet of every extraction under extractions/
+npm run grid            # score all 85 tiles, check determinism and recheck, write the grid data and screenshot
+npm run check:fixtures  # every red rule fixture fails and every green one passes
+npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm test
