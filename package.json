@@ -35,7 +35,8 @@
     "record:motion": "tsx scripts/record-motion.ts",
     "extract:motion": "tsx scripts/extract-motion.ts",
     "check:motion": "tsx scripts/check-motion.ts",
-    "extract:tokens": "tsx scripts/extract-tokens.ts"
+    "extract:tokens": "tsx scripts/extract-tokens.ts",
+    "check:judge": "tsx scripts/check-judge.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

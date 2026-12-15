@@ -1,6 +1,6 @@
 {
-  "slug": "token-source",
-  "generatedAt": "2026-12-15T16:21:41.179Z",
+  "slug": "vercel",
+  "generatedAt": "2026-12-15T16:35:58.211Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,6 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "light"
+  "polarity": "light",
+  "swappedAt": "2026-12-15T16:37:43.480Z"
 }

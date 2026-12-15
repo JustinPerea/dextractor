@@ -92,6 +92,7 @@ async function runSource(ref: string, sourceId: string) {
   try {
     await step(`Extracting ${host} · robots.txt first, no model call`, async () => {
       const r = (await handlers.extract_source!({ ref, sourceId })) as any;
+      if (r.refused) throw new Error(`robots.txt refuses this crawl: ${r.reason}`);
       return `Extracted ${host} · ${r.summary?.tokens ?? "?"} tokens · ${r.summary?.polarity ?? ""}`;
     });
     await step("Building the system · tokens.json, DESIGN.md", async () => {
@@ -138,7 +139,17 @@ const handlers: Partial<Record<ToolName, Handler>> = {
   extract_source: async (input) => {
     const ref = String(input.ref ?? "");
     const id = String(input.sourceId ?? new URL(ref).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase());
-    const out = await tsx("scripts/extract-site.ts", [ref, id, "--label", id]);
+    let out: string;
+    try {
+      out = await tsx("scripts/extract-site.ts", [ref, id, "--label", id]);
+    } catch (err) {
+      // A robots.txt refusal is an answer, not a crash: hand it back so the page
+      // can say why it will not read that site.
+      const stderr = String((err as { stderr?: Buffer | string }).stderr ?? "");
+      const refused = /REFUSED: (.+)/.exec(stderr);
+      if (refused) return { sourceId: id, refused: true, reason: refused[1].trim().replace(/\s*\([^)]*\)\s*$/, "") };
+      throw err;
+    }
     const metaPath = join(root, "extractions", id, "meta.json");
     const meta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf8")) : {};
     return { sourceId: id, summary: { ok: meta.ok, polarity: meta.polarity, density: meta.density, tokens: meta.tokenCounts?.total }, signalsPath: metaPath, previews: [join(root, "extractions", id, "screenshot.png")], stdout: out.split("\n").slice(-2).join("\n") };

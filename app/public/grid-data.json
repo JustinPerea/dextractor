@@ -535,187 +535,28 @@
       "rules": {}
     }
   },
-  "source": "token-source",
+  "source": "vercel",
   "summary": {
     "total": 85,
     "green": 85,
     "failing": 0,
     "deterministic": true,
-    "medianRecheckMs": 1251,
-    "accepted": 6,
+    "medianRecheckMs": 0,
+    "accepted": 0,
     "reverted": 0
   },
-  "events": [
-    {
-      "at": "2026-12-15T16:22:30.232Z",
-      "component": "Select",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Physical left/right padding does not mirror in RTL; use logical inline-start/end with the same token."
-        }
-      ],
-      "tilesFixed": [
-        "Select@rtl"
-      ],
-      "recheckMs": 1819
-    },
-    {
-      "at": "2026-12-15T16:22:32.115Z",
-      "component": "Button",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  height: var(--component-button-height-md);",
-          "new": "  min-height: var(--component-button-height-md);",
-          "reason": "H2: a fixed height clips the label when it wraps at 200% zoom; min-height keeps the same token and lets the box grow with its content."
-        },
-        {
-          "old": "  padding-left: var(--component-button-padding-inline-md);\n  padding-right: var(--component-button-padding-inline-md);",
-          "new": "  padding-inline-start: var(--component-button-padding-inline-md);\n  padding-inline-end: var(--component-button-padding-inline-md);",
-          "reason": "RTL: physical left/right padding does not mirror; use logical inline-start/end with the same token."
-        }
-      ],
-      "tilesFixed": [
-        "Button@zoom200",
-        "Button@rtl"
-      ],
-      "recheckMs": 1251
-    },
-    {
-      "at": "2026-12-15T16:22:33.831Z",
-      "component": "Badge",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "new": ".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "reason": "Dark-theme danger text on the fixed light-pink fill measured 1.39:1. Pin the text to the fixed ref danger foreground (same role, identical in the light theme so Rest is unchanged) for ~5.2:1 on the pink fill."
-        }
-      ],
-      "tilesFixed": [
-        "Badge@dark",
-        "orders@dark"
-      ],
-      "recheckMs": 1101
-    },
-    {
-      "at": "2026-12-15T16:22:35.663Z",
-      "component": "TextField",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".control {\n  height: var(--component-input-height);\n  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": ".control {\n  min-height: var(--component-input-height);\n  min-width: 0;\n  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "A fixed height clips wrapped text at 200% zoom, so it becomes min-height (same token). min-width:0 lets the input shrink instead of forcing the column wider than the tile. Physical padding-left/right do not mirror in RTL; use logical padding-inline-start/end with the same token."
-        },
-        {
-          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); }",
-          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); min-width: 0; }",
-          "reason": "Let the field column shrink to its tile at 200% zoom so the label and help text stay inside the viewport instead of protruding."
-        }
-      ],
-      "tilesFixed": [
-        "TextField@zoom200",
-        "TextField@rtl"
-      ],
-      "recheckMs": 1298
-    },
-    {
-      "at": "2026-12-15T16:22:35.664Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  box-sizing: border-box;\n  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: grow the checkbox box to a 24px hit target using the 24px space token, with border-box sizing so the measured box is exactly 24x24."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T16:22:37.162Z",
-      "component": "Tabs",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "new": ".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "reason": "Let the tab list wrap onto a new line instead of overflowing the tile and overlapping controls at 200% zoom."
-        },
-        {
-          "old": "  cursor: pointer;\n}",
-          "new": "  cursor: pointer;\n  white-space: normal;\n}",
-          "reason": "Allow tab labels to wrap so their text stays within the tile instead of protruding beyond it at 200% zoom."
-        }
-      ],
-      "tilesFixed": [
-        "Tabs@zoom200"
-      ],
-      "recheckMs": 980
-    },
-    {
-      "at": "2026-12-15T16:22:37.164Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  box-sizing: border-box;\n  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: grow the checkbox box to a 24px hit target using the 24px space token, with border-box sizing so the measured box is exactly 24x24."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".label:disabled, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "Pair the forced disabled state with a real state on the same subject, as the gate requires."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T16:22:40.559Z",
-      "component": "Checkbox",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  box-sizing: border-box;\n  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: grow the checkbox box to a 24px hit target using the 24px space token, with border-box sizing so the measured box is exactly 24x24."
-        },
-        {
-          "old": ".box[data-checked], .root[data-force-state=\"checked\"] .box",
-          "new": ".box:checked, .box[data-checked], .root[data-force-state=\"checked\"] .box",
-          "reason": "Pair the forced checked state with a real checked state on the same subject."
-        },
-        {
-          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box",
-          "new": ".box:disabled, .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
-          "reason": "Pair the forced disabled state with a real disabled state on the same subject."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".label:disabled, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "Pair the forced disabled label state with a real state on the same subject."
-        }
-      ],
-      "tilesFixed": [
-        "Checkbox@rest",
-        "Checkbox@w320",
-        "Checkbox@zoom200",
-        "Checkbox@long",
-        "Checkbox@rtl",
-        "Checkbox@dark",
-        "Checkbox@maxdata"
-      ],
-      "recheckMs": 879
-    }
-  ],
+  "events": [],
   "nexus": null,
-  "run": null,
+  "run": {
+    "ref": "http://127.0.0.1:48222/",
+    "sourceId": "127-0-0-1",
+    "phase": "Stopped: robots.txt refuses this crawl: robots.txt disallows / for DextractorBot/0.1 (+design-token research; respects robots.txt",
+    "startedAt": 1797352898005,
+    "steps": [],
+    "done": true,
+    "error": "robots.txt refuses this crawl: robots.txt disallows / for DextractorBot/0.1 (+design-token research; respects robots.txt)"
+  },
   "engine": {
-    "url": "http://127.0.0.1:4317"
+    "url": "http://127.0.0.1:50146"
   }
 }

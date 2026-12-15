@@ -114,3 +114,6 @@
 .introText { min-width: 0; }
 .introBtn { flex: none; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; font-size: 12px; font-size: 12px; cursor: pointer; }
 .introBtn:hover { background: var(--fill); }
+
+.refusal { margin: 0; padding: 10px 12px; border-radius: 9px; background: var(--no-bg); color: var(--no-fg); border: 1px solid var(--no-line); font-size: 13px; line-height: 1.45; }
+.refusal strong { font-weight: 600; }

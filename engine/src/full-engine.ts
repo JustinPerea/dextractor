@@ -127,9 +127,21 @@ export class FullEngine {
     return `${BASE}/?page=${pageName}&fixture=${fixture}&mode=${job.column.mode}&dir=${job.column.dir}${column}`;
   }
 
-  async probe(job: { key: string; kind: string }): Promise<Finding[]> {
+  async probe(job: { key: string; kind: string; column?: (typeof columns)[number] }): Promise<Finding[]> {
     const page = this.pages.get(job.key)!;
-    return (await page.evaluate(collectFindingsInPage as any, { pageKind: job.kind === "showcase" ? "showcase" : "screen", t1: this.tokenTable.t1 })) as Finding[];
+    const run = async () => (await page.evaluate(collectFindingsInPage as any, { pageKind: job.kind === "showcase" ? "showcase" : "screen", t1: this.tokenTable.t1 })) as Finding[];
+    try {
+      return await run();
+    } catch (err) {
+      // Vite can reload a page right after a library is regenerated, which
+      // destroys the evaluation context mid-probe. Reload and probe once more.
+      const why = err instanceof Error ? err.message : String(err);
+      if (!/context was destroyed|navigation|Target closed|detached/i.test(why)) throw err;
+      await page.goto(this.urlFor(job as never), { waitUntil: "networkidle" });
+      await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+      await page.evaluate(async () => { await document.fonts.ready; });
+      return await run();
+    }
   }
 
   async scoreAll(): Promise<Record<string, TileScore>> {

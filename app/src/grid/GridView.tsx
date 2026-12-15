@@ -45,7 +45,9 @@ function RunBar({ run, source, engine }: { run?: Run | null; source?: string; en
   const [error, setError] = useState("");
   const [now, setNow] = useState(Date.now());
   // Only this reference's run belongs in this bar; a swap leaves the old one.
-  const mine = run && (!source || run.sourceId === source) ? run : null;
+  // A refused run never changes the library, so its sourceId does not match the
+  // feed; an error is always shown.
+  const mine = run && (!source || run.sourceId === source || run.error) ? run : null;
   const busy = !!mine && !mine.done;
   useEffect(() => {
     if (!busy) setUrl(refFor(source));
@@ -74,6 +76,11 @@ function RunBar({ run, source, engine }: { run?: Run | null; source?: string; en
         <button type="button" className={styles.runBtn} onClick={start} disabled={busy}>{busy ? "Running…" : "Run"}</button>
         <span className={styles.phase} aria-live="polite">{error || (mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}` : "Type a URL and press Run.")}</span>
       </div>
+      {mine?.error ? (
+        <p className={styles.refusal} role="status">
+          <strong>Not read.</strong> {mine.error.replace(/^Stopped:s*/, "")}
+        </p>
+      ) : null}
       {mine?.steps.length ? (
         <ol className={styles.steps}>
           {mine.steps.map((s) => <li key={s.label} className={styles.step}>{s.label} · {(s.ms / 1000).toFixed(1)} s</li>)}
