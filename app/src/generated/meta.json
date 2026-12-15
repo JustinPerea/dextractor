@@ -1,6 +1,6 @@
 {
-  "slug": "supabase",
-  "generatedAt": "2026-12-15T20:58:43.930Z",
+  "slug": "justinperea",
+  "generatedAt": "2026-12-15T19:48:21.946Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "light"
+  "polarity": "dark"
 }
