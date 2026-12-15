@@ -1,0 +1,15 @@
+{
+ "site": "figma.com",
+ "sourceId": "figma",
+ "kind": "design-heavy marketing",
+ "tokens": 137,
+ "polarity": "light",
+ "redBefore": 14,
+ "greenAfter": 85,
+ "redAfter": 0,
+ "accepted": 6,
+ "reverted": 0,
+ "needsYou": [],
+ "extractMs": 22673,
+ "generateMs": 14247
+}

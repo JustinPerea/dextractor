@@ -1,0 +1,15 @@
+{
+ "site": "developer.mozilla.org",
+ "sourceId": "mdn",
+ "kind": "docs",
+ "tokens": 137,
+ "polarity": "light",
+ "redBefore": 15,
+ "greenAfter": 85,
+ "redAfter": 0,
+ "accepted": 8,
+ "reverted": 1,
+ "needsYou": [],
+ "extractMs": 10122,
+ "generateMs": 14065
+}

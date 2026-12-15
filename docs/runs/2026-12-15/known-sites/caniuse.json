@@ -1,0 +1,15 @@
+{
+ "site": "caniuse.com",
+ "sourceId": "caniuse",
+ "kind": "dense app-like",
+ "tokens": 137,
+ "polarity": "light",
+ "redBefore": 15,
+ "greenAfter": 85,
+ "redAfter": 0,
+ "accepted": 7,
+ "reverted": 1,
+ "needsYou": [],
+ "extractMs": 13427,
+ "generateMs": 14272
+}

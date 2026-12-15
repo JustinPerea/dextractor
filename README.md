@@ -10,7 +10,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. The websites then get one heal round with fixer subagents; the other sources stop at the score. `npm run demo:extract` runs on a bundled demo site of its own, which is why it prints 14 red where the justinperea.com row says 15. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`.
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -19,6 +19,9 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | vercel.com, a website | 15 of 85 | 85 of 85 |
 | github.com, a website | 15 of 85 | 85 of 85 |
 | linear.app, a website | 16 of 85 | 85 of 85 |
+| developer.mozilla.org, a docs site | 15 of 85 | 85 of 85 |
+| figma.com, a design-heavy marketing site | 14 of 85 | 85 of 85 |
+| caniuse.com, a dense app-like page | 15 of 85 | 85 of 85 |
 | a mood board, as a picture | 15 of 85 | not healed: the picture route is a colour and rhythm read |
 | the stripe screenshot with a vision pass | 16 of 85 | not healed |
 | stripe.com merged with the mood board | 14 of 85 | not healed |

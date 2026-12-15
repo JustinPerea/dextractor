@@ -14,8 +14,13 @@ Each figure in the README, the overview page and the video has a file here. The 
 | stripe.com | 14 | `2026-12-15/known-sites/stripe.json` |
 | vercel.com | 15 | `2026-12-15/known-sites/vercel.json` |
 | github.com | 15 | `2026-12-15/known-sites/github.json` |
+| developer.mozilla.org | 15 | `2026-12-15/known-sites/mdn.json` |
+| figma.com | 14 | `2026-12-15/known-sites/figma.json` |
+| caniuse.com | 15 | `2026-12-15/known-sites/caniuse.json` |
 
 The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
+
+Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`.
 
 ## The heal on justinperea.com (the run in the video)
 
