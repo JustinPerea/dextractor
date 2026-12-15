@@ -15,7 +15,18 @@
   color: var(--fg);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 20px; }
+.header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 14px; }
+.source { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sourceRow { display: flex; align-items: center; gap: 10px; }
+.steps { list-style: none; margin: 0; padding: 0 0 0 2px; display: flex; flex-direction: column; gap: 3px; }
+.step { font-size: 12px; color: var(--ok-fg); font-variant-numeric: tabular-nums; animation: arrive 474ms var(--spring); }
+.step::before { content: "✓ "; color: var(--ok-line); }
+.sourceLabel { font-size: 12px; color: var(--muted); }
+.sourceInput { flex: 1; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; font: 13px ui-monospace, monospace; }
+.sourceInput:focus-visible { outline: 2px solid var(--fw); outline-offset: 1px; }
+.runBtn { flex: none; background: var(--fg); color: var(--bg); border: 0; border-radius: 7px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 200ms ease; }
+.runBtn:disabled { opacity: 0.55; cursor: default; }
+.phase { flex: none; min-width: 260px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
 .muted { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 .muted code, .nexus code { font-family: ui-monospace, monospace; font-size: 12px; }
@@ -30,6 +41,16 @@
 .h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--fg); }
 
 .matrix { border-collapse: separate; border-spacing: 5px; width: 100%; }
+@media (max-width: 1440px) {
+  .page { padding: 20px 24px 24px; }
+  .title { font-size: 22px; }
+  .num { font-size: 24px; }
+  .matrix { border-spacing: 4px; }
+  .cell { height: 28px; font-size: 10px; }
+  .rowHead { min-width: 84px !important; font-size: 12px !important; }
+  .layout { gap: 18px; }
+  .left, .right { gap: 14px; }
+}
 .matrix th { font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; padding: 2px; }
 .rowHead { text-align: start !important; color: var(--fg) !important; font-size: 13px !important; min-width: 108px; transition: color 474ms var(--spring); }
 .activeRow .rowHead { color: var(--ok-fg) !important; }

@@ -73,6 +73,51 @@ function refreshNexus(): void {
 refreshNexus();
 setInterval(refreshNexus, 5000);
 
+// The demo run lives on the engine, not in the page: a browser reload (Vite
+// does one when generated files change) must not lose it. `/run` starts the
+// pipeline and the grid feed carries its progress.
+type RunStep = { label: string; ms: number };
+let engineRun: { ref: string; sourceId: string; phase: string; startedAt: number; steps: RunStep[]; done: boolean; error?: string; failing?: number } | null = null;
+
+async function runSource(ref: string, sourceId: string) {
+  const startedAt = Date.now();
+  engineRun = { ref, sourceId, phase: "Starting", startedAt, steps: [], done: false };
+  const host = (() => { try { return new URL(ref).hostname; } catch { return ref; } })();
+  const step = async (label: string, fn: () => Promise<string>) => {
+    engineRun!.phase = label;
+    const at = Date.now();
+    const line = await fn();
+    engineRun!.steps.push({ label: line, ms: Date.now() - at });
+  };
+  try {
+    await step(`Extracting ${host} · robots.txt first, no model call`, async () => {
+      const r = (await handlers.extract_source!({ ref, sourceId })) as any;
+      return `Extracted ${host} · ${r.summary?.tokens ?? "?"} tokens · ${r.summary?.polarity ?? ""}`;
+    });
+    await step("Building the system · tokens.json, DESIGN.md", async () => {
+      await handlers.build_system!({ sources: [{ sourceId }] });
+      return "Built the system · every value carries its reason";
+    });
+    await step("Generating ten components from the tokens", async () => {
+      const r = (await handlers.generate_library!({})) as any;
+      return `Generated ${r.components?.length ?? 10} components`;
+    });
+    await step("Scoring 85 tiles", async () => {
+      const r = (await handlers.run_grid!({})) as any;
+      const red = (r.tiles ?? []).filter((t: any) => t.score > 0).length;
+      engineRun!.failing = red;
+      return `Scored 85 tiles · ${red} red`;
+    });
+    engineRun!.done = true;
+    engineRun!.phase = `Done in ${((Date.now() - startedAt) / 1000).toFixed(0)} s · fixers take it from here`;
+  } catch (e) {
+    engineRun!.error = e instanceof Error ? e.message : String(e);
+    engineRun!.done = true;
+    engineRun!.phase = `Stopped: ${engineRun!.error.slice(0, 120)}`;
+  }
+  await writeGridFeed();
+}
+
 async function writeGridFeed() {
   const scores = engine.lastScores;
   const rows = [...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.components, ...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.screens, "orders-empty"];
@@ -83,7 +128,7 @@ async function writeGridFeed() {
   const green = Object.values(scores).filter((t) => t.score === 0).length;
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus, run: engineRun };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 
@@ -115,6 +160,9 @@ const handlers: Partial<Record<ToolName, Handler>> = {
     return engine.enqueue(async () => {
       const id = slug();
       await tsx("scripts/generate-library.ts", [id]);
+      // A freshly generated library has not been scored; the old scores no
+      // longer describe these files, so the matrix empties until run_grid.
+      engine.lastScores = {};
       await engine.start();
       await writeGridFeed();
       return { components: Object.keys(engine.manifests).map((name) => ({ name, variants: engine.manifests[name] ? Object.keys((engine.manifests[name] as any).variants ?? {}) : [], states: (engine.manifests[name] as any)?.states ?? [], files: [join("app/src/generated/library", name, "look.module.css")] })), showcaseUrl: `${process.env.DEXTRACTOR_APP_URL ?? "http://127.0.0.1:5173"}/?page=showcase` };
@@ -178,6 +226,17 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", `http://${ENGINE_HOST}`);
     if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { ok: true, engineVersion: ENGINE_VERSION, mode: "full", pid: process.pid });
     if (req.method === "GET" && url.pathname === "/grid.json") return send(res, 200, { rows: Object.keys(engine.lastScores), tiles: engine.lastScores });
+    // The app runs on a different localhost port and posts JSON to these tools.
+    if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type" }); return res.end(); }
+    if (req.method === "POST" && url.pathname === "/run") {
+      const body = await readJson(req);
+      const ref = String(body.ref ?? "");
+      if (!ref) return send(res, 400, { ok: false, error: "ref required" });
+      const sourceId = String(body.sourceId ?? new URL(ref).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase());
+      if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
+      void runSource(ref, sourceId);
+      return send(res, 200, { ok: true, started: { ref, sourceId } });
+    }
     const m = /^\/tool\/([a-z_]+)$/.exec(url.pathname);
     if (req.method === "POST" && m) {
       const name = m[1] as ToolName;

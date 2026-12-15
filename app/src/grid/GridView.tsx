@@ -19,10 +19,68 @@ type GridData = {
   summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; accepted?: number; reverted?: number; derivedFills?: string[] };
   events?: GateEvent[];
   nexus?: Nexus;
+  run?: { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number } | null;
 };
 
 const GRID_URL = "/grid-data.json";
+// The engine daemon. The page can drive a whole run through its tools, so a
+// demo is one click instead of a terminal session.
+const ENGINE = "http://127.0.0.1:4317";
+const SOURCES = [
+  { label: "justinperea.com", ref: "https://justinperea.com", id: "justinperea" },
+  { label: "goodmachines.ai", ref: "https://goodmachines.ai", id: "goodmachines" },
+];
+
 const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoom200: "200%", long: "Long", rtl: "RTL", dark: "Dark", maxdata: "Max data" };
+
+// One click starts the whole pipeline on the engine: extract, build, generate,
+// score. The engine owns the run, so a page reload cannot lose it, and the feed
+// carries each finished step back to this bar.
+type Run = { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number };
+
+function RunBar({ run, source }: { run?: Run | null; source?: string }) {
+  const refFor = (slug?: string) => SOURCES.find((s) => s.id === slug)?.ref ?? SOURCES[0].ref;
+  const [url, setUrl] = useState(refFor(source));
+  const [error, setError] = useState("");
+  const [now, setNow] = useState(Date.now());
+  // Only this reference's run belongs in this bar; a swap leaves the old one.
+  const mine = run && (!source || run.sourceId === source) ? run : null;
+  const busy = !!mine && !mine.done;
+  useEffect(() => {
+    if (!busy) setUrl(refFor(source));
+  }, [source]);
+  useEffect(() => {
+    if (!busy) return;
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [busy]);
+  const start = async () => {
+    setError("");
+    try {
+      const res = await fetch(`${ENGINE}/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref: url }) });
+      const j = await res.json();
+      if (!j.ok) setError(String(j.error ?? "the engine refused the run"));
+    } catch (e) {
+      setError(`engine not reachable: ${String((e as Error).message).slice(0, 80)}`);
+    }
+  };
+  const secs = busy && mine ? Math.max(0, (now - mine.startedAt) / 1000).toFixed(1) : "";
+  return (
+    <section className={styles.source} aria-label="Run a source">
+      <div className={styles.sourceRow}>
+        <label className={styles.sourceLabel} htmlFor="source-url">Source</label>
+        <input id="source-url" className={styles.sourceInput} value={url} onChange={(e) => setUrl(e.target.value)} spellCheck={false} />
+        <button type="button" className={styles.runBtn} onClick={start} disabled={busy}>{busy ? "Running…" : "Run"}</button>
+        <span className={styles.phase} aria-live="polite">{error || (mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}` : "Ready.")}</span>
+      </div>
+      {mine?.steps.length ? (
+        <ol className={styles.steps}>
+          {mine.steps.map((s) => <li key={s.label} className={styles.step}>{s.label} · {(s.ms / 1000).toFixed(1)} s</li>)}
+        </ol>
+      ) : null}
+    </section>
+  );
+}
 
 function shortModel(m: string): string {
   if (m.includes("deepseek")) return m.includes("ultrafast") ? "DeepSeek V4.1 Flash · Ultra-fast" : "DeepSeek V4.1 Flash";
@@ -67,20 +125,38 @@ export function GridView() {
   const focusComponent = latest?.component ?? "Button";
   const accepted = events.filter((e) => e.accepted);
 
+  // The preview is a 640x400 page shown at 200%; scale it to whatever width the
+  // pane has, so it never overflows a 1280-wide screen.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const w = wrapRef.current;
+    const f = frameRef.current;
+    if (!w || !f) return;
+    const fit = () => { f.style.transform = `scale(${Math.max(0.6, w.clientWidth / 640)})`; };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(w);
+    return () => ro.disconnect();
+  }, [data === null]);
+
   // Follow the active component in the preview pane.
   useEffect(() => {
     const f = frameRef.current;
     if (!f) return;
     const scroll = () => {
       try {
-        const el = f.contentDocument?.querySelector(`[data-tile][data-component="${focusComponent}"]`);
-        el?.scrollIntoView({ block: "center", behavior: "smooth" });
+        const d = f.contentDocument;
+        const el = d?.querySelector(`[data-tile][data-component="${focusComponent}"]`);
+        if (!d || !el) return;
+        const view = d.defaultView;
+        if (!view) return;
+        view.scrollTo(0, el.getBoundingClientRect().top + view.scrollY - 80);
       } catch {}
     };
     scroll();
     const id = setInterval(scroll, 1500);
     return () => clearInterval(id);
-  }, [focusComponent]);
+  }, [focusComponent, data !== null]);
 
   const mix = useMemo(() => {
     const by = data?.nexus?.byModel ?? {};
@@ -108,6 +184,8 @@ export function GridView() {
           {s?.medianRecheckMs ? <div><dt>Recheck</dt><dd className={styles.num}>{Math.round(s.medianRecheckMs)}<span className={styles.of}> ms</span></dd></div> : null}
         </dl>
       </header>
+
+      <RunBar run={data.run} source={data.source} />
 
       <section className={styles.layout}>
         <div className={styles.left}>
@@ -155,7 +233,7 @@ export function GridView() {
         <div className={styles.right}>
           <section className={styles.preview} aria-label="Active component at 200%">
             <h2 className={styles.h2}>{focusComponent} at 200%</h2>
-            <div className={styles.frameWrap}>
+            <div className={styles.frameWrap} ref={wrapRef}>
               <iframe ref={frameRef} className={styles.frame} title={`${focusComponent} preview`} src={`/?page=showcase&fixture=en&mode=light&dir=ltr&column=zoom200`} />
             </div>
           </section>

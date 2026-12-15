@@ -43,10 +43,12 @@
       "rules": {}
     },
     "Checkbox@rest": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@rest": {
       "score": 0,
@@ -115,10 +117,12 @@
       "rules": {}
     },
     "Checkbox@w320": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@w320": {
       "score": 0,
@@ -169,16 +173,22 @@
       "rules": {}
     },
     "Button@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H2": 1
+      }
     },
     "TextField@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 140,
+      "hard": 14,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H1": 4,
+        "H2": 6,
+        "H3": 4
+      }
     },
     "Select@zoom200": {
       "score": 0,
@@ -187,10 +197,12 @@
       "rules": {}
     },
     "Checkbox@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@zoom200": {
       "score": 0,
@@ -199,10 +211,14 @@
       "rules": {}
     },
     "Tabs@zoom200": {
-      "score": 0,
-      "hard": 0,
+      "score": 80,
+      "hard": 8,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H1": 3,
+        "H2": 3,
+        "H3": 2
+      }
     },
     "Badge@zoom200": {
       "score": 0,
@@ -259,10 +275,12 @@
       "rules": {}
     },
     "Checkbox@long": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@long": {
       "score": 0,
@@ -313,28 +331,36 @@
       "rules": {}
     },
     "Button@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "TextField@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "Select@rtl": {
-      "score": 0,
+      "score": 2,
       "hard": 0,
-      "soft": 0,
-      "rules": {}
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      }
     },
     "Checkbox@rtl": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@rtl": {
       "score": 0,
@@ -403,10 +429,12 @@
       "rules": {}
     },
     "Checkbox@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@dark": {
       "score": 0,
@@ -421,10 +449,12 @@
       "rules": {}
     },
     "Badge@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H4": 1
+      }
     },
     "Card@dark": {
       "score": 0,
@@ -445,10 +475,12 @@
       "rules": {}
     },
     "orders@dark": {
-      "score": 0,
-      "hard": 0,
+      "score": 10,
+      "hard": 1,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H4": 1
+      }
     },
     "settings@dark": {
       "score": 0,
@@ -475,10 +507,12 @@
       "rules": {}
     },
     "Checkbox@maxdata": {
-      "score": 0,
-      "hard": 0,
+      "score": 40,
+      "hard": 4,
       "soft": 0,
-      "rules": {}
+      "rules": {
+        "H7": 4
+      }
     },
     "Switch@maxdata": {
       "score": 0,
@@ -538,354 +572,14 @@
   "source": "justinperea",
   "summary": {
     "total": 85,
-    "green": 85,
-    "failing": 0,
+    "green": 70,
+    "failing": 15,
     "deterministic": true,
-    "medianRecheckMs": 900,
-    "accepted": 7,
-    "reverted": 3
+    "medianRecheckMs": 0,
+    "accepted": 0,
+    "reverted": 0
   },
-  "events": [
-    {
-      "at": "2026-12-15T05:06:57.245Z",
-      "component": "Button",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  height: var(--component-button-height-md);",
-          "new": "  min-height: var(--component-button-height-md);",
-          "reason": "Fixed height cannot contain the label; min-height lets the root grow to fit wrapped/rounded text instead of the label protruding 5px (H2)."
-        },
-        {
-          "old": ".sm { height: var(--component-button-height-sm); }",
-          "new": ".sm { min-height: var(--component-button-height-sm); }",
-          "reason": "Same fixed-height clipping cause on the small size; min-height keeps the base size while allowing growth."
-        },
-        {
-          "old": "  padding-left: var(--component-button-padding-inline-md);",
-          "new": "  padding-inline-start: var(--component-button-padding-inline-md);",
-          "reason": "Physical padding-left is wrong under RTL; use the logical inline-start property (RTL rule)."
-        },
-        {
-          "old": "  padding-right: var(--component-button-padding-inline-md);",
-          "new": "  padding-inline-end: var(--component-button-padding-inline-md);",
-          "reason": "Physical padding-right is wrong under RTL; use the logical inline-end property (RTL rule)."
-        }
-      ],
-      "tilesFixed": [
-        "Button@zoom200",
-        "Button@rtl"
-      ],
-      "recheckMs": 1204
-    },
-    {
-      "at": "2026-12-15T05:06:59.139Z",
-      "component": "Select",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Replace physical padding-left/padding-right with logical padding-inline-start/end so the trigger mirrors correctly in RTL (Select@rtl defects)."
-        }
-      ],
-      "tilesFixed": [
-        "Select@rtl"
-      ],
-      "recheckMs": 886
-    },
-    {
-      "at": "2026-12-15T05:06:59.608Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:02.904Z",
-      "component": "Tabs",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "new": ".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "reason": "Let the tab row wrap instead of escaping the tile/viewport at zoom 200 (H1)."
-        },
-        {
-          "old": "  font-weight: var(--ref-font-weight-medium);\n  cursor: pointer;\n}",
-          "new": "  font-weight: var(--ref-font-weight-medium);\n  min-width: 0;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}",
-          "reason": "Allow each tab flex item to shrink below its content width and wrap its label, removing text protrusion (H2) and control overlap (H3)."
-        }
-      ],
-      "tilesFixed": [
-        "Tabs@zoom200"
-      ],
-      "recheckMs": 883
-    },
-    {
-      "at": "2026-12-15T05:07:04.388Z",
-      "component": "Badge",
-      "accepted": false,
-      "why": "FIDELITY_PIXELS: instance 3: background-color ΔE2000 10.32",
-      "hunks": [
-        {
-          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "new": ".danger { background-color: var(--semantic-status-danger-bg); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "reason": "Use the theme-aware semantic danger background so the dark-theme danger foreground has sufficient contrast instead of the fixed light badge fill token."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:04.389Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .root[data-disabled] .label, .root[data-force-state=\"disabled\"] .label",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".root[data-disabled] .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "UNPAIRED_FORCE_STATE: the label's disabled rule relied solely on data-force-state, unlike the paired .box rules. Add the real data-disabled state on the root as the counterpart so the force-state selector is paired."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:07.032Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled] ~ .text .label, .root[data-force-state=\"disabled\"] .label",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".box[data-disabled] ~ .text .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "UNPAIRED_FORCE_STATE: pair the label's force-state disabled selector with the real data-disabled state that the component actually sets on .box, matching the existing .box disabled rule."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:08.973Z",
-      "component": "Badge",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "new": ".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "reason": "The fixed light danger fill keeps a light background in dark mode; using the theme-independent danger foreground keeps the text dark and readable on it. In the light Rest theme it resolves to the same #9c1b21, so the Rest invariant is unchanged."
-        }
-      ],
-      "tilesFixed": [
-        "Badge@dark",
-        "orders@dark"
-      ],
-      "recheckMs": 865
-    },
-    {
-      "at": "2026-12-15T05:07:11.266Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .label[data-disabled], .root[data-force-state=\"disabled\"] .label",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".label[data-disabled], .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "UNPAIRED_FORCE_STATE: give the force-state disabled label selector a real-state counterpart on the same part, so the muted label is not reachable only through the force harness."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:14.932Z",
-      "component": "TextField",
-      "accepted": false,
-      "why": "FIDELITY_PIXELS: instance 0: height grew 18px; instance 1: height grew 18px; instance 2: height grew 18px; instance 3: height grew 18px; instance 4: height grew 18px; instance 5: height grew 18px",
-      "hunks": [
-        {
-          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); }",
-          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; font-family: var(--ref-font-family-sans); }",
-          "reason": "Let the root shrink below the input's intrinsic width so it fits its tile slot instead of overflowing."
-        },
-        {
-          "old": ".control {\n  height: var(--component-input-height);",
-          "new": ".control {\n  box-sizing: border-box;\n  width: 100%;\n  height: var(--component-input-height);",
-          "reason": "Pin the replaced input to its container width with border-box sizing so its intrinsic width cannot overflow the cell and overlap neighbours."
-        },
-        {
-          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Replace physical padding with logical inline padding so RTL mirrors correctly."
-        },
-        {
-          "old": ".label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }",
-          "new": ".label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); overflow-wrap: anywhere; }",
-          "reason": "Allow long unbroken label text to wrap inside its box instead of protruding past the tile."
-        },
-        {
-          "old": ".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }",
-          "new": ".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); overflow-wrap: anywhere; }",
-          "reason": "Allow long unbroken help text to wrap instead of protruding past the tile."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:20.884Z",
-      "component": "Checkbox",
-      "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "UNPAIRED_FORCE_STATE: pair the label's force-state disabled selector with the native :disabled state on the same .root element, mirroring the Button look's disabled pairing."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:24.181Z",
-      "component": "TextField",
-      "accepted": false,
-      "why": "FIDELITY_PIXELS: instance 0: height grew 18px; instance 1: height grew 18px; instance 2: height grew 18px; instance 3: height grew 18px; instance 4: height grew 18px; instance 5: height grew 18px",
-      "hunks": [
-        {
-          "old": ".control {\n  height: var(--component-input-height);",
-          "new": ".control {\n  box-sizing: border-box;\n  width: 100%;\n  height: var(--component-input-height);",
-          "reason": "Pin the replaced input to its container width with border-box sizing so its intrinsic width cannot overflow the cell and overlap neighbours."
-        },
-        {
-          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Replace physical padding with logical inline padding so RTL mirrors correctly."
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T05:07:28.554Z",
-      "component": "TextField",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".control {\n  height: var(--component-input-height);",
-          "new": ".control {\n  min-height: var(--component-input-height);",
-          "reason": "Replace the fixed height with min-height so the control can grow with its content at zoom instead of clipping or overlapping."
-        },
-        {
-          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Replace physical padding with logical inline padding so RTL mirrors correctly."
-        }
-      ],
-      "tilesFixed": [
-        "TextField@rtl"
-      ],
-      "recheckMs": 1051
-    },
-    {
-      "at": "2026-12-15T05:07:29.987Z",
-      "component": "Checkbox",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px) plus the thin border yields 26x26, meeting the target on every tile without clipping or hiding content."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "reason": "UNPAIRED_FORCE_STATE: pair the label's root force-state with the native :disabled state on the same .root element, mirroring the Button look's disabled pairing."
-        },
-        {
-          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
-          "new": ".box[data-disabled], .root:disabled .box, .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
-          "reason": "UNPAIRED_FORCE_STATE: the disabled force-state on .root needs a native :disabled counterpart on .root; keep the real .box[data-disabled] selector for actual styling."
-        },
-        {
-          "old": ".box[data-checked], .root[data-force-state=\"checked\"] .box { background-color: var(--semantic-accent-primary); border-color: var(--semantic-accent-primary); }",
-          "new": ".box[data-checked], .root:checked .box, .root[data-force-state=\"checked\"] .box { background-color: var(--semantic-accent-primary); border-color: var(--semantic-accent-primary); }",
-          "reason": "UNPAIRED_FORCE_STATE: pair the checked force-state on .root with the native :checked state on the same .root element, keeping the real .box[data-checked] selector."
-        },
-        {
-          "old": ".root[data-force-state=\"focus-visible\"] .box, .box:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }",
-          "new": ".root:focus-visible .box, .root[data-force-state=\"focus-visible\"] .box, .box:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }",
-          "reason": "UNPAIRED_FORCE_STATE: pair the focus-visible force-state on .root with the native :focus-visible state on the same .root element, keeping the real .box:focus-visible selector."
-        }
-      ],
-      "tilesFixed": [
-        "Checkbox@rest",
-        "Checkbox@w320",
-        "Checkbox@zoom200",
-        "Checkbox@long",
-        "Checkbox@rtl",
-        "Checkbox@dark",
-        "Checkbox@maxdata"
-      ],
-      "recheckMs": 933
-    },
-    {
-      "at": "2026-12-15T05:07:34.237Z",
-      "component": "TextField",
-      "accepted": true,
-      "hunks": [
-        {
-          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); }",
-          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; font-family: var(--ref-font-family-sans); }",
-          "reason": "Let the root shrink to its tile slot instead of being pinned to its content's min-content width at zoom."
-        },
-        {
-          "old": ".label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }",
-          "new": ".label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); overflow-wrap: break-word; }",
-          "reason": "Break long words that would otherwise protrude past the tile at zoom."
-        },
-        {
-          "old": ".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }",
-          "new": ".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); overflow-wrap: break-word; }",
-          "reason": "Break long words that would otherwise protrude past the tile at zoom."
-        }
-      ],
-      "tilesFixed": [
-        "TextField@zoom200"
-      ],
-      "recheckMs": 900
-    }
-  ],
-  "nexus": {
-    "byModel": {
-      "deepseek-v4p1-flash-1017-ultrafast": {
-        "requests": 814,
-        "output": 917826,
-        "fireworks": true
-      },
-      "claude-opus-5-5": {
-        "requests": 107,
-        "output": 86209,
-        "fireworks": false
-      }
-    },
-    "currentTurnModel": "claude-opus-5-5",
-    "requests": 921,
-    "fixerRequests": 244
-  }
+  "events": [],
+  "nexus": null,
+  "run": null
 }
