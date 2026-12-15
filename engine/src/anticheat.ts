@@ -87,9 +87,15 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     }
   });
 
-  // AC11 is file-level.
+  // AC11 is file-level. A custom property is refused, with one narrow
+  // exception for an adapter bridge: a --adapter-* name (never one of our
+  // --ref-, --semantic- or --component- namespaces) whose value is a single
+  // var() reference, so a bridge to an outside library can live in the look
+  // file without being able to redefine a token or smuggle a literal value.
   after.walkDecls((d) => {
-    if (d.prop.startsWith("--")) add("AC11", d, "custom property declaration in a look file");
+    if (!d.prop.startsWith("--")) return;
+    const adapterBridge = /^--adapter-[a-z0-9-]+$/i.test(d.prop) && /^var\(\s*--[a-z0-9-]+\s*\)$/i.test(d.value.trim());
+    if (!adapterBridge) add("AC11", d, "custom property declaration in a look file");
   });
   after.walkAtRules((at) => {
     if (/^(import|font-face|supports|property|namespace)$/.test(at.name)) out.push({ rule: "AC11", selector: `@${at.name}`, declaration: at.toString(), message: `@${at.name} is not allowed in a look file` });

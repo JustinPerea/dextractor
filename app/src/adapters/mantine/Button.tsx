@@ -1,8 +1,9 @@
 // Adapter: an outside component library on Dextractor's grid.
 // Mantine's Button (MIT) mounted in place of our Button row. Mantine keeps its
-// own classes and behaviour; the reference site's tokens are mapped onto
-// Mantine's CSS variables inline on the element, and look.module.css carries
-// the overrides a heal is allowed to patch (regular declarations under .root).
+// own classes and behaviour. look.module.css holds the token bridge as
+// --adapter-* variables (each a single var() reference to one of our tokens);
+// this component maps Mantine's variables onto them inline and hands Mantine's
+// root and label the look file's local classes through classNames.
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 import { Button as MantineButton, MantineProvider } from "@mantine/core";
 // Only Button.css and the variables: Mantine's global styles.css would set a
@@ -21,23 +22,24 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   forceState?: string;
 };
 
+// Mantine variables point at the look file's --adapter-* bridge.
 const bridge = {
-  "--mantine-color-body": "var(--semantic-bg-canvas)",
-  "--mantine-color-text": "var(--semantic-fg-primary)",
-  "--mantine-color-dimmed": "var(--semantic-fg-muted)",
-  "--mantine-color-default": "var(--semantic-bg-surface)",
-  "--mantine-color-default-hover": "var(--semantic-bg-subtle)",
-  "--mantine-color-default-border": "var(--semantic-border-default)",
-  "--mantine-color-default-color": "var(--semantic-fg-primary)",
-  "--mantine-primary-color-filled": "var(--semantic-accent-primary)",
-  "--mantine-primary-color-filled-hover": "var(--semantic-accent-primary)",
-  "--mantine-primary-color-contrast": "var(--semantic-accent-on-primary)",
-  "--mantine-color-error": "var(--semantic-status-danger-fg)",
-  "--mantine-font-family": "var(--ref-font-family-sans)",
-  "--mantine-font-size-sm": "var(--ref-font-size-sm)",
-  "--mantine-font-size-md": "var(--ref-font-size-md)",
-  "--mantine-radius-default": "var(--ref-radius-md)",
-  "--mantine-radius-sm": "var(--ref-radius-sm)",
+  "--mantine-color-body": "var(--adapter-body)",
+  "--mantine-color-text": "var(--adapter-text)",
+  "--mantine-color-dimmed": "var(--adapter-dimmed)",
+  "--mantine-color-default": "var(--adapter-surface)",
+  "--mantine-color-default-hover": "var(--adapter-surface-hover)",
+  "--mantine-color-default-border": "var(--adapter-border)",
+  "--mantine-color-default-color": "var(--adapter-text)",
+  "--mantine-primary-color-filled": "var(--adapter-accent)",
+  "--mantine-primary-color-filled-hover": "var(--adapter-accent)",
+  "--mantine-primary-color-contrast": "var(--adapter-on-accent)",
+  "--mantine-color-error": "var(--adapter-danger)",
+  "--mantine-font-family": "var(--adapter-font)",
+  "--mantine-font-size-sm": "var(--adapter-font-sm)",
+  "--mantine-font-size-md": "var(--adapter-font-md)",
+  "--mantine-radius-default": "var(--adapter-radius)",
+  "--mantine-radius-sm": "var(--adapter-radius-sm)",
 } as CSSProperties;
 
 export function Button({ tone = "primary", size = "md", icon, loading, label, forceState, disabled, style, ...rest }: ButtonProps) {
@@ -47,6 +49,7 @@ export function Button({ tone = "primary", size = "md", icon, loading, label, fo
     <MantineProvider>
       <MantineButton
         className={styles.root}
+        classNames={{ root: styles.root, label: styles.label }}
         style={{ ...bridge, ...style }}
         data-component="Button"
         data-variant={`${tone}-${size}`}
