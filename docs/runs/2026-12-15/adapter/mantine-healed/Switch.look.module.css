@@ -24,14 +24,7 @@
 }
 
 .track {
-}
-
-.track.track {
   font-size: var(--ref-font-size-xs);
-}
-
-.track > :not(.thumb) {
-  padding-inline: var(--ref-space-1);
 }
 
 .thumb {
@@ -40,7 +33,14 @@
 .label {
 }
 
-.label.label,
-.root.root [class~="m_d3ea56bb"] {
-  line-height: var(--component-button-line-height);
+/* Mantine's label wrapper (its labelWrapper part), given a local class through
+   classNames so a heal reaches it without Mantine's generated class name. */
+.labelWrapper {
+  line-height: var(--ref-font-lineHeight-normal);
+}
+
+/* Mantine's track label (its trackLabel part), given a local class through
+   classNames so a heal reaches it without depending on its DOM position. */
+.trackLabel {
+  padding-inline: var(--ref-space-1);
 }

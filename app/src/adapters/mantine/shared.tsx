@@ -13,11 +13,14 @@
 //   property shape AC11 allows), so a heal can retune the bridge.
 import type { CSSProperties, ReactNode } from "react";
 import { MantineProvider } from "@mantine/core";
-import "@mantine/core/styles/default-css-variables.css";
-// global.css holds the focus ring (.mantine-focus-auto) and the press nudge;
-// every rule in it targets Mantine's own classes or attributes, so it cannot
-// reach our rows and loads as is.
-import "@mantine/core/styles/global.css";
+import "@mantine/core/styles/default-css-variables.layer.css";
+// Every Mantine stylesheet is imported in its .layer.css form, inside
+// @layer mantine: unlayered rules beat layered ones whatever their specificity
+// or load order, so a single local class in a look file overrides Mantine
+// without doubled selectors. global.css holds the focus ring
+// (.mantine-focus-auto) and the press nudge; every rule in it targets
+// Mantine's own classes or attributes, so it cannot reach our rows.
+import "@mantine/core/styles/global.layer.css";
 import "./baseline-scoped.css";
 
 /** One provider per mounted component, inside a box-less wrapper that scopes Mantine's baseline. */

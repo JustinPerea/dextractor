@@ -1,6 +1,6 @@
 // TextField row from Mantine (MIT): Mantine's TextInput with our TextFieldProps.
 import { TextInput } from "@mantine/core";
-import "@mantine/core/styles/Input.css";
+import "@mantine/core/styles/Input.layer.css";
 import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 

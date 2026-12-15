@@ -3,10 +3,10 @@
 // an open list stays inside the component's own tile, as our Base UI Select's
 // does.
 import { Select as MantineSelect } from "@mantine/core";
-import "@mantine/core/styles/Input.css";
-import "@mantine/core/styles/Combobox.css";
-import "@mantine/core/styles/Popover.css";
-import "@mantine/core/styles/ScrollArea.css";
+import "@mantine/core/styles/Input.layer.css";
+import "@mantine/core/styles/Combobox.layer.css";
+import "@mantine/core/styles/Popover.layer.css";
+import "@mantine/core/styles/ScrollArea.layer.css";
 import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 

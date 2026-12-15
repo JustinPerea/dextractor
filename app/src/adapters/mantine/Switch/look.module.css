@@ -31,3 +31,13 @@
 
 .label {
 }
+
+/* Mantine's label wrapper (its labelWrapper part), given a local class through
+   classNames so a heal reaches it without Mantine's generated class name. */
+.labelWrapper {
+}
+
+/* Mantine's track label (its trackLabel part), given a local class through
+   classNames so a heal reaches it without depending on its DOM position. */
+.trackLabel {
+}

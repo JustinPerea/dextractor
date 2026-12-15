@@ -2,7 +2,7 @@
 // takes its fill and text from the look file's --adapter-badge-* bridge, which
 // maps them to the reference's status tokens.
 import { Badge as MantineBadge } from "@mantine/core";
-import "@mantine/core/styles/Badge.css";
+import "@mantine/core/styles/Badge.layer.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
 

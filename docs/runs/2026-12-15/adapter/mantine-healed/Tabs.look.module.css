@@ -26,10 +26,10 @@
 .list {
 }
 
-.tab.tab {
+.tab {
   padding-block: var(--ref-space-2);
   padding-inline: var(--ref-space-4);
-  min-height: var(--component-input-height);
+  line-height: var(--ref-font-lineHeight-tight);
 }
 
 .tabLabel {

@@ -1,0 +1,49 @@
+{
+  "what": "Piece 3's flagged patches cleaned up at their cause and the Mantine library re-healed from its unhealed look files through the gate, December 15, 2026 (round 28)",
+  "causesFixed": [
+    "the defect packet's token pattern was lowercase-only, so --ref-font-lineHeight-normal and -tight were never listed; it now matches camelCase names, and its G2 summary names the --adapter-* exception",
+    "doubled selectors were needed because Mantine's single-class rules tied with the look files' and load order decided; the adapter now imports Mantine's .layer.css stylesheets (inside @layer mantine), so an unlayered single local class always wins",
+    "the scoped baseline moved into Mantine's layer with every selector in :where(), zero specificity like Mantine's own element-selector baseline (its font: inherit had been outranking Mantine's input font size)",
+    "stable hooks instead of Mantine's generated classes or DOM position: classNames.labelWrapper on Checkbox and Switch, classNames.trackLabel on Switch"
+  ],
+  "reheal": {
+    "unhealedBefore": {
+      "red": 85,
+      "total": 1069
+    },
+    "round1": {
+      "fixers": 10,
+      "acceptedSubmissions": 13,
+      "refused": 0
+    },
+    "switchRound": {
+      "fixers": 1,
+      "acceptedSubmissions": 1,
+      "hunks": 3,
+      "refused": 0,
+      "note": "Switch was reset to its unhealed look file after the trackLabel hook was added, because a round-1 fix reached the track label by :last-child; the re-heal uses .trackLabel. Switch's 2 round-1 submissions are not in the final files."
+    },
+    "final": {
+      "red": 14,
+      "total": 28
+    },
+    "total": 85,
+    "acceptedInFinalFiles": 12
+  },
+  "healedFileCheck": "all ten healed look files: no doubled selectors, no numeric literals, no Mantine generated class names, no position-based selectors, no line-height: normal stand-in",
+  "notHealed": "Badge and the orders screen that shows Badges: Mantine's 11px, 700-weight Badge type; G5 freezes type on the Rest tile",
+  "remainingFindings": {
+    "Badge: T1 font-size 11px is off the scale": 7,
+    "Badge: T1 font-weight 700 is off the scale": 7,
+    "orders: T1 font-size 11px is off the scale": 7,
+    "orders: T1 font-weight 700 is off the scale": 7
+  },
+  "gateGapFound": "while fixers worked in parallel, a Checkbox patch was accepted while orders@w320 rose from 34 to 43 mid-round; the gate's no-regression check covers the patched row's tiles, not the screens that embed it. It finished at 2, but the gap is queued",
+  "focusRingNote": "Select's forced-focus ring uses --semantic-focus-ring (#00ab50), about 3.03:1 on the white canvas: it passes 3:1, narrowly",
+  "ourLibraryUnchanged": "15 red, total 536, 0 tiles different",
+  "healedLookFiles": "docs/runs/2026-12-15/adapter/mantine-healed/ (replaces piece 3's)",
+  "screenshots": [
+    "docs/runs/2026-12-15/adapter/mantine-healed-rest.png",
+    "docs/runs/2026-12-15/adapter/mantine-healed-dark.png"
+  ]
+}

@@ -2,9 +2,9 @@
 // is built from Mantine's Stack, Title and Text and the Button row (Mantine's
 // too when the adapter mounts it), with our EmptyStateProps.
 import { Stack, Text, Title } from "@mantine/core";
-import "@mantine/core/styles/Stack.css";
-import "@mantine/core/styles/Title.css";
-import "@mantine/core/styles/Text.css";
+import "@mantine/core/styles/Stack.layer.css";
+import "@mantine/core/styles/Title.layer.css";
+import "@mantine/core/styles/Text.layer.css";
 import { Button } from "../Button/function.tsx";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";

@@ -38,3 +38,8 @@
   outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
   outline-offset: var(--ref-border-width-thick);
 }
+
+/* Mantine's label wrapper (its labelWrapper part), given a local class through
+   classNames so a heal reaches it without Mantine's generated class name. */
+.labelWrapper {
+}

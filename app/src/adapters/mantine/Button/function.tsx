@@ -5,10 +5,10 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Button as MantineButton } from "@mantine/core";
 // Mantine builds this on UnstyledButton, whose stylesheet is a dependency.
-import "@mantine/core/styles/UnstyledButton.css";
+import "@mantine/core/styles/UnstyledButton.layer.css";
 // Loader.css: the spinner Mantine draws in a loading Button.
-import "@mantine/core/styles/Loader.css";
-import "@mantine/core/styles/Button.css";
+import "@mantine/core/styles/Loader.layer.css";
+import "@mantine/core/styles/Button.layer.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
 

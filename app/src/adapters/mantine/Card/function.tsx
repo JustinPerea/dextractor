@@ -2,9 +2,9 @@
 // a body and an optional footer in a Card.Section, with our CardProps.
 import type { ReactNode } from "react";
 import { Card as MantineCard, Title } from "@mantine/core";
-import "@mantine/core/styles/Paper.css";
-import "@mantine/core/styles/Card.css";
-import "@mantine/core/styles/Title.css";
+import "@mantine/core/styles/Paper.layer.css";
+import "@mantine/core/styles/Card.layer.css";
+import "@mantine/core/styles/Title.layer.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
 

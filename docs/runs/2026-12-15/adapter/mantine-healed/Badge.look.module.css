@@ -23,6 +23,10 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
   --adapter-badge-bg: var(--semantic-bg-subtle);
   --adapter-badge-fg: var(--semantic-fg-primary);
+  padding-inline: var(--component-badge-padding-inline);
+  line-height: var(--ref-font-lineHeight-normal);
+  height: auto;
+  min-height: var(--ref-space-5);
 }
 
 .success {
@@ -45,14 +49,7 @@
   --adapter-badge-fg: var(--semantic-status-info-fg);
 }
 
-.root.root {
-  padding-inline: var(--component-badge-padding-inline);
-  line-height: var(--component-button-line-height);
-  height: auto;
-  white-space: normal;
-}
-
-.label.label {
+.label {
   white-space: normal;
   overflow-wrap: anywhere;
 }

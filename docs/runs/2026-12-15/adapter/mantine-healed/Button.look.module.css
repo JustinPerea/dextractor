@@ -21,18 +21,11 @@
   --adapter-disabled-bg: var(--semantic-disabled-bg);
   --adapter-disabled-fg: var(--semantic-disabled-fg);
   --adapter-disabled-border: var(--semantic-disabled-border);
-}
-
-.label.label {
-  white-space: normal;
-  height: auto;
-}
-
-.root.root {
-  height: auto;
-  min-height: var(--component-button-height-md);
   padding-inline: var(--component-button-padding-inline-md);
-  padding-block: var(--component-button-padding-block-md);
+  line-height: var(--ref-font-lineHeight-tight);
+}
+
+.label {
 }
 
 /* The grid forces the focus state with data-force-state; this mirrors

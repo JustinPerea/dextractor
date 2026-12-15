@@ -1,7 +1,7 @@
 // Checkbox row from Mantine (MIT): Mantine's Checkbox with our CheckboxProps.
 import { Checkbox as MantineCheckbox } from "@mantine/core";
-import "@mantine/core/styles/Checkbox.css";
-import "@mantine/core/styles/InlineInput.css";
+import "@mantine/core/styles/Checkbox.layer.css";
+import "@mantine/core/styles/InlineInput.layer.css";
 import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 
@@ -20,7 +20,7 @@ export function Checkbox({ label, checked, description, disabled, forceState, id
   return (
     <MantineShell>
       <MantineCheckbox
-        classNames={{ root: styles.root, input: styles.box, label: styles.label, description: styles.description }}
+        classNames={{ root: styles.root, labelWrapper: styles.labelWrapper, input: styles.box, label: styles.label, description: styles.description }}
         attributes={{
           input: part("box", "box"),
           label: part("label", "label"),

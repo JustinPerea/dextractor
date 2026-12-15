@@ -235,14 +235,16 @@ export class FullEngine {
     const defects = Object.entries(this.lastScores)
       .filter(([id]) => id.split("@")[0] === name || CONTAINED_BY[name]?.includes(id.split("@")[0]))
       .flatMap(([tile, t]) => t.findings.map((f) => ({ tile, rule: f.rule, selector: f.part, measured: f.measured, expected: f.expected, message: f.message })));
-    const tokens = [...readFileSync(join(GEN, "tokens.css"), "utf8").matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)].map((x) => `${x[1]}: ${x[2]}`);
+    // Token names can be camelCase (--ref-font-lineHeight-normal); a lowercase-only
+    // pattern left the line-height tokens out of every packet.
+    const tokens = [...readFileSync(join(GEN, "tokens.css"), "utf8").matchAll(/(--[A-Za-z0-9-]+):\s*([^;]+);/g)].map((x) => `${x[1]}: ${x[2]}`);
     return {
       file,
       source: readFileSync(this.fileOf(name), "utf8"),
       defects,
       gateRules: [
         "G1: each hunk's old text must occur exactly once.",
-        "G2 anti-cheat: no overflow/contain/clip/mask clipping; no scale/matrix/perspective/zoom/clip-path/content-visibility; no word-break: break-all, negative letter/word-spacing, font-stretch, font-size-adjust; no asymmetric 4-value shorthands; no font-size below the minimum token on a required part; no padding zeroed under a query; no display:none, visibility:hidden/collapse, opacity<0.5, filter opacity/blur, transparent text on a required part; no ellipsis/line-clamp without truncate:true; no !important; no new literal color/length/duration or var() fallback; no position:fixed or negative offsets; no :global, @import, custom-property declarations or unscoped element/root selectors.",
+        "G2 anti-cheat: no overflow/contain/clip/mask clipping; no scale/matrix/perspective/zoom/clip-path/content-visibility; no word-break: break-all, negative letter/word-spacing, font-stretch, font-size-adjust; no asymmetric 4-value shorthands; no font-size below the minimum token on a required part; no padding zeroed under a query; no display:none, visibility:hidden/collapse, opacity<0.5, filter opacity/blur, transparent text on a required part; no ellipsis/line-clamp without truncate:true; no !important; no new literal color/length/duration or var() fallback; no position:fixed or negative offsets; no :global, @import or unscoped element/root selectors; no custom-property declarations, except an adapter bridge name (--adapter-*) set to a single var() of a reference token.",
         "G3: the file must parse and the page must log no console.error.",
         "G4: no scoped tile may rise, no hard-rule count may rise, at least one scoped tile must fall, and no green tile may turn non-green.",
         "G5: the Rest tile's token invariants (background, text, border colors, radius, family, size, weight) must hold.",

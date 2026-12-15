@@ -292,3 +292,9 @@ All ten rows on Mantine (Select, Tabs, Card, Table, and a composed EmptyState ad
 ## Round 27 (Dec 15): bring your own components, piece 3 of 4
 
 Two heal rounds on Mantine in all ten rows: 85 red to 71 of 85 green (total 1,073 to 28), 20 accepted and 11 refused. Nine rows green; Badge and the orders screen stay red because Mantine's 11 px, 700-weight Badge type is its design and G5 freezes type on Rest; the README states it. Screenshots found two adapter gaps the score missed (Select's list white in dark, forced disabled and loading drawn as rest), now fixed; three probe fixes for outside libraries, our own grid unchanged. Queued: add `--ref-font-lineHeight-*` to the defect packet's token list (round-1 fixers missed them). Remaining: (4) the healed library as one pull request on the demo repo.
+
+## Round 28 (Dec 15): the clean-up, and piece 4
+
+Piece 3's flagged patches fixed at their cause (line-height tokens now in the defect packet; Mantine's layered stylesheets so a single class wins; stable labelWrapper and trackLabel hooks) and the library re-healed from scratch through the gate: 71 of 85 green, total 28, 12 accepted patches in the final files, 0 refused, no doubled selectors, literals, generated classes or position selectors. Piece 4: the healed library is pull request #3 on the private demo repo (CI does not run there, billing). Bring-your-own-components is done for Mantine.
+
+Queued: the gate's no-regression check should cover the screens that embed the patched row, not only its own tiles (seen as a transient orders@w320 rise while fixers worked in parallel).

@@ -23,12 +23,11 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
-.title.title {
+.title {
   font-size: var(--ref-font-size-2xl);
   font-weight: var(--ref-font-weight-semibold);
-  line-height: normal;
+  line-height: var(--ref-font-lineHeight-tight);
   overflow-wrap: anywhere;
-  min-width: 0;
 }
 
 .body {

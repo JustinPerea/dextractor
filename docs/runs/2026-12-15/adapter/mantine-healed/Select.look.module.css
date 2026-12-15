@@ -3,6 +3,10 @@
    tokens, the one custom-property shape the gate allows; shared.tsx points
    Mantine own variables at these names. The part classes below are attached
    to Mantine inner elements through classNames, so a heal can reach them. */
+.root {
+  line-height: var(--ref-font-lineHeight-normal);
+}
+
 .root,
 .popup {
   --adapter-body: var(--semantic-bg-canvas);
@@ -24,19 +28,19 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
-.label.label {
+.label {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
-.trigger.trigger {
-  padding-inline-end: var(--ref-space-8);
+.trigger {
+  line-height: var(--ref-font-lineHeight-normal);
+  padding-inline-end: var(--ref-space-10);
 }
 
-.popup.popup {
-  font-family: var(--ref-font-family-sans);
+.popup {
 }
 
-.item.item {
+.item {
   padding-block: var(--ref-space-2);
   padding-inline: var(--ref-space-3);
 }
@@ -45,13 +49,5 @@
    Mantine's own focus treatment (the border turns the primary colour; no ring) for it, paired with the real state. */
 .root[data-force-state="focus-visible"] .trigger, .trigger:focus-visible {
   border-color: var(--semantic-accent-primary);
-}
-
-.root.root {
-  line-height: var(--ref-space-6);
-}
-
-.root[data-force-state="focus-visible"] .trigger.trigger, .trigger.trigger:focus-visible {
   outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
-  outline-offset: var(--ref-border-width-thick);
 }

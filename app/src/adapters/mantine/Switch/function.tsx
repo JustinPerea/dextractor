@@ -1,7 +1,7 @@
 // Switch row from Mantine (MIT): Mantine's Switch with our SwitchProps.
 import { Switch as MantineSwitch } from "@mantine/core";
-import "@mantine/core/styles/Switch.css";
-import "@mantine/core/styles/InlineInput.css";
+import "@mantine/core/styles/Switch.layer.css";
+import "@mantine/core/styles/InlineInput.layer.css";
 import { MantineShell, bridge, part, rowMarks } from "../shared";
 import styles from "./look.module.css";
 
@@ -17,7 +17,7 @@ export function Switch({ label, checked, disabled, forceState, id }: SwitchProps
   return (
     <MantineShell>
       <MantineSwitch
-        classNames={{ root: styles.root, track: styles.track, thumb: styles.thumb, label: styles.label }}
+        classNames={{ root: styles.root, labelWrapper: styles.labelWrapper, trackLabel: styles.trackLabel, track: styles.track, thumb: styles.thumb, label: styles.label }}
         attributes={{
           track: part("track", "track"),
           thumb: part("thumb"),

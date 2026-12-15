@@ -2,7 +2,7 @@
 // our TableProps. Composite: the selectable row and the status cell use the
 // Checkbox and Badge rows, which are Mantine's too when the adapter mounts them.
 import { Table as MantineTable } from "@mantine/core";
-import "@mantine/core/styles/Table.css";
+import "@mantine/core/styles/Table.layer.css";
 import { Checkbox } from "../Checkbox/function.tsx";
 import { Badge, type BadgeTone } from "../Badge/function.tsx";
 import { MantineShell, bridge, part } from "../shared";

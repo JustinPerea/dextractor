@@ -23,20 +23,20 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
-.table.table {
+.table {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
 .caption {
 }
 
-.th.th {
+.th {
   padding-block: var(--ref-space-2);
   padding-inline: var(--ref-space-3);
   font-weight: var(--ref-font-weight-semibold);
 }
 
-.td.td {
+.td {
   padding-block: var(--ref-space-2);
   padding-inline: var(--ref-space-3);
 }

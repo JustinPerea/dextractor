@@ -23,12 +23,12 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
-.title.title {
+.title {
   font-size: var(--ref-font-size-2xl);
   font-weight: var(--ref-font-weight-semibold);
-  line-height: 1.5;
+  line-height: var(--ref-font-lineHeight-tight);
 }
 
-.body.body {
-  line-height: var(--ref-space-6);
+.body {
+  line-height: var(--ref-font-lineHeight-normal);
 }

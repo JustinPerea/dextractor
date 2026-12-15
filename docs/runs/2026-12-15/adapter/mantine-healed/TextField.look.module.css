@@ -21,28 +21,29 @@
   --adapter-disabled-bg: var(--semantic-disabled-bg);
   --adapter-disabled-fg: var(--semantic-disabled-fg);
   --adapter-disabled-border: var(--semantic-disabled-border);
-  line-height: var(--ref-space-6);
+  line-height: var(--ref-font-lineHeight-normal);
 }
 
-.label.label {
+.label {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
 .control {
-}
-
-.help.help {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
-.error.error {
-  line-height: var(--ref-font-lineHeight-normal);
+.help {
+  line-height: var(--ref-font-lineHeight-tight);
+}
+
+.error {
+  line-height: var(--ref-font-lineHeight-tight);
 }
 
 /* The grid forces the focus state with data-force-state; this mirrors
    Mantine's own focus treatment (the border turns the primary colour; no ring) for it, paired with the real state. */
-.root[data-force-state="focus-visible"] .control.control, .control.control:focus-visible {
+.root[data-force-state="focus-visible"] .control, .control:focus-visible {
   border-color: var(--semantic-accent-primary);
-  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
   outline-offset: var(--ref-border-width-thin);
 }

@@ -3,6 +3,12 @@
    and would move every other row on the grid; these are the rules Mantine's
    components rely on, applied only under the adapter's wrapper. */
 
+/* Inside Mantine's own layer, so these sit below Mantine's rules (as body
+   rules would) and below every look file, which is unlayered. */
+/* Every selector is wrapped in :where(), zero specificity, as Mantine's own
+   baseline uses bare element selectors that lose to its component rules. */
+@layer mantine {
+
 /* What baseline.css gives body, given to each mounted root instead (the root
    is where the bridge defines Mantine's variables). :where() keeps it at zero
    specificity, so any Mantine rule on the root still wins, as it would over
@@ -12,16 +18,15 @@
   font-family: var(--mantine-font-family);
   color: var(--mantine-color-text);
 }
-[data-adapter="mantine"] *,
-[data-adapter="mantine"] *::before,
-[data-adapter="mantine"] *::after {
+:where([data-adapter="mantine"] *, [data-adapter="mantine"] *::before, [data-adapter="mantine"] *::after) {
   box-sizing: border-box;
 }
 
-[data-adapter="mantine"] :is(input, button, textarea, select) {
+:where([data-adapter="mantine"] :is(input, button, textarea, select)) {
   font: inherit;
 }
 
-[data-adapter="mantine"] :is(button, select) {
+:where([data-adapter="mantine"] :is(button, select)) {
   text-transform: none;
+}
 }

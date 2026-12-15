@@ -22,21 +22,18 @@
   --adapter-disabled-fg: var(--semantic-disabled-fg);
   --adapter-disabled-border: var(--semantic-disabled-border);
   --adapter-checkbox-size: var(--ref-space-6);
-}
-
-.root div:has(> .label) {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
 .box {
 }
 
-.label.label {
+.label {
   line-height: var(--ref-font-lineHeight-normal);
 }
 
-.description.description {
-  line-height: var(--ref-font-lineHeight-normal);
+.description {
+  line-height: var(--ref-font-lineHeight-tight);
 }
 
 /* The grid forces the focus state with data-force-state; this mirrors
@@ -44,4 +41,10 @@
 .root[data-force-state="focus-visible"] .box, .box:focus-visible {
   outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
   outline-offset: var(--ref-border-width-thick);
+}
+
+/* Mantine's label wrapper (its labelWrapper part), given a local class through
+   classNames so a heal reaches it without Mantine's generated class name. */
+.labelWrapper {
+  line-height: var(--ref-font-lineHeight-normal);
 }

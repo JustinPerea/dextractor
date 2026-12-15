@@ -3,8 +3,8 @@
 // is no indicator part.
 import { Tabs as MantineTabs } from "@mantine/core";
 // Mantine builds this on UnstyledButton, whose stylesheet is a dependency.
-import "@mantine/core/styles/UnstyledButton.css";
-import "@mantine/core/styles/Tabs.css";
+import "@mantine/core/styles/UnstyledButton.layer.css";
+import "@mantine/core/styles/Tabs.layer.css";
 import { MantineShell, bridge, part } from "../shared";
 import styles from "./look.module.css";
 
