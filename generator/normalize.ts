@@ -379,7 +379,13 @@ export function normalize(signal: Signal): NormalizeResult {
     motion ? `Measured transition duration on ${signal.sourceLabel}.` : "Fast transition duration, a default where the source gave none.",
     motion ? measured(src, `screen recording: ${motion.durationMs} ms transition`, 0.8) : deflt("default duration 150ms"));
   b.set("ref.motion.duration.normal", "duration", { value: 250, unit: "ms" }, "Normal transition duration, a default where the source gave none.", deflt("default duration 250ms"));
-  if (motion) b.set("ref.motion.easing.standard", "cubicBezier", motion.easing.bezier, `Easing fitted to the recorded transition (closest of a fixed set, rms ${motion.easing.rms}).`, derived(`fit of ${motion.easing.name} to the measured progress curve`, 0.6));
+  // The standard easing always exists, so a look file can name it unconditionally:
+  // measured from a recording when the source gave one, the CSS ease-out curve
+  // otherwise.
+  b.set("ref.motion.easing.standard", "cubicBezier",
+    motion ? motion.easing.bezier : [0, 0, 0.58, 1],
+    motion ? `Easing fitted to the recorded transition (closest of a fixed set, rms ${motion.easing.rms}).` : "Standard easing: the CSS ease-out curve, a default where the source gave none.",
+    motion ? derived(`fit of ${motion.easing.name} to the measured progress curve`, 0.6) : deflt("default easing ease-out"));
 
   // --- semantic roles -------------------------------------------------------
   const light = {

@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PNG } from "pngjs";
 import { writeFileSync } from "node:fs";
-import { measureMotion } from "../generator/motion.ts";
+import { checkMotionCss, measureMotion } from "../generator/motion.ts";
 
 function writeFrames(steps: number[], dir: string): string[] {
   return steps.map((p, i) => {
@@ -57,4 +57,22 @@ test("a static recording is refused rather than measured", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a transition that names the motion tokens passes the check", () => {
+  const css = ".root { transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard); }";
+  assert.equal(checkMotionCss(css, "x.css").length, 0);
+});
+
+test("a literal duration and easing are reported", () => {
+  const css = ".root { transition: color 150ms ease-out; }";
+  const problems = checkMotionCss(css, "x.css");
+  assert.equal(problems.length, 2);
+  assert.match(problems.join("\n"), /duration token/);
+  assert.match(problems.join("\n"), /easing token/);
+});
+
+test("an infinite spinner may name linear", () => {
+  const css = ".root { animation: spin var(--ref-motion-duration-normal) linear infinite; }";
+  assert.equal(checkMotionCss(css, "x.css").length, 0);
 });

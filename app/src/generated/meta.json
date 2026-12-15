@@ -1,6 +1,6 @@
 {
-  "slug": "brand-guide",
-  "generatedAt": "2026-12-15T15:55:15.178Z",
+  "slug": "justinperea",
+  "generatedAt": "2026-12-15T16:13:42.315Z",
   "components": [
     "Button",
     "TextField",
@@ -13,5 +13,5 @@
     "Table",
     "EmptyState"
   ],
-  "polarity": "light"
+  "polarity": "dark"
 }

@@ -186,7 +186,7 @@ const SWITCH = `
   background-color: var(--semantic-bg-subtle);
   font-size: var(--ref-font-size-sm);
   cursor: pointer;
-  transition: background-color var(--ref-motion-duration-fast) ease-out;
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 .track[data-checked], .root[data-force-state="checked"] .track { background-color: var(--semantic-accent-primary); border-color: var(--semantic-accent-primary); }
 .root[data-force-state="focus-visible"] .track, .track:focus-visible { outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring); outline-offset: var(--ref-border-width-thin); }
@@ -200,7 +200,7 @@ const SWITCH = `
   border-radius: var(--ref-radius-pill);
   background-color: var(--semantic-bg-canvas);
   box-shadow: var(--ref-shadow-sm);
-  transition: inset-inline-start var(--ref-motion-duration-fast) ease-out;
+  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 .track[data-checked] .thumb, .root[data-force-state="checked"] .thumb { inset-inline-start: calc(100% - var(--ref-space-5) - var(--ref-space-1)); }
 .label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }
@@ -230,7 +230,7 @@ const TABS = `
   width: var(--active-tab-width, 0);
   height: var(--ref-border-width-thick);
   background-color: var(--semantic-accent-primary);
-  transition: left var(--ref-motion-duration-fast) ease-out, width var(--ref-motion-duration-fast) ease-out;
+  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 `;
 

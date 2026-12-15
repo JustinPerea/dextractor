@@ -166,3 +166,26 @@ export function measureMotion(frames: string[], fps: number, box?: Box): MotionM
 export function cleanupFrames(dir: string): void {
   rmSync(dir, { recursive: true, force: true });
 }
+
+/**
+ * Every transition and animation in a look file must name the motion tokens, not
+ * a literal. Returns one message per declaration that does not.
+ */
+export function checkMotionCss(css: string, file: string): string[] {
+  const problems: string[] = [];
+  const decls = css.match(/(?:transition|animation)(?:-[a-z]+)?\s*:[^;]+;/g) ?? [];
+  for (const decl of decls) {
+    const value = decl.slice(decl.indexOf(":") + 1);
+    const hasDuration = /var\(--ref-motion-duration-(fast|normal)\)/.test(value);
+    const hasEasing = /var\(--ref-motion-easing-standard\)/.test(value);
+    const literalDuration = /(^|[\s,(])\d*\.?\d+m?s\b/.test(value);
+    const literalEasing = /(^|[\s,(])(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end|cubic-bezier)\b/.test(value.replace(/var\([^)]*\)/g, ""));
+    // A spinner is the one case where linear is right: an infinite rotation
+    // should not ease, so it is allowed to name linear outright.
+    const spinner = /^animation\b/.test(decl.trim()) && /\binfinite\b/.test(value);
+    const easingOk = hasEasing || (spinner && /\blinear\b/.test(value));
+    if (!hasDuration || literalDuration) problems.push(`${file}: ${decl.trim()} names no motion duration token`);
+    if (!easingOk || (literalEasing && !spinner)) problems.push(`${file}: ${decl.trim()} names no motion easing token`);
+  }
+  return problems;
+}
