@@ -237,6 +237,14 @@ export class FullEngine {
       ],
       tokens,
       slots: m ? m.slots.map((s) => ({ part: s.part, truncate: s.truncate })) : [],
+      // The four lessons every heal rediscovers. They are here so a fixer does not
+      // spend turns on a refusal the gate has already explained once.
+      workedExamples: [
+        "A forced state must be paired with a real state on the same subject. Refused: .root[data-force-state=\"disabled\"] .label. Accepted: .label:disabled, .root[data-force-state=\"disabled\"] .label. Same for the box: .box:disabled alongside .box[data-disabled], and for checked: .box:checked alongside .box[data-checked].",
+        "A fixed height that clips a wrapped label at 200% becomes min-height with the same token: height: var(--component-button-height-md) -> min-height: var(--component-button-height-md).",
+        "Physical padding does not mirror in RTL. padding-left/padding-right -> padding-inline-start/padding-inline-end, same token, no new values.",
+        "G5 freezes the Rest instance's colors, so a contrast defect cannot be fixed by repainting it. Fix the text side with the fixed ref token of the same role (--ref-color-danger-fg rather than --semantic-status-danger-fg), which is identical in the theme the Rest tile renders.",
+      ],
       fidelityLimit: scoring.fidelity.pixelDiff,
       earlierRefusedPatches: this.refused.filter((r) => r.file === file).slice(-5),
     };
