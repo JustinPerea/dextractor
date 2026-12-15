@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "The same button with min-height: the label wraps and the button grows.",
+  "column": "long",
+  "page": "page.html",
+  "compareTo": "rest"
+}

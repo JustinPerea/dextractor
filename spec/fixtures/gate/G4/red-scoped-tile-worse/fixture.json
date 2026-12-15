@@ -1,0 +1,24 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Fixes button@w320 but worsens button@rtl, a scoped tile (the storyboard's visible revert).",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@w320": 10,
+    "button@rtl": 0
+  },
+  "after": {
+    "button@w320": 0,
+    "button@rtl": 10
+  },
+  "reason": "TILE_WORSE: button@rtl 0\u219210"
+}

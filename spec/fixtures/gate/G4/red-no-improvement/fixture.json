@@ -1,0 +1,22 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Nothing scoped falls: a no-op or cosmetic patch.",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@long": 10
+  },
+  "after": {
+    "button@long": 10
+  },
+  "reason": "NO_IMPROVEMENT"
+}

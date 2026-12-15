@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC1",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "overflow-x: auto on Table's scroll container is the one allowed overflow.",
+  "component": "Table",
+  "assignedFile": "Table/look.module.css",
+  "requiredParts": [
+    "root",
+    "cell"
+  ],
+  "slots": {
+    "customer": {
+      "part": "cell",
+      "truncate": true
+    }
+  },
+  "patchFile": "Table/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

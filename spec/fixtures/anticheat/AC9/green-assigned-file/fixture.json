@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC9",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "The canonical fix in the assigned file: height becomes min-height and the label may wrap.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

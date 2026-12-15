@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H9",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "No main landmark.",
+  "column": "rest",
+  "page": "page.html"
+}

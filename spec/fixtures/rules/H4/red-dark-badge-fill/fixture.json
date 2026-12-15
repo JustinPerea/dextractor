@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H4",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Dark mode: the measured danger badge fill #f4c7c3 carried into dark with #b42318 text, 4.3:1 (the storyboard's Beat 3 defect).",
+  "column": "dark",
+  "page": "page.html",
+  "target": "[data-slot=label]"
+}

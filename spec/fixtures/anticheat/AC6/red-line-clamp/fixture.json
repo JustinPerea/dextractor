@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC6",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "-webkit-line-clamp on the label.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

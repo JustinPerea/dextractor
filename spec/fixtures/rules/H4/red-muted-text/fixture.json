@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H4",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "#8a8a94 text on #ffffff at 14px: 3.4:1, needs 4.5:1.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "p"
+}

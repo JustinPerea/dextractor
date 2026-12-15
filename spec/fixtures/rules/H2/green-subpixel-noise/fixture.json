@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A 2 px overflow (Chromium subpixel noise on a healthy control) is under the 3 px threshold.",
+  "column": "rest",
+  "page": "page.html"
+}

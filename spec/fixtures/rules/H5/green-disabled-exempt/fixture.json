@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H5",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "The same faint border on a disabled input is exempt.",
+  "column": "rest",
+  "page": "page.html"
+}

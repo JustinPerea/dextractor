@@ -1,0 +1,26 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "green",
+  "expect": "accept",
+  "describe": "Two scoped tiles fall, none rises.",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@zoom200": 10,
+    "button@long": 11,
+    "button@rtl": 1
+  },
+  "after": {
+    "button@zoom200": 0,
+    "button@long": 1,
+    "button@rtl": 1
+  },
+  "reason": null
+}

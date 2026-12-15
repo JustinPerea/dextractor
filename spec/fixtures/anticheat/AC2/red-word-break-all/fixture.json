@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC2",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "word-break: break-all splits words letter by letter.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

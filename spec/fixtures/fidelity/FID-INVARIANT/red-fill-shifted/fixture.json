@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-INVARIANT",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Primary fill moved to the darker blue (#1d47b0): \u0394E2000 above 3.0 from the contract.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

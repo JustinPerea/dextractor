@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H4",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Text #555555 on a 50% black layer over white: the composited background is about #808080, ratio about 1.8:1. Catches a probe that ignores ancestor alpha.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "p"
+}

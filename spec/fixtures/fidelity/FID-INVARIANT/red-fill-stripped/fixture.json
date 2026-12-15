@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-INVARIANT",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Primary fill made transparent: the background-color invariant refuses it even when Rest was failing.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

@@ -1,0 +1,24 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Fixes Button but worsens Table, a composite that contains Button (in scope).",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@long": 10,
+    "table@long": 10
+  },
+  "after": {
+    "button@long": 0,
+    "table@long": 20
+  },
+  "reason": "TILE_WORSE: table@long 10\u219220"
+}

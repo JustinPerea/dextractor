@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A wide data table scrolls inside its [data-scroll-container]; the document itself does not (data-table exception).",
+  "column": "w320",
+  "page": "page.html"
+}

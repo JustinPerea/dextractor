@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "RTL",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Both sides set explicitly inside a [dir] selector.",
+  "column": "rtl",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

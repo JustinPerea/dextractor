@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H2",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "The label is ellipsized although its slot does not allow truncation.",
+  "column": "long",
+  "page": "page.html",
+  "target": "[data-slot=label]"
+}

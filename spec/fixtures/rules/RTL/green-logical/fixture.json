@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "RTL",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "padding-inline and text-align: start.",
+  "column": "rtl",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

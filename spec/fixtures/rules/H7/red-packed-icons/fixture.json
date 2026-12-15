@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H7",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Three 16 x 16 icon buttons 2 px apart: under 24 px and their 24 px circles intersect.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "button"
+}

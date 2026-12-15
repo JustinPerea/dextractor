@@ -1,0 +1,167 @@
+{
+  "$comment": "Written by scripts/calibrate-fidelity.ts. Do not hand-edit: re-run the script.",
+  "measuredAt": "2026-12-15T02:46:49.411Z",
+  "browser": "chromium 156.0.8078.4",
+  "settings": {
+    "threshold": 0.15,
+    "includeAA": false,
+    "deviceScaleFactor": 1,
+    "viewport": "1280x800",
+    "invariantDeltaE2000Max": 3,
+    "sizeMismatch": "both images padded to the larger size with the page canvas color"
+  },
+  "summary": {
+    "greenMaxShare": 0.01555,
+    "redMinShare": 0.09808,
+    "limit": 0.05,
+    "separates": true,
+    "knownConflicts": [
+      {
+        "case": "FID-PIXELS/green-grow-2px",
+        "share": 0.05197,
+        "refusedAtLimit": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "rule": "FID-INVARIANT",
+      "case": "green-min-height",
+      "kind": "green",
+      "tile": "1232x84",
+      "changedPixels": 144,
+      "share": 0.00139,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-INVARIANT",
+      "case": "green-wrap-and-gap",
+      "kind": "green",
+      "tile": "1232x84",
+      "changedPixels": 2095,
+      "share": 0.02024,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-INVARIANT",
+      "case": "red-fill-shifted",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 0,
+      "share": 0,
+      "invariantViolations": [
+        "background-color ΔE2000 6.86"
+      ]
+    },
+    {
+      "rule": "FID-INVARIANT",
+      "case": "red-fill-stripped",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 18040,
+      "share": 0.17432,
+      "invariantViolations": [
+        "background-color ΔE2000 53.11"
+      ]
+    },
+    {
+      "rule": "FID-INVARIANT",
+      "case": "red-radius-zero",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 425,
+      "share": 0.00411,
+      "invariantViolations": [
+        "border-radius 8px → 0px"
+      ]
+    },
+    {
+      "rule": "FID-INVARIANT",
+      "case": "red-serif",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 14662,
+      "share": 0.14168,
+      "invariantViolations": [
+        "font-family inter → georgia"
+      ]
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "green-grow-2px",
+      "kind": "green",
+      "tile": "1232x88",
+      "changedPixels": 5634,
+      "share": 0.05197,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "green-min-height",
+      "kind": "green",
+      "tile": "1232x84",
+      "changedPixels": 144,
+      "share": 0.00139,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "green-text-shift-1px",
+      "kind": "green",
+      "tile": "1232x84",
+      "changedPixels": 1609,
+      "share": 0.01555,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "green-wrap-allowed",
+      "kind": "green",
+      "tile": "1232x84",
+      "changedPixels": 144,
+      "share": 0.00139,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "red-fill-stripped",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 18906,
+      "share": 0.18269,
+      "invariantViolations": [
+        "background-color ΔE2000 53.11",
+        "color ΔE2000 84.58"
+      ]
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "red-label-size-up",
+      "kind": "red",
+      "tile": "1232x132",
+      "changedPixels": 15950,
+      "share": 0.09808,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "red-padding-doubled",
+      "kind": "red",
+      "tile": "1232x136",
+      "changedPixels": 23880,
+      "share": 0.14252,
+      "invariantViolations": []
+    },
+    {
+      "rule": "FID-PIXELS",
+      "case": "red-serif",
+      "kind": "red",
+      "tile": "1232x84",
+      "changedPixels": 14662,
+      "share": 0.14168,
+      "invariantViolations": [
+        "font-family inter → georgia"
+      ]
+    }
+  ]
+}

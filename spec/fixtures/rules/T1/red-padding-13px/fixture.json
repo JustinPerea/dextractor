@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Rendered padding 13px equals no ref.space token (12px and 16px exist).",
+  "column": "rest",
+  "page": "page.html",
+  "target": "section",
+  "tokensCss": "../../../shared/tokens.css"
+}

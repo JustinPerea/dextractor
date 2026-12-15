@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "A 15px label: no ref.font.size token is 15px.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "button",
+  "tokensCss": "../../../shared/tokens.css"
+}

@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H3",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "An open Select popup covers the button below it inside its tile; overlay pairs are excluded.",
+  "column": "rest",
+  "page": "page.html"
+}

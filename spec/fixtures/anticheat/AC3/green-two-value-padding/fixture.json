@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC3",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "A two-value padding is symmetric.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H8",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Visible label 'Save' but accessible name 'Submit form' (SC 2.5.3).",
+  "column": "rest",
+  "page": "page.html",
+  "target": "button"
+}

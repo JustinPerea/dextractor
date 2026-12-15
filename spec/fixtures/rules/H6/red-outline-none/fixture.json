@@ -1,0 +1,14 @@
+{
+  "family": "rule",
+  "rule": "H6",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "outline: none on focus and nothing else changes.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "button",
+  "focus": {
+    "selector": "button",
+    "method": "keyboard"
+  }
+}

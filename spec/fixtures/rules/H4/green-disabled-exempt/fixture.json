@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H4",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "The same low-contrast text inside a disabled button is exempt.",
+  "column": "rest",
+  "page": "page.html"
+}

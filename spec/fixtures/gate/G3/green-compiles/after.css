@@ -1,0 +1,3 @@
+.root {
+  min-height: var(--component-button-height-md);
+}

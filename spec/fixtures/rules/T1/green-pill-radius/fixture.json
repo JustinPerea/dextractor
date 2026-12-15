@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "border-radius: 999px on a 24 px tall badge is at or above half the box, so it counts as the pill token.",
+  "column": "rest",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css"
+}

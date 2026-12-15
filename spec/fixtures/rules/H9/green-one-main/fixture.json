@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H9",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Exactly one main.",
+  "column": "rest",
+  "page": "page.html"
+}

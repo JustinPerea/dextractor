@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H8",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A text button, and an icon button with aria-label.",
+  "column": "rest",
+  "page": "page.html"
+}

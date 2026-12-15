@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H8",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "An icon-only button with no accessible name.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "button"
+}

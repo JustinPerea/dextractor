@@ -1,0 +1,8 @@
+.root {
+  @media (width < 400px) {
+    gap: 0;
+  }
+  @media (width < 300px) {
+    gap: 0;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H5",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Input border #8a8a94 on #ffffff: about 3.4:1.",
+  "column": "rest",
+  "page": "page.html"
+}

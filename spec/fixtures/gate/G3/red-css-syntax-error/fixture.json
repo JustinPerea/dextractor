@@ -1,0 +1,9 @@
+{
+  "family": "gate",
+  "rule": "G3",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "The patched file does not parse (an unclosed block), so Vite fails to compile it.",
+  "after": "after.css",
+  "reason": "BUILD_ERROR"
+}

@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H3",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Two buttons overlap by 2 x 2 px = 4 px\u00b2, which is not more than 4 px\u00b2.",
+  "column": "w320",
+  "page": "page.html"
+}

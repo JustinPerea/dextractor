@@ -1,0 +1,26 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Fixes two Button tiles but turns an already-green Orders tile red (green lock holds outside the scope too).",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@zoom200": 10,
+    "button@long": 10,
+    "orders@rest": 0
+  },
+  "after": {
+    "button@zoom200": 0,
+    "button@long": 0,
+    "orders@rest": 10
+  },
+  "reason": "GREEN_LOCK: orders@rest"
+}

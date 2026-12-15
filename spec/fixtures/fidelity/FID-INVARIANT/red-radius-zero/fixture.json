@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-INVARIANT",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Corner radius set to 0: few pixels change, so the pixel diff may pass; the radius invariant refuses it.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

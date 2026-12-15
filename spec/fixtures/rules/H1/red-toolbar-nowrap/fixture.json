@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "H1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "A single-row toolbar wider than 320 px makes the page scroll sideways.",
+  "column": "w320",
+  "page": "page.html",
+  "target": "[data-component=Toolbar]"
+}

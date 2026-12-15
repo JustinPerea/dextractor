@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H7",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "The same icon buttons at 24 x 24.",
+  "column": "rest",
+  "page": "page.html"
+}

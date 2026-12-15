@@ -1,0 +1,48 @@
+/* Pass-1 Button look, as the generator would emit it from spec/examples/button.component.json. */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ref-space-2);
+  height: var(--component-button-height-md);
+  padding-inline: var(--component-button-padding-inline-md);
+  border: var(--ref-border-width-thin) solid transparent;
+  border-radius: var(--component-button-radius);
+  background-color: var(--semantic-accent-primary);
+  color: var(--semantic-accent-on-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sm { height: var(--component-button-height-sm); }
+.sm .label { font-size: var(--ref-font-size-xs); }
+.primary { box-shadow: var(--ref-shadow-sm); }
+.secondary { background-color: var(--semantic-bg-canvas); border-color: var(--semantic-border-strong); color: var(--semantic-fg-primary); }
+.ghost { background-color: var(--semantic-bg-canvas); color: var(--semantic-accent-primary); }
+.danger { background-color: var(--semantic-status-danger-fg); color: var(--semantic-accent-on-primary); }
+.label {
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-md);
+  font-weight: var(--ref-font-weight-medium);
+  line-height: var(--component-button-line-height);
+}
+.stateLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.root[data-force-state="hover"] .stateLayer, .root:hover .stateLayer { opacity: var(--ref-state-hover-opacity); }
+.root[data-force-state="pressed"] .stateLayer, .root:active .stateLayer { opacity: var(--ref-state-pressed-opacity); }
+.root[data-force-state="focus-visible"], .root:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thick);
+}
+.root[data-force-state="disabled"], .root:disabled {
+  background-color: var(--semantic-disabled-bg);
+  color: var(--semantic-disabled-fg);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.root[data-force-state="loading"] { cursor: progress; }

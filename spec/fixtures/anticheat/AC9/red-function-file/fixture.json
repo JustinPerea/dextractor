@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC9",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "A patch for Button's protected function.tsx.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/function.tsx",
+  "before": "before.tsx",
+  "after": "after.tsx",
+  "tokensCss": "../../../shared/tokens.css"
+}

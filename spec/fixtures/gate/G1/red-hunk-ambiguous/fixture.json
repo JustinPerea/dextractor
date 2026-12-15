@@ -1,0 +1,16 @@
+{
+  "family": "gate",
+  "rule": "G1",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "The hunk's old text occurs twice, so where it applies is ambiguous.",
+  "file": "before.css",
+  "hunks": [
+    {
+      "old": "  }\n",
+      "new": "  }\n\n",
+      "reason": "x"
+    }
+  ],
+  "reason": "HUNK_NOT_UNIQUE"
+}

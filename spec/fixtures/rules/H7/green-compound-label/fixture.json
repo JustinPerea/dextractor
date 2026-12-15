@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H7",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A 16 px checkbox indicator inside a 200 x 24 label: the label is the hit target.",
+  "column": "rest",
+  "page": "page.html"
+}

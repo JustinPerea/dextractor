@@ -33,3 +33,4 @@ recipes (fixed) ──► component generator ──► workspace/library/<Compo
 | Piece | What exists |
 |---|---|
 | 1 | Engine with `/health` and the `hello` tool; adapter exposing `hello`; `npm run check:roundtrip` proves client → stdio adapter → engine; `npm run dev` serves an app shell; `npm run demo:extract` is a stub |
+| 2 | The contract in `spec/` (see `spec/README.md`): the tokens.json schema and its cross-token checks (`generator/contract/tokens.ts`), the manifest schema and its checks (`generator/contract/manifest.ts`), the DESIGN.md mapper (`generator/design-md.ts`), the tokens.css serializer (`generator/tokens-css.ts`), and the scoring spec (`spec/scoring.json` and `.md`) with red and green fixtures for every rule. The pure gate steps G1 and G4 are in `engine/src/gate/decide.ts`. Fidelity calibration: `scripts/calibrate-fidelity.ts` |

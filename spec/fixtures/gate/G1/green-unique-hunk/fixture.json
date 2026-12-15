@@ -1,0 +1,16 @@
+{
+  "family": "gate",
+  "rule": "G1",
+  "kind": "green",
+  "expect": "accept",
+  "describe": "The hunk's old text occurs exactly once.",
+  "file": "before.css",
+  "hunks": [
+    {
+      "old": "  height: var(--component-button-height-md);\n",
+      "new": "  min-height: var(--component-button-height-md);\n",
+      "reason": "A fixed height clips the wrapped label."
+    }
+  ],
+  "reason": null
+}

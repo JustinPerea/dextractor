@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC6",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "Ellipsis on Table's customer cell, whose slot has truncate: true (title holds the full text).",
+  "component": "Table",
+  "assignedFile": "Table/look.module.css",
+  "requiredParts": [
+    "root",
+    "cell"
+  ],
+  "slots": {
+    "customer": {
+      "part": "cell",
+      "truncate": true
+    }
+  },
+  "patchFile": "Table/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dextractor.local/spec/tokens.schema.json",
+  "title": "Dextractor tokens.json",
+  "description": "A Dextractor profile of the Design Tokens Format Module 2025.10 (DTCG). Every file that passes is valid DTCG 2025.10; the profile is stricter: every token states its $type, carries a $description and the com.justinperea.dextractor extension, colors are oklch value objects with a hex fallback, and dimensions and durations are value objects, never strings. Cross-token rules (required roles, alias resolution, alias type match, oklch/hex agreement) are checked in generator/contract/tokens.ts, because JSON Schema cannot express them.",
+  "type": "object",
+  "required": ["ref", "semantic", "component"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "$description": { "type": "string" },
+    "$extensions": { "type": "object" },
+    "ref": { "$ref": "#/$defs/group" },
+    "semantic": {
+      "allOf": [
+        { "$ref": "#/$defs/group" },
+        {
+          "type": "object",
+          "required": ["light", "dark"],
+          "properties": {
+            "light": { "$ref": "#/$defs/group" },
+            "dark": { "$ref": "#/$defs/group" }
+          }
+        }
+      ]
+    },
+    "component": { "$ref": "#/$defs/group" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "name": {
+      "description": "DTCG 2025.10 names: must not start with $ and must not contain {, } or .",
+      "type": "string",
+      "pattern": "^[^${}.][^{}.]*$"
+    },
+    "alias": {
+      "description": "DTCG curly-brace alias to another token's full dotted path.",
+      "type": "string",
+      "pattern": "^\\{[^{}$.][^{}]*\\}$"
+    },
+    "node": {
+      "if": { "type": "object", "required": ["$value"] },
+      "then": { "$ref": "#/$defs/token" },
+      "else": { "$ref": "#/$defs/group" }
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "$description": { "type": "string" },
+        "$type": { "$ref": "#/$defs/tokenType" },
+        "$extensions": { "type": "object" },
+        "$deprecated": { "type": ["boolean", "string"] }
+      },
+      "patternProperties": {
+        "^[^${}.][^{}.]*$": { "$ref": "#/$defs/node" }
+      },
+      "additionalProperties": false
+    },
+    "tokenType": {
+      "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow"]
+    },
+    "token": {
+      "type": "object",
+      "required": ["$value", "$type", "$description", "$extensions"],
+      "properties": {
+        "$value": true,
+        "$type": { "$ref": "#/$defs/tokenType" },
+        "$description": { "type": "string", "minLength": 8 },
+        "$deprecated": { "type": ["boolean", "string"] },
+        "$extensions": {
+          "type": "object",
+          "required": ["com.justinperea.dextractor"],
+          "properties": { "com.justinperea.dextractor": { "$ref": "#/$defs/dextractorExtension" } }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "$type": { "const": "color" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/colorValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "dimension" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/dimensionValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "duration" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/durationValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "number" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "type": "number" }] } } } },
+        { "if": { "properties": { "$type": { "const": "fontFamily" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/fontFamilyValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "fontWeight" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/fontWeightValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "cubicBezier" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/cubicBezierValue" }] } } } },
+        { "if": { "properties": { "$type": { "const": "shadow" } } }, "then": { "properties": { "$value": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/shadowValue" }, { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/shadowValue" } }] } } } }
+      ]
+    },
+    "colorValue": {
+      "description": "DTCG 2025.10 color value object. Dextractor always writes oklch with a six-digit hex fallback.",
+      "type": "object",
+      "required": ["colorSpace", "components", "hex"],
+      "properties": {
+        "colorSpace": { "const": "oklch" },
+        "components": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 1 }, { "const": "none" }] },
+            { "anyOf": [{ "type": "number", "minimum": 0, "maximum": 0.5 }, { "const": "none" }] },
+            { "anyOf": [{ "type": "number", "minimum": 0, "exclusiveMaximum": 360 }, { "const": "none" }] }
+          ]
+        },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      },
+      "additionalProperties": false
+    },
+    "dimensionValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": { "value": { "type": "number" }, "unit": { "enum": ["px", "rem"] } },
+      "additionalProperties": false
+    },
+    "durationValue": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": { "value": { "type": "number", "minimum": 0 }, "unit": { "enum": ["ms", "s"] } },
+      "additionalProperties": false
+    },
+    "fontFamilyValue": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      ]
+    },
+    "fontWeightValue": {
+      "anyOf": [
+        { "type": "number", "minimum": 1, "maximum": 1000 },
+        { "enum": ["thin", "hairline", "extra-light", "ultra-light", "light", "normal", "regular", "book", "medium", "semi-bold", "demi-bold", "bold", "extra-bold", "ultra-bold", "black", "heavy", "extra-black", "ultra-black"] }
+      ]
+    },
+    "cubicBezierValue": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        { "type": "number" },
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        { "type": "number" }
+      ]
+    },
+    "shadowValue": {
+      "type": "object",
+      "required": ["color", "offsetX", "offsetY", "blur", "spread"],
+      "properties": {
+        "color": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/colorValue" }] },
+        "offsetX": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/dimensionValue" }] },
+        "offsetY": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/dimensionValue" }] },
+        "blur": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/dimensionValue" }] },
+        "spread": { "anyOf": [{ "$ref": "#/$defs/alias" }, { "$ref": "#/$defs/dimensionValue" }] },
+        "inset": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "provenanceEntry": {
+      "type": "object",
+      "required": ["source", "method", "evidence", "confidence"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "description": "A sourceId, or 'dextractor' for derived and default values." },
+        "method": { "enum": ["computed-style", "pixel-cluster", "vision-read", "pdf-text", "derived", "default"] },
+        "evidence": { "type": "string", "minLength": 1, "description": "A selector, image region, frame time, page number, or for derived values the formula and inputs." },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "instances": { "type": "integer", "minimum": 0, "description": "How many measured instances agreed, when the method counts them." }
+      },
+      "additionalProperties": false
+    },
+    "dextractorExtension": {
+      "type": "object",
+      "required": ["provenance", "reason_kind"],
+      "properties": {
+        "provenance": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/provenanceEntry" } },
+        "reason_kind": { "enum": ["measured", "derived", "inferred", "default"] },
+        "adjusted": {
+          "type": "object",
+          "required": ["forAA"],
+          "properties": {
+            "forAA": {
+              "type": "object",
+              "required": ["from", "to"],
+              "properties": {
+                "from": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                "to": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+                "against": { "type": "string", "description": "The role path the pair was repaired against." }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "on": { "type": "array", "items": { "type": "string" }, "description": "Semantic color roles (mode-relative path) this role sits on." },
+        "use": { "enum": ["text", "large-text", "non-text", "decorative"] },
+        "mapped_from": { "type": "string", "description": "The original, proprietary or unavailable font family this open family replaces." }
+      },
+      "additionalProperties": false
+    }
+  }
+}

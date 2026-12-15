@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-PIXELS",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "The label family switched to a serif.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

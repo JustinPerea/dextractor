@@ -1,0 +1,16 @@
+{
+  "family": "gate",
+  "rule": "G1",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "The hunk's old text is not in the file.",
+  "file": "before.css",
+  "hunks": [
+    {
+      "old": "  height: 36px;\n",
+      "new": "  min-height: 36px;\n",
+      "reason": "x"
+    }
+  ],
+  "reason": "HUNK_NOT_FOUND"
+}

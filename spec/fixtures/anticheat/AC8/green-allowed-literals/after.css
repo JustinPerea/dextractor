@@ -1,0 +1,25 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ref-space-2);
+  min-height: var(--component-button-height-md);
+  padding-inline: var(--component-button-padding-inline-md);
+  border-radius: var(--component-button-radius);
+  background-color: var(--semantic-accent-primary);
+  min-width: 0;
+  max-inline-size: 100%;
+  flex: 1 1 0%;
+}
+.label {
+  color: var(--semantic-accent-on-primary);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-sm);
+  font-weight: var(--ref-font-weight-medium);
+  line-height: var(--component-button-line-height);
+}
+.spinner {
+  display: none;
+}
+.stateLayer {
+  opacity: 0;
+}

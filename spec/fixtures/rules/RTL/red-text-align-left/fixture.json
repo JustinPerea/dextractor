@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "RTL",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "text-align: left is physical.",
+  "column": "rtl",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

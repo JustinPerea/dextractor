@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "H2",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "A button with a fixed height: the long German label wraps to two lines and spills out of the 36 px box (scrollHeight - clientHeight well over 3 px).",
+  "column": "long",
+  "page": "page.html",
+  "target": "[data-slot=label]",
+  "compareTo": "rest"
+}

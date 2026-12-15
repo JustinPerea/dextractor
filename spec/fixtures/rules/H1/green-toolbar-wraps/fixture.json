@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "The same toolbar wraps onto two rows and the page does not scroll.",
+  "column": "w320",
+  "page": "page.html"
+}

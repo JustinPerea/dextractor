@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "padding: 0.75rem renders 12px and matches ref.space.3.",
+  "column": "rest",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css"
+}

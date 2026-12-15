@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H4",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "#636370 text on #ffffff at 14px: above 4.5:1.",
+  "column": "rest",
+  "page": "page.html"
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Fidelity fixture: Button showcase strip at Rest</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" id="look" href="button-look.css">
+<style>
+  body { margin: 0; background: var(--semantic-bg-canvas); font-family: Arial, Helvetica, sans-serif; }
+  [data-tile] { display: flex; flex-wrap: wrap; gap: 16px; padding: 24px; width: 1232px; box-sizing: border-box; align-items: center; }
+  .icon { display: inline-block; width: 16px; height: 16px; background: currentColor; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+<div data-tile="button@rest">
+  <div data-component="Button" data-variant="tone=primary size=md icon=none"><button class="root primary md" data-force-state="rest"><span class="stateLayer"></span><span class="label" data-slot="label">Save changes</span></button></div>
+  <div data-component="Button" data-variant="tone=primary size=md icon=none"><button class="root primary md" data-force-state="hover"><span class="stateLayer"></span><span class="label" data-slot="label">Save changes</span></button></div>
+  <div data-component="Button" data-variant="tone=primary size=md icon=none"><button class="root primary md" data-force-state="pressed"><span class="stateLayer"></span><span class="label" data-slot="label">Save changes</span></button></div>
+  <div data-component="Button" data-variant="tone=primary size=md icon=none"><button class="root primary md" data-force-state="focus-visible"><span class="stateLayer"></span><span class="label" data-slot="label">Save changes</span></button></div>
+  <div data-component="Button" data-variant="tone=secondary size=md icon=leading"><button class="root secondary md" data-force-state="rest"><span class="stateLayer"></span><span class="icon" aria-hidden="true"></span><span class="label" data-slot="label">Export</span></button></div>
+  <div data-component="Button" data-variant="tone=ghost size=sm icon=none"><button class="root ghost sm" data-force-state="rest"><span class="stateLayer"></span><span class="label" data-slot="label">Cancel</span></button></div>
+  <div data-component="Button" data-variant="tone=danger size=md icon=leading"><button class="root danger md" data-force-state="rest"><span class="stateLayer"></span><span class="icon" aria-hidden="true"></span><span class="label" data-slot="label">Delete account</span></button></div>
+  <div data-component="Button" data-variant="tone=primary size=md icon=none"><button class="root primary md" data-force-state="disabled" disabled><span class="stateLayer"></span><span class="label" data-slot="label">Save changes</span></button></div>
+  <div data-component="Button" data-variant="tone=primary size=sm icon=none"><button class="root primary sm" data-force-state="loading"><span class="stateLayer"></span><span class="label" data-slot="label">Saving</span></button></div>
+</div>
+</main>
+</body>
+</html>

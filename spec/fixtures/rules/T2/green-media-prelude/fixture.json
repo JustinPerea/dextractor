@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A literal breakpoint in an @media prelude is allowed.",
+  "column": "rest",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "RTL",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "padding-left is physical.",
+  "column": "rtl",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-INVARIANT",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Wrapping allowed and the icon gap changed: no invariant property moves.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

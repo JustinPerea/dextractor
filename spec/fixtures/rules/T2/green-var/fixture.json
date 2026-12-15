@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Every value comes through var().",
+  "column": "rest",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

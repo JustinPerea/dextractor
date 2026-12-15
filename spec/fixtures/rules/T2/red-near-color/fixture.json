@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T2",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "color: #1d1c22 is within \u0394E2000 2.0 of --ref-color-neutral-900.",
+  "column": "rest",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

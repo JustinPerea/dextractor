@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Rendered padding 12px equals ref.space.3; T1 judges rendered values (the literal is T2's business).",
+  "column": "rest",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css"
+}

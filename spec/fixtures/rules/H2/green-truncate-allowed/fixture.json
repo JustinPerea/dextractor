@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "Ellipsis on a slot whose manifest allows truncation (data-truncate=true, full text in title).",
+  "column": "long",
+  "page": "page.html"
+}

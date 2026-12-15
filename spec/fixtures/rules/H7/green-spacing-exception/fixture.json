@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H7",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "One isolated 16 x 16 button with nothing within 12 px of its centre passes by the SC 2.5.8 spacing exception.",
+  "column": "rest",
+  "page": "page.html"
+}

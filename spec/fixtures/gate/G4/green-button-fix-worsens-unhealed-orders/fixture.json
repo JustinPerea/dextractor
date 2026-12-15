@@ -1,0 +1,30 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "green",
+  "expect": "accept",
+  "describe": "The plan's case: a valid Button fix wraps its label and pushes Orders' not-yet-healed toolbar further into overflow. Orders is outside the scope in wave 1 and not green, so the patch is accepted.",
+  "wave": 1,
+  "patchedRow": "Button",
+  "containedBy": {
+    "Button": [
+      "Table",
+      "EmptyState"
+    ]
+  },
+  "before": {
+    "button@zoom200": 10,
+    "button@long": 10,
+    "button@rest": 0,
+    "orders@w320": 20,
+    "table@rest": 0
+  },
+  "after": {
+    "button@zoom200": 0,
+    "button@long": 0,
+    "button@rest": 0,
+    "orders@w320": 30,
+    "table@rest": 0
+  },
+  "reason": null
+}

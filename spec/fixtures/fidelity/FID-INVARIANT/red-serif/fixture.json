@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-INVARIANT",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Font family changed: the family invariant refuses it.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

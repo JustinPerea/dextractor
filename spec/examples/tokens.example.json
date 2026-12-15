@@ -1,0 +1,3256 @@
+{
+  "$schema": "../tokens.schema.json",
+  "$description": "Hand-written example tokens.json for the contract tests (piece 2). Values are plausible for a compact, light reference; they were not extracted from a real site.",
+  "ref": {
+    "color": {
+      "neutral": {
+        "0": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              0
+            ],
+            "hex": "#ffffff"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9764,
+              0.0013,
+              286.3751
+            ],
+            "hex": "#f7f7f8"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9497,
+              0.0027,
+              286.3488
+            ],
+            "hex": "#eeeef0"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8956,
+              0.0054,
+              286.2898
+            ],
+            "hex": "#dcdce0"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8221,
+              0.0083,
+              286.2156
+            ],
+            "hex": "#c4c4ca"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6367,
+              0.0148,
+              285.972
+            ],
+            "hex": "#8a8a94"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5043,
+              0.0205,
+              285.6435
+            ],
+            "hex": "#636370"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4125,
+              0.0149,
+              285.7294
+            ],
+            "hex": "#4a4a53"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2286,
+              0.0096,
+              285.6168
+            ],
+            "hex": "#1c1c21"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.179,
+              0.0061,
+              285.7665
+            ],
+            "hex": "#111114"
+          },
+          "$description": "Measured as a neutral used on surfaces and text of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=neutral]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "blue": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9658,
+              0.0161,
+              262.7533
+            ],
+            "hex": "#eef4ff"
+          },
+          "$description": "Measured as a blue used on links and the primary button of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=blue]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7821,
+              0.0861,
+              263.8818
+            ],
+            "hex": "#9cb8f0"
+          },
+          "$description": "Measured as a blue used on links and the primary button of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=blue]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5051,
+              0.2028,
+              263.8808
+            ],
+            "hex": "#2457d6"
+          },
+          "$description": "Measured as a blue used on links and the primary button of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=blue]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4387,
+              0.1739,
+              263.9558
+            ],
+            "hex": "#1d47b0"
+          },
+          "$description": "Measured as a blue used on links and the primary button of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=blue]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "red": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9609,
+              0.0163,
+              17.44
+            ],
+            "hex": "#fdeeee"
+          },
+          "$description": "Measured as a red used on error messages of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=red]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7904,
+              0.0918,
+              19.3149
+            ],
+            "hex": "#f0a3a3"
+          },
+          "$description": "Measured as a red used on error messages of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=red]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5003,
+              0.1821,
+              29.5127
+            ],
+            "hex": "#b42318"
+          },
+          "$description": "Measured as a red used on error messages of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=red]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "amber": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9756,
+              0.0244,
+              83.4175
+            ],
+            "hex": "#fff6e5"
+          },
+          "$description": "Measured as a amber used on warning notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=amber]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8479,
+              0.1213,
+              81.6093
+            ],
+            "hex": "#f5c56b"
+          },
+          "$description": "Measured as a amber used on warning notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=amber]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.479,
+              0.1124,
+              59.9294
+            ],
+            "hex": "#8a4b00"
+          },
+          "$description": "Measured as a amber used on warning notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=amber]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "green": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.964,
+              0.0181,
+              155.818
+            ],
+            "hex": "#eaf7ee"
+          },
+          "$description": "Measured as a green used on success notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=green]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8018,
+              0.091,
+              154.2931
+            ],
+            "hex": "#8fd0a4"
+          },
+          "$description": "Measured as a green used on success notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=green]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5114,
+              0.1102,
+              158.4441
+            ],
+            "hex": "#18794e"
+          },
+          "$description": "Measured as a green used on success notices of the reference.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "[class*=green]",
+                  "confidence": 0.8,
+                  "instances": 6
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$value": [
+            "Inter",
+            "system-ui",
+            "sans-serif"
+          ],
+          "$description": "Measured as the body and button font family on the reference, 41 of 41 text elements.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "body, button",
+                  "confidence": 0.95,
+                  "instances": 41
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": [
+            "JetBrains Mono",
+            "ui-monospace",
+            "monospace"
+          ],
+          "$description": "Default monospace family; the reference shows no code text.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no monospace text found",
+                  "confidence": 0.3
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "size": {
+        "xs": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Measured as the badge and caption font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": ".badge, small",
+                  "confidence": 0.9,
+                  "instances": 9
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          },
+          "$description": "Measured as the button and input font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button, input",
+                  "confidence": 0.9,
+                  "instances": 14
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "Measured as the body font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "body",
+                  "confidence": 0.95,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": {
+            "value": 18,
+            "unit": "px"
+          },
+          "$description": "Measured as the lead paragraph font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": ".lead",
+                  "confidence": 0.7,
+                  "instances": 2
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Measured as the h3 font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "h3",
+                  "confidence": 0.9,
+                  "instances": 4
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "2xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Measured as the h2 font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "h2",
+                  "confidence": 0.9,
+                  "instances": 3
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "lineHeight": {
+        "tight": {
+          "$type": "number",
+          "$value": 1.25,
+          "$description": "Measured as the heading and control line height, as a multiple of font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "h2, h3, button",
+                  "confidence": 0.85,
+                  "instances": 21
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "normal": {
+          "$type": "number",
+          "$value": 1.5,
+          "$description": "Measured as the body line height, as a multiple of font size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "body",
+                  "confidence": 0.95,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "weight": {
+        "regular": {
+          "$type": "fontWeight",
+          "$value": 400,
+          "$description": "Measured as the body font weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "body",
+                  "confidence": 0.95,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "medium": {
+          "$type": "fontWeight",
+          "$value": 500,
+          "$description": "Measured as the button and label font weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button, label",
+                  "confidence": 0.9,
+                  "instances": 18
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "fontWeight",
+          "$value": 600,
+          "$description": "Measured as the heading font weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "h2, h3",
+                  "confidence": 0.9,
+                  "instances": 7
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      }
+    },
+    "space": {
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 4px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 6
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 8px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 7
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 12px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 8
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 16px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 9
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 20px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 10
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 24px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 11
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 32px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 13
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Measured as a padding or gap of 40px on the reference.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "padding, gap",
+                "confidence": 0.75,
+                "instances": 15
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Measured as the input and badge corner radius.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "input",
+                "confidence": 0.9,
+                "instances": 4
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Measured as the button corner radius.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "button",
+                "confidence": 0.9,
+                "instances": 14
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Measured as the card corner radius.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": ".card",
+                "confidence": 0.7,
+                "instances": 3
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "Default pill radius for fully rounded shapes; any radius at or above half the box counts as this token.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "pill convention",
+                "confidence": 0.3
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "thin": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          },
+          "$description": "Measured as the input and card border width.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "input, .card",
+                  "confidence": 0.9,
+                  "instances": 7
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "thick": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "Derived as twice the thin border width, for focus rings.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "2 x ref.border.width.thin",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      }
+    },
+    "shadow": {
+      "sm": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.179,
+              0.0061,
+              285.7665
+            ],
+            "hex": "#111114",
+            "alpha": 0.08
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Measured as the card shadow.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": ".card",
+                "confidence": 0.7,
+                "instances": 3
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "md": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.179,
+              0.0061,
+              285.7665
+            ],
+            "hex": "#111114",
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Measured as the dropdown shadow.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "[role=listbox]",
+                "confidence": 0.5,
+                "instances": 1
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "state": {
+      "hover": {
+        "opacity": {
+          "$type": "number",
+          "$value": 0.08,
+          "$description": "Default hover state-layer opacity over a fill.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "Material 3 state layer",
+                  "confidence": 0.3
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "opacity": {
+          "$type": "number",
+          "$value": 0.12,
+          "$description": "Default pressed state-layer opacity over a fill.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "Material 3 state layer",
+                  "confidence": 0.3
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    },
+    "motion": {
+      "spring": {
+        "smooth": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 180,
+            "$description": "Default smooth spring stiffness from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 28,
+            "$description": "Default smooth spring damping from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 1,
+            "$description": "Default smooth spring mass from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        },
+        "quick": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 300,
+            "$description": "Default quick spring stiffness from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Default quick spring damping from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 0.8,
+            "$description": "Default quick spring mass from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        },
+        "snap": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 420,
+            "$description": "Default snap spring stiffness from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 32,
+            "$description": "Default snap spring damping from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 0.6,
+            "$description": "Default snap spring mass from design.justinperea.com.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com springs",
+                    "confidence": 0.3
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        }
+      },
+      "duration": {
+        "fast": {
+          "$type": "duration",
+          "$value": {
+            "value": 150,
+            "unit": "ms"
+          },
+          "$description": "Default duration for small state changes when a spring is not used.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no transition durations measured",
+                  "confidence": 0.3
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "normal": {
+          "$type": "duration",
+          "$value": {
+            "value": 250,
+            "unit": "ms"
+          },
+          "$description": "Default duration for surfaces entering.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no transition durations measured",
+                  "confidence": 0.3
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "semantic": {
+    "light": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.0}",
+          "$description": "Measured as the page background on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: bg.canvas",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.50}",
+          "$description": "Measured as card and panel backgrounds on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: bg.surface",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Measured as table header and hover backgrounds on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: bg.subtle",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "fg": {
+        "primary": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.900}",
+          "$description": "Measured as body text on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: fg.primary",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle"
+              ]
+            }
+          }
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.600}",
+          "$description": "Measured as secondary text and captions on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: fg.muted",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle"
+              ]
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.200}",
+          "$description": "Measured as card and divider borders on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: border.default",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.500}",
+          "$description": "Measured as input borders on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: border.strong",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "primary": {
+          "$type": "color",
+          "$value": "{ref.color.blue.600}",
+          "$description": "Measured as the primary button fill and links on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: accent.primary",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.0}",
+          "$description": "Measured as text on the primary button on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: accent.on-primary",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "accent.primary"
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{ref.color.blue.50}",
+          "$description": "Measured as selected rows and tab backgrounds on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: accent.subtle",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "status": {
+        "danger": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.red.700}",
+            "$description": "Measured as error text on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.danger.fg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "text",
+                "on": [
+                  "status.danger.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.red.50}",
+            "$description": "Measured as error notice backgrounds on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.danger.bg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{ref.color.red.300}",
+            "$description": "Measured as error notice borders on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.danger.border",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "warning": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.amber.800}",
+            "$description": "Measured as warning text on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.warning.fg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "text",
+                "on": [
+                  "status.warning.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.amber.50}",
+            "$description": "Measured as warning notice backgrounds on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.warning.bg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{ref.color.amber.300}",
+            "$description": "Measured as warning notice borders on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.warning.border",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "success": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.green.700}",
+            "$description": "Measured as success text on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.success.fg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "text",
+                "on": [
+                  "status.success.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.green.50}",
+            "$description": "Measured as success notice backgrounds on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.success.bg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{ref.color.green.300}",
+            "$description": "Measured as success notice borders on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.success.border",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "info": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.blue.700}",
+            "$description": "Measured as info text on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.info.fg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "text",
+                "on": [
+                  "status.info.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.blue.50}",
+            "$description": "Measured as info notice backgrounds on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.info.bg",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{ref.color.blue.300}",
+            "$description": "Measured as info notice borders on the reference (light mode).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "src_example_a",
+                    "method": "computed-style",
+                    "evidence": "role: status.info.border",
+                    "confidence": 0.8,
+                    "instances": 8
+                  }
+                ],
+                "reason_kind": "measured",
+                "use": "decorative"
+              }
+            }
+          }
+        }
+      },
+      "disabled": {
+        "fg": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.500}",
+          "$description": "Measured as disabled text (exempt from contrast) on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: disabled.fg",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Measured as disabled fills on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: disabled.bg",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.200}",
+          "$description": "Measured as disabled borders on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: disabled.border",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$type": "color",
+          "$value": "{ref.color.blue.600}",
+          "$description": "Measured as the focus ring on the reference (light mode).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "role: focus.ring",
+                  "confidence": 0.8,
+                  "instances": 8
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1395,
+              0.0048,
+              262.8021
+            ],
+            "hex": "#08090b"
+          },
+          "$description": "Derived for dark mode as the page background: lightness band 0.14, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.14, C=0.005, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "surface": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.191,
+              0.0043,
+              264.4658
+            ],
+            "hex": "#131416"
+          },
+          "$description": "Derived for dark mode as card and panel backgrounds: lightness band 0.19, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.19, C=0.005, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2395,
+              0.0059,
+              271.1652
+            ],
+            "hex": "#1e1f22"
+          },
+          "$description": "Derived for dark mode as table header and hover backgrounds: lightness band 0.24, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.24, C=0.006, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "fg": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9497,
+              0.0027,
+              286.3488
+            ],
+            "hex": "#eeeef0"
+          },
+          "$description": "Derived for dark mode as body text: lightness band 0.95, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.95, C=0.003, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle"
+              ]
+            }
+          }
+        },
+        "muted": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7189,
+              0.0089,
+              271.2909
+            ],
+            "hex": "#a2a4aa"
+          },
+          "$description": "Derived for dark mode as secondary text and captions: lightness band 0.72, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.72, C=0.008, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface",
+                "bg.subtle"
+              ]
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.3596,
+              0.0074,
+              264.4754
+            ],
+            "hex": "#3b3d41"
+          },
+          "$description": "Derived for dark mode as card and divider borders: lightness band 0.36, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.36, C=0.008, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5211,
+              0.0097,
+              271.2284
+            ],
+            "hex": "#67696f"
+          },
+          "$description": "Derived for dark mode as input borders: lightness band 0.52, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.52, C=0.01, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6806,
+              0.1496,
+              262.0035
+            ],
+            "hex": "#6496f4"
+          },
+          "$description": "Derived for dark mode as the primary button fill and links: lightness band 0.68, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.68, C=0.15, H=262",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1596,
+              0.0203,
+              265.5756
+            ],
+            "hex": "#090d16"
+          },
+          "$description": "Derived for dark mode as text on the primary button: lightness band 0.16, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.16, C=0.02, H=262",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "accent.primary"
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2815,
+              0.0502,
+              261.4129
+            ],
+            "hex": "#1b2942"
+          },
+          "$description": "Derived for dark mode as selected rows and tab backgrounds: lightness band 0.28, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.28, C=0.05, H=262",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "status": {
+        "danger": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.78,
+                0.1202,
+                25.1326
+              ],
+              "hex": "#fb9890"
+            },
+            "$description": "Derived for dark mode as error text: lightness band 0.78, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.78, C=0.12, H=25",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.danger.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2506,
+                0.0609,
+                25.4409
+              ],
+              "hex": "#3a1412"
+            },
+            "$description": "Derived for dark mode as error notice backgrounds: lightness band 0.25, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.25, C=0.06, H=25",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.4501,
+                0.1001,
+                25.0965
+              ],
+              "hex": "#843c38"
+            },
+            "$description": "Derived for dark mode as error notice borders: lightness band 0.45, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.45, C=0.1, H=25",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "warning": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8396,
+                0.1201,
+                75.2233
+              ],
+              "hex": "#f8bf6c"
+            },
+            "$description": "Derived for dark mode as warning text: lightness band 0.84, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.84, C=0.12, H=75",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.warning.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2602,
+                0.0497,
+                74.7178
+              ],
+              "hex": "#322004"
+            },
+            "$description": "Derived for dark mode as warning notice backgrounds: lightness band 0.26, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.26, C=0.05, H=75",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.5002,
+                0.0899,
+                74.9618
+              ],
+              "hex": "#815b1f"
+            },
+            "$description": "Derived for dark mode as warning notice borders: lightness band 0.5, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.5, C=0.09, H=75",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "success": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8012,
+                0.1206,
+                149.7128
+              ],
+              "hex": "#83d494"
+            },
+            "$description": "Derived for dark mode as success text: lightness band 0.8, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.8, C=0.12, H=150",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.success.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2493,
+                0.0501,
+                149.856
+              ],
+              "hex": "#0d2814"
+            },
+            "$description": "Derived for dark mode as success notice backgrounds: lightness band 0.25, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.25, C=0.05, H=150",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.4812,
+                0.0899,
+                150.0046
+              ],
+              "hex": "#346c42"
+            },
+            "$description": "Derived for dark mode as success notice borders: lightness band 0.48, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.48, C=0.09, H=150",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          }
+        },
+        "info": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.8001,
+                0.0992,
+                254.8546
+              ],
+              "hex": "#92c1fd"
+            },
+            "$description": "Derived for dark mode as info text: lightness band 0.8, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.8, C=0.1, H=255",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.info.bg",
+                  "bg.canvas",
+                  "bg.surface"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.261,
+                0.0502,
+                254.1954
+              ],
+              "hex": "#12253c"
+            },
+            "$description": "Derived for dark mode as info notice backgrounds: lightness band 0.26, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.26, C=0.05, H=255",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.5005,
+                0.0905,
+                254.835
+              ],
+              "hex": "#3e6596"
+            },
+            "$description": "Derived for dark mode as info notice borders: lightness band 0.5, hue kept from light mode.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "dark band L=0.5, C=0.09, H=255",
+                    "confidence": 0.7
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          }
+        }
+      },
+      "disabled": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4998,
+              0.0049,
+              271.3169
+            ],
+            "hex": "#626366"
+          },
+          "$description": "Derived for dark mode as disabled text (exempt from contrast): lightness band 0.5, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.5, C=0.005, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2191,
+              0.0058,
+              285.9113
+            ],
+            "hex": "#1a1a1d"
+          },
+          "$description": "Derived for dark mode as disabled fills: lightness band 0.22, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.22, C=0.005, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.3009,
+              0.0039,
+              264.5075
+            ],
+            "hex": "#2d2e30"
+          },
+          "$description": "Derived for dark mode as disabled borders: lightness band 0.3, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.3, C=0.005, H=270",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7198,
+              0.1404,
+              261.9426
+            ],
+            "hex": "#73a3fc"
+          },
+          "$description": "Derived for dark mode as the focus ring: lightness band 0.72, hue kept from light mode.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "dark band L=0.72, C=0.14, H=262",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "height": {
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          },
+          "$description": "Measured as the small button's rendered height, 4 of 4 instances.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-sm",
+                  "confidence": 0.9,
+                  "instances": 4
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 36,
+            "unit": "px"
+          },
+          "$description": "Measured as the primary button's rendered height, 10 of 10 instances.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-primary",
+                  "confidence": 0.9,
+                  "instances": 10
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Measured as the button label line height.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "button",
+                "confidence": 0.9,
+                "instances": 14
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "padding-inline": {
+        "md": {
+          "$type": "dimension",
+          "$value": "{ref.space.4}",
+          "$description": "Measured as the button's horizontal padding; equals ref.space.4.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-primary",
+                  "confidence": 0.9,
+                  "instances": 10
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "padding-block": {
+        "md": {
+          "$type": "dimension",
+          "$value": "{ref.space.2}",
+          "$description": "Measured as the button's vertical padding; equals ref.space.2.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": "button.btn-primary",
+                  "confidence": 0.9,
+                  "instances": 10
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{ref.radius.md}",
+        "$description": "Measured as the button corner radius; equals ref.radius.md.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "button",
+                "confidence": 0.9,
+                "instances": 14
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Measured as the text input's rendered height.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "input[type=text]",
+                "confidence": 0.9,
+                "instances": 5
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{ref.space.3}",
+        "$description": "Measured as the input's horizontal padding; equals ref.space.3.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "input[type=text]",
+                "confidence": 0.9,
+                "instances": 5
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{ref.radius.sm}",
+        "$description": "Measured as the input corner radius; equals ref.radius.sm.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": "input[type=text]",
+                "confidence": 0.9,
+                "instances": 5
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "badge": {
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{ref.space.2}",
+        "$description": "Measured as the badge's horizontal padding; equals ref.space.2.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": ".badge",
+                "confidence": 0.9,
+                "instances": 9
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{ref.radius.pill}",
+        "$description": "Measured as the badge radius: at or above half its height, so the pill token.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "src_example_a",
+                "method": "computed-style",
+                "evidence": ".badge",
+                "confidence": 0.9,
+                "instances": 9
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "fill": {
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8677,
+              0.0518,
+              24.1293
+            ],
+            "hex": "#f4c7c3"
+          },
+          "$description": "Measured as the danger badge's fill; kept faithful to the reference, not contrast-repaired.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "src_example_a",
+                  "method": "computed-style",
+                  "evidence": ".badge-danger",
+                  "confidence": 0.9,
+                  "instances": 3
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 45,
+          "unit": "px"
+        },
+        "$description": "Derived as ref.font.size.sm x ref.font.lineHeight.normal + 2 x ref.space.3; dembrandt does not measure tables.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "derived",
+                "evidence": "14 * 1.5 + 2 * 12 = 45",
+                "confidence": 0.7
+              }
+            ],
+            "reason_kind": "derived"
+          }
+        }
+      }
+    },
+    "card": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{ref.space.6}",
+        "$description": "Derived as ref.space.6; dembrandt does not measure cards.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "derived",
+                "evidence": "card padding = ref.space.6",
+                "confidence": 0.7
+              }
+            ],
+            "reason_kind": "derived"
+          }
+        }
+      }
+    }
+  }
+}

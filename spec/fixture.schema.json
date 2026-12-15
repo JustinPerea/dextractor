@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dextractor.local/spec/fixture.schema.json",
+  "title": "Dextractor spec fixture (fixture.json)",
+  "description": "One per fixture folder under spec/fixtures/. kind red means the rule must fire (or the gate must refuse); green means it must not. Paths are relative to the fixture folder.",
+  "type": "object",
+  "required": ["family", "rule", "kind", "expect", "describe"],
+  "properties": {
+    "family": { "enum": ["rule", "anticheat", "fidelity", "gate"] },
+    "rule": { "type": "string" },
+    "kind": { "enum": ["red", "green"] },
+    "expect": { "enum": ["fail", "pass", "refuse", "allow", "accept"] },
+    "describe": { "type": "string", "minLength": 10 },
+    "knownConflict": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "family": { "const": "rule" } } },
+      "then": {
+        "required": ["column"],
+        "properties": {
+          "column": { "enum": ["rest", "w320", "zoom200", "long", "rtl", "dark", "maxdata"] },
+          "page": { "type": "string" },
+          "look": { "type": "string" },
+          "tokensCss": { "type": "string" },
+          "target": { "type": "string" },
+          "compareTo": { "const": "rest" },
+          "focus": { "type": "object", "required": ["selector", "method"], "properties": { "selector": { "type": "string" }, "method": { "enum": ["keyboard", "force-state"] } } }
+        },
+        "oneOf": [{ "required": ["page"] }, { "required": ["look"] }]
+      }
+    },
+    {
+      "if": { "properties": { "family": { "const": "anticheat" } } },
+      "then": { "required": ["component", "assignedFile", "patchFile", "before", "after", "requiredParts", "slots"] }
+    },
+    {
+      "if": { "properties": { "family": { "const": "fidelity" } } },
+      "then": { "required": ["page", "look", "after", "tile", "subject"] }
+    },
+    {
+      "if": { "properties": { "family": { "const": "gate" } } },
+      "then": { "required": ["reason"] }
+    },
+    { "if": { "properties": { "kind": { "const": "red" }, "family": { "enum": ["rule", "fidelity"] } } }, "then": { "properties": { "expect": { "const": "fail" } } } },
+    { "if": { "properties": { "kind": { "const": "green" }, "family": { "enum": ["rule", "fidelity"] } } }, "then": { "properties": { "expect": { "const": "pass" } } } },
+    { "if": { "properties": { "kind": { "const": "red" }, "family": { "enum": ["anticheat", "gate"] } } }, "then": { "properties": { "expect": { "const": "refuse" } } } },
+    { "if": { "properties": { "kind": { "const": "green" }, "family": { "const": "anticheat" } } }, "then": { "properties": { "expect": { "const": "allow" } } } },
+    { "if": { "properties": { "kind": { "const": "green" }, "family": { "const": "gate" } } }, "then": { "properties": { "expect": { "const": "accept" } } } }
+  ]
+}

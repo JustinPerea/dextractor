@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-PIXELS",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "The style stripped while fixing a warning: fills gone, text in body color.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

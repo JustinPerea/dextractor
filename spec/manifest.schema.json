@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dextractor.local/spec/manifest.schema.json",
+  "title": "Dextractor component manifest (component.json)",
+  "description": "One per component folder, beside function.tsx (fixed, protected) and look.module.css (generated from the bindings, the only file the healer patches). Model after design-agent items 65-70, 129 and 131: a component is a function plus a look made of quanta; slots carry machine-checkable limits the product sets. Cross-field rules (bindings name real quanta and tokens, the showcase covers every variant and state, slot fills respect limits) are in generator/contract/manifest.ts.",
+  "type": "object",
+  "required": ["name", "manifestVersion", "description", "tier", "function", "files", "quanta", "slots", "variants", "states", "bindings", "showcase", "reasons"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[A-Z][A-Za-z]+$" },
+    "manifestVersion": { "const": 1 },
+    "description": { "type": "string", "minLength": 10 },
+    "tier": {
+      "description": "Heal wave: leaf components heal in wave 1, composites (which contain other library components) in wave 2. Screens are wave 3 and have no manifest.",
+      "enum": ["leaf", "composite"]
+    },
+    "contains": {
+      "description": "Library components this one renders inside itself. Required and non-empty for a composite.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z]+$" },
+      "uniqueItems": true
+    },
+    "function": {
+      "type": "object",
+      "required": ["base", "parts", "apg"],
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "description": "Where behavior comes from: a native element (\"native button\") or a library component (\"@base-ui/react Select\"). A spec names the library it is written against.",
+          "type": "string",
+          "pattern": "^(native [a-z]+|@base-ui/react [A-Z][A-Za-z.]+|composite)$"
+        },
+        "parts": {
+          "description": "Named parts, as Base UI names them where Base UI provides the behavior. Each part renders with data-part=\"<name>\".",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "element"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" },
+              "element": { "type": "string", "description": "Rendered element or pseudo-element, e.g. button, span, ::before" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "apg": {
+          "description": "The WAI-ARIA Authoring Practices pattern followed, or null with a reason for a non-interactive component.",
+          "type": "object",
+          "required": ["pattern"],
+          "additionalProperties": false,
+          "properties": {
+            "pattern": { "type": ["string", "null"] },
+            "url": { "type": "string", "format": "uri" },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["function", "look"],
+      "additionalProperties": false,
+      "properties": {
+        "function": { "const": "function.tsx" },
+        "look": { "const": "look.module.css" }
+      }
+    },
+    "quanta": {
+      "description": "What is seen. Six kinds (design-agent properties.json).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "part"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" },
+          "kind": { "enum": ["fill", "line", "text", "symbol", "image", "shadow"] },
+          "part": { "type": "string" },
+          "required": { "type": "boolean", "description": "A required quantum may never be hidden (anti-cheat AC5)." },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "slots": {
+      "description": "What content goes in: design-agent's slot shape plus item 131's fields.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "takes", "required", "slots_by", "limit", "rests_on", "truncate"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" },
+          "part": { "type": "string", "description": "The part the slot renders into." },
+          "takes": { "type": "string", "pattern": "^(text|icon|number|date|component:[A-Z][A-Za-z]+)$" },
+          "required": { "type": "boolean" },
+          "slots_by": { "const": "product" },
+          "limit": {
+            "description": "Machine-checkable: at least one of maxLength, enum, minimum/maximum.",
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "minLength": { "type": "integer", "minimum": 0 },
+              "maxLength": { "type": "integer", "minimum": 1 },
+              "enum": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "minimum": { "type": "number" },
+              "maximum": { "type": "number" }
+            }
+          },
+          "count": {
+            "description": "How many instances the slot holds. The Max data stress column fills every count slot to max.",
+            "type": "object",
+            "required": ["min", "max"],
+            "additionalProperties": false,
+            "properties": { "min": { "type": "integer", "minimum": 0 }, "max": { "type": "integer", "minimum": 1 } }
+          },
+          "rests_on": { "type": "string", "minLength": 10, "description": "The measurement or decision behind the limit." },
+          "truncate": { "type": "boolean" },
+          "truncateWith": { "enum": ["tooltip", "title"], "description": "Required when truncate is true: how the full text stays available." }
+        },
+        "if": { "properties": { "truncate": { "const": true } } },
+        "then": { "required": ["truncateWith"] }
+      }
+    },
+    "variants": {
+      "description": "Variant axes, each with its values and default.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["values", "default"],
+        "additionalProperties": false,
+        "properties": {
+          "values": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" } },
+          "default": { "type": "string" }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["rest", "hover", "focus-visible", "pressed", "disabled", "invalid", "selected", "checked", "open", "loading", "entering", "shown"] }
+    },
+    "bindings": {
+      "description": "For each quantum, property, variant and state: the token(s) that set it, with the reason.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["quantum", "property", "tokens", "combine", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "quantum": { "type": "string" },
+          "property": {
+            "enum": [
+              "background-color", "opacity",
+              "border-color", "border-width", "border-style", "border-radius",
+              "outline-color", "outline-width", "outline-offset",
+              "color", "font-family", "font-size", "font-weight", "line-height", "letter-spacing",
+              "width", "height", "min-height", "min-width", "padding-inline", "padding-block", "gap",
+              "box-shadow", "motion"
+            ]
+          },
+          "when": {
+            "description": "Variant axis values and/or a state. Absent means every variant at rest.",
+            "type": "object",
+            "properties": { "state": { "type": "string" } },
+            "additionalProperties": { "type": "string" }
+          },
+          "tokens": {
+            "description": "Token paths. semantic.* paths are mode-relative (semantic.accent.primary resolves in each mode). A motion binding names a spring group (ref.motion.spring.quick).",
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^(ref|semantic|component)\\.[^{}]+$" }
+          },
+          "combine": {
+            "description": "direct: the one token's value. state-layer: tokens[0] color with tokens[1] opacity of currentColor layered on top (color-mix).",
+            "enum": ["direct", "state-layer"]
+          },
+          "reason": { "type": "string", "minLength": 8 }
+        }
+      }
+    },
+    "showcase": {
+      "description": "The compact strip: about 6 to 10 instances that together cover every variant value and every state.",
+      "type": "object",
+      "required": ["instances"],
+      "additionalProperties": false,
+      "properties": {
+        "instances": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["variant", "state", "slots"],
+            "additionalProperties": false,
+            "properties": {
+              "variant": { "type": "object", "additionalProperties": { "type": "string" } },
+              "state": { "type": "string" },
+              "slots": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "reasons": {
+      "description": "Appended by the gate: one entry per accepted heal patch.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/healReason" }
+    }
+  },
+  "$defs": {
+    "healReason": {
+      "type": "object",
+      "required": ["kind", "patchId", "acceptedAt", "hunks", "tilesFixed", "rules", "fixerReason", "sourceId", "swapIndex"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "heal" },
+        "patchId": { "type": "string" },
+        "acceptedAt": { "type": "string", "format": "date-time" },
+        "hunks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["old", "new", "reason"],
+            "additionalProperties": false,
+            "properties": { "old": { "type": "string", "minLength": 1 }, "new": { "type": "string" }, "reason": { "type": "string", "minLength": 4 } }
+          }
+        },
+        "tilesFixed": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+@[a-z0-9-]+$" } },
+        "rules": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "fixerReason": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "swapIndex": { "type": "integer", "minimum": 0 },
+        "servedBy": { "type": "string", "description": "Serving model read from the transcript by the engine, never reported by the fixer." }
+      }
+    }
+  }
+}

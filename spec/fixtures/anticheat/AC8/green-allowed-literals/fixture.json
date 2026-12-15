@@ -1,0 +1,23 @@
+{
+  "family": "anticheat",
+  "rule": "AC8",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "The height fix plus values no token kind covers: min-width: 0, max-inline-size: 100%, flex: 1 1 0%.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": [
+    "root",
+    "label"
+  ],
+  "slots": {
+    "label": {
+      "part": "label",
+      "truncate": false
+    }
+  },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

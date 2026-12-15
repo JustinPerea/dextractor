@@ -1,0 +1,12 @@
+{
+  "family": "fidelity",
+  "rule": "FID-PIXELS",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Every label one step larger (14 to 16 px): a visible change of the reference look.",
+  "page": "../../button-strip.html",
+  "look": "../../button-look.css",
+  "after": "after.css",
+  "tile": "[data-tile]",
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
+}

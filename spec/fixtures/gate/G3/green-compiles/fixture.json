@@ -1,0 +1,9 @@
+{
+  "family": "gate",
+  "rule": "G3",
+  "kind": "green",
+  "expect": "accept",
+  "describe": "The patched file parses and compiles.",
+  "after": "after.css",
+  "reason": null
+}

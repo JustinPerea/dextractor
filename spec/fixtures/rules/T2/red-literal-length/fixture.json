@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "T2",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "padding-inline: 16px where --ref-space-4 is 16px.",
+  "column": "rest",
+  "look": "look.module.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

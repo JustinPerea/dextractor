@@ -1,0 +1,9 @@
+{
+  "family": "rule",
+  "rule": "H3",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Two buttons overlap by 10 x 10 px = 100 px\u00b2.",
+  "column": "w320",
+  "page": "page.html"
+}

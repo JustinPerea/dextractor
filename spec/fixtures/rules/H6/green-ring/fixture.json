@@ -1,0 +1,13 @@
+{
+  "family": "rule",
+  "rule": "H6",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A 2 px #2457d6 outline offset 2 px: 6.1:1 against the white page.",
+  "column": "rest",
+  "page": "page.html",
+  "focus": {
+    "selector": "button",
+    "method": "keyboard"
+  }
+}
