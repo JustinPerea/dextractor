@@ -200,3 +200,9 @@ The usage report's Fireworks-served count stopped at 1,837 while the total rose 
 ## Round 15 (Dec 15): the Ultra-fast question, answered with a measurement
 
 Fireworks selects Ultra-fast by model ID (`accounts/fireworks/routers/...-ultrafast`), not by a header, parameter or account toggle, per its own docs. Direct calls to any model ID from this Nexus account return 403 (the plan allows only the Nexus router and Claude/GPT models), so the comparison had to go through the router: `firerouter` served `deepseek-v4p1-flash-1214` at a median 143 tok/s, `auto` and `nexus` served `deepseek-v4p1-flash-1214-ultrafast` at a median 283 tok/s on identical non-streaming requests (about 2.0x). Every fixer turn was served with an `-ultrafast` model ID, so the turns ran on Ultra-fast; nothing needs turning on. Recorded in `docs/runs/speed.md` and `ultrafast-measurement.json`, and the overview page says the same.
+
+## Round 16 (Dec 15): the 60 s preview, re-cut
+
+`scripts/cut-60.ts` rewritten and rendered to `footage/dextractor-cut-60.mp4` (62.6 s, 11 segments), published for review at https://reviews.justinperea.com/dextractor/preview/. The order: title, one heal before and after (70/85 red, then 85/85 green, each captioned), a pipeline card, the approved opening line, the heal, the eight-site table, six more source kinds, the measured Ultra-fast speed (283 against 143 tok/s), the swap, the approved end card.
+
+A cold watch by a subagent that had never seen the work read the frames and flagged: the source card said "Five" over six rows and the 0-red token export looked like a failed check; the eight-site card read as seeded ("the same six or seven defects on every site"); and the before/after frames carried no labels. All three are fixed in the re-render: "Six more source kinds" with a line saying a clean export passes, the site card saying each site ran its own extraction and heal round, and captions on both halves of the pair.

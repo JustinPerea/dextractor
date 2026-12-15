@@ -262,3 +262,8 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 
 - **developer.mozilla.org, figma.com and caniuse.com** ran the full pipeline and one heal round each: 15, 14 and 15 red at pass 1, all three at 85 of 85 after one round (8, 6 and 7 patches accepted; 1, 0 and 1 restored). The same six or seven defects appear on every site, which is the point: the library's recipes are where the failures live, not the sites.
 - **`docs/runs/speed.md`** gives the wall clock per stage and the Fireworks turns from the filmed run: 70 turns across six parallel fixers in 56 s, 169,631 output tokens (about 2,400 a turn), a 900 ms median gate recheck per patch, and extraction 9.8 to 24.4 s on a website against 1.5 to 3.7 s on the file routes.
+
+## 2026-12-15, round 16: the 60-second preview
+
+- **Re-cut** (`scripts/cut-60.ts`): opens on the before and after of the justinperea heal, names the pipeline, runs the approved opening line and the heal, then the eight-site table, six more source kinds (mood board, vision read, clip, merge, PDF, token export), the measured Ultra-fast speed (283 against 143 tokens per second), the swap and the approved end card. 62.6 s, published at `dextractor/preview` on the reviews site.
+- **Cold watch fixes:** "Five" over six rows corrected; the 0-red export explained; the "seeded" reading of the eight-site card answered by saying each site ran its own extraction and heal round; captions added to both halves of the before/after pair.
