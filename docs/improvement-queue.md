@@ -139,3 +139,16 @@ A subagent that had never seen the work read the showcase screenshots and five f
 
 1. **The showcase phone popup** — DONE: the Select positioner now takes `collisionBoundary="clipping-ancestors"`, so at 390 px the open popup opens downward inside its own strip instead of flipping over the section above.
 2. **A second fresh-eyes read of JUDGE.md** — DONE: the file said "131 tests" and "The image and Figma sources are not shipped" while the image route shipped two rounds earlier; the limits list had turned into a source list. Rewritten: run it, what to look at, other sources you can try, what is measured, the checks with the real count, and a short limits list.
+
+## Round 9, refill: a fresh judge tries the public repo
+
+A subagent cloned the public repo into a scratch folder and did what a judge does: read README and JUDGE.md, ran `npm ci`, `npm run demo:extract`, `npm run demo`, the checks, and looked at the overview page. Its ranked findings and what happened to them:
+
+1. **`npm run explain` crashed on a fresh clone** (it read `extractions/justinperea/tokens.json`, which is gitignored). Fixed: it falls back to `spec/examples/tokens.example.json` and says so.
+2. **The engine printed a URL whose root 404s.** Fixed: `GET /` now returns the engine name, version, health path and tool list.
+3. **Timings were optimistic.** Fixed in JUDGE.md: `demo:extract` about 80 s, `npm run demo` about 30 s to print its URLs.
+4. **The README said the repo carries the demo video.** Fixed: it now says the video is uploaded with the submission and the repo carries the storyboard, the takes and the loop GIF.
+5. **JUDGE.md's vision example pointed at a gitignored path and the merge example needed a network extraction.** Fixed: the stripe screenshot and its vision read are fixtures under `spec/fixtures/stripe/`, the merge example uses two offline extractions, and every command in the file was run in a fresh clone.
+6. **What the judge could not verify from the repo alone:** the heal numbers, the swaps, the soak, and the 109 s video. Those live in `docs/runs/2026-12-15/` and in the submission; the repo cannot replay a heal without a Claude Code session.
+
+Next round, ranked: a `docs/runs` index page so a judge can find the evidence for each number without knowing the folder layout; a note in the README explaining why `demo:extract` shows 14 red where the table's justinperea row says 15 (different site); and the Sunday re-cut.
