@@ -13,7 +13,7 @@ Review under triage: `docs/reviews/neon-compliance-2026-12-15.md`. Neon filed 3 
 | 5 | major | Third-party list incomplete | fixed: a table of every package and tool the shipped code uses, with licenses read from `node_modules` | `6958d55` |
 | 6 | major | Status section stale | fixed: it states the built core, the soak finding and what is not shipped | `6958d55` |
 | 7 | major | Video never says who it is for | drafted, not rendered: the line is in `docs/submission-draft.md` and waits for the same render as the end card, as instructed | `853f354` |
-| 8 | major | No timestamped copy | fixed: annotated tag `submission-2026-12-15` on `6528562`, and `dextractor-submission-2026-12-15.zip` (616 files) written outside the repo. The tag is local only until Justin says go | tag, not pushed |
+| 8 | major | No timestamped copy | fixed: annotated tag `submission-2026-12-15` at the triage commit, and `dextractor-submission-2026-12-15.zip` (616 files) written outside the repo. The tag is local only until Justin says go | tag, not pushed |
 | 9 | minor | Nexus usage proof not produced | Justin: dashboard screenshot and the note, private channel | open |
 | 10 | minor | "Refused" vs "reverted" wording | no change needed; the review's own note says so | none |
 | 11 | minor | Video length, presenter rules, languages pending | organizers: watch for the announcement | open |
