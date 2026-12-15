@@ -28,7 +28,8 @@
     "build:tokens-example": "tsx scripts/build-tokens-example.ts spec/examples/tokens.example.json",
     "explain": "tsx scripts/explain.ts",
     "engine:full": "tsx engine/src/full.ts",
-    "export": "tsx scripts/export.ts"
+    "export": "tsx scripts/export.ts",
+    "demo": "tsx scripts/demo.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
