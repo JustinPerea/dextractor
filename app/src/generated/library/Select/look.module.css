@@ -8,8 +8,8 @@
   justify-content: space-between;
   gap: var(--ref-space-2);
   height: var(--component-input-height);
-  padding-inline-start: var(--component-input-padding-inline);
-  padding-inline-end: var(--component-input-padding-inline);
+  padding-left: var(--component-input-padding-inline);
+  padding-right: var(--component-input-padding-inline);
   padding-block: 0;
   border: var(--ref-border-width-thin) solid var(--semantic-border-default);
   border-radius: var(--component-input-radius);

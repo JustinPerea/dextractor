@@ -15,5 +15,5 @@
 .neutral { background-color: var(--semantic-bg-subtle); color: var(--semantic-fg-primary); border-color: var(--semantic-border-default); }
 .success { background-color: var(--semantic-status-success-bg); color: var(--semantic-status-success-fg); border-color: var(--semantic-status-success-border); }
 .warning { background-color: var(--semantic-status-warning-bg); color: var(--semantic-status-warning-fg); border-color: var(--semantic-status-warning-border); }
-.danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }
+.danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }
 .info { background-color: var(--semantic-status-info-bg); color: var(--semantic-status-info-fg); border-color: var(--semantic-status-info-border); }

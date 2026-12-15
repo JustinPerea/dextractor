@@ -14,13 +14,14 @@
 // shows. The patches are not hand-written: they are the diff between pass 1 and
 // the accepted result.
 
-import { spawn, type ChildProcess } from "node:child_process";
+import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const RESTORE = ["app/src/generated", "app/public/grid-data.json"];
 const REF = "https://justinperea.com";
 const SLUG = "justinperea";
 
@@ -117,6 +118,7 @@ async function main(): Promise<void> {
   };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
 
+  const cleanBefore = (() => { try { return execFileSync("git", ["status", "--porcelain", ...RESTORE], { cwd: root }).toString().trim() === ""; } catch { return false; } })();
   console.log("dextractor demo:heal · the accepted patches replayed through the gate, no model\n");
   console.log(`  app      ${appUrl}`);
   console.log(`  engine   ${engineUrl}`);
@@ -153,6 +155,8 @@ async function main(): Promise<void> {
   console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
   console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
   console.log(`Claude Code session; the grid page shows it when one is attached.`);
+  // Put the working tree back the way the clone found it.
+  if (cleanBefore) { try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); } catch {} }
   stop();
 }
 
