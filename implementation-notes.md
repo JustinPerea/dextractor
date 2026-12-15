@@ -192,3 +192,10 @@ The adversarial suite is now 51/51 (46 before these five plus five new cases).
 - **The harness** (`spec/fixtures/motion/harness.html`, recorded with `npm run record:motion`) animates a dark card 24 px and fades it over 240 ms. It measures 233 ms, within one frame, and the best fit is `spring-quick` at rms 0.14 with `ease` and `ease-out` within 0.006, which is the honest answer: the fixed candidate set cannot separate smooth ease-out-like curves at this resolution.
 - **Wiring.** `--motion <motion.json>` on `extract:site` or `extract:pdf` sets `ref.motion.duration.fast` to the measured value (provenance measured) and adds `ref.motion.easing.standard` as a `cubicBezier` token (provenance derived from the fit). The grid has no motion column yet; that is round 2, item 1 of the queue.
 - **Tests.** A synthetic 20-frame linear ramp measures within two frames of 317 ms and fits `linear`; a static recording is refused rather than measured. 137 tests total.
+
+## 2026-12-15, round 2 piece 1: the motion tokens reach the components
+
+- **The gap the motion route exposed.** Recipes wrote `transition: … var(--ref-motion-duration-fast) ease-out`, so a measured duration reached the components but a measured easing never could. `ref.motion.easing.standard` is now always emitted (measured when a recording gave one, the CSS ease-out curve otherwise) and the recipes name it.
+- **The check.** `npm run check:motion` reads the generated library and fails on any transition or animation that names a literal duration or easing, or when tokens.css does not define the three motion tokens. An infinite spinner may still name `linear`, which is the one case where it is right; the check found that case on its first run.
+- **Why not a grid column.** A `motion` column would take the grid from 85 tiles to 98 and renumber every published figure days before submission. The check gives the same guarantee (the tokens are the only source of timing) without touching the grid.
+- **Tests.** Three checker cases (tokens pass, literals are reported twice, the spinner is allowed); 140 total.

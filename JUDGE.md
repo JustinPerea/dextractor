@@ -30,6 +30,7 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 npm test                 # 131 tests
 npm run check:fixtures   # every red rule fixture fails and every green one passes
 npm run check:screens    # the two screens use only library parts
+npm run check:motion     # transitions name the motion tokens, not literals
 npm run check:roundtrip  # the MCP adapter reaches the engine
 ```
 

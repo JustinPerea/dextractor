@@ -46,6 +46,7 @@ npm run contact-sheet   # HTML/Markdown sheet of every extraction under extracti
 npm run grid            # score all 85 tiles, check determinism and recheck, write the grid data and screenshot
 npm run check:fixtures  # every red rule fixture fails and every green one passes
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
+npm run check:motion    # every transition names the motion tokens, never a literal
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check
