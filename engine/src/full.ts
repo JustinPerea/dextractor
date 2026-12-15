@@ -12,7 +12,7 @@ import { promisify } from "node:util";
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ENGINE_HOST, enginePort, ENGINE_VERSION, TOOL_NAMES, type ToolName } from "../../shared/protocol.ts";
+import { ENGINE_HOST, enginePort, engineUrl, ENGINE_VERSION, TOOL_NAMES, type ToolName } from "../../shared/protocol.ts";
 import { FullEngine } from "./full-engine.ts";
 
 const exec = promisify(execFile);
@@ -128,7 +128,7 @@ async function writeGridFeed() {
   const green = Object.values(scores).filter((t) => t.score === 0).length;
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus, run: engineRun };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus, run: engineRun, engine: { url: engineUrl() } };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 

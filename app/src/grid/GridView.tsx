@@ -19,13 +19,14 @@ type GridData = {
   summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; accepted?: number; reverted?: number; derivedFills?: string[] };
   events?: GateEvent[];
   nexus?: Nexus;
+  engine?: { url: string };
   run?: { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number } | null;
 };
 
 const GRID_URL = "/grid-data.json";
 // The engine daemon. The page can drive a whole run through its tools, so a
 // demo is one click instead of a terminal session.
-const ENGINE = "http://127.0.0.1:4317";
+const ENGINE_FALLBACK = "http://127.0.0.1:4317";
 const SOURCES = [
   { label: "justinperea.com", ref: "https://justinperea.com", id: "justinperea" },
   { label: "goodmachines.ai", ref: "https://goodmachines.ai", id: "goodmachines" },
@@ -38,7 +39,7 @@ const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoo
 // carries each finished step back to this bar.
 type Run = { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number };
 
-function RunBar({ run, source }: { run?: Run | null; source?: string }) {
+function RunBar({ run, source, engine }: { run?: Run | null; source?: string; engine?: string }) {
   const refFor = (slug?: string) => SOURCES.find((s) => s.id === slug)?.ref ?? SOURCES[0].ref;
   const [url, setUrl] = useState(refFor(source));
   const [error, setError] = useState("");
@@ -57,7 +58,7 @@ function RunBar({ run, source }: { run?: Run | null; source?: string }) {
   const start = async () => {
     setError("");
     try {
-      const res = await fetch(`${ENGINE}/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref: url }) });
+      const res = await fetch(`${engine ?? ENGINE_FALLBACK}/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref: url }) });
       const j = await res.json();
       if (!j.ok) setError(String(j.error ?? "the engine refused the run"));
     } catch (e) {
@@ -185,7 +186,7 @@ export function GridView() {
         </dl>
       </header>
 
-      <RunBar run={data.run} source={data.source} />
+      <RunBar run={data.run} source={data.source} engine={data.engine?.url} />
 
       <section className={styles.layout}>
         <div className={styles.left}>
