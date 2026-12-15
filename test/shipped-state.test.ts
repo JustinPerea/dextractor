@@ -17,6 +17,7 @@ test("the shipped library is justinperea.com at pass 1", () => {
   assert.equal(feed.source, "justinperea");
   assert.equal(feed.summary.total, 85);
   assert.equal(feed.summary.failing, 15, "the shipped feed is pass 1, not a healed state");
+  assert.equal(feed.summary.accepted, 0, "the shipped feed records no accepted patches");
 });
 
 test("no outside library is mounted in the shipped library", () => {
