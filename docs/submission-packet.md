@@ -48,7 +48,7 @@ Also in the README under "Prior work and AI assistance". Paste this:
 ## 6. Video
 
 - **File:** `footage/dextractor-final-cut.mp4`, 109.4 s, 1920x1080, H.264, captions burned in, no presenter, English.
-- **Sections the form asks for:** the problem and who it is for (0-5 s), the walkthrough and Nexus use (5-40 s), the working demo (40-101 s: heal, swap, diff, export), the favorite feature (101-109 s).
+- **Sections the form asks for:** the problem and who it is for (0-5 s), the walkthrough and Nexus use (5-43 s), the working demo (43-103 s: heal, swap, diff, export), the favorite feature (103-109 s).
 - **What it shows:** one real run on justinperea.com: extraction, ten components, 15 of 85 red, six fixer subagents, the gate refusing what does not hold, 85 of 85 green, the token swap to goodmachines.ai, and the export.
 
 ## 7. Private channel only
