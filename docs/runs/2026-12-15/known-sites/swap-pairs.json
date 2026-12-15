@@ -1,0 +1,25 @@
+{
+  "what": "The swap pairs, measured on December 15, 2026: a healed library's tokens swapped to another brand",
+  "githubToLinear": {
+    "healed": "github.com",
+    "swappedTo": "linear.app",
+    "carriedOver": 85,
+    "newlyFailing": 0,
+    "fixesNeeded": 0
+  },
+  "stripeToVercel": {
+    "healed": "stripe.com",
+    "swappedTo": "vercel.com",
+    "carriedOver": 84,
+    "newlyFailing": 1,
+    "tile": "Button@zoom200",
+    "fixesNeeded": 1,
+    "note": "one fixer patch on Button@zoom200 took the library back to 85 of 85"
+  },
+  "justinpereaToGoodmachines": {
+    "carriedOver": 85,
+    "newlyFailing": 0,
+    "fixesNeeded": 0,
+    "log": "../swap-A-to-B.json"
+  }
+}

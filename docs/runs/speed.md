@@ -32,7 +32,7 @@ Measured from the filmed run on justinperea.com (`film-heal-A-*.json`):
 | Patches accepted | 7 | `film-heal-A-round-end.json` |
 | Patches refused by the gate | 8 | `film-heal-A-grid.json` |
 | Gate recheck per patch (median) | 900 ms | `film-heal-A-grid.json` |
-| Gate recheck range across later runs | 800 ms to 950 ms | `demo:heal` and the known-site heals |
+| Gate recheck range across later runs | 800 ms to 1,200 ms | `demo:heal` and the known-site heals |
 
 The gate's recheck is the fixed cost per patch: a Vite build, a per-instance pixel diff, the anti-cheat pass and a re-score of all 85 tiles. A fixer turn is the variable cost, and it is what Nexus Auto routes to an open model on Ultra-fast.
 

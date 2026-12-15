@@ -20,6 +20,8 @@ Each figure in the README, the overview page and the video has a file here. The 
 
 The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
 
+The other sources (picture, vision read, merge, clip, token file) are scored in `2026-12-15/known-sites/other-sources.json`, and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
+
 Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`.
 
 ## The heal on justinperea.com (the run in the video)

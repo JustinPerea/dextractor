@@ -1,0 +1,39 @@
+{
+  "what": "Scores for the non-website sources, measured on December 15, 2026, with the engine's run_grid on the generated library",
+  "moodBoard": {
+    "source": "image",
+    "file": "spec/fixtures/mood-board/mood-board.png",
+    "tokens": 137,
+    "redAtPass1": 15,
+    "total": 85
+  },
+  "stripeVision": {
+    "source": "image with a vision read",
+    "file": "spec/fixtures/stripe/screenshot.png + vision.json",
+    "tokens": 137,
+    "redAtPass1": 16,
+    "total": 85
+  },
+  "mergedLight": {
+    "source": "merge",
+    "files": ["stripe", "mood-board"],
+    "tokens": 137,
+    "chosenBySource": { "stripe": 132, "mood-board": 5 },
+    "redAtPass1": 14,
+    "total": 85
+  },
+  "moodBoardVideo": {
+    "source": "video",
+    "file": "spec/fixtures/mood-board/mood-board.mp4",
+    "tokens": 137,
+    "redAtPass1": 15,
+    "total": 85
+  },
+  "tokenSource": {
+    "source": "tokens",
+    "file": "spec/fixtures/tokens-source/design-tokens.json",
+    "tokens": 137,
+    "redAtPass1": 0,
+    "total": 85
+  }
+}

@@ -101,6 +101,9 @@ export function diffHunks(before: string, after: string, reason: string): Hunk[]
 }
 
 async function main(): Promise<void> {
+  // Read the tree before the engine writes its feed; the engine rewrites
+  // grid-data.json on startup, which used to make cleanBefore false.
+  const cleanBefore = (() => { try { return execFileSync("git", ["status", "--porcelain", ...RESTORE], { cwd: root }).toString().trim() === ""; } catch { return false; } })();
   const appPort = freePort();
   const appUrl = `http://127.0.0.1:${appPort}`;
   children.push(spawn("npm", ["run", "dev", "--", "--port", String(appPort), "--strictPort", "--bypass-lock"], { cwd: root, stdio: "ignore", detached: true }));
@@ -118,7 +121,6 @@ async function main(): Promise<void> {
   };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
 
-  const cleanBefore = (() => { try { return execFileSync("git", ["status", "--porcelain", ...RESTORE], { cwd: root }).toString().trim() === ""; } catch { return false; } })();
   console.log("dextractor demo:heal · the accepted patches replayed through the gate, no model\n");
   console.log(`  app      ${appUrl}`);
   console.log(`  engine   ${engineUrl}`);
@@ -156,7 +158,15 @@ async function main(): Promise<void> {
   console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
   console.log(`Claude Code session; the grid page shows it when one is attached.`);
   // Put the working tree back the way the clone found it.
-  if (cleanBefore) { try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); } catch {} }
+  // Stop the engine before restoring: it rewrites the feed every 1.5 s and would
+  // otherwise write over the checkout.
+  for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }
+  if (cleanBefore) {
+    try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); }
+    catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
+  } else {
+    console.log("  note: the tree had local changes before the run, so nothing was restored");
+  }
   stop();
 }
 
