@@ -45,6 +45,11 @@ for (const f of files) {
 
 const byModel: Record<string, number> = {};
 for (const t of turns) byModel[t.model] = (byModel[t.model] ?? 0) + 1;
+if (process.argv.includes("--json")) {
+  const fixerTurns = turns.filter((t) => !/opus|sonnet/.test(t.model)).length;
+  console.log(JSON.stringify({ sinceMinutes: sinceMin, turns: turns.length, byModel, fixerTurns, outputTokens: turns.reduce((a, t) => a + (t.out ?? 0), 0) }));
+  process.exit(0);
+}
 console.log(`subagent transcripts modified in the last ${sinceMin} min: ${files.length}`);
 console.log(`assistant turns: ${turns.length}`);
 for (const [m, n] of Object.entries(byModel).sort((a, b) => b[1] - a[1])) console.log(`  ${m}: ${n} turn(s)`);

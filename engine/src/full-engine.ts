@@ -50,6 +50,8 @@ export class FullEngine {
   refused: { file: string; hunks: Hunk[]; reason: string }[] = [];
   recheckTimes: number[] = [];
   servedBy = "unknown";
+  /** Gate decisions, newest last, for the grid viewer and the diff drawer. */
+  events: { at: string; component: string; accepted: boolean; why?: string; hunks: Hunk[]; tilesFixed?: string[]; recheckMs?: number }[] = [];
   consoleErrors: string[] = [];
   /** tokens.css and manifests.json, hashed and restored like the look files. */
   guarded: { path: string; original: string; hash: string }[] = [];
@@ -288,7 +290,13 @@ export class FullEngine {
     return run;
   }
   async submitPatch(input: { file: string; hunks: Hunk[] }) {
-    return this.enqueue(() => this._submitPatch(input));
+    return this.enqueue(async () => {
+      const out: any = await this._submitPatch(input);
+      const component = String(input.file ?? "").split("/").slice(-2)[0];
+      const tilesFixed = out.accepted && out.tilesBefore ? Object.keys(out.tilesBefore).filter((t) => out.tilesBefore[t] > 0 && out.tilesAfter?.[t] === 0) : undefined;
+      this.events.push({ at: new Date().toISOString(), component, accepted: !!out.accepted, why: out.why, hunks: input.hunks ?? [], tilesFixed, recheckMs: out.recheckMs });
+      return out;
+    });
   }
 
   private async _submitPatch(input: { file: string; hunks: Hunk[] }) {

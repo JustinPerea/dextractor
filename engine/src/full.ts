@@ -39,6 +39,37 @@ function lintDesignMd(path: string): { errors: number; warnings: number } {
   }
 }
 
+// The Nexus meter: `nexus claude usage --json` for the active session, which
+// includes every fixer subagent. Polled in the background, never blocking.
+let nexusUsage: { byModel: Record<string, { requests: number; output: number; fireworks: boolean }>; currentTurnModel: string | null; requests: number; fixerRequests: number } | null = null;
+function refreshNexus(): void {
+  const dir = join(process.env.HOME ?? "", ".claude-dextractor/projects/-project");
+  let session = "";
+  try { session = readdirSync(dir).filter((f) => f.endsWith(".jsonl")).map((f) => ({ f, t: statSync(join(dir, f)).mtimeMs })).sort((a, b) => b.t - a.t)[0]?.f ?? ""; } catch { return; }
+  if (!session) return;
+  const args = ["claude", "usage", "--session", join(dir, session), "--json", "--settings-path", join(process.env.HOME ?? "", ".claude-dextractor/settings.json"), "--data-dir", join(process.env.HOME ?? "", ".claude-dextractor/nexus-data")];
+  execFile("nexus", args, { maxBuffer: 64 * 1024 * 1024 }, (err, stdout) => {
+    if (err) return;
+    try {
+      const j = JSON.parse(stdout);
+      const byModel: Record<string, { requests: number; output: number; fireworks: boolean }> = {};
+      let fixerRequests = 0;
+      const add = (r: any, fixer: boolean) => {
+        const k = r.displayModel ?? r.model;
+        byModel[k] ??= { requests: 0, output: 0, fireworks: !!r.fireworks };
+        byModel[k].requests++;
+        byModel[k].output += r.output ?? 0;
+        if (fixer) fixerRequests++;
+      };
+      for (const r of j.rows ?? []) add(r, false);
+      for (const sa of j.subagents ?? []) for (const r of sa.rows ?? []) add(r, true);
+      nexusUsage = { byModel, currentTurnModel: j.currentTurnModel ?? null, requests: j.grandRequests ?? 0, fixerRequests };
+    } catch {}
+  });
+}
+refreshNexus();
+setInterval(refreshNexus, 5000);
+
 async function writeGridFeed() {
   const scores = engine.lastScores;
   const rows = [...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.components, ...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.screens, "orders-empty"];
@@ -48,7 +79,8 @@ async function writeGridFeed() {
   const total = Object.keys(tiles).length;
   const green = Object.values(scores).filter((t) => t.score === 0).length;
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
-  const grid = { rows, columns: cols, tiles, summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0 } };
+  const nexus = nexusUsage;
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 
@@ -112,6 +144,7 @@ const handlers: Partial<Record<ToolName, Handler>> = {
       const meta = JSON.parse(readFileSync(metaPath, "utf8"));
       meta.slug = id;
       meta.swappedAt = new Date().toISOString();
+      try { meta.polarity = JSON.parse(readFileSync(join(root, "extractions", id, "meta.json"), "utf8")).polarity ?? meta.polarity; } catch {}
       writeFileSync(metaPath, JSON.stringify(meta, null, 2) + "\n");
       await engine.start();
       const after = await engine.scoreAll();
@@ -158,6 +191,7 @@ const server = createServer(async (req, res) => {
 
 await engine.start();
 await writeGridFeed();
+setInterval(() => { void writeGridFeed(); }, 1500);
 const port = enginePort();
 server.listen(port, ENGINE_HOST, () => console.log(`dextractor FULL engine ${ENGINE_VERSION} on http://${ENGINE_HOST}:${port}`));
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => { void engine.close(); server.close(() => process.exit(0)); });

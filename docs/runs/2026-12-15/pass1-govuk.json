@@ -1,0 +1,1347 @@
+{
+  "rows": [
+    "Button",
+    "TextField",
+    "Select",
+    "Checkbox",
+    "Switch",
+    "Tabs",
+    "Badge",
+    "Card",
+    "Table",
+    "EmptyState",
+    "orders",
+    "settings",
+    "orders-empty"
+  ],
+  "columns": [
+    "rest",
+    "w320",
+    "zoom200",
+    "long",
+    "rtl",
+    "dark",
+    "maxdata"
+  ],
+  "tiles": {
+    "Button@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Select@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@rest": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Select@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@w320": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@zoom200": {
+      "score": 100,
+      "hard": 10,
+      "soft": 0,
+      "rules": {
+        "H1": 4,
+        "H2": 6
+      },
+      "findings": [
+        {
+          "rule": "H1",
+          "component": "TextField",
+          "variant": "default",
+          "state": "rest",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "label escapes the viewport",
+          "measured": "33px..193px",
+          "expected": "inside",
+          "selector": "[data-component=\"TextField\"] div"
+        },
+        {
+          "rule": "H1",
+          "component": "TextField",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "label escapes the viewport",
+          "measured": "209px..369px",
+          "expected": "inside",
+          "selector": "[data-component=\"TextField\"] div"
+        },
+        {
+          "rule": "H1",
+          "component": "TextField",
+          "variant": "default",
+          "state": "invalid",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "label escapes the viewport",
+          "measured": "385px..545px",
+          "expected": "inside",
+          "selector": "[data-component=\"TextField\"] div"
+        },
+        {
+          "rule": "H1",
+          "component": "TextField",
+          "variant": "default",
+          "state": "disabled",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "label escapes the viewport",
+          "measured": "33px..193px",
+          "expected": "inside",
+          "selector": "[data-component=\"TextField\"] div"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "default",
+          "state": "rest",
+          "part": "label",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"label\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "label",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"label\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "error",
+          "state": "invalid",
+          "part": "label",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"label\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "default",
+          "state": "disabled",
+          "part": "label",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"label\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "help",
+          "state": "rest",
+          "part": "label",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"label\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "TextField",
+          "variant": "help",
+          "state": "rest",
+          "part": "help",
+          "property": "block-size",
+          "message": "text protrudes 12px beyond _tile_1dyv6_21",
+          "measured": "12px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"TextField\"] [data-part=\"help\"]"
+        }
+      ]
+    },
+    "Select@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@zoom200": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@zoom200": {
+      "score": 80,
+      "hard": 8,
+      "soft": 0,
+      "rules": {
+        "H1": 3,
+        "H2": 3,
+        "H3": 2
+      },
+      "findings": [
+        {
+          "rule": "H1",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "rest",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "list escapes the viewport",
+          "measured": "33px..193px",
+          "expected": "inside",
+          "selector": "[data-component=\"Tabs\"] div"
+        },
+        {
+          "rule": "H1",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "selected",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "list escapes the viewport",
+          "measured": "209px..369px",
+          "expected": "inside",
+          "selector": "[data-component=\"Tabs\"] div"
+        },
+        {
+          "rule": "H1",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "_tile_1dyv6_21",
+          "property": "containment",
+          "message": "list escapes the viewport",
+          "measured": "385px..545px",
+          "expected": "inside",
+          "selector": "[data-component=\"Tabs\"] div"
+        },
+        {
+          "rule": "H2",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "rest",
+          "part": "tab",
+          "property": "block-size",
+          "message": "text protrudes 31px beyond _tile_1dyv6_21",
+          "measured": "31px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"Tabs\"] [data-part=\"tab\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "selected",
+          "part": "tab",
+          "property": "block-size",
+          "message": "text protrudes 31px beyond _tile_1dyv6_21",
+          "measured": "31px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"Tabs\"] [data-part=\"tab\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "tab",
+          "property": "block-size",
+          "message": "text protrudes 31px beyond _tile_1dyv6_21",
+          "measured": "31px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"Tabs\"] [data-part=\"tab\"]"
+        },
+        {
+          "rule": "H3",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "rest",
+          "part": "tab",
+          "property": "overlap",
+          "message": "controls overlap by 465px²",
+          "measured": "465px²",
+          "expected": "<= 4px²",
+          "selector": "[data-component=\"Tabs\"] [data-part=\"tab\"]"
+        },
+        {
+          "rule": "H3",
+          "component": "Tabs",
+          "variant": "default",
+          "state": "selected",
+          "part": "tab",
+          "property": "overlap",
+          "message": "controls overlap by 465px²",
+          "measured": "465px²",
+          "expected": "<= 4px²",
+          "selector": "[data-component=\"Tabs\"] [data-part=\"tab\"]"
+        }
+      ]
+    },
+    "Badge@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@zoom200": {
+      "score": 20,
+      "hard": 2,
+      "soft": 0,
+      "rules": {
+        "H2": 2
+      },
+      "findings": [
+        {
+          "rule": "H2",
+          "component": "Card",
+          "variant": "default",
+          "state": "rest",
+          "part": "title",
+          "property": "block-size",
+          "message": "text protrudes 3px beyond _tile_1dyv6_21",
+          "measured": "3px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"Card\"] [data-part=\"title\"]"
+        },
+        {
+          "rule": "H2",
+          "component": "Card",
+          "variant": "default",
+          "state": "rest",
+          "part": "body",
+          "property": "block-size",
+          "message": "text protrudes 3px beyond _tile_1dyv6_21",
+          "measured": "3px",
+          "expected": "< 3px",
+          "selector": "[data-component=\"Card\"] [data-part=\"body\"]"
+        }
+      ]
+    },
+    "Table@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@zoom200": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Select@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@long": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@long": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@rtl": {
+      "score": 2,
+      "hard": 0,
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      },
+      "findings": [
+        {
+          "rule": "RTL",
+          "component": "Button",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-left",
+          "message": "padding-left is physical; use padding-inline-start",
+          "measured": "padding-left: var(--component-button-padding-inline-md)",
+          "expected": "padding-inline-start"
+        },
+        {
+          "rule": "RTL",
+          "component": "Button",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-right",
+          "message": "padding-right is physical; use padding-inline-end",
+          "measured": "padding-right: var(--component-button-padding-inline-md)",
+          "expected": "padding-inline-end"
+        }
+      ]
+    },
+    "TextField@rtl": {
+      "score": 2,
+      "hard": 0,
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      },
+      "findings": [
+        {
+          "rule": "RTL",
+          "component": "TextField",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-left",
+          "message": "padding-left is physical; use padding-inline-start",
+          "measured": "padding-left: var(--component-input-padding-inline)",
+          "expected": "padding-inline-start"
+        },
+        {
+          "rule": "RTL",
+          "component": "TextField",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-right",
+          "message": "padding-right is physical; use padding-inline-end",
+          "measured": "padding-right: var(--component-input-padding-inline)",
+          "expected": "padding-inline-end"
+        }
+      ]
+    },
+    "Select@rtl": {
+      "score": 2,
+      "hard": 0,
+      "soft": 2,
+      "rules": {
+        "RTL": 2
+      },
+      "findings": [
+        {
+          "rule": "RTL",
+          "component": "Select",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-left",
+          "message": "padding-left is physical; use padding-inline-start",
+          "measured": "padding-left: var(--component-input-padding-inline)",
+          "expected": "padding-inline-start"
+        },
+        {
+          "rule": "RTL",
+          "component": "Select",
+          "variant": "",
+          "state": "rtl",
+          "part": "",
+          "property": "padding-right",
+          "message": "padding-right is physical; use padding-inline-end",
+          "measured": "padding-right: var(--component-input-padding-inline)",
+          "expected": "padding-inline-end"
+        }
+      ]
+    },
+    "Checkbox@rtl": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@rtl": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Select@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@dark": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@dark": {
+      "score": 10,
+      "hard": 1,
+      "soft": 0,
+      "rules": {
+        "H4": 1
+      },
+      "findings": [
+        {
+          "rule": "H4",
+          "component": "Badge",
+          "variant": "danger",
+          "state": "rest",
+          "part": "root",
+          "property": "color",
+          "message": "text contrast 1.37:1",
+          "measured": "1.37:1",
+          "expected": "4.5:1",
+          "selector": "[data-component=\"Badge\"] [data-part=\"root\"]"
+        }
+      ]
+    },
+    "Card@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@dark": {
+      "score": 10,
+      "hard": 1,
+      "soft": 0,
+      "rules": {
+        "H4": 1
+      },
+      "findings": [
+        {
+          "rule": "H4",
+          "component": "Badge",
+          "variant": "danger",
+          "state": "rest",
+          "part": "root",
+          "property": "color",
+          "message": "text contrast 1.37:1",
+          "measured": "1.37:1",
+          "expected": "4.5:1",
+          "selector": "[data-component=\"Badge\"] [data-part=\"root\"]"
+        }
+      ]
+    },
+    "settings@dark": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "TextField@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Select@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Checkbox@maxdata": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      },
+      "findings": [
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "rest",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "checked",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "focus-visible",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        },
+        {
+          "rule": "H7",
+          "component": "Checkbox",
+          "variant": "default",
+          "state": "disabled",
+          "part": "box",
+          "property": "target-size",
+          "message": "hit target 18px x 18px",
+          "measured": "18px x 18px",
+          "expected": ">= 24 x 24",
+          "selector": "[data-component=\"Checkbox\"] [data-part=\"box\"]"
+        }
+      ]
+    },
+    "Switch@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Tabs@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Badge@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Card@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Table@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "EmptyState@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "settings@maxdata": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "orders-empty@rest": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    }
+  },
+  "summary": {
+    "total": 85,
+    "green": 70,
+    "failing": 15,
+    "deterministic": true,
+    "medianRecheckMs": 348,
+    "derivedFills": [
+      "component.button.height.sm ()"
+    ]
+  }
+}

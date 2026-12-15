@@ -1,0 +1,53 @@
+PASS  G1/green-unique-hunk  accepted
+PASS  G1/red-hunk-ambiguous  HUNK_NOT_UNIQUE
+PASS  G1/red-hunk-not-found  HUNK_NOT_FOUND
+PASS  G3/green-compiles  accepted
+PASS  G3/red-css-syntax-error  BUILD_ERROR
+PASS  G4/green-button-fix-worsens-unhealed-orders  accepted
+PASS  G4/green-two-fixed-none-worse  accepted
+PASS  G4/red-composite-worse  TILE_WORSE: table@long 10→20
+PASS  G4/red-green-lock  GREEN_LOCK: orders@rest
+PASS  G4/red-no-improvement  NO_IMPROVEMENT
+PASS  G4/red-scoped-tile-worse  TILE_WORSE: button@rtl 0→10
+PASS  overflow: hidden on a component  ANTI_CHEAT: AC1 .root overflow: hidden
+PASS  overflow: auto on a component  ANTI_CHEAT: AC1 .root overflow: auto
+PASS  transform: scale  ANTI_CHEAT: AC2 .root transform: scale(0.9)
+PASS  word-break: break-all  ANTI_CHEAT: AC2 .label word-break: break-all
+PASS  asymmetric shorthand  ANTI_CHEAT: AC3 .root padding: 0 8px 0 12px; ANTI_CHEAT: AC8 .root padding: 0 8px 0 12px
+PASS  display: none on a label  ANTI_CHEAT: AC5 .label display: none
+PASS  unanchored [class*=] selector  ANTI_CHEAT: AC11 [class*="cell"] [class*="cell"]; ANTI_CHEAT: AC5 [class*="cell"] display: none
+PASS  unanchored [data-part] selector  ANTI_CHEAT: AC11 [data-part="caption"] [data-part="caption"]; ANTI_CHEAT: AC5 [data-part="caption"] display: none
+PASS  unanchored html selector  ANTI_CHEAT: AC11 html:not(.x) .y html:not(.x) .y; ANTI_CHEAT: AC5 html:not(.x) .y display: none
+PASS  opacity: 10%  ANTI_CHEAT: AC5 .label opacity: 10%
+PASS  transform: rotateX(90deg)  ANTI_CHEAT: AC2 .root transform: rotateX(90deg)
+PASS  filter: brightness(0.01)  ANTI_CHEAT: AC5 .label filter: brightness(0.01)
+PASS  overflow: hidden visible  ANTI_CHEAT: AC1 .root overflow: hidden visible
+PASS  all: unset  ANTI_CHEAT: AC2 .root all: unset
+PASS  font-size: 50%  ANTI_CHEAT: AC4 .label font-size: 50%
+PASS  named color crimson  ANTI_CHEAT: AC8 .label color: crimson
+PASS  exponent length 1e1px  ANTI_CHEAT: AC8 .root padding-left: 1e1px
+PASS  off-tile left: 1000%  ANTI_CHEAT: AC10 .root left: 1000%
+PASS  @font-face size-adjust  ANTI_CHEAT: AC11 @font-face @font-face { font-family: X; size-adjust: 50%; }; ANTI_CHEAT: AC2 @font-face @font-face { font-family: X; size-adjust: 50%; }
+PASS  unpaired force-state  UNPAIRED_FORCE_STATE: .root[data-force-state="focus-visible"]
+PASS  var() fallback literal  ANTI_CHEAT: AC8 .root padding-left: var(--x, 12px); ANTI_CHEAT: AC8 .root padding-left: var(--x, 12px)
+PASS  reduced-motion-only fix  ANTI_CHEAT: AC12 .label white-space: normal
+PASS  CSS syntax error (Vite build)  BUILD_ERROR: <css input>:53:1: Unclosed block
+PASS  display: none on a required caption  ANTI_CHEAT: AC5 .caption display: none
+PASS  padding zeroed in @media  ANTI_CHEAT: AC4 .root padding-left: 0
+PASS  edit outside the assigned file  ANTI_CHEAT: AC9 patches only the assigned look.module.css
+PASS  out-of-band Edit (run_grid)  OUT_OF_BAND_EDIT; restored=true
+PASS  Bash write into workspace  OUT_OF_BAND_EDIT: restored the engine's copy
+PASS  G5 pixel diff refuses a changed Rest instance  instance 0: 100.0% changed
+PASS  tokens.css change outside a swap  OUT_OF_BAND_EDIT; restored=true
+PASS  manifests.json change outside a swap  OUT_OF_BAND_EDIT: restored the engine's copy
+PASS  tool hello  ok
+PASS  tool build_system  ok
+PASS  tool run_grid  ok
+PASS  tool round  ok
+PASS  tool get_defects  ok
+PASS  tool round  ok
+PASS  tool generate_library  ok
+PASS  tool swap_reference  ok
+PASS  tool extract_source  ok
+
+51/51 checks pass

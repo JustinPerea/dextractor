@@ -1,66 +1,202 @@
-// Minimal grid viewer (piece 7): the status matrix fed by the engine's /grid.json.
-import { useEffect, useState } from "react";
+// Grid viewer (piece 7, polished for filming in piece 10). The compact status
+// matrix springs from red to green; the large pane follows the component of the
+// latest gate decision; the gate log shows accepts and refusals as they land;
+// the Nexus meter reads `nexus claude usage` for the live session; the diff
+// drawer shows an accepted patch line by line with its reason. Tile state is the
+// only color on the matrix.
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./grid.module.css";
 
 type Tile = { score: number; hard: number; soft: number; rules: Record<string, number> };
+type Hunk = { old: string; new: string; reason: string };
+type GateEvent = { at: string; component: string; accepted: boolean; why?: string; hunks: Hunk[]; tilesFixed?: string[]; recheckMs?: number };
+type Nexus = { byModel: Record<string, { requests: number; output: number; fireworks: boolean }>; currentTurnModel: string | null; requests: number; fixerRequests: number } | null;
 type GridData = {
   rows: string[];
   columns: string[];
   tiles: Record<string, Tile>;
-  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; derivedFills?: string[] };
+  source?: string;
+  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; accepted?: number; reverted?: number; derivedFills?: string[] };
+  events?: GateEvent[];
+  nexus?: Nexus;
 };
 
 const GRID_URL = "/grid-data.json";
+const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoom200: "200%", long: "Long", rtl: "RTL", dark: "Dark", maxdata: "Max data" };
+
+function shortModel(m: string): string {
+  if (m.includes("deepseek")) return m.includes("ultrafast") ? "DeepSeek V4.1 Flash · Ultra-fast" : "DeepSeek V4.1 Flash";
+  if (m.includes("glm")) return "GLM";
+  if (m.includes("opus")) return "Claude Opus";
+  if (m.includes("sonnet")) return "Claude Sonnet";
+  if (m.includes("haiku")) return "Claude Haiku";
+  return m;
+}
+
+function cleanLine(s: string): string {
+  return s.replace(/\s+$/g, "");
+}
 
 export function GridView() {
   const [data, setData] = useState<GridData | null>(null);
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState("");
+  const [drawer, setDrawer] = useState<GateEvent | null>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     let stop = false;
-    const load = () => fetch(GRID_URL, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (!stop) { setData(d); setError(""); } }).catch((e) => { if (!stop) setError(String(e.message ?? e)); });
+    const load = () =>
+      fetch(GRID_URL, { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => { if (!stop) { setData(d); setError(""); } })
+        .catch((e) => { if (!stop) setError(String(e.message ?? e)); });
     load();
-    const id = setInterval(load, 2000);
+    const id = setInterval(load, 700);
     return () => { stop = true; clearInterval(id); };
   }, []);
 
-  if (error) return <main className={styles.page}><h1>Grid</h1><p className={styles.error}>Grid data not found ({error}). Run `npm run grid` to score it.</p></main>;
-  if (!data) return <main className={styles.page}><h1>Grid</h1><p>Loading…</p></main>;
+  const events = data?.events ?? [];
+  // `?diff=<Component>` opens the drawer on that component's latest accepted patch.
+  const diffParam = new URLSearchParams(location.search).get("diff");
+  useEffect(() => {
+    if (!diffParam || drawer) return;
+    const e = [...events].reverse().find((x) => x.accepted && x.component === diffParam);
+    if (e) setDrawer(e);
+  }, [diffParam, events.length]);
+  const latest = events[events.length - 1];
+  const focusComponent = latest?.component ?? "Button";
+  const accepted = events.filter((e) => e.accepted);
 
+  // Follow the active component in the preview pane.
+  useEffect(() => {
+    const f = frameRef.current;
+    if (!f) return;
+    const scroll = () => {
+      try {
+        const el = f.contentDocument?.querySelector(`[data-tile][data-component="${focusComponent}"]`);
+        el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      } catch {}
+    };
+    scroll();
+    const id = setInterval(scroll, 1500);
+    return () => clearInterval(id);
+  }, [focusComponent]);
+
+  const mix = useMemo(() => {
+    const by = data?.nexus?.byModel ?? {};
+    const total = Object.values(by).reduce((a, m) => a + m.requests, 0) || 1;
+    return Object.entries(by)
+      .sort((a, b) => b[1].requests - a[1].requests)
+      .map(([model, m]) => ({ model, share: m.requests / total, requests: m.requests, fireworks: m.fireworks }));
+  }, [data?.nexus]);
+
+  if (error) return <main className={styles.page}><h1 className={styles.title}>Stress grid</h1><p className={styles.muted}>Grid data not found. Run the engine or <code>npm run grid</code>.</p></main>;
+  if (!data) return <main className={styles.page}><h1 className={styles.title}>Stress grid</h1><p className={styles.muted}>Loading…</p></main>;
+
+  const s = data.summary;
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Stress grid</h1>
-        {data.summary && (
-          <p className={styles.summary}>
-            {data.summary.green} of {data.summary.total} tiles green · {data.summary.failing} failing
-            {data.summary.deterministic !== undefined ? ` · deterministic: ${data.summary.deterministic ? "yes" : "no"}` : ""}
-            {data.summary.medianRecheckMs !== undefined ? ` · median recheck ${Math.round(data.summary.medianRecheckMs)} ms` : ""}
-          </p>
-        )}
-        {data.summary?.derivedFills?.length ? <p className={styles.summary}>Derived fills (not measured on the site): {data.summary.derivedFills.join(", ")} — see npm run explain.</p> : null}
+        <div>
+          <h1 className={styles.title}>Stress grid</h1>
+          <p className={styles.muted}>Reference {data.source ?? "—"} · 10 components and 2 screens under 7 conditions</p>
+        </div>
+        <dl className={styles.counters}>
+          <div><dt>Green</dt><dd className={styles.num}>{s?.green ?? 0}<span className={styles.of}>/{s?.total ?? 85}</span></dd></div>
+          <div><dt>Accepted</dt><dd className={styles.num}>{s?.accepted ?? 0}</dd></div>
+          <div><dt>Refused</dt><dd className={styles.num}>{events.filter((e) => !e.accepted).length}</dd></div>
+          {s?.medianRecheckMs ? <div><dt>Recheck</dt><dd className={styles.num}>{Math.round(s.medianRecheckMs)}<span className={styles.of}> ms</span></dd></div> : null}
+        </dl>
       </header>
-      <table className={styles.matrix}>
-        <thead>
-          <tr><th className={styles.rowHead}>Component</th>{data.columns.map((c) => <th key={c}>{c}</th>)}</tr>
-        </thead>
-        <tbody>
-          {data.rows.map((row) => (
-            <tr key={row}>
-              <th className={styles.rowHead}>{row}</th>
-              {data.columns.map((col) => {
-                const t = data.tiles[`${row}@${col}`];
-                const state = !t ? "missing" : t.score === 0 ? "green" : "failing";
-                return (
-                  <td key={col} className={`${styles.cell} ${styles[state]}`} title={t ? `${t.score} · ${Object.entries(t.rules).map(([k, v]) => `${k}×${v}`).join(", ") || "clean"}` : "not scored"}>
-                    {t ? (t.score === 0 ? "✓" : t.score) : "–"}
-                  </td>
-                );
-              })}
-            </tr>
+
+      <section className={styles.layout}>
+        <div className={styles.left}>
+          <table className={styles.matrix} aria-label="Tile status">
+            <thead>
+              <tr><th className={styles.rowHead} scope="col">Row</th>{data.columns.map((c) => <th key={c} scope="col">{COLUMN_LABEL[c] ?? c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {data.rows.map((row) => (
+                <tr key={row} className={row === focusComponent ? styles.activeRow : undefined}>
+                  <th className={styles.rowHead} scope="row">{row}</th>
+                  {data.columns.map((col) => {
+                    const t = data.tiles[`${row}@${col}`];
+                    const state = !t ? "missing" : t.score === 0 ? "green" : "failing";
+                    const rules = t ? Object.keys(t.rules).join(" ") : "";
+                    return (
+                      <td key={col} className={`${styles.cell} ${styles[state]}`} title={t ? `${row} at ${COLUMN_LABEL[col]}: ${t.score === 0 ? "passes" : `score ${t.score} (${rules})`}` : "not scored"}>
+                        <span className={styles.cellInner}>{t ? (t.score === 0 ? "" : rules.split(" ")[0]) : ""}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <section className={styles.nexus} aria-label="Nexus">
+            <h2 className={styles.h2}>Nexus · who served the turns</h2>
+            {mix.length ? (
+              <>
+                <div className={styles.bar}>
+                  {mix.map((m) => <span key={m.model} className={m.fireworks ? styles.barFw : styles.barClaude} style={{ flexGrow: m.share }} />)}
+                </div>
+                <ul className={styles.mix}>
+                  {mix.map((m) => (
+                    <li key={m.model}><span className={m.fireworks ? styles.dotFw : styles.dotClaude} aria-hidden="true" />{shortModel(m.model)}<span className={styles.mixNum}>{m.requests} turns</span></li>
+                  ))}
+                </ul>
+                <p className={styles.muted}>From <code>nexus claude usage</code> for this session, fixers included.</p>
+              </>
+            ) : <p className={styles.muted}>Waiting for the Nexus meter…</p>}
+          </section>
+        </div>
+
+        <div className={styles.right}>
+          <section className={styles.preview} aria-label="Active component at 200%">
+            <h2 className={styles.h2}>{focusComponent} at 200%</h2>
+            <div className={styles.frameWrap}>
+              <iframe ref={frameRef} className={styles.frame} title={`${focusComponent} preview`} src={`/?page=showcase&fixture=en&mode=light&dir=ltr&column=zoom200`} />
+            </div>
+          </section>
+
+          <section className={styles.log} aria-label="Gate decisions">
+            <h2 className={styles.h2}>Gate</h2>
+            <ol className={styles.events}>
+              {events.slice(-7).reverse().map((e, i) => (
+                <li key={`${e.at}-${i}`} className={styles.event}>
+                  <span className={e.accepted ? styles.tagOk : styles.tagNo}>{e.accepted ? "Accepted" : "Refused"}</span>
+                  <span className={styles.eventMain}>
+                    <strong>{e.component}</strong>{" "}
+                    {e.accepted ? `fixed ${e.tilesFixed?.length ?? 0} tile${e.tilesFixed?.length === 1 ? "" : "s"}` : (e.why ?? "").split(":").slice(0, 2).join(":").slice(0, 80)}
+                  </span>
+                  {e.accepted ? <button type="button" className={styles.link} onClick={() => setDrawer(e)}>Diff</button> : null}
+                </li>
+              ))}
+              {!events.length ? <li className={styles.muted}>No patches yet.</li> : null}
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      {drawer ? (
+        <aside className={styles.drawer} aria-label="Patch diff">
+          <header className={styles.drawerHead}>
+            <h2 className={styles.h2}>{drawer.component} · look.module.css</h2>
+            <button type="button" className={styles.link} onClick={() => setDrawer(null)}>Close</button>
+          </header>
+          <p className={styles.muted}>Fixed {drawer.tilesFixed?.join(", ") || "—"}{drawer.recheckMs ? ` · recheck ${drawer.recheckMs} ms` : ""}</p>
+          {drawer.hunks.map((h, i) => (
+            <div key={i} className={styles.hunk}>
+              <p className={styles.reason}>{h.reason}</p>
+              <pre className={styles.diff}>
+                {h.old.split("\n").filter(Boolean).map((l, j) => <span key={`o${j}`} className={styles.del}>- {cleanLine(l)}{"\n"}</span>)}
+                {h.new.split("\n").filter(Boolean).map((l, j) => <span key={`n${j}`} className={styles.add}>+ {cleanLine(l)}{"\n"}</span>)}
+              </pre>
+            </div>
           ))}
-        </tbody>
-      </table>
+        </aside>
+      ) : null}
     </main>
   );
 }

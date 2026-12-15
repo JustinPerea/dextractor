@@ -1,13 +1,89 @@
-/* Grid viewer. Tile state is the only colour; no accent bars. */
-.page { max-width: 1180px; margin: 0 auto; padding: var(--ref-space-6); background-color: var(--semantic-bg-canvas); color: var(--semantic-fg-primary); font-family: var(--ref-font-family-sans); }
-.header { margin-bottom: var(--ref-space-4); }
-.title { margin: 0 0 var(--ref-space-2); font-size: var(--ref-font-size-2xl); font-weight: var(--ref-font-weight-semibold); }
-.summary { margin: 0; color: var(--semantic-fg-muted); font-size: var(--ref-font-size-sm); }
-.error { color: var(--semantic-status-danger-fg); font-size: var(--ref-font-size-sm); }
-.matrix { border-collapse: separate; border-spacing: var(--ref-space-1); width: 100%; }
-.matrix th { font-size: var(--ref-font-size-xs); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-muted); text-align: left; padding: var(--ref-space-1); }
-.rowHead { min-width: calc(var(--ref-space-10) * 2.5); color: var(--semantic-fg-primary); }
-.cell { width: var(--ref-space-8); height: var(--ref-space-8); text-align: center; border-radius: var(--ref-radius-sm); font-size: var(--ref-font-size-xs); font-weight: var(--ref-font-weight-medium); }
-.green { background-color: var(--semantic-status-success-bg); color: var(--semantic-status-success-fg); border: var(--ref-border-width-thin) solid var(--semantic-status-success-border); }
-.failing { background-color: var(--semantic-status-danger-bg); color: var(--semantic-status-danger-fg); border: var(--ref-border-width-thin) solid var(--semantic-status-danger-border); }
-.missing { background-color: var(--semantic-bg-subtle); color: var(--semantic-fg-muted); border: var(--ref-border-width-thin) solid var(--semantic-border-default); }
+/* Grid viewer chrome. The viewer is the tool, not the generated library, so it
+   keeps one neutral look across reference swaps. Tile state is the only color
+   on the matrix. Motion: the `quick` spring (300/30/0.8), fitted to
+   cubic-bezier(0.28, 0.52, 0.06, 1.04) over 474 ms; reduced motion turns it off. */
+.page {
+  --bg: #0e0f12; --panel: #16181c; --line: #262930; --fg: #ececee; --muted: #9a9ca4;
+  --ok-bg: #0f2a1a; --ok-fg: #7fd99a; --ok-line: #2f6a44;
+  --no-bg: #3a1513; --no-fg: #ff9c93; --no-line: #8a3a35;
+  --fw: #7aa7ff; --claude: #d4a373;
+  --spring: cubic-bezier(0.28, 0.52, 0.06, 1.04);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28px 36px 36px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 20px; }
+.title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.muted { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.muted code, .nexus code { font-family: ui-monospace, monospace; font-size: 12px; }
+.counters { display: flex; gap: 28px; margin: 0; }
+.counters dt { color: var(--muted); font-size: 12px; }
+.counters dd { margin: 2px 0 0; }
+.num { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.of { font-size: 16px; color: var(--muted); font-weight: 500; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.left, .right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--fg); }
+
+.matrix { border-collapse: separate; border-spacing: 5px; width: 100%; }
+.matrix th { font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; padding: 2px; }
+.rowHead { text-align: start !important; color: var(--fg) !important; font-size: 13px !important; min-width: 108px; transition: color 474ms var(--spring); }
+.activeRow .rowHead { color: var(--ok-fg) !important; }
+.cell {
+  height: 36px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 474ms var(--spring), color 474ms var(--spring), border-color 474ms var(--spring), transform 474ms var(--spring);
+}
+.cellInner { display: inline-block; }
+.green { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-line); }
+.failing { background: var(--no-bg); color: var(--no-fg); border: 1px solid var(--no-line); transform: scale(1); }
+.green { transform: scale(1); animation: settle 474ms var(--spring); }
+@keyframes settle { from { transform: scale(0.86); } to { transform: scale(1); } }
+.missing { background: transparent; border: 1px dashed var(--line); }
+
+.nexus, .preview, .log { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; gap: 2px; margin: 4px 0 12px; }
+.barFw { background: var(--fw); transition: flex-grow 778ms cubic-bezier(0.22, 0.38, 0.06, 1.1); }
+.barClaude { background: var(--claude); transition: flex-grow 778ms cubic-bezier(0.22, 0.38, 0.06, 1.1); }
+.mix { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.mix li { display: flex; align-items: center; gap: 8px; }
+.dotFw, .dotClaude { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dotFw { background: var(--fw); }
+.dotClaude { background: var(--claude); }
+.mixNum { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.frameWrap { width: 100%; aspect-ratio: 640 / 400; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.frame { width: 640px; height: 400px; border: 0; transform-origin: 0 0; transform: scale(1.32); }
+
+.events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.event { display: flex; align-items: center; gap: 10px; font-size: 13px; animation: arrive 474ms var(--spring); }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.eventMain { min-width: 0; overflow-wrap: anywhere; }
+.tagOk, .tagNo { flex: none; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.tagOk { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-line); }
+.tagNo { background: var(--no-bg); color: var(--no-fg); border: 1px solid var(--no-line); }
+.link { margin-inline-start: auto; background: none; border: 1px solid var(--line); color: var(--fg); font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; cursor: pointer; }
+
+.drawer {
+  position: fixed; inset-block: 0; inset-inline-end: 0; width: min(620px, 46vw); box-sizing: border-box;
+  padding: 24px 26px; background: var(--panel); border-inline-start: 1px solid var(--line);
+  overflow-y: auto; animation: slide 474ms var(--spring);
+}
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawerHead { display: flex; align-items: center; justify-content: space-between; }
+.hunk { margin-top: 16px; }
+.reason { margin: 0 0 6px; font-size: 13px; }
+.diff { margin: 0; padding: 12px 14px; background: #0b0c0f; border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.del { color: var(--no-fg); }
+.add { color: var(--ok-fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell, .event, .drawer, .green, .barFw, .barClaude { transition: none; animation: none; }
+}

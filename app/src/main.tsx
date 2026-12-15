@@ -8,6 +8,7 @@ import { Showcase } from "./showcase/Showcase.tsx";
 import { Orders } from "./screens/Orders.tsx";
 import { Settings } from "./screens/Settings.tsx";
 import { GridView } from "./grid/GridView.tsx";
+import { ExtractView, ExportView } from "./takes/Takes.tsx";
 import { getFixture } from "./screens/fixtures.ts";
 
 const params = new URLSearchParams(location.search);
@@ -19,6 +20,8 @@ const column = params.get("column") ?? undefined;
 
 document.documentElement.dataset.mode = mode === "dark" ? "dark" : "light";
 document.documentElement.dir = dir;
+document.body.style.margin = "0";
+document.body.style.background = "var(--semantic-bg-canvas)";
 document.documentElement.lang = fixtureName === "ar" ? "ar" : fixtureName === "de" ? "de" : "en";
 
 const fixture = getFixture(fixtureName);
@@ -36,6 +39,8 @@ function App() {
   if (page === "orders") return <Orders data={fixture.orders} />;
   if (page === "settings") return <Settings data={fixture.settings} />;
   if (page === "grid") return <GridView />;
+  if (page === "extract") return <ExtractView />;
+  if (page === "export") return <ExportView />;
   const locale = fixtureName === "demax" ? "de" : fixtureName === "empty" ? "en" : (fixtureName as "en" | "de" | "ar" | "max");
   return <Showcase locale={locale} column={column} />;
 }

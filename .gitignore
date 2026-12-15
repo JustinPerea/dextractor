@@ -7,3 +7,6 @@ workspace/
 
 extractions/
 app/dist/
+footage/
+export/
+app/public/takes/

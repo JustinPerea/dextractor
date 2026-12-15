@@ -1,0 +1,5 @@
+grid: 85 tiles, 85 green, 0 failing
+deterministic: true
+median recheck (20 samples): 361 ms
+findings by rule: 
+wrote app/public/grid-data.json, docs/assets/grid.html, docs/assets/piece-7-grid.png
