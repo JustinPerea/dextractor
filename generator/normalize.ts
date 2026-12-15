@@ -153,6 +153,11 @@ function firstPx(...vals: unknown[]): number | null {
   return null;
 }
 
+/** The better-contrast of black and white against a fill (used when the fill is derived). */
+function bestLabel(fillHex: string): string {
+  return wcagContrast(fillHex, "#000000") >= wcagContrast(fillHex, "#ffffff") ? "#000000" : "#ffffff";
+}
+
 /** Parse a computed CSS color (rgb/rgba/hex) to a six-digit hex, or null when transparent. */
 function hexFromCss(css: string | undefined): string | null {
   if (!css) return null;
@@ -577,10 +582,19 @@ function addComponents(b: Builder, signal: Signal, src: string, accentHex: strin
   b.set("component.button.radius", "dimension", { value: btnRadius, unit: "px" }, `Button corner radius, measured from the reference button.`, btn?.states?.default?.borderRadius ? measured(src, `button border-radius ${btnRadius}px`, 0.8) : deflt("default button radius 8px"));
   // Measured component fills (plan 3.2): the pass-1 button uses the fill the
   // reference actually painted, not the AA-repaired semantic role.
+  // Plan 3.2: a measured fill keeps the measured label. When the fill is
+  // derived (the extractor gave no button background), the label is derived
+  // from that fill too (the better-contrast of black and white); pairing a
+  // derived fill with a label measured against a different fill would report
+  // our derivation as the site's contrast defect.
   const btnFill = hexFromCss(btn?.states?.default?.backgroundColor);
   const btnText = hexFromCss(btn?.states?.default?.color);
-  b.set("component.button.fill.primary", "color", colorValue(btnFill ?? accentHex), btnFill ? `Measured primary button fill on ${signal.sourceLabel}.` : `Primary button fill: the extractor gave no button background, so the measured accent ${accentHex} stands in.`, btnFill ? measured(src, `button background ${btnFill}`, 0.85, buttons.length) : derived(`no measured button fill; the measured accent ${accentHex} stands in`, 0.6));
-  b.set("component.button.text.primary", "color", colorValue(btnText ?? onAccentHex), btnText ? `Measured primary button text color on ${signal.sourceLabel}.` : "Primary button text color: the extractor gave none, so the on-accent neutral stands in.", btnText ? measured(src, `button color ${btnText}`, 0.85, buttons.length) : derived("no measured button text; the on-accent neutral stands in", 0.55));
+  const fillHex = btnFill ?? accentHex;
+  const labelHex = btnFill ? (btnText ?? bestLabel(btnFill)) : bestLabel(accentHex);
+  const fillKind = btnFill ? "measured" : "derived";
+  const labelKind = btnFill && btnText ? "measured" : "derived";
+  b.set("component.button.fill.primary", "color", colorValue(fillHex), btnFill ? `Measured primary button fill on ${signal.sourceLabel}.` : `Primary button fill: the extractor gave no button background, so the measured accent ${accentHex} stands in (derived).`, btnFill ? measured(src, `button background ${btnFill}`, 0.85, buttons.length) : derived(`no measured button fill; the measured accent ${accentHex} stands in`, 0.6));
+  b.set("component.button.text.primary", "color", colorValue(labelHex), labelKind === "measured" ? `Measured primary button text color on ${signal.sourceLabel}.` : `Primary button text color: derived from the ${fillKind} fill ${fillHex} as the better-contrast of black and white.`, labelKind === "measured" ? measured(src, `button color ${labelHex}`, 0.85, buttons.length) : derived(`derived from the ${fillKind} fill ${fillHex}`, 0.6));
 
   const input = inputs.find((x) => x.box?.height) ?? inputs[0];
   const inputPad = paddingParts(input?.padding);

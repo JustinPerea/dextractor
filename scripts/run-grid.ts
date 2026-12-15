@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
 import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } from "../engine/src/probe.ts";
 import { buildTokenTable, t2Findings, rtlFindings } from "../engine/src/css-rules.ts";
+import { flattenTokens, EXT } from "../generator/contract/tokens.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const scoring = JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8"));
@@ -130,7 +131,16 @@ const medianRecheckMs = Math.round(recheckTimes[Math.floor(recheckTimes.length /
 const total = Object.keys(tiles).length;
 const green = Object.values(tiles).filter((t) => t.score === 0).length;
 const failing = total - green;
-const summary = { total, green, failing, deterministic, medianRecheckMs };
+// Derived (not measured) fills, so the grid and the viewer can label them.
+let derivedFills: string[] = [];
+try {
+  const slug = JSON.parse(readFileSync(join(root, "app/src/generated/meta.json"), "utf8")).slug;
+  const doc = JSON.parse(readFileSync(join(root, "extractions", slug, "tokens.json"), "utf8"));
+  derivedFills = [...flattenTokens(doc).entries()]
+    .filter(([p, t]) => (p === "component.button.fill.primary" || p === "component.button.text.primary") && (t.$extensions as any)[EXT]?.reason_kind === "derived")
+    .map(([p, t]) => `${p} (${(t.$value as any).hex ?? ""})`);
+} catch {}
+const summary = { total, green, failing, deterministic, medianRecheckMs, derivedFills };
 const grid = { rows: [...componentRows, ...screenRows, "orders-empty"], columns: cols, tiles, summary };
 
 mkdirSync(join(root, "app/public"), { recursive: true });
@@ -157,7 +167,7 @@ td{width:34px;height:30px;text-align:center;border-radius:5px;font-size:12px;fon
 .missing{background:#1e1f22;color:#a4a6ac;border:1px solid #3b3d41}
 </style></head><body>
 <h1>Dextractor stress grid</h1>
-<p>${green} of ${total} tiles green · ${failing} failing · deterministic: ${deterministic ? "yes" : "no"} · median recheck ${medianRecheckMs} ms</p>
+<p>${green} of ${total} tiles green · ${failing} failing · deterministic: ${deterministic ? "yes" : "no"} · median recheck ${medianRecheckMs} ms</p>\n${derivedFills.length ? `<p>Derived fills (not measured on the site): ${derivedFills.join(", ")} — see npm run explain</p>` : ""}
 <table><thead><tr><th>Component</th>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
 <tbody>${grid.rows.map((row) => `<tr><th>${row}</th>${cols.map((c) => cell(tiles[`${row}@${c}`])).join("")}</tr>`).join("")}</tbody></table>
 </body></html>`;

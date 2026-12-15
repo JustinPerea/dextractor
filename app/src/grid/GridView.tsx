@@ -7,7 +7,7 @@ type GridData = {
   rows: string[];
   columns: string[];
   tiles: Record<string, Tile>;
-  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean };
+  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; derivedFills?: string[] };
 };
 
 const GRID_URL = "/grid-data.json";
@@ -38,6 +38,7 @@ export function GridView() {
             {data.summary.medianRecheckMs !== undefined ? ` · median recheck ${Math.round(data.summary.medianRecheckMs)} ms` : ""}
           </p>
         )}
+        {data.summary?.derivedFills?.length ? <p className={styles.summary}>Derived fills (not measured on the site): {data.summary.derivedFills.join(", ")} — see npm run explain.</p> : null}
       </header>
       <table className={styles.matrix}>
         <thead>

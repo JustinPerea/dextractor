@@ -25,74 +25,11 @@
   ],
   "tiles": {
     "Button@rest": {
-      "score": 50,
-      "hard": 5,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 5
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "TextField@rest": {
       "score": 0,
@@ -216,96 +153,18 @@
       "findings": []
     },
     "settings@rest": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "Button@w320": {
-      "score": 50,
-      "hard": 5,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 5
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "TextField@w320": {
       "score": 0,
@@ -429,96 +288,20 @@
       "findings": []
     },
     "settings@w320": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {},
+      "findings": []
+    },
+    "Button@zoom200": {
       "score": 10,
       "hard": 1,
       "soft": 0,
       "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
-    },
-    "Button@zoom200": {
-      "score": 60,
-      "hard": 6,
-      "soft": 0,
-      "rules": {
-        "H4": 5,
         "H2": 1
       },
       "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
         {
           "rule": "H2",
           "component": "Button",
@@ -929,96 +712,18 @@
       "findings": []
     },
     "settings@zoom200": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "Button@long": {
-      "score": 50,
-      "hard": 5,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 5
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "TextField@long": {
       "score": 0,
@@ -1142,96 +847,20 @@
       "findings": []
     },
     "settings@long": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "Button@rtl": {
-      "score": 52,
-      "hard": 5,
+      "score": 2,
+      "hard": 0,
       "soft": 2,
       "rules": {
-        "H4": 5,
         "RTL": 2
       },
       "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
         {
           "rule": "RTL",
           "component": "Button",
@@ -1428,96 +1057,18 @@
       "findings": []
     },
     "settings@rtl": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "Button@dark": {
-      "score": 50,
-      "hard": 5,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 5
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "TextField@dark": {
       "score": 0,
@@ -1671,96 +1222,18 @@
       ]
     },
     "settings@dark": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "Button@maxdata": {
-      "score": 50,
-      "hard": 5,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 5
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "hover",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "pressed",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "focus-visible",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        },
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-sm",
-          "state": "loading",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "TextField@maxdata": {
       "score": 0,
@@ -1884,55 +1357,29 @@
       "findings": []
     },
     "settings@maxdata": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     },
     "orders-empty@rest": {
-      "score": 10,
-      "hard": 1,
+      "score": 0,
+      "hard": 0,
       "soft": 0,
-      "rules": {
-        "H4": 1
-      },
-      "findings": [
-        {
-          "rule": "H4",
-          "component": "Button",
-          "variant": "primary-md",
-          "state": "rest",
-          "part": "label",
-          "property": "color",
-          "message": "text contrast 1.74:1",
-          "measured": "1.74:1",
-          "expected": "4.5:1",
-          "selector": "[data-component=\"Button\"] [data-part=\"label\"]"
-        }
-      ]
+      "rules": {},
+      "findings": []
     }
   },
   "summary": {
     "total": 85,
-    "green": 57,
-    "failing": 28,
+    "green": 70,
+    "failing": 15,
     "deterministic": true,
-    "medianRecheckMs": 354
+    "medianRecheckMs": 367,
+    "derivedFills": [
+      "component.button.fill.primary (#4ade80)",
+      "component.button.text.primary (#000000)"
+    ]
   }
 }

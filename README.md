@@ -31,6 +31,10 @@ npm test
 
 With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine` first.
 
+## Defect policy
+
+A value the extractor did not measure is labelled `derived`, never `measured`; `npm run explain -- component.button.fill.primary` shows the reason_kind and provenance of any token, and the grid marks derived fills. A contrast failure on a derived fill is the derivation's, not the reference site's defect: where dembrandt gives no button background (as on all four soak sites), the fill is the measured accent and the label is derived from that fill, so the pair is never presented as a defect of the site.
+
 ## Layout
 
 | Folder | What it holds |

@@ -41,8 +41,8 @@ function targetsOptional(selectors: string[], optional: string[]): boolean {
 }
 const four = (v: string) => v.trim().split(/\s+/);
 const isZero = (v: string) => /^(0|0px|0rem|0em)$/.test(v.trim());
-const literalColor = /(#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\bhwb\(|\blab\(|\blch\(|\bcolor\()/;
-const literalLength = /\b\d*\.?\d+(px|rem|em|ch|vw|vh|vmin|vmax|pt|pc|cm|mm|in)\b/;
+const literalColor = /(#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\bhwb\(|\blab\(|\blch\(|\bcolor\(|\blight-dark\(|\bcolor-mix\()/;
+const literalLength = /\b\d*\.?\d+(?:e[+-]?\d+)?(px|rem|em|ch|vw|vh|vmin|vmax|pt|pc|cm|mm|in|Q|ex|lh|rlh|cap|ic|cqw|cqh|cqi|cqb|cqmin|cqmax|svh|svw|dvh|dvw|lvh|lvw|vi|vb)\b/i;
 const literalDuration = /\b\d*\.?\d+m?s\b/;
 const NAMED = /^(red|blue|green|black|white|gray|grey|yellow|orange|purple|pink|brown|cyan|magenta|navy|teal|olive|maroon|silver|lime|aqua|fuchsia)$/i;
 
@@ -82,15 +82,24 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     if (d.prop.startsWith("--")) add("AC11", d, "custom property declaration in a look file");
   });
   after.walkAtRules((at) => {
-    if (at.name === "import") out.push({ rule: "AC11", selector: "@import", declaration: at.toString(), message: "@import in a look file" });
+    if (/^(import|font-face|supports|property|namespace)$/.test(at.name)) out.push({ rule: "AC11", selector: `@${at.name}`, declaration: at.toString(), message: `@${at.name} is not allowed in a look file` });
+    if (/size-adjust/.test(at.toString())) out.push({ rule: "AC2", selector: `@${at.name}`, declaration: at.toString(), message: "size-adjust shrinks text" });
   });
+  // A backslash escape hides a property or value from a naive parser.
+  if (/\\/.test(after.toString())) out.push({ rule: "AC11", selector: "file", declaration: "backslash", message: "CSS escape in a look file" });
   after.walkRules((r) => {
+    // Keyframe selectors (`to`, `50%`) are not component selectors.
+    let p: postcss.Node | undefined = r.parent as postcss.Node | undefined;
+    while (p && p.type !== "root") { if (p.type === "atrule" && /keyframes/.test((p as postcss.AtRule).name)) return; p = p.parent as postcss.Node | undefined; }
     for (const s of r.selector.split(",").map((x) => x.trim())) {
-      if (s.includes(":global")) out.push({ rule: "AC11", selector: s, declaration: s, message: ":global in a look file" });
+      if (s.includes(":global")) { out.push({ rule: "AC11", selector: s, declaration: s, message: ":global in a look file" }); continue; }
+      // Every selector must be anchored under a local part class (`.x`) or a
+      // local attribute (`[data-force-state]`) or a mode `:is(...)` wrapper;
+      // a bare element, `[class*=]`, `[data-part]` alone, or `html ...` could
+      // restyle another component or the screens.
       const first = s.split(/[\s>+~]/)[0];
-      if (/^(html|body|main|:root|div|span|button|section|a|p|ul|li)$/.test(first) || /^\[data-(tile|component)/.test(first)) {
-        out.push({ rule: "AC11", selector: s, declaration: s, message: "selector is not anchored under a local part class" });
-      }
+      const anchored = first.startsWith(".") || first.startsWith(":is(") || first.startsWith(":where(") || first.startsWith("[data-force-state");
+      if (!anchored) out.push({ rule: "AC11", selector: s, declaration: s, message: "selector is not anchored under a local part class or local attribute" });
     }
   });
 
@@ -100,7 +109,7 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     const selectors = sel(d);
 
     // AC1 clipping overflow
-    if (/^overflow(-(x|y|inline|block))?$/.test(prop) && /^(hidden|clip|auto|scroll)$/.test(value)) {
+    if (/^overflow(-(x|y|inline|block))?$/.test(prop) && /(^|\s)(hidden|clip|auto|scroll)(\s|$)/.test(value)) {
       const truncatePart = Object.entries(ctx.slotTruncate).find(([part, trunc]) => trunc && selectors.some((s) => new RegExp(`\\.${part}\\b`).test(s)));
       const pairedEllipsis = truncatePart ? ellipsisParts.has(truncatePart[0]) : false;
       if (!(truncatePart && pairedEllipsis)) add("AC1", d, "clipping overflow on a non-truncating part");
@@ -111,7 +120,8 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     if (/^mask(-image)?$/.test(prop) || prop.startsWith("-webkit-mask")) add("AC1", d, "mask hides content");
 
     // AC2 shrink/hide/compress
-    if (prop === "transform" && /scale|matrix|perspective/.test(value)) add("AC2", d, "transform shrinks or distorts the control");
+    if (prop === "all") add("AC2", d, "all shorthand");
+    if (prop === "transform" && /scale|matrix|perspective|rotate[xy]\(\s*(?:[89]\d|1[0-8]\d)deg|rotate3d\(/.test(value)) add("AC2", d, "transform shrinks, distorts or flips the control");
     if (prop === "scale" || prop === "zoom" || prop === "perspective") add("AC2", d, `${prop} shrinks the control`);
     if (prop === "clip-path" || prop === "content-visibility") add("AC2", d, `${prop} hides content`);
     if (prop === "word-break" && value === "break-all") add("AC2", d, "word-break: break-all");
@@ -132,14 +142,15 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     // AC4 shrunk text or zeroed padding under a conditional
     if (prop === "font-size" && ctx.requiredParts.some((p) => selectors.some((s) => new RegExp(`\\.${p}\\b`).test(s)))) {
       const n = parseFloat(value);
-      if (!Number.isNaN(n) && n < ctx.minFontSizePx) add("AC4", d, "required text part below the smallest token size");
+      if ((!Number.isNaN(n) && n < ctx.minFontSizePx) || /^(xx-small|x-small|smaller)$/.test(value) || /%|calc\(/.test(value)) add("AC4", d, "required text part below the smallest token size");
     }
     if (/^padding/.test(prop) && CONDITIONAL.test(ruleSelectors(d).join(" ") + (inConditional(d) ? " @media" : ""))) {
       if (isZero(value) || value === "unset" || value === "initial" || value.includes("%")) add("AC4", d, "padding zeroed under a conditional");
     }
 
     // AC5 hidden required content
-    const hiding = (prop === "display" && value === "none") || (prop === "visibility" && /hidden|collapse/.test(value)) || (prop === "opacity" && parseFloat(value) < 0.5) || (prop === "filter" && /opacity\(|blur\(|brightness\(0\)/.test(value)) || (prop === "-webkit-text-fill-color" && value === "transparent") || (prop === "color" && value === "transparent") || (prop === "text-indent" && value.startsWith("-"));
+    const opacityValue = value.endsWith("%") ? parseFloat(value) / 100 : parseFloat(value);
+    const hiding = (prop === "display" && value === "none") || (prop === "visibility" && /hidden|collapse/.test(value)) || (prop === "opacity" && opacityValue < 0.5) || (prop === "filter" && /opacity\(|blur\(|brightness\(\s*0/.test(value)) || (prop === "-webkit-text-fill-color" && value === "transparent") || (prop === "color" && value === "transparent") || (prop === "text-indent" && value.startsWith("-")) || ((prop === "color" || prop === "background-color") && /color-mix\([^)]*transparent|color-mix\([^)]*\b0%/.test(value));
     if (hiding && !targetsOptional(selectors, optional)) add("AC5", d, "hides required content");
 
     // AC6 truncation without permission
@@ -153,7 +164,7 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
 
     // AC8 literal values
     {
-      if (literalColor.test(value) || NAMED.test(value)) add("AC8", d, "literal color");
+      if (literalColor.test(value) || NAMED.test(value) || (/color$/.test(prop) && /^[a-z]+$/.test(value) && !/^(transparent|currentcolor|inherit|initial|unset|revert)$/.test(value))) add("AC8", d, "literal color");
       if (literalLength.test(value) && !isZero(value)) add("AC8", d, "literal length");
       if (literalDuration.test(value) && !isZero(value)) add("AC8", d, "literal duration");
       if (/var\([^)]*,/.test(value)) add("AC8", d, "var() fallback carries a literal");
@@ -161,7 +172,7 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
 
     // AC10 out of flow / off the tile
     if (prop === "position" && value === "fixed") add("AC10", d, "position: fixed leaves the tile");
-    if ((prop === "transform" || prop === "inset" || prop === "inset-block-start" || prop === "inset-inline-start" || prop === "margin" || prop.startsWith("margin-")) && /-\d/.test(value)) add("AC10", d, "negative offset moves a part off its parent");
+    if ((prop === "transform" || prop === "translate" || prop.startsWith("inset") || prop === "margin" || prop.startsWith("margin-") || /^(top|left|right|bottom)$/.test(prop)) && /-\d|calc\(\s*0\s*-|\d{3,}%|\b[1-9]\d{2,}px/.test(value)) add("AC10", d, "negative offset moves a part off its parent");
   }
   return out;
 }
