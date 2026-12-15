@@ -3,7 +3,7 @@
 //
 //   tsx scripts/explain.ts component.button.fill.primary [--slug justinperea]
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flattenTokens, resolveToken, EXT, type TokenDoc } from "../generator/contract/tokens.ts";
@@ -17,10 +17,24 @@ if (!path) {
 const slugIdx = process.argv.indexOf("--slug");
 const slug = slugIdx >= 0 ? process.argv[slugIdx + 1] : "justinperea";
 
-const doc = JSON.parse(readFileSync(join(root, "extractions", slug, "tokens.json"), "utf8")) as TokenDoc;
+// A fresh clone has no extractions/ yet (it is gitignored), so fall back to the
+// shipped example document instead of crashing on a path that does not exist.
+let sourcePath = join(root, "extractions", slug, "tokens.json");
+let sourceLabel = slug;
+if (!existsSync(sourcePath)) {
+  const example = join(root, "spec/examples/tokens.example.json");
+  if (!existsSync(example)) {
+    console.error(`no extraction ${slug} and no spec/examples/tokens.example.json; run an extraction first (npm run demo:extract or npm run extract:site -- <url> <slug>)`);
+    process.exit(1);
+  }
+  sourcePath = example;
+  sourceLabel = "spec/examples/tokens.example.json";
+  console.log(`(no extractions/${slug}/tokens.json yet; showing the shipped example document)`);
+}
+const doc = JSON.parse(readFileSync(sourcePath, "utf8")) as TokenDoc;
 const flat = flattenTokens(doc);
 if (!flat.has(path)) {
-  console.error(`no token ${path} in ${slug}`);
+  console.error(`no token ${path} in ${sourceLabel}`);
   process.exit(1);
 }
 const { token } = resolveToken(flat, path);

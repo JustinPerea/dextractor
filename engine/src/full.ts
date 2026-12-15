@@ -241,6 +241,7 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", `http://${ENGINE_HOST}`);
     if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { ok: true, engineVersion: ENGINE_VERSION, mode: "full", pid: process.pid });
+    if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/help")) return send(res, 200, { engine: "dextractor full engine", engineVersion: ENGINE_VERSION, health: "/health", tools: TOOL_NAMES, note: "POST /tool/<name> with a JSON body; the grid page is served by the app, not the engine" });
     if (req.method === "GET" && url.pathname === "/grid.json") return send(res, 200, { rows: Object.keys(engine.lastScores), tiles: engine.lastScores });
     // The app runs on a different localhost port and posts JSON to these tools.
     if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type" }); return res.end(); }

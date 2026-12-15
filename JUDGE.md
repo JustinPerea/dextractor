@@ -8,9 +8,9 @@ npx playwright install chromium
 npm run demo
 ```
 
-`npm run demo` starts the app and the full engine on ports of its own and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls. If the site's robots.txt refuses the crawl, the page says so instead of failing.
+`npm run demo` starts the app and the full engine on ports of its own (about 30 seconds) and prints the grid page URL. Open it, type any `http(s)` URL whose robots.txt allows a crawl into the Source field, and press Run. The page extracts that site's design system, generates the ten components and two screens, and scores 85 tiles. No keys, no accounts, no model calls. If the site's robots.txt refuses the crawl, the page says so instead of failing.
 
-If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about a minute and leaves the clone as it found it.
+If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about 80 seconds and leaves the clone as it found it.
 
 ## What to look at
 
@@ -41,7 +41,7 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 
 ## What is measured, and where the numbers come from
 
-Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), `inferred` (a vision pass read it), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token.
+Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), `inferred` (a vision pass read it), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token; on a fresh clone, before any extraction, it falls back to the shipped example document and says so.
 
 The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 
