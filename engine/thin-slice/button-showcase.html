@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Dextractor: Button showcase (piece 3 thin slice)</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./library/Button/look.module.css">
+<style>
+  body { margin: 0; background: var(--semantic-bg-canvas); font-family: var(--ref-font-family-sans); color: var(--semantic-fg-primary); }
+  main { padding: 0; }
+  [data-tile="button"] { display: block; }
+  .strip { display: flex; flex-wrap: wrap; gap: var(--ref-space-4); padding: var(--ref-space-6); align-items: center; }
+  /* A product context: a card at a quarter of the viewport. At 200% zoom
+     (640 px) it is 160 CSS px wide, the same card at 320 px on a 1280 px
+     window. It is where the measured fixed height meets a wrapped label. */
+  .narrow { inline-size: 25%; padding: var(--ref-space-2); border-inline-start: var(--ref-border-width-thin) solid var(--semantic-border-default); }
+  /* At 200% zoom (a 640 px window) the same card is 120 CSS px, the way a
+     320 px card renders at 200%. Its button's content box is 70 px, so the
+     slot-limit label wraps to three lines and the measured fixed height clips. */
+  @media (max-width: 700px) { .narrow { inline-size: 120px; } }
+  .icon { display: inline-block; inline-size: var(--ref-font-size-md); block-size: var(--ref-font-size-md); background: currentColor; border-radius: var(--ref-radius-sm); }
+</style>
+</head>
+<body>
+<main>
+<div data-tile="button">
+  <div class="strip">
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="rest"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Save changes</span></button></div>
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="hover"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Save changes</span></button></div>
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="pressed"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Save changes</span></button></div>
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="focus-visible"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Save changes</span></button></div>
+    <div data-component="Button" data-variant="tone=secondary size=md icon=leading"><button type="button" class="root secondary md" data-force-state="rest"><span class="stateLayer" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span><span class="label" data-slot="label">Export</span></button></div>
+    <div data-component="Button" data-variant="tone=ghost size=sm icon=none"><button type="button" class="root ghost sm" data-force-state="rest"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Cancel</span></button></div>
+    <div data-component="Button" data-variant="tone=danger size=md icon=leading"><button type="button" class="root danger md" data-force-state="rest"><span class="stateLayer" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span><span class="label" data-slot="label">Delete account</span></button></div>
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="disabled" disabled><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Save changes</span></button></div>
+    <div data-component="Button" data-variant="tone=primary size=sm icon=none"><button type="button" class="root primary sm" data-force-state="loading"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Saving</span></button></div>
+  </div>
+  <div class="narrow" data-context="narrow">
+    <div data-component="Button" data-variant="tone=primary size=md icon=none"><button type="button" class="root primary md" data-force-state="rest"><span class="stateLayer" aria-hidden="true"></span><span class="label" data-slot="label">Speichern löschen ändern</span></button></div>
+  </div>
+</div>
+</main>
+</body>
+</html>

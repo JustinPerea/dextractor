@@ -8,7 +8,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Scaffold only (piece 1 of the plan). The commands below exist; most of them are stubs until their piece lands.
+Scaffold plus the contract and the Button thin slice (pieces 1 to 3). The engine, the gate and the MCP tools for Button work; the showcase, the two screens and the full grid arrive in later pieces.
 
 ## Run it
 
@@ -20,6 +20,7 @@ npm run engine          # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run demo:extract    # zero keys, zero accounts: extract, generate, score, swap (stub for now)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
+npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm test
 ```
 
