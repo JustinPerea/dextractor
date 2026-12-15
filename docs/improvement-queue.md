@@ -44,7 +44,7 @@ The plan's stretch list has a PDF brand guide: read a brand's guideline PDF, pul
 - Check: the sample PDF yields tokens with measured provenance; the grid runs on them; `demo:extract` gains a `--pdf` path or a second demo command.
 - Raises: originality and ambition. Risk: scope. Timebox it; ship only if the grid runs on the result.
 
-## 6. Motion tokens from a screen recording (originality, highest risk)
+## 6. Motion tokens from a screen recording (originality, highest risk) — DONE
 
 The plan's video source: measure durations and easing from a recorded interaction and emit motion tokens. Original, but a measurement pipeline of its own, and the grid has no column for motion today.
 
@@ -61,8 +61,19 @@ Two more components would change the 85-tile grid, the video, and every number o
 
 ## Status, 2026-12-15
 
-Done: 1, 3, 4, the engine-URL fix and 5 (PDF source). Dropped: 2. Next: 6 (motion tokens), if it can be done inside a day; otherwise the queue is empty and the remaining work is the final re-render and tag. The judge path (fresh clone, npm ci, demo:extract, engine:full) was re-run and passes after each commit. Nexus at this point: 1,571 requests, 1,457 Fireworks-served; Prime read the dashboard at 10:50 ET: Pro pass 25% used, session window 30%, 8 days left.
+Done: 1, 3, 4, the engine-URL fix, 5 (PDF source) and 6 (motion tokens). Dropped: 2, 7, 8. Next round is below. The judge path (fresh clone, npm ci, demo:extract, engine:full) was re-run and passes after each commit. Nexus at this point: 1,571 requests, 1,457 Fireworks-served; Prime read the dashboard at 10:50 ET: Pro pass 25% used, session window 30%, 8 days left.
 
 ## Order of work
 
 1 → 2 → 3 → 4, then 5 if the week allows. Each lands as its own commit with the judge path re-run, and a short report to Prime every two or three pieces (with the Fireworks request count and a still when something visible changed).
+
+## Round 2 (after the first queue emptied)
+
+Ranked the same way. Nothing here re-proves the 85-tile grid unless it has to.
+
+1. **Motion in the grid.** The motion route measures duration and easing but the grid has no motion column, so nothing checks that a measured easing is *used* consistently. Add one column (`motion`) that plays the transition under the reduced-motion-off setting and checks duration within a tolerance of the measured token. Cost: a probe and one column; no model calls. Raises: originality (nobody else scores motion) and end to end.
+2. **Heal quality on the known sites, second pass.** Three of four reached 85 in one round; the second round on linear.app took 7 patches and 4 restores. Run a second round on stripe.com and github.com and count what a second round finds. Cost: two heal rounds. Raises: evidence that the heal converges.
+3. **The judge's first five minutes.** `npm run demo` prints URLs; add a one-screen "what you are looking at" overlay to the grid page on first load, and a `--open` flag that opens the browser. Cost: small UI work. Raises: end to end.
+4. **More source types through the full loop.** The PDF route is one; a design-token JSON (W3C DTCG export from Figma or Style Dictionary) is the next cheapest real input and every judge has one. Cost: an adapter and a fixture. Raises: originality, breadth.
+5. **The video's story.** The cut is 109 s and its middle is a grid filling in. A second cut that leads with the four-site table and the PDF source would show range in 60 s. Cost: a render, no model calls. Raises: how the work reads to a judge.
+6. **Figma (still skip).** Needs a personal token; a judge cannot run it.

@@ -7,7 +7,7 @@
 // runs the extraction, normalizes it, and writes the four artifacts under
 // extractions/<slug>/ plus a meta.json the contact sheet reads.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -139,7 +139,9 @@ async function main() {
   const ok = !botWall && !extractorFailed;
 
   // 3. normalize
-  const signal: Signal = { sourceId: slug, sourceLabel: label, url, result: clean };
+  const motionPath = arg("--motion");
+  const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
+  const signal: Signal = { sourceId: slug, sourceLabel: label, url, result: clean, ...(motion ? { motion } : {}) };
   const { tokens, stats } = normalize(signal);
 
   // 4. serialize

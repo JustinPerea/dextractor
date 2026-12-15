@@ -110,6 +110,8 @@ function deflt(evidence: string): DextractorExt {
 
 type Style = { family: string; size: string; weight: string | number; lineHeight?: string; count?: number; context?: string; fallbacks?: string[] | string };
 export type Signal = {
+  /** Optional measured transition, from the motion route. */
+  motion?: { durationMs: number; easing: { name: string; bezier: [number, number, number, number]; rms: number } };
   sourceId: string;
   sourceLabel: string;
   url: string;
@@ -372,8 +374,12 @@ export function normalize(signal: Signal): NormalizeResult {
     b.set(`ref.motion.spring.${name}.damping`, "number", damping, `Spring ${name} damping (default motion).`, e);
     b.set(`ref.motion.spring.${name}.mass`, "number", mass, `Spring ${name} mass (default motion).`, e);
   }
-  b.set("ref.motion.duration.fast", "duration", { value: 150, unit: "ms" }, "Fast transition duration, a default where the source gave none.", deflt("default duration 150ms"));
+  const motion = signal.motion;
+  b.set("ref.motion.duration.fast", "duration", { value: motion?.durationMs ?? 150, unit: "ms" },
+    motion ? `Measured transition duration on ${signal.sourceLabel}.` : "Fast transition duration, a default where the source gave none.",
+    motion ? measured(src, `screen recording: ${motion.durationMs} ms transition`, 0.8) : deflt("default duration 150ms"));
   b.set("ref.motion.duration.normal", "duration", { value: 250, unit: "ms" }, "Normal transition duration, a default where the source gave none.", deflt("default duration 250ms"));
+  if (motion) b.set("ref.motion.easing.standard", "cubicBezier", motion.easing.bezier, `Easing fitted to the recorded transition (closest of a fixed set, rms ${motion.easing.rms}).`, derived(`fit of ${motion.easing.name} to the measured progress curve`, 0.6));
 
   // --- semantic roles -------------------------------------------------------
   const light = {

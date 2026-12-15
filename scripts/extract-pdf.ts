@@ -6,7 +6,7 @@
 // Then everything downstream is unchanged: `npm run generate:library -- <slug>`,
 // the engine's build_system and run_grid, the grid page and the heal loop.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractPdfBranding } from "../generator/pdf.ts";
@@ -36,7 +36,9 @@ async function main() {
   mkdirSync(dir, { recursive: true });
 
   const result = await extractPdfBranding(file);
-  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"] };
+  const motionPath = arg("--motion");
+  const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
+  const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}) };
   const { tokens, stats } = normalize(signal);
 
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
