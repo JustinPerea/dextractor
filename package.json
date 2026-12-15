@@ -29,12 +29,15 @@
     "explain": "tsx scripts/explain.ts",
     "engine:full": "tsx engine/src/full.ts",
     "export": "tsx scripts/export.ts",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "extract:pdf": "tsx scripts/extract-pdf.ts",
+    "make:brand-guide": "tsx scripts/make-brand-guide.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "dembrandt": "^0.47.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.0.0"

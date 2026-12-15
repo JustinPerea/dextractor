@@ -36,7 +36,7 @@ Checkbox took 22 turns on stripe.com and 16 on github.com, mostly rediscovering 
 - Check: fresh clone, `npm run demo`, page loads and a Run completes.
 - Raises: end to end, and the odds a judge sees the product instead of a README.
 
-## 5. PDF brand guide as a source (originality) — NEXT
+## 5. PDF brand guide as a source (originality) — DONE
 
 The plan's stretch list has a PDF brand guide: read a brand's guideline PDF, pull colors and type into tokens with the same provenance rules, and run the same grid. It is the most legible originality win left, because every judge has seen a brand guide.
 
@@ -61,7 +61,7 @@ Two more components would change the 85-tile grid, the video, and every number o
 
 ## Status, 2026-12-15
 
-Done: 1, 3, 4 and the engine-URL fix. Dropped: 2. Next: 5. The judge path (fresh clone, npm ci, demo:extract, engine:full) was re-run and passes after each commit. Nexus at this point: 1,571 requests, 1,457 Fireworks-served; Prime read the dashboard at 10:50 ET: Pro pass 25% used, session window 30%, 8 days left.
+Done: 1, 3, 4, the engine-URL fix and 5 (PDF source). Dropped: 2. Next: 6 (motion tokens), if it can be done inside a day; otherwise the queue is empty and the remaining work is the final re-render and tag. The judge path (fresh clone, npm ci, demo:extract, engine:full) was re-run and passes after each commit. Nexus at this point: 1,571 requests, 1,457 Fireworks-served; Prime read the dashboard at 10:50 ET: Pro pass 25% used, session window 30%, 8 days left.
 
 ## Order of work
 

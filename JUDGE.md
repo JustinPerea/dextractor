@@ -37,4 +37,4 @@ npm run check:roundtrip  # the MCP adapter reaches the engine
 
 - Extraction needs network access to the site you type; the bundled demo site in `npm run demo:extract` does not.
 - The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents. Without one, the grid still extracts and scores.
-- The stretch sources (image, video, PDF, Figma) are not shipped.
+- A brand-guide PDF is a source too: `npm run extract:pdf -- spec/fixtures/brand-guide/brand-guide.pdf brand-guide`, then build and score it like any extraction. The image, video and Figma sources are not shipped.

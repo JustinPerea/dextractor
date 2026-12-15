@@ -8,7 +8,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 
 ## Status
 
-Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. The stretch sources (image, video, PDF, Figma) are not shipped.
+Everything in the plan's core is built: the contract and its fixtures; the robots-gated website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI; and the 107 s demo video. The soak found one defect the two references never exercised (Card text at 200% on gov.uk and wikipedia.org tokens) and a fixer healed it. One stretch source ships: a brand-guide PDF is measured with pdf.js into the same tokens and runs the same grid. The image, video and Figma sources are not shipped.
 
 ## Run it
 
@@ -37,6 +37,8 @@ The rest of the commands:
 
 ```sh
 npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
+npm run extract:pdf -- <file.pdf> <slug>  # PDF route: a brand guide measured with pdf.js -> the same four artifacts
+npm run make:brand-guide # rebuild the bundled sample brand guide PDF from its HTML source
 npm run contact-sheet   # HTML/Markdown sheet of every extraction under extractions/
 npm run grid            # score all 85 tiles, check determinism and recheck, write the grid data and screenshot
 npm run check:fixtures  # every red rule fixture fails and every green one passes
@@ -86,6 +88,7 @@ Everything the shipped code imports or calls, with its license:
 | React, `react-dom` | MIT | The app |
 | Vite, `@vitejs/plugin-react` | MIT | Dev server and build |
 | Playwright | Apache-2.0 | Extraction, probes, screenshots, video capture |
+| pdfjs-dist (pdf.js) | Apache-2.0 | The PDF brand-guide route |
 | `@modelcontextprotocol/sdk` | MIT | The MCP adapter and server |
 | culori | MIT | OKLCH, WCAG contrast, ΔE2000 |
 | pixelmatch | ISC | Per-instance pixel diff in the gate |
