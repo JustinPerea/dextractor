@@ -43,7 +43,10 @@ function lintDesignMd(path: string): { errors: number; warnings: number } {
 // includes every fixer subagent. Polled in the background, never blocking.
 let nexusUsage: { byModel: Record<string, { requests: number; output: number; fireworks: boolean }>; currentTurnModel: string | null; requests: number; fixerRequests: number } | null = null;
 function refreshNexus(): void {
-  const dir = join(process.env.HOME ?? "", ".claude-dextractor/projects/-project");
+  // Claude Code names a project's transcript folder after its cwd, with every
+  // run of non-alphanumerics replaced by a dash. Derive it, never hardcode it.
+  const projectKey = root.replace(/[^a-zA-Z0-9]+/g, "-");
+  const dir = join(process.env.HOME ?? "", ".claude-dextractor/projects", projectKey);
   let session = "";
   try { session = readdirSync(dir).filter((f) => f.endsWith(".jsonl")).map((f) => ({ f, t: statSync(join(dir, f)).mtimeMs })).sort((a, b) => b.t - a.t)[0]?.f ?? ""; } catch { return; }
   if (!session) return;
