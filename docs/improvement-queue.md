@@ -152,3 +152,8 @@ A subagent cloned the public repo into a scratch folder and did what a judge doe
 6. **What the judge could not verify from the repo alone:** the heal numbers, the swaps, the soak, and the 109 s video. Those live in `docs/runs/2026-12-15/` and in the submission; the repo cannot replay a heal without a Claude Code session.
 
 Next round, ranked: a `docs/runs` index page so a judge can find the evidence for each number without knowing the folder layout; a note in the README explaining why `demo:extract` shows 14 red where the table's justinperea row says 15 (different site); and the Sunday re-cut.
+
+## Round 10 (Dec 15)
+
+1. **A run-log index** — DONE: `docs/runs/README.md` maps every published figure to the file it came from (pass 1 per site, the filmed heal's counts and model mix, both swap pairs, the second round, the soak, the gate suite) and says what is not logged.
+2. **The 14 versus 15 red** — DONE, by making them agree: `npm run demo:extract` runs on a bundled demo site, which is a different site from justinperea.com. The README table now has a row for the demo site (14 of 85) and says why, rather than a footnote excusing a mismatch.
