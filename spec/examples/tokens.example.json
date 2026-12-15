@@ -1750,7 +1750,7 @@
         "primary": {
           "$type": "color",
           "$value": "{ref.color.blue.600}",
-          "$description": "Measured as the primary button fill and links on the reference (light mode).",
+          "$description": "Measured as the primary button fill and links; a ghost button's text binds to it, so it must clear 4.5:1 as text on the reference (light mode).",
           "$extensions": {
             "com.justinperea.dextractor": {
               "provenance": [
@@ -1763,7 +1763,7 @@
                 }
               ],
               "reason_kind": "measured",
-              "use": "non-text",
+              "use": "text",
               "on": [
                 "bg.canvas",
                 "bg.surface"
@@ -1774,7 +1774,7 @@
         "on-primary": {
           "$type": "color",
           "$value": "{ref.color.neutral.0}",
-          "$description": "Measured as text on the primary button on the reference (light mode).",
+          "$description": "Measured as text on the primary button and on the danger button fill on the reference (light mode).",
           "$extensions": {
             "com.justinperea.dextractor": {
               "provenance": [
@@ -1789,7 +1789,8 @@
               "reason_kind": "measured",
               "use": "text",
               "on": [
-                "accent.primary"
+                "accent.primary",
+                "status.danger.fg"
               ]
             }
           }
@@ -2396,7 +2397,7 @@
             ],
             "hex": "#6496f4"
           },
-          "$description": "Derived for dark mode as the primary button fill and links: lightness band 0.68, hue kept from light mode.",
+          "$description": "Derived for dark mode as the primary button fill and links; a ghost button's text binds to it, so it must clear 4.5:1 as text: lightness band 0.68, hue kept from light mode.",
           "$extensions": {
             "com.justinperea.dextractor": {
               "provenance": [
@@ -2408,7 +2409,7 @@
                 }
               ],
               "reason_kind": "derived",
-              "use": "non-text",
+              "use": "text",
               "on": [
                 "bg.canvas",
                 "bg.surface"
@@ -2427,7 +2428,7 @@
             ],
             "hex": "#090d16"
           },
-          "$description": "Derived for dark mode as text on the primary button: lightness band 0.16, hue kept from light mode.",
+          "$description": "Derived for dark mode as text on the primary button and on the danger button fill: lightness band 0.16, hue kept from light mode.",
           "$extensions": {
             "com.justinperea.dextractor": {
               "provenance": [
@@ -2441,7 +2442,8 @@
               "reason_kind": "derived",
               "use": "text",
               "on": [
-                "accent.primary"
+                "accent.primary",
+                "status.danger.fg"
               ]
             }
           }

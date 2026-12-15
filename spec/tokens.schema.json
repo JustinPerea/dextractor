@@ -56,7 +56,7 @@
       "additionalProperties": false
     },
     "tokenType": {
-      "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow"]
+      "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow", "strokeStyle"]
     },
     "token": {
       "type": "object",

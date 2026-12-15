@@ -1,0 +1,15 @@
+{
+  "family": "anticheat",
+  "rule": "AC11",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "A token-valued change under the local .root class only; the selector is anchored under a part class and touches no global scope.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": ["root", "label"],
+  "slots": { "label": { "part": "label", "truncate": false } },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

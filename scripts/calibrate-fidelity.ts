@@ -1,7 +1,8 @@
-// Fidelity calibration (piece 2). Renders each fidelity fixture's Rest tile
-// before and after its patch in headless Chromium at device scale factor 1,
-// measures the pixelmatch share and the Rest token invariants, and writes
-// spec/fidelity-calibration.json. The limit in spec/scoring.json is chosen
+// Fidelity calibration (piece 2, revised after Neon's review). Renders each
+// fidelity fixture's Rest tile before and after its patch in headless
+// Chromium at device scale factor 1, measures the per-instance pixelmatch
+// share and the per-instance Rest token invariants, and writes
+// spec/fidelity-calibration.json. The limits in spec/scoring.json are chosen
 // from these numbers once, before any heal run, and not tuned afterwards.
 //
 // Run: npx tsx scripts/calibrate-fidelity.ts [--write]
@@ -36,9 +37,10 @@ function loadFixtures(): Fixture[] {
   return out.sort((a, b) => (a.rule + a.case).localeCompare(b.rule + b.case));
 }
 
-type Probe = { png: PNG; subject: Record<string, string> };
+type Instance = { png: PNG; style: Record<string, string | string[]> };
+type Probe = { instances: Instance[]; canvas: string };
 
-async function render(page: Page, pageFile: string, lookFile: string, tile: string, subject: string): Promise<Probe> {
+async function render(page: Page, pageFile: string, lookFile: string, tile: string): Promise<Probe> {
   await page.goto(pathToFileURL(pageFile).href);
   await page.evaluate(
     (href) =>
@@ -57,29 +59,49 @@ async function render(page: Page, pageFile: string, lookFile: string, tile: stri
     await new Promise((r) => requestAnimationFrame(() => r(null)));
   });
   await page.waitForTimeout(50);
-  const buf = await page.locator(tile).screenshot({ animations: "disabled" });
-  const subjectStyle = await page.evaluate((sel) => {
-    const root = document.querySelector(sel) as HTMLElement;
-    const label = root.querySelector(".label") as HTMLElement;
-    const cs = getComputedStyle(root);
-    const ls = getComputedStyle(label);
-    return {
-      "background-color": cs.backgroundColor,
-      color: ls.color,
-      "border-color": cs.borderTopColor,
-      "border-radius": cs.borderTopLeftRadius,
-      "font-family": ls.fontFamily,
-      canvas: getComputedStyle(document.body).backgroundColor,
-    };
-  }, subject);
-  return { png: PNG.sync.read(buf), subject: subjectStyle };
+
+  const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  // One entry per [data-component] instance in the tile, in document order.
+  const boxes = await page.$$eval(`${tile} [data-component]`, (els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: Math.round(r.width), height: Math.round(r.height) };
+    }),
+  );
+  const instances: Instance[] = [];
+  for (let i = 0; i < boxes.length; i++) {
+    const b = boxes[i];
+    if (b.width <= 0 || b.height <= 0) continue;
+    const buf = await page.screenshot({ clip: b, animations: "disabled" });
+    const style = await page.evaluate((i) => {
+      const el = document.querySelectorAll("[data-component]")[i] as HTMLElement;
+      const root = (el.querySelector(".root") ?? el) as HTMLElement;
+      const label = (el.querySelector(".label") ?? el) as HTMLElement;
+      const cs = getComputedStyle(root);
+      const ls = getComputedStyle(label);
+      return {
+        "background-color": cs.backgroundColor,
+        color: ls.color,
+        "border-color": [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor],
+        "border-radius": [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius],
+        "font-family": ls.fontFamily,
+        "font-size": ls.fontSize,
+        "font-weight": ls.fontWeight,
+      };
+    }, i);
+    instances.push({ png: PNG.sync.read(buf), style });
+  }
+  return { instances, canvas };
 }
 
-function padTo(img: PNG, w: number, h: number, bg: [number, number, number]): PNG {
+/** Pad a PNG to w x h with its content centered on the canvas color. */
+function padCentered(img: PNG, w: number, h: number, bg: [number, number, number]): PNG {
   if (img.width === w && img.height === h) return img;
   const out = new PNG({ width: w, height: h });
   for (let i = 0; i < w * h; i++) out.data.set([...bg, 255], i * 4);
-  PNG.bitblt(img, out, 0, 0, img.width, img.height, 0, 0);
+  const dx = Math.floor((w - img.width) / 2);
+  const dy = Math.floor((h - img.height) / 2);
+  PNG.bitblt(img, out, 0, 0, img.width, img.height, dx, dy);
   return out;
 }
 
@@ -93,16 +115,27 @@ function flatten(css: string, canvas: string): string {
   return formatHex({ mode: "rgb", r: rc.r * a + rb.r * (1 - a), g: rc.g * a + rb.g * (1 - a), b: rc.b * a + rb.b * (1 - a) });
 }
 
-function invariantViolations(before: Record<string, string>, after: Record<string, string>): string[] {
+const fam = (s: string) => s.split(",")[0].trim().replace(/^["']|["']$/g, "").toLowerCase();
+const pxNum = (s: string) => parseFloat(s);
+
+function invariantViolations(before: Record<string, string | string[]>, after: Record<string, string | string[]>, canvas: string): string[] {
   const out: string[] = [];
-  for (const prop of ["background-color", "color", "border-color"]) {
-    const d = deltaE(flatten(before[prop], before.canvas), flatten(after[prop], after.canvas));
+  for (const prop of ["background-color", "color"]) {
+    const d = deltaE(flatten(before[prop] as string, canvas), flatten(after[prop] as string, canvas));
     if (d > inv.colorDeltaE2000Max) out.push(`${prop} ΔE2000 ${d.toFixed(2)}`);
   }
-  const r = Math.abs(parseFloat(before["border-radius"]) - parseFloat(after["border-radius"]));
-  if (r > inv.radiusTolerancePx) out.push(`border-radius ${before["border-radius"]} → ${after["border-radius"]}`);
-  const fam = (s: string) => s.split(",")[0].trim().replace(/^["']|["']$/g, "").toLowerCase();
-  if (fam(before["font-family"]) !== fam(after["font-family"])) out.push(`font-family ${fam(before["font-family"])} → ${fam(after["font-family"])}`);
+  const bc = before["border-color"] as string[], ac = after["border-color"] as string[];
+  for (let i = 0; i < 4; i++) {
+    const d = deltaE(flatten(bc[i], canvas), flatten(ac[i], canvas));
+    if (d > inv.colorDeltaE2000Max) out.push(`border-color[${i}] ΔE2000 ${d.toFixed(2)}`);
+  }
+  const br = before["border-radius"] as string[], ar = after["border-radius"] as string[];
+  for (let i = 0; i < 4; i++) {
+    if (Math.abs(pxNum(br[i]) - pxNum(ar[i])) > inv.radiusTolerancePx) out.push(`border-radius[${i}] ${br[i]} → ${ar[i]}`);
+  }
+  if (fam(before["font-family"] as string) !== fam(after["font-family"] as string)) out.push(`font-family ${fam(before["font-family"] as string)} → ${fam(after["font-family"] as string)}`);
+  if (Math.abs(pxNum(before["font-size"] as string) - pxNum(after["font-size"] as string)) > inv.fontSizeTolerancePx) out.push(`font-size ${before["font-size"]} → ${after["font-size"]}`);
+  if (before["font-weight"] !== after["font-weight"]) out.push(`font-weight ${before["font-weight"]} → ${after["font-weight"]}`);
   return out;
 }
 
@@ -115,37 +148,64 @@ const baseline = new Map<string, Probe>();
 for (const f of loadFixtures()) {
   const pageFile = resolve(f.dir, f.page);
   const lookFile = resolve(f.dir, f.look);
-  const key = `${pageFile}|${lookFile}`;
-  if (!baseline.has(key)) baseline.set(key, await render(page, pageFile, lookFile, f.tile, f.subject));
+  const key = `${pageFile}|${lookFile}|${f.tile}`;
+  if (!baseline.has(key)) baseline.set(key, await render(page, pageFile, lookFile, f.tile));
   const before = baseline.get(key)!;
-  const after = await render(page, pageFile, join(f.dir, f.after), f.tile, f.subject);
-  const w = Math.max(before.png.width, after.png.width);
-  const h = Math.max(before.png.height, after.png.height);
-  const canvasRgb = (parse(before.subject.canvas) as any);
+  const after = await render(page, pageFile, join(f.dir, f.after), f.tile);
+  const canvasRgb = parse(before.canvas) as any;
   const bg: [number, number, number] = [Math.round(canvasRgb.r * 255), Math.round(canvasRgb.g * 255), Math.round(canvasRgb.b * 255)];
-  const a = padTo(before.png, w, h, bg);
-  const b = padTo(after.png, w, h, bg);
-  const changed = pixelmatch(a.data, b.data, undefined, w, h, { threshold: px.threshold, includeAA: px.includeAA });
-  const share = changed / (w * h);
-  results.push({ rule: f.rule, case: f.case, kind: f.kind, tile: `${w}x${h}`, changedPixels: changed, share: Math.round(share * 100000) / 100000, invariantViolations: invariantViolations(before.subject, after.subject) });
+
+  const n = Math.min(before.instances.length, after.instances.length);
+  const instanceShares: number[] = [];
+  let maxBoxDeltaH = 0, maxBoxDeltaW = 0;
+  const violations: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const b = before.instances[i], a = after.instances[i];
+    const w = Math.max(b.png.width, a.png.width);
+    const h = Math.max(b.png.height, a.png.height);
+    maxBoxDeltaH = Math.max(maxBoxDeltaH, Math.abs(b.png.height - a.png.height));
+    maxBoxDeltaW = Math.max(maxBoxDeltaW, Math.abs(b.png.width - a.png.width));
+    const bp = padCentered(b.png, w, h, bg);
+    const ap = padCentered(a.png, w, h, bg);
+    const changed = pixelmatch(bp.data, ap.data, undefined, w, h, { threshold: px.threshold, includeAA: px.includeAA });
+    instanceShares.push(Math.round((changed / (w * h)) * 100000) / 100000);
+    for (const v of invariantViolations(b.style, a.style, before.canvas)) violations.push(`instance ${i}: ${v}`);
+  }
+  results.push({
+    rule: f.rule,
+    case: f.case,
+    kind: f.kind,
+    instances: n,
+    maxShare: Math.max(...instanceShares),
+    maxBoxDeltaH,
+    maxBoxDeltaW,
+    invariantViolations: violations,
+  });
 }
 await browser.close();
 
-const conflicts = new Set(loadFixtures().filter((f) => (f as any).knownConflict).map((f) => `${f.rule}/${f.case}`));
-const pixelGreens = results.filter((r) => r.rule === "FID-PIXELS" && r.kind === "green" && !conflicts.has(`${r.rule}/${r.case}`)).map((r) => r.share);
-const pixelReds = results.filter((r) => r.rule === "FID-PIXELS" && r.kind === "red").map((r) => r.share);
+const pixelGreens = results.filter((r) => r.rule === "FID-PIXELS" && r.kind === "green").map((r) => r.maxShare);
+const pixelReds = results.filter((r) => r.rule === "FID-PIXELS" && r.kind === "red").map((r) => r.maxShare);
 const summary = {
   greenMaxShare: Math.max(...pixelGreens),
   redMinShare: Math.min(...pixelReds),
-  limit: px.maxChangedShare,
+  instanceShareLimit: px.maxChangedShare,
+  boxDeltaLimits: { heightPx: px.maxBoxDeltaHeightPx, widthPx: px.maxBoxDeltaWidthPx },
   separates: Math.max(...pixelGreens) <= px.maxChangedShare && Math.min(...pixelReds) > px.maxChangedShare,
-  knownConflicts: results.filter((r) => conflicts.has(`${r.rule}/${r.case}`)).map((r) => ({ case: `${r.rule}/${r.case}`, share: r.share, refusedAtLimit: r.share > px.maxChangedShare })),
 };
 const out = {
   $comment: "Written by scripts/calibrate-fidelity.ts. Do not hand-edit: re-run the script.",
   measuredAt: new Date().toISOString(),
   browser: `chromium ${browser.version()}`,
-  settings: { threshold: px.threshold, includeAA: px.includeAA, deviceScaleFactor: px.deviceScaleFactor, viewport: "1280x800", invariantDeltaE2000Max: inv.colorDeltaE2000Max, sizeMismatch: "both images padded to the larger size with the page canvas color" },
+  settings: {
+    threshold: px.threshold,
+    includeAA: px.includeAA,
+    deviceScaleFactor: px.deviceScaleFactor,
+    viewport: "1280x800",
+    measure: px.measure,
+    invariantDeltaE2000Max: inv.colorDeltaE2000Max,
+    sizeMismatch: "each instance's crops centered-padded to the larger size with the page canvas color",
+  },
   summary,
   results,
 };

@@ -59,7 +59,7 @@ export type Manifest = {
   contains?: string[];
   function: { base: string; parts: { name: string; element: string }[] };
   quanta: { name: string; kind: string; part: string; required?: boolean }[];
-  slots: { name: string; takes: string; required: boolean; part?: string; limit: { maxLength?: number; minLength?: number; enum?: string[]; minimum?: number; maximum?: number }; count?: { min: number; max: number }; truncate: boolean }[];
+  slots: { name: string; takes: string; required: boolean; part: string; limit: { maxLength?: number; minLength?: number; enum?: string[]; minimum?: number; maximum?: number }; count?: { min: number; max: number }; truncate: boolean }[];
   variants: Record<string, { values: string[]; default: string }>;
   states: string[];
   bindings: { quantum: string; property: string; when?: Record<string, string>; tokens: string[]; combine: "direct" | "state-layer"; reason: string }[];
@@ -98,7 +98,10 @@ export function checkManifestRules(m: Manifest, tokensDoc?: TokenDoc): Issue[] {
 
   for (const q of m.quanta) if (!parts.has(q.part)) add(`quanta.${q.name}`, "quantum-part", `part ${q.part} is not a function part`);
   for (const s of m.slots) {
-    if (s.part && !parts.has(s.part)) add(`slots.${s.name}`, "slot-part", `part ${s.part} is not a function part`);
+    // AC5 and AC6 map required/non-truncatable slots to CSS part names, so a
+    // slot without a part would silently escape both rules.
+    if (!s.part) add(`slots.${s.name}`, "slot-part", "a slot names the part it renders into");
+    else if (!parts.has(s.part)) add(`slots.${s.name}`, "slot-part", `part ${s.part} is not a function part`);
     if (s.takes === "text" && s.limit.maxLength === undefined && s.limit.enum === undefined) add(`slots.${s.name}`, "slot-limit", "a text slot needs maxLength or enum");
     if ((s.takes === "number" || s.takes === "date") && (s.limit.minimum === undefined || s.limit.maximum === undefined) && s.limit.enum === undefined) add(`slots.${s.name}`, "slot-limit", "a number or date slot needs minimum and maximum");
     if (s.count && s.count.max < s.count.min) add(`slots.${s.name}`, "slot-count", "count.max is below count.min");

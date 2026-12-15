@@ -38,6 +38,8 @@ function valueCss(token: Token, tokens: Map<string, Token>): string {
     case "number":
     case "fontWeight":
       return String(v);
+    case "strokeStyle":
+      return String(v);
     case "fontFamily":
       return (Array.isArray(v) ? v : [v]).map((f: string) => (/^[a-z-]+$/.test(f) ? f : `"${f}"`)).join(", ");
     case "cubicBezier":
@@ -59,6 +61,18 @@ export function tokensToCss(doc: TokenDoc): string {
   const tokens = flattenTokens(doc);
   const root: string[] = [];
   const dark: string[] = [];
+  // DTCG names allow "-", so "a.b-c" and "a.b.c" both map to --a-b-c. An
+  // extracted site can produce that collision, so assert uniqueness here
+  // rather than only in the test.
+  const seen = new Map<string, string>();
+  for (const path of tokens.keys()) {
+    // Semantic light and dark roles deliberately share a name (the mode is the
+    // selector), so they are keyed apart here.
+    const name = cssVarName(path) + (path.startsWith("semantic.dark.") ? "@dark" : "");
+    const prev = seen.get(name);
+    if (prev !== undefined && prev !== path) throw new Error(`token collision: ${prev} and ${path} both map to ${name}`);
+    seen.set(name, path);
+  }
   for (const [path, token] of tokens) {
     const line = `  ${cssVarName(path)}: ${valueCss(token, tokens)};`;
     if (path.startsWith("semantic.dark.")) dark.push(line);

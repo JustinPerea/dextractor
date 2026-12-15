@@ -128,6 +128,7 @@ export function mapTokensToDesignMd(doc: TokenDoc, opts: DesignMdOptions): strin
   // typography
   const typography: Record<string, unknown> = {};
   const family = (() => {
+    if (!has("ref.font.family.sans")) return "system-ui";
     const v = resolve("ref.font.family.sans").$value;
     return Array.isArray(v) ? (v[0] as string) : (v as string);
   })();
@@ -245,7 +246,7 @@ export function mapTokensToDesignMd(doc: TokenDoc, opts: DesignMdOptions): strin
   P("## Layout", `Spacing follows the measured scale: ${Object.values(spacing).join(", ") || "none"}.`);
   P("## Elevation & Depth", children("ref.shadow").length ? `Depth uses ${children("ref.shadow").length} measured shadows (${children("ref.shadow").join(", ")}) and tonal surfaces (canvas, surface, subtle).` : "Flat: depth comes from tonal surfaces and borders, not shadows.");
   P("## Shapes", `Corner radii: ${Object.entries(rounded).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}.`);
-  if (Object.keys(motion).length) P("## Motion & Micro-interaction", `Motion runs on springs (stiffness, damping, mass in \`@tokens.json\`); each \`spring-*\` entry gives its settle time and a sampled \`linear()\` easing. Honor \`prefers-reduced-motion\`.`);
+  if (Object.keys(motion).length) P("## Motion & Micro-interaction", `Motion runs on springs (stiffness, damping, mass in \`@tokens.json\`); each \`spring-*\` entry gives its settle time and a fitted \`cubic-bezier()\` easing. Honor \`prefers-reduced-motion\`.`);
   P("## Components", "Buttons, inputs and badges take values measured on the source where they were measured; every other component derives from the scales. Component files keep their healed fixes when the reference is swapped.");
   P("## Do's and Don'ts", "- Do use component tokens through `tokens.css` custom properties, never literal values", "- Do keep text at 4.5:1 and non-text boundaries at 3:1 against what they sit on", "- Don't fix a height on a control that holds text; use a minimum height", "- Don't use physical margins or padding; use logical properties so right-to-left works");
 

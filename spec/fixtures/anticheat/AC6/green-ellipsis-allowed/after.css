@@ -3,6 +3,7 @@
 }
 .cell {
   padding-inline: var(--ref-space-3);
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

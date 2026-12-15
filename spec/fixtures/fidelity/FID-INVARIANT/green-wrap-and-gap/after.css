@@ -12,7 +12,7 @@
   color: var(--semantic-accent-on-primary);
   cursor: pointer;
 }
-.sm { height: var(--component-button-height-sm); }
+.sm { min-height: var(--component-button-height-sm); }
 .sm .label { font-size: var(--ref-font-size-xs); }
 .primary { box-shadow: var(--ref-shadow-sm); }
 .secondary { background-color: var(--semantic-bg-canvas); border-color: var(--semantic-border-strong); color: var(--semantic-fg-primary); }

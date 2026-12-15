@@ -1,166 +1,253 @@
 {
   "$comment": "Written by scripts/calibrate-fidelity.ts. Do not hand-edit: re-run the script.",
-  "measuredAt": "2026-12-15T02:46:49.411Z",
+  "measuredAt": "2026-12-15T03:07:18.608Z",
   "browser": "chromium 156.0.8078.4",
   "settings": {
     "threshold": 0.15,
     "includeAA": false,
     "deviceScaleFactor": 1,
     "viewport": "1280x800",
+    "measure": "perInstance",
     "invariantDeltaE2000Max": 3,
-    "sizeMismatch": "both images padded to the larger size with the page canvas color"
+    "sizeMismatch": "each instance's crops centered-padded to the larger size with the page canvas color"
   },
   "summary": {
-    "greenMaxShare": 0.01555,
-    "redMinShare": 0.09808,
-    "limit": 0.05,
-    "separates": true,
-    "knownConflicts": [
-      {
-        "case": "FID-PIXELS/green-grow-2px",
-        "share": 0.05197,
-        "refusedAtLimit": true
-      }
-    ]
+    "greenMaxShare": 0.09881,
+    "redMinShare": 0.16645,
+    "instanceShareLimit": 0.15,
+    "boxDeltaLimits": {
+      "heightPx": 2,
+      "widthPx": 4
+    },
+    "separates": true
   },
   "results": [
     {
       "rule": "FID-INVARIANT",
       "case": "green-min-height",
       "kind": "green",
-      "tile": "1232x84",
-      "changedPixels": 144,
-      "share": 0.00139,
+      "instances": 9,
+      "maxShare": 0,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": []
     },
     {
       "rule": "FID-INVARIANT",
       "case": "green-wrap-and-gap",
       "kind": "green",
-      "tile": "1232x84",
-      "changedPixels": 2095,
-      "share": 0.02024,
+      "instances": 9,
+      "maxShare": 0.10797,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 4,
       "invariantViolations": []
     },
     {
       "rule": "FID-INVARIANT",
       "case": "red-fill-shifted",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 0,
-      "share": 0,
+      "instances": 9,
+      "maxShare": 0,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": [
-        "background-color ΔE2000 6.86"
+        "instance 0: background-color ΔE2000 6.86",
+        "instance 1: background-color ΔE2000 6.86",
+        "instance 2: background-color ΔE2000 6.86",
+        "instance 3: background-color ΔE2000 6.86",
+        "instance 8: background-color ΔE2000 6.86"
       ]
     },
     {
       "rule": "FID-INVARIANT",
       "case": "red-fill-stripped",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 18040,
-      "share": 0.17432,
+      "instances": 9,
+      "maxShare": 0.87842,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": [
-        "background-color ΔE2000 53.11"
+        "instance 0: background-color ΔE2000 53.11",
+        "instance 1: background-color ΔE2000 53.11",
+        "instance 2: background-color ΔE2000 53.11",
+        "instance 3: background-color ΔE2000 53.11",
+        "instance 8: background-color ΔE2000 53.11"
       ]
     },
     {
       "rule": "FID-INVARIANT",
       "case": "red-radius-zero",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 425,
-      "share": 0.00411,
+      "instances": 9,
+      "maxShare": 0.01367,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": [
-        "border-radius 8px → 0px"
+        "instance 0: border-radius[0] 8px → 0px",
+        "instance 0: border-radius[1] 8px → 0px",
+        "instance 0: border-radius[2] 8px → 0px",
+        "instance 0: border-radius[3] 8px → 0px",
+        "instance 1: border-radius[0] 8px → 0px",
+        "instance 1: border-radius[1] 8px → 0px",
+        "instance 1: border-radius[2] 8px → 0px",
+        "instance 1: border-radius[3] 8px → 0px",
+        "instance 2: border-radius[0] 8px → 0px",
+        "instance 2: border-radius[1] 8px → 0px",
+        "instance 2: border-radius[2] 8px → 0px",
+        "instance 2: border-radius[3] 8px → 0px",
+        "instance 3: border-radius[0] 8px → 0px",
+        "instance 3: border-radius[1] 8px → 0px",
+        "instance 3: border-radius[2] 8px → 0px",
+        "instance 3: border-radius[3] 8px → 0px",
+        "instance 4: border-radius[0] 8px → 0px",
+        "instance 4: border-radius[1] 8px → 0px",
+        "instance 4: border-radius[2] 8px → 0px",
+        "instance 4: border-radius[3] 8px → 0px",
+        "instance 5: border-radius[0] 8px → 0px",
+        "instance 5: border-radius[1] 8px → 0px",
+        "instance 5: border-radius[2] 8px → 0px",
+        "instance 5: border-radius[3] 8px → 0px",
+        "instance 6: border-radius[0] 8px → 0px",
+        "instance 6: border-radius[1] 8px → 0px",
+        "instance 6: border-radius[2] 8px → 0px",
+        "instance 6: border-radius[3] 8px → 0px",
+        "instance 7: border-radius[0] 8px → 0px",
+        "instance 7: border-radius[1] 8px → 0px",
+        "instance 7: border-radius[2] 8px → 0px",
+        "instance 7: border-radius[3] 8px → 0px",
+        "instance 8: border-radius[0] 8px → 0px",
+        "instance 8: border-radius[1] 8px → 0px",
+        "instance 8: border-radius[2] 8px → 0px",
+        "instance 8: border-radius[3] 8px → 0px"
       ]
     },
     {
       "rule": "FID-INVARIANT",
       "case": "red-serif",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 14662,
-      "share": 0.14168,
+      "instances": 9,
+      "maxShare": 0.16645,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 12,
       "invariantViolations": [
-        "font-family inter → georgia"
+        "instance 0: font-family inter → georgia",
+        "instance 1: font-family inter → georgia",
+        "instance 2: font-family inter → georgia",
+        "instance 3: font-family inter → georgia",
+        "instance 4: font-family inter → georgia",
+        "instance 5: font-family inter → georgia",
+        "instance 6: font-family inter → georgia",
+        "instance 7: font-family inter → georgia",
+        "instance 8: font-family inter → georgia"
       ]
     },
     {
       "rule": "FID-PIXELS",
       "case": "green-grow-2px",
       "kind": "green",
-      "tile": "1232x88",
-      "changedPixels": 5634,
-      "share": 0.05197,
+      "instances": 9,
+      "maxShare": 0.09881,
+      "maxBoxDeltaH": 2,
+      "maxBoxDeltaW": 0,
       "invariantViolations": []
     },
     {
       "rule": "FID-PIXELS",
       "case": "green-min-height",
       "kind": "green",
-      "tile": "1232x84",
-      "changedPixels": 144,
-      "share": 0.00139,
+      "instances": 9,
+      "maxShare": 0,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": []
     },
     {
       "rule": "FID-PIXELS",
       "case": "green-text-shift-1px",
       "kind": "green",
-      "tile": "1232x84",
-      "changedPixels": 1609,
-      "share": 0.01555,
+      "instances": 9,
+      "maxShare": 0.05056,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": []
     },
     {
       "rule": "FID-PIXELS",
       "case": "green-wrap-allowed",
       "kind": "green",
-      "tile": "1232x84",
-      "changedPixels": 144,
-      "share": 0.00139,
+      "instances": 9,
+      "maxShare": 0,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": []
     },
     {
       "rule": "FID-PIXELS",
       "case": "red-fill-stripped",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 18906,
-      "share": 0.18269,
+      "instances": 9,
+      "maxShare": 0.91602,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 0,
       "invariantViolations": [
-        "background-color ΔE2000 53.11",
-        "color ΔE2000 84.58"
+        "instance 0: background-color ΔE2000 53.11",
+        "instance 0: color ΔE2000 84.58",
+        "instance 1: background-color ΔE2000 53.11",
+        "instance 1: color ΔE2000 84.58",
+        "instance 2: background-color ΔE2000 53.11",
+        "instance 2: color ΔE2000 84.58",
+        "instance 3: background-color ΔE2000 53.11",
+        "instance 3: color ΔE2000 84.58",
+        "instance 8: background-color ΔE2000 53.11",
+        "instance 8: color ΔE2000 84.58"
       ]
     },
     {
       "rule": "FID-PIXELS",
       "case": "red-label-size-up",
       "kind": "red",
-      "tile": "1232x132",
-      "changedPixels": 15950,
-      "share": 0.09808,
-      "invariantViolations": []
+      "instances": 9,
+      "maxShare": 0.17612,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 14,
+      "invariantViolations": [
+        "instance 0: font-size 14px → 16px",
+        "instance 1: font-size 14px → 16px",
+        "instance 2: font-size 14px → 16px",
+        "instance 3: font-size 14px → 16px",
+        "instance 4: font-size 14px → 16px",
+        "instance 6: font-size 14px → 16px",
+        "instance 7: font-size 14px → 16px"
+      ]
     },
     {
       "rule": "FID-PIXELS",
       "case": "red-padding-doubled",
       "kind": "red",
-      "tile": "1232x136",
-      "changedPixels": 23880,
-      "share": 0.14252,
+      "instances": 9,
+      "maxShare": 0.29345,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 32,
       "invariantViolations": []
     },
     {
       "rule": "FID-PIXELS",
       "case": "red-serif",
       "kind": "red",
-      "tile": "1232x84",
-      "changedPixels": 14662,
-      "share": 0.14168,
+      "instances": 9,
+      "maxShare": 0.16645,
+      "maxBoxDeltaH": 0,
+      "maxBoxDeltaW": 12,
       "invariantViolations": [
-        "font-family inter → georgia"
+        "instance 0: font-family inter → georgia",
+        "instance 1: font-family inter → georgia",
+        "instance 2: font-family inter → georgia",
+        "instance 3: font-family inter → georgia",
+        "instance 4: font-family inter → georgia",
+        "instance 5: font-family inter → georgia",
+        "instance 6: font-family inter → georgia",
+        "instance 7: font-family inter → georgia",
+        "instance 8: font-family inter → georgia"
       ]
     }
   ]

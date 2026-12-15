@@ -69,7 +69,7 @@ for (const [family, id] of coverage) {
 test("every gate step has fixtures: G2 is the anti-cheat set and G5 the fidelity set", () => {
   const steps = scoring.gate.order.map((s: { id: string }) => s.id);
   assert.deepEqual(steps, ["G1", "G2", "G3", "G4", "G5"]);
-  assert.ok(acIds.length === 9 && byRule("fidelity", "FID-PIXELS").length > 0);
+  assert.ok(acIds.length === 11 && byRule("fidelity", "FID-PIXELS").length > 0);
 });
 
 test("no fixture names a rule the spec does not define", () => {
@@ -152,12 +152,15 @@ test("G4: the tile gate decides every G4 fixture as expected, including the plan
   }
 });
 
-test("fidelity: the recorded calibration covers every fixture and the limit separates greens from reds", () => {
+test("fidelity: the recorded per-instance calibration covers every fixture and the limits separate greens from reds", () => {
   const cal = json(spec("fidelity-calibration.json"));
   const limit = scoring.fidelity.pixelDiff.maxChangedShare;
   assert.equal(cal.settings.threshold, scoring.fidelity.pixelDiff.threshold);
   assert.equal(cal.settings.includeAA, scoring.fidelity.pixelDiff.includeAA);
-  assert.ok(limit >= 0.03 && limit <= 0.05, "the plan fixes the share between 3% and 5%");
+  assert.equal(cal.settings.measure, "perInstance");
+  assert.equal(scoring.fidelity.pixelDiff.measure, "perInstance");
+  assert.ok(limit > 0 && limit < 1, "the per-instance share is a fraction");
+  assert.ok(cal.summary.separates, "greens must sit under the limit and pixel-only reds above it");
   const fid = fixtures.filter((f) => f.family === "fidelity");
   const res = new Map(cal.results.map((r: any) => [`${r.rule}/${r.case}`, r]));
   for (const f of fid) {
@@ -165,9 +168,14 @@ test("fidelity: the recorded calibration covers every fixture and the limit sepa
     const r: any = res.get(key);
     assert.ok(r, `no calibration result for ${key}`);
     if (f.rule === "FID-PIXELS") {
-      if (f.knownConflict) assert.ok(r.share > limit, `${key} is documented as refused at the limit`);
-      else if (f.kind === "green") assert.ok(r.share <= limit, `${key} ${r.share} > ${limit}`);
-      else assert.ok(r.share > limit, `${key} ${r.share} <= ${limit}`);
+      if (f.kind === "green") {
+        assert.ok(r.maxShare <= limit, `${key} ${r.maxShare} > ${limit}`);
+        assert.ok(r.maxBoxDeltaH <= scoring.fidelity.pixelDiff.maxBoxDeltaHeightPx, `${key} height grew ${r.maxBoxDeltaH}px`);
+        assert.ok(r.maxBoxDeltaW <= scoring.fidelity.pixelDiff.maxBoxDeltaWidthPx, `${key} width grew ${r.maxBoxDeltaW}px`);
+      } else {
+        const pixelFails = r.maxShare > limit || r.maxBoxDeltaH > scoring.fidelity.pixelDiff.maxBoxDeltaHeightPx || r.maxBoxDeltaW > scoring.fidelity.pixelDiff.maxBoxDeltaWidthPx;
+        assert.ok(pixelFails, `${key} passed the pixel check`);
+      }
     } else {
       if (f.kind === "green") assert.deepEqual(r.invariantViolations, [], key);
       else assert.ok(r.invariantViolations.length > 0, `${key} broke no invariant`);

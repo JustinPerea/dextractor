@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "The rendered first font family is Georgia, which is not the Inter family token.",
+  "column": "rest",
+  "page": "page.html",
+  "target": "section",
+  "tokensCss": "../../../shared/tokens.css"
+}

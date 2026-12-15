@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "T1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "Rendered line-height 22px on 14px text matches no line-height token (1.25 = 17.5px, 1.5 = 21px, component.button.line-height = 20px).",
+  "column": "rest",
+  "page": "page.html",
+  "target": "section",
+  "tokensCss": "../../../shared/tokens.css"
+}

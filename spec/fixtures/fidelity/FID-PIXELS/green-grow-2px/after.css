@@ -10,10 +10,10 @@
   border-radius: var(--component-button-radius);
   background-color: var(--semantic-accent-primary);
   color: var(--semantic-accent-on-primary);
-  padding-block: 9px;
+  padding-block: var(--component-button-padding-block-md);
   cursor: pointer;
 }
-.sm { min-height: var(--component-button-height-sm); }
+.sm { min-height: var(--component-button-height-sm); padding-block: var(--ref-space-1); }
 .sm .label { font-size: var(--ref-font-size-xs); }
 .primary { box-shadow: var(--ref-shadow-sm); }
 .secondary { background-color: var(--semantic-bg-canvas); border-color: var(--semantic-border-strong); color: var(--semantic-fg-primary); }

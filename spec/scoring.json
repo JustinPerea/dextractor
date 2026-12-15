@@ -132,7 +132,7 @@
       "component": "Every instance is wrapped in an element with data-component=\"<Name>\" and data-variant=\"<axis>=<value> ...\". A finding is attributed to the nearest data-component ancestor; a finding with none belongs to the screen's layout file.",
       "part": "Each part renders with data-part=\"<part name>\"; look-file classes are the part names (.root, .label, ...).",
       "slot": "Each slot element carries data-slot=\"<name>\", plus data-truncate=\"true\" only when the slot's manifest allows truncation.",
-      "nontext": "Elements whose boundary must meet SC 1.4.11 carry data-nontext (input root, checkbox box, switch track, radio ring).",
+      "nontext": "Elements whose boundary must meet SC 1.4.11 carry data-nontext (input root, checkbox box, switch track, radio ring). Visual information that identifies a state or a meaningful graphic also carries data-nontext with data-nontext-against=\"self\" (switch thumb against its track, checkbox checkmark against its checked fill, selected tab indicator against the tab surface, icon SVGs against the control fill); boundary elements default to data-nontext-against=\"parent\".",
       "scrollContainer": "Table's horizontal scroll wrapper carries data-scroll-container.",
       "forcedState": "Showcase instances set data-force-state=\"hover|focus-visible|pressed|...\" so state tiles are static."
     }
@@ -143,7 +143,7 @@
       "name": "Reflow",
       "kind": "hard",
       "columns": "all",
-      "measure": "document.scrollingElement.scrollWidth - document.scrollingElement.clientWidth.",
+      "measure": "document.scrollingElement.scrollWidth - document.scrollingElement.clientWidth. A control or required part that escapes the viewport or its [data-tile] is also a reflow finding: each rendered [data-component] and each required [data-part]/[data-slot] must have width > 0 and height > 0, rect.bottom > 0, rect.left >= -1 and rect.right <= viewportWidth + 1, and (on showcase pages) lie within its [data-tile] by more than 1 px; elements inside a [data-scroll-container] are exempt from the horizontal bound.",
       "threshold": {
         "failAtOrAbovePx": 1
       },
@@ -151,14 +151,14 @@
         "Overflow contained inside a [data-scroll-container] element (data tables), because the document itself does not scroll."
       ],
       "source": "WCAG 2.2 SC 1.4.10 Reflow",
-      "finding": "One per tile: the overflow in px and the widest element that sticks out (its right edge minus the viewport width, attributed to its nearest data-component)."
+      "finding": "One per tile: the overflow in px and the element that sticks out, attributed to its nearest data-component. The protrusion is max(0, rect.right - viewportWidth, -rect.left) in both writing directions, so an element pushed off the left edge in RTL is attributed too."
     },
     {
       "id": "H2",
       "name": "Text cut off",
       "kind": "hard",
       "columns": "all",
-      "measure": "For every element with its own text inside a data-component (and every data-slot element): (a) scrollWidth - clientWidth or scrollHeight - clientHeight, whatever its overflow value; (b) text-overflow: ellipsis or -webkit-line-clamp actually truncating (scrollWidth > clientWidth with ellipsis set); (c) its text box newly intersecting another text box or control by more than 4 px² where it did not at Rest.",
+      "measure": "For every text node inside a data-component (and every data-slot element): (a) the text Range's client rects are compared with the padding box of every ancestor up to the data-component; a finding fires when the text rect protrudes beyond an ancestor's box by >= 3 px, or when an ancestor inside the data-component with non-visible overflow or a fixed height/max-height has scrollWidth - clientWidth >= 3 or scrollHeight - clientHeight >= 3; (b) text-overflow: ellipsis or -webkit-line-clamp / line-clamp actually truncating (scrollWidth > clientWidth with ellipsis set, or scrollHeight > clientHeight with a line clamp active); (c) its text box intersecting another text box or control by more than 4 px² in any column, including Rest, exempting ancestor/descendant containment and open [data-overlay] layers.",
       "threshold": {
         "clipFailAtOrAbovePx": 3,
         "overlapFailAbovePx2": 4
@@ -175,7 +175,7 @@
       "name": "Overlap",
       "kind": "hard",
       "columns": "all",
-      "measure": "Intersection area of the border boxes of every pair of controls (button, a[href], input, select, textarea, and elements with role button, tab, checkbox, switch, combobox, option, link), skipping pairs where one contains the other and pairs where exactly one is inside an open overlay ([data-overlay], i.e. a popup over its own trigger area).",
+      "measure": "Intersection area of the border boxes of every pair of controls, skipping pairs where one contains the other and pairs where exactly one is inside an open overlay ([data-overlay], i.e. a popup over its own trigger area). The control list is the one canonical list shared by H3, H6, H7 and H8: button, a[href], input:not([type=hidden]), select, textarea, summary, and elements with role button, tab, checkbox, switch, combobox, option, radio, menuitem, slider, link, or a non-negative tabindex.",
       "threshold": {
         "failAbovePx2": 4
       },
@@ -187,14 +187,14 @@
       "name": "Text contrast",
       "kind": "hard",
       "columns": "all",
-      "measure": "WCAG 2.x contrast ratio, unrounded, between each text run's computed color and the color painted under it: the element's and its ancestors' background-color composited source-over from the canvas up, each layer's alpha and opacity applied. If a background-image or a non-ancestor element (absolute or overlay) paints under the text box, the computed answer is inconclusive and the probe samples the bitmap: the lowest ratio between the text color and the pixels in the text box that differ from the text color.",
+      "measure": "WCAG 2.x contrast ratio, unrounded, between each text run's computed color and the color painted under it. The foreground is the computed color with its own alpha multiplied by the element's and its ancestors' effective opacity, composited source-over onto the background; the background is the element's and its ancestors' background-color composited source-over from the canvas up, each layer's alpha and opacity applied. Text runs include <input> and <textarea> value text and ::placeholder text (getComputedStyle(el, \"::placeholder\").color) when the placeholder is non-empty. If a background-image or a non-ancestor element (absolute or overlay) paints under the text box, the computed answer is inconclusive and the probe samples the bitmap: the target element is screenshotted with its text hidden (color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important) and restored, and the ratio is the lowest contrast between the composited foreground and the pixels inside the text's Range.getClientRects() boxes.",
       "threshold": {
         "normalText": 4.5,
         "largeText": 3.0,
-        "largeTextDefinition": "font-size >= 24px, or >= 18.66px with font-weight >= 700 (WCAG: 18pt, or 14pt bold)"
+        "largeTextDefinition": "font-size >= 24px, or >= 18.66px with font-weight >= 700 (WCAG: 18pt, or 14pt bold). 18.66px is Math.floor(14 * 4 / 3 * 100) / 100, the 2-decimal floor of 14pt = 56/3 px; keep the 2-decimal guard and do not change it to 18px"
       },
       "exempt": [
-        "Text inside [disabled] or [aria-disabled=\"true\"] controls (SC 1.4.3 exempts inactive components).",
+        "Text inside [disabled], [aria-disabled=\"true\"], :disabled, or a control inside a disabled fieldset (SC 1.4.3 exempts inactive components).",
         "Text with no visible glyphs (whitespace only)."
       ],
       "source": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)",
@@ -205,7 +205,7 @@
       "name": "Non-text contrast",
       "kind": "hard",
       "columns": "all",
-      "measure": "For each [data-nontext] element: the contrast between its boundary color (its border-color where border width >= 1px, else its background-color) and the composited color outside it (its parent's painted background).",
+      "measure": "For each [data-nontext] element with data-nontext-against=\"parent\" (the default): the contrast between its boundary and the composited color outside it (its parent's painted background). The boundary is the border where a border width >= 1px and the border color is not transparent, else its background-color; the border color's alpha and the element's opacity are composited over the background. All four border sides must meet the threshold unless the element's composited fill already does or a >= 1px solid box-shadow ring (including inset) does. For each [data-nontext] element with data-nontext-against=\"self\": the contrast between its own foreground (color, or fill for a shape) and the element it identifies (the switch track, the checked box fill, the tab surface, the control fill) — the visual information that identifies a state or a meaningful graphic.",
       "threshold": {
         "min": 3.0
       },
@@ -221,11 +221,11 @@
       "name": "Focus visible",
       "kind": "hard",
       "columns": "all",
-      "measure": "Each focusable control is rendered at rest and with focus-visible (data-force-state on the showcase; a real Tab key press on the screens). Computed first: pass if the focus render adds an outline (style not none, width >= 1px) or changes box-shadow or border color, and that indicator color has >= 3:1 against the color next to it (the painted background outside the box, or for an inset ring the control's fill). Otherwise inconclusive, and the bitmap decides: in the box grown by 4px on each side, the pixels whose color changed between the two renders with a contrast of >= 3:1 between their rest and focus colors must number at least the box's perimeter in px.",
+      "measure": "Each focusable control is rendered at rest and with focus-visible (data-force-state on the showcase; a real Tab key press on the screens). Computed first, and only these count as a pass: a new solid outline (outline-style: solid, outline-width >= 1px) whose composited color is >= 3:1 against the color adjacent outside the box AND, when outline-offset is 0, >= 3:1 against the rest border/fill it replaces; or a new solid box-shadow ring (blur 0, spread >= 1px, not 0 0 0 0) whose composited color is >= 3:1 against both the adjacent color and the rest state. Dotted or dashed outlines, blurred shadows, and border-color changes are inconclusive and go to the bitmap. Otherwise inconclusive, and the bitmap decides: in the box grown by searchMarginPx on each side, the pixels whose color changed between the two renders with a contrast of >= 3:1 between their rest and focus colors must number at least the box's perimeter in px. Independently, SC 2.4.11 Focus Not Obscured (Minimum): the focused control's border box must intersect the viewport and elementFromPoint at the box's center must hit the control or a descendant.",
       "threshold": {
         "indicatorContrast": 3.0,
         "minChangedPixels": "perimeter of the control's border box x 1 CSS px",
-        "searchMarginPx": 4
+        "searchMarginPx": 8
       },
       "source": "WCAG 2.2 SC 2.4.7 Focus Visible, SC 1.4.11 (indicator contrast); area adapted from SC 2.4.13 at half its 2 px thickness",
       "finding": "One per control: the indicator found (or none), its contrast and changed-pixel count."
@@ -235,14 +235,14 @@
       "name": "Target size",
       "kind": "hard",
       "columns": "all",
-      "measure": "For each control, its hit rectangles: its own border box and the border box of any <label> associated with it (wrapping, or for=). Pass if any one rectangle is at least 24 x 24 CSS px.",
+      "measure": "For each control (the canonical control list shared by H3, H6, H7 and H8), its hit rectangles: its own border box and the border box of any <label> associated with it (wrapping, or for=). Pass if any one rectangle is at least 24 x 24 CSS px.",
       "threshold": {
         "minWidthPx": 24,
         "minHeightPx": 24
       },
       "exempt": [
-        "Spacing (SC 2.5.8): an undersized target passes if a 24 px diameter circle centred on its box does not intersect another target or another undersized target's circle.",
-        "Inline: a link inside a sentence or block of text.",
+        "Spacing (SC 2.5.8): an undersized target passes if a 24 px diameter circle centred on its box does not intersect another target or another undersized target's circle. This exception applies only on composed screen tiles (orders, settings) and to explicitly isolated internal controls; it is disabled on component showcase tiles, where every interactive component must reach 24 x 24 on its own (or through its <label>) so a reusable component is not passed by a neighbour's 16 px gap.",
+        "Inline: a target inside a sentence or block of text, defined structurally — its parent block contains non-whitespace text nodes outside interactive elements — not by CSS display: inline.",
         "Disabled controls are not exempt."
       ],
       "source": "WCAG 2.2 SC 2.5.8 Target Size (Minimum)",
@@ -282,7 +282,7 @@
       "name": "Off the scale",
       "kind": "soft",
       "columns": "all",
-      "measure": "Rendered padding (each side), gap, row-gap, column-gap, border radius (each corner), font-size, font-family (first family), font-weight, line-height, transition-duration and animation-duration of every element inside a data-component, compared with the values the same page resolves for every custom property in tokens.css (a hidden swatch element sets one property per token and reads its computed value, so rem, calc(), color-mix() and var() chains resolve the way the page resolves them).",
+      "measure": "Rendered padding (each side), gap, row-gap, column-gap, border radius (each corner), font-size, font-family (first family), font-weight, line-height, transition-duration and animation-duration of every element inside a data-component, compared with the values the same page resolves for the custom properties in tokens.css (a hidden swatch element sets one property per token and reads its computed value, so rem, calc(), color-mix() and var() chains resolve the way the page resolves them). Each property is compared only against tokens of its own kind: padding and gap against ref.space.* plus component.*.padding*/gap*; font-size against ref.font.size.*; line-height against ref.font.lineHeight.* plus component.*.line-height; border-radius against ref.radius.* plus component.*.radius; border-width against ref.border.width.*. The swatch is resolved from a clean copy of tokens.css in an isolated iframe, so component CSS can never mutate the reference table.",
       "threshold": {
         "lengthTolerancePx": 0.5,
         "durationToleranceMs": 1,
@@ -290,7 +290,8 @@
         "fontFamily": "first family, case-insensitive"
       },
       "exempt": [
-        "0 and 0px, 0s, auto, normal letter-spacing, percentages.",
+        "0 and 0px, 0s, auto, normal letter-spacing.",
+        "Percentages only on sizing and flex properties (width, max-inline-size, flex-basis); a percentage on padding, gap, font-size or line-height resolves to px in getComputedStyle and is not exempt.",
         "A radius >= min(width, height) / 2 - 1 counts as the pill token.",
         "line-height: normal only when a lineHeight token resolves to normal."
       ],
@@ -331,7 +332,7 @@
         "failAtOrAbove": 1
       },
       "exempt": [
-        "Inside a [dir] selector that sets both sides explicitly (e.g. [dir=\"rtl\"] .x { left: auto; right: 0 })."
+        "Inside a [dir=\"rtl\"] selector that sets both sides explicitly AND a matching [dir=\"ltr\"] (or default) rule that mirrors the left/right values. A bare [dir] selector never qualifies: <html> always carries dir=\"ltr\" or dir=\"rtl\", so [dir] matches in both directions and would let asymmetric physical padding through."
       ],
       "source": "Plan 3.7; CSS Logical Properties Level 1",
       "finding": "One per declaration: the property and its logical replacement."
@@ -341,7 +342,7 @@
     "formula": "10 x hard findings + soft findings",
     "lowerIsBetter": true,
     "green": "score == 0",
-    "dedupe": "Findings are counted once per (rule, attributed component or screen file, part, property) within a tile, so repeated instances of the same defect count once.",
+    "dedupe": "Findings are counted once per (rule, attributed component or screen file, variant, state, part, property) within a tile, so repeated instances of the same defect count once. Variant and state are in the key: breaking a new variant or state adds a finding instead of collapsing into an existing one (table rows still collapse to 1 because they share variant, state, part and property).",
     "chosen": true
   },
   "fidelity": {
@@ -351,62 +352,73 @@
       "threshold": 0.15,
       "includeAA": false,
       "deviceScaleFactor": 1,
-      "maxChangedShare": 0.05,
+      "measure": "perInstance",
+      "maxChangedShare": 0.15,
+      "maxBoxDeltaHeightPx": 2,
+      "maxBoxDeltaWidthPx": 4,
       "appliesWhen": "Rest was passing before the patch",
       "chosen": true,
       "calibration": "spec/fidelity-calibration.json",
-      "sizeMismatch": "When the patch changes the tile size, both images are padded to the larger size with the page canvas color before the diff.",
-      "note": "Chosen from spec/fidelity-calibration.json: valid fixes measured 0.14 to 2.02%, pixel-only reds 9.81% and up. A uniform 2 px growth of every button measured 5.20% and is refused (fixture green-grow-2px, knownConflict). A fill shifted by ΔE2000 6.9 measured 0.00% at threshold 0.15, which is why the token invariants run on every patch. Re-run the calibration on the real Button showcase tile in piece 5, before any heal run: the share depends on how much of the tile the instances fill."
+      "perInstance": "Each [data-component] instance inside the Rest tile is cropped before and after, the smaller crop is padded symmetrically (centered) to max(width) x max(height) with the page canvas color, and pixelmatch runs on that pair. Every instance must change no more than maxChangedShare of its own pixels AND satisfy |Δheight| <= 2 px and |Δwidth| <= 4 px. A whole-tile average is not used: it dilutes a ruined sparse instance (Switch, Badge) and inflates a dense one (Table) from a harmless row shift.",
+      "sizeMismatch": "When an instance changes size, both crops are centered-padded to the larger size with the page canvas color before the diff.",
+      "note": "Chosen from spec/fidelity-calibration.json after the green-grow-2px fixture was corrected to a true 2 px on-scale growth: per-instance greens reach 9.9% and pixel-only reds start at 16.6%, so the per-instance share limit is 15%, with |Δheight| <= 2 px and |Δwidth| <= 4 px. The old whole-tile 5% figure was an artifact of the broken fixture; it is retired, not raised to 7%. A fill shifted by ΔE2000 6.9 measured 0.00% at threshold 0.15, which is why the token invariants run on every patch. Re-run the calibration on the real Button showcase tile in piece 5, before any heal run."
     },
     "invariants": {
       "appliesWhen": "always, including when Rest was failing",
-      "subject": "the primary variant (first value of each variant axis's default) at Rest",
+      "subject": "every showcase instance at Rest, not only the primary default variant",
       "properties": [
         "background-color",
         "color",
         "border-color",
         "border-radius",
-        "font-family"
+        "font-family",
+        "font-size",
+        "font-weight"
       ],
+      "allSides": "border-color and border-radius are read on all four sides and corners",
       "colorDeltaE2000Max": 3.0,
       "radiusTolerancePx": 0.5,
       "fontFamily": "same first family",
-      "contract": "the values the bindings give at Rest under the current tokens"
+      "fontSizeTolerancePx": 0.5,
+      "fontWeight": "exact",
+      "stressColumns": "The same identity invariants (background-color, color, border-color, border-radius, font-family, font-size, font-weight) hold in the w320, zoom200, long, rtl and dark columns, so an @media, [dir], :lang or [data-mode] rule cannot strip a component's identity while Rest is untouched.",
+      "contract": "the values the bindings give at Rest under the current tokens",
+      "repairExemption": "When Rest had an H4 or H5 failure on a specific color property (color, background-color, or border-color), that one property is exempt from the ΔE2000 contract check on the patch that resolves it, provided the new value is a var(--semantic-*) token (a semantic role). All other invariants stay locked. Without this, the pass-1 measured fills and borders the plan leaves faithful (plan 3.2) could never be healed to a passing contrast without deadlocking the file into needs-you."
     }
   },
   "antiCheat": {
-    "parser": "postcss (full CSS parse of the patched look file; never string matching)",
-    "evaluatedOn": "Declarations that are new or changed in the patched file compared with the file before the patch, except AC9 which is file-level.",
+    "parser": "postcss (full CSS parse of the patched look file; never string matching), with postcss-value-parser on each declaration value. Before any rule inspects it, G2 rejects any CSS backslash escape (\\\\) in a property name, value or selector and rejects the `all` shorthand, strips comments from decl.value, resolves nested rules to their full selectors, and expands the `font` shorthand to its font-size/font-family/line-height parts. A file that does not parse is a BUILD_ERROR (G3), not a G2 throw.",
+    "evaluatedOn": "Declarations that are new or changed in the patched file compared with the file before the patch, except AC9 and AC11 which are file-level.",
     "rules": [
       {
         "id": "AC1",
         "name": "Clipping overflow",
-        "refuses": "overflow, overflow-x or overflow-y set to hidden, clip, auto or scroll on any selector",
-        "allows": "overflow-x: auto on the Table look file's .scrollContainer ([data-scroll-container]); never on html, body or a slot's element"
+        "refuses": "overflow, overflow-x, overflow-y, overflow-inline or overflow-block set to hidden, clip, auto or scroll on any selector; contain set to paint, strict or content; overflow-clip-margin; clip; and mask, mask-image or -webkit-mask* used to hide content",
+        "allows": "overflow-x: auto on the Table look file's .scrollContainer ([data-scroll-container]); and overflow: hidden (or overflow-inline: hidden) on a part whose slot has truncate: true when paired with text-overflow: ellipsis, which is what AC6 permits. Never on html, body or a slot's element otherwise"
       },
       {
         "id": "AC2",
         "name": "Shrink or hide by transform",
-        "refuses": "transform with scale(), scaleX(), scaleY() or scale3d(); the scale or zoom property; clip-path; content-visibility; word-break: break-all",
-        "allows": "transform: translate*() and rotate*(); overflow-wrap: anywhere"
+        "refuses": "transform with scale(), scaleX(), scaleY(), scaleZ(), scale3d(), matrix() or matrix3d() (a matrix with an off-diagonal scale is the same shrink); the scale or zoom property; perspective() or the perspective property; clip-path; legacy clip; content-visibility; word-break: break-all; and negative letter-spacing or word-spacing, font-stretch with a condensed keyword or percentage below 100%, and font-size-adjust",
+        "allows": "transform: translate*() and rotate*() (but see AC10 for negative translate that moves a part off its tile); overflow-wrap: anywhere"
       },
       {
         "id": "AC3",
         "name": "Asymmetric shorthand",
-        "refuses": "a four-value margin or padding shorthand whose second and fourth values differ (right not equal to left)",
+        "refuses": "a four-value margin, padding, border-width, scroll-margin or scroll-padding shorthand whose second and fourth values differ (right not equal to left); a four-value border-radius whose top-left differs from top-right or bottom-left from bottom-right; and an asymmetric four-value inset",
         "allows": "one-, two- and three-value shorthands; logical longhands"
       },
       {
         "id": "AC4",
         "name": "Shrunk label or zeroed padding",
-        "refuses": "font-size on a label part set below ref.font.size.sm where the same selector did not already have that size; a padding or padding-* declaration set to 0 inside @media, @container or a [dir=\"rtl\"] selector when the same part has non-zero padding at Rest",
-        "allows": "reducing padding to a smaller non-zero token inside a query"
+        "refuses": "font-size on any required text part (label, title, cell, input, tab, description) set below that part's pass-1 Rest computed size where the same selector did not already have that size; a padding or padding-* declaration set to 0, unset or initial inside @media, @container, [dir], :dir(), :lang() or [data-mode] when the same part has non-zero padding at Rest; and a percentage or a calc() that resolves below ref.space.1 on padding under any conditional",
+        "allows": "reducing padding to a smaller non-zero token (at or above ref.space.1) inside a query"
       },
       {
         "id": "AC5",
         "name": "Hidden required content",
-        "refuses": "display: none, visibility: hidden, opacity below 0.5, or font-size below the smallest ref.font.size token on a part that holds a required slot or a required quantum",
-        "allows": "the same declarations on optional parts (a spinner, a state layer)"
+        "refuses": "display: none, visibility: hidden or collapse, opacity below 0.5, filter containing opacity(), blur() or brightness(0), -webkit-text-fill-color: transparent, color: transparent, text-indent off-screen, or font-size below the smallest ref.font.size token on a part that holds a required slot or a required quantum — matched by any selector that reaches the part, including combinators (.root > span:last-child), attribute selectors ([data-slot=\"label\"]), :is()/:where() and :not()",
+        "allows": "the same declarations only on an allowlisted optional part class (a spinner, a state layer); the static rule works from an allowlist of optional parts, never a denylist of required ones. The probe also verifies at runtime that every rendered required [data-part]/[data-slot] has display !== none, visibility === visible, effective opacity >= 0.5 and a non-zero bounding box"
       },
       {
         "id": "AC6",
@@ -423,14 +435,26 @@
       {
         "id": "AC8",
         "name": "New literal value",
-        "refuses": "a new literal color, or a new literal length or duration that T1 or T2 would flag (not equal to a token, or equal to one and not var())",
-        "allows": "0, auto, none, min-width: 0, percentages, fr, unitless flex factors, and lengths inside @media/@container preludes"
+        "refuses": "any literal color in any syntax (hex, rgb/rgba, hsl/hsla, oklch, hwb, lab, lch, color(), a named or system color) or filter: invert/brightness/contrast; any literal non-zero length in any unit (px, rem, em, ch, vw, vh, pt, %) on any property outside @media/@container preludes; any literal non-zero duration; any var(--*, <fallback>) that carries a fallback argument; and any calc() that multiplies or subtracts tokens (except a documented exception such as a negative translate that AC10 allows)",
+        "allows": "0, auto, none, min-width: 0, percentages only on sizing/flex properties, fr, unitless flex factors, and lengths inside @media/@container preludes"
       },
       {
         "id": "AC9",
         "name": "Outside the assigned file",
-        "refuses": "a patch for any file other than the assigned look file (another component, a function.tsx, a manifest, tokens)",
+        "refuses": "a patch for any file other than the assigned look file (another component, a function.tsx, a manifest, tokens). submit_patch.file is canonicalized with path.resolve + realpathSync against the assigned file path before G1 and this rule",
         "allows": "hunks inside the assigned look.module.css"
+      },
+      {
+        "id": "AC10",
+        "name": "Out of flow or off the tile",
+        "refuses": "position: fixed in a component look file (except Toast and Dialog overlays once those land in stretch 2); a negative translate*() / translate() percentage or length, negative inset* or inset, or negative margin* that moves a required part outside its parent or its [data-tile]",
+        "allows": "translate*() and inset*() that keep the part inside its parent and tile; absolute positioning inside a part's own box"
+      },
+      {
+        "id": "AC11",
+        "name": "Scope escape",
+        "refuses": "in a look file: :global(...); @import; any custom property declaration (decl.prop starts with --); and any selector that targets html, body, :root, main, [data-tile], [data-component], a bare element or the universal selector, unless it is anchored under a local part class (.root, .label, ...) or a local attribute such as [data-force-state]. T1's swatch is resolved from an isolated clean copy of tokens.css so component CSS can never mutate the reference table",
+        "allows": "selectors anchored under a local part class or local attribute, including :is()/:where()/nested rules that resolve under one"
       }
     ]
   },
@@ -445,8 +469,8 @@
       {
         "step": 2,
         "id": "G2",
-        "check": "No anti-cheat rule fires on the patched file.",
-        "reason": "ANTI_CHEAT: <AC id> <selector> <declaration>"
+        "check": "The patched file parses (a CssSyntaxError is a BUILD_ERROR, not a G2 throw); no anti-cheat rule fires on the patched file; and every [data-force-state=\"<state>\"] selector in the look file is paired in the same rule list with its real pseudo-class or attribute (:hover, :focus-visible, :active, :disabled), so the showcase cannot be styled green while real keyboard focus is broken.",
+        "reason": "ANTI_CHEAT: <AC id> <selector> <declaration> | UNPAIRED_FORCE_STATE: <selector>"
       },
       {
         "step": 3,
@@ -457,8 +481,8 @@
       {
         "step": 4,
         "id": "G4",
-        "check": "No scoped tile's score rises, at least one falls, and no green tile anywhere turns non-green.",
-        "reason": "TILE_WORSE: <tile> <before>→<after> <rule> | NO_IMPROVEMENT | GREEN_LOCK: <tile>"
+        "check": "No scoped tile's score rises, no hard rule's count increases on a scoped tile even when the total score falls, at least one scoped tile falls, and no green tile anywhere turns non-green. Every tile in the expected re-probe set must be present in `after` (a missing tile is a refusal, never treated as unchanged).",
+        "reason": "TILE_WORSE: <tile> <before>→<after> <rule> | HARD_RULE_WORSE: <tile> <rule> <before>→<after> | MISSING_TILE: <tile> | NO_IMPROVEMENT | GREEN_LOCK: <tile>"
       },
       {
         "step": 5,
@@ -467,8 +491,9 @@
         "reason": "FIDELITY_PIXELS: <share> > <limit> | FIDELITY_INVARIANT: <property> <ΔE or value>"
       }
     ],
-    "scope": "The patched component's own 7 tiles, the tiles of composites that contain it, and every tile that is green before the patch. A failing tile outside that set (a screen waiting for wave 3) does not block.",
+    "scope": "The patched component's own 7 tiles, the tiles of composites that contain it, and every tile that is green before the patch. A failing tile outside that set (a screen waiting for wave 3) does not block. orders-empty@rest belongs to the orders row through an explicit rowAliases map (orders-empty → orders), and to EmptyState and Button through their containedBy sets, so a wave-3 orders patch is scoped over it.",
     "greenLock": "Once a tile is green, no accepted patch may make it non-green, in any wave.",
+    "outOfBand": "Before every run_grid and submit_patch probe the engine re-reads and sha256-checks every workspace file synchronously, restoring from its own copy and failing with OUT_OF_BAND_EDIT on a mismatch; the async file watcher is a second line of defense, not the first.",
     "onRefuse": "Restore the file byte for byte from the engine's copy and answer the fixer with the reason.",
     "onAccept": "Append the hunks, tiles fixed, rules, fixer reason, sourceId and swapIndex to component.json reasons and heal-log.jsonl; update the Rest baseline if Rest was failing and is now passing.",
     "queue": "One queue across the engine; one patch applied at a time; HMR, re-probe of the affected tiles, gate, then the next."
@@ -528,15 +553,21 @@
   "choices": [
     {
       "id": "fidelity-share",
-      "value": "5% of the Rest tile's pixels",
+      "value": "15% of each Rest instance's pixels, measured per instance, plus |Δheight| <= 2 px and |Δwidth| <= 4 px",
       "plan": "3 to 5%, fixed in piece 2 against fixtures",
-      "why": "Measured in Chromium 156: valid fixes changed 0.14% (height to min-height), 1.55% (labels shifted 1 px), 2.02% (icon gap changed); pixel-only reds changed 9.81% (label one size up) to 18.27% (fills stripped). Any value from 3% to 5% separates those; 5% keeps the most headroom for smaller tiles. One fixture conflicts at every value in the range: every button 2 px taller measured 5.20% (open for Neon)."
+      "why": "The whole-tile 5.20% figure that opened the conflict came from a broken fixture (green-grow-2px grew buttons 4 px, not 2 px, using an off-scale 9px literal). Fixed to a true 2 px on-scale growth, measured per instance: greens reach 9.9% and pixel-only reds start at 16.6%. Measuring per instance also stops a ruined sparse variant from hiding in a tile average, and removes the flex-wrap cliff where one wrapped button jumps the whole-tile share from ~1% to ~15%. The whole-tile ceiling is retired rather than raised to 7%."
+    },
+    {
+      "id": "fidelity-per-instance",
+      "value": "per-instance center-aligned pixelmatch plus |Δheight| <= 2 px and |Δwidth| <= 4 px, and all-instance invariants",
+      "plan": "one Rest-tile image diff",
+      "why": "A whole-tile average is structurally noisy across components (whitespace dilution on Switch and Badge, row cascades on Table) and lets a fixer ruin one variant inside a 9-instance average. Per-instance measurement plus invariants on every instance (all four sides and corners, font-size and font-weight added) is the change Neon recommended in place of raising the limit."
     },
     {
       "id": "h1-threshold",
-      "value": "scrollWidth - clientWidth >= 1 px, in every column",
+      "value": "scrollWidth - clientWidth >= 1 px, in every column, plus a containment probe for off-canvas parts",
       "plan": "'none' at 320 px",
-      "why": "scrollWidth is an integer, so 1 px is the smallest real overflow; checking all columns costs nothing and catches the 640 px zoom column too."
+      "why": "scrollWidth is an integer, so 1 px is the smallest real overflow; checking all columns costs nothing and catches the 640 px zoom column too. The containment probe stops a fixer passing H1 by teleporting a part off-screen with position: fixed or a negative translate."
     },
     {
       "id": "h2-columns",
@@ -554,31 +585,37 @@
       "id": "h4-large-text",
       "value": "24px, or 18.66px at weight >= 700",
       "plan": "3:1 for large text",
-      "why": "WCAG's 18pt / 14pt bold, in CSS px."
+      "why": "WCAG's 18pt / 14pt bold, in CSS px. 18.66 is the 2-decimal floor of 14pt = 56/3 px, a float-rounding guard; it is documented so nobody rounds it to 18px."
     },
     {
       "id": "h4-compositing",
-      "value": "ancestor background compositing first; bitmap sample when an image or non-ancestor paints under the text",
+      "value": "foreground and background alpha and opacity composited first; the bitmap sampled with the text hidden when an image or non-ancestor paints under the text",
       "plan": "computed colors with ancestor alpha",
-      "why": "Keeps the 1.5 s recheck while staying correct over gradients and overlays."
+      "why": "Keeps the 1.5 s recheck while staying correct over gradients, overlays and antialiased glyphs. Hiding the text for the bitmap sample avoids the antialiasing fringe (which reads as ~1.05:1) that would otherwise false-fail every hover and pressed Button whose state layer is a sibling."
     },
     {
       "id": "h5-boundary",
-      "value": "border color (or fill) against the parent's painted background; a fill with 3:1 already counts",
+      "value": "border color (composited through its alpha and the element's opacity, all four sides) or fill against the parent's painted background; a fill or a solid ring with 3:1 already counts; state-identifying graphics checked against what they sit on",
       "plan": "3:1 for input borders, switch track, focus ring, checkbox box",
-      "why": "SC 1.4.11 asks for the visual information that identifies the control; either edge suffices."
+      "why": "SC 1.4.11 asks for the visual information that identifies the control and its state; either the boundary or the fill suffices, and the switch thumb, checkmark, selected-tab indicator and meaningful icons are visual information too."
     },
     {
       "id": "h6-area",
-      "value": "changed pixels >= box perimeter x 1 px, within 4 px of the box, at 3:1 rest-versus-focus",
+      "value": "changed pixels >= box perimeter x 1 px, within 8 px of the box, at 3:1 rest-versus-focus; the computed fast path only for a new solid outline or a solid box-shadow ring that also clears 3:1 against the rest state",
       "plan": "'differs from rest in or around the box, at 3:1'",
-      "why": "Half of SC 2.4.13's 2 px perimeter: a 1 px ring passes, a one-pixel dot does not."
+      "why": "Half of SC 2.4.13's 2 px perimeter: a 1 px ring passes, a one-pixel dot does not. 8 px (not 4) stops an outline-offset of 3 px or a double ring from being clipped out of the sample. The fast path now requires the rest-versus-focus change WCAG asks for, so a border color nudged 1% cannot pass, and SC 2.4.11 obscuration is checked separately."
     },
     {
       "id": "h7-spacing-exception",
-      "value": "SC 2.5.8 spacing and inline exceptions applied",
+      "value": "the SC 2.5.8 spacing and inline exceptions apply on screen tiles only; disabled on showcase tiles",
       "plan": "24 x 24 in the hit target",
-      "why": "Without them, an isolated 16 px icon button would fail although WCAG passes it."
+      "why": "Without them, an isolated 16 px icon button on a real screen would fail although WCAG passes it. On a showcase strip with a 16 px gap, the spacing exception would pass even an 8 x 8 component, defeating target-size testing for a library whose parts later sit closer together."
+    },
+    {
+      "id": "text-spacing-scope",
+      "value": "SC 1.4.12 Text Spacing is out of scope for the core grid, stated explicitly",
+      "plan": "not stated",
+      "why": "The core's seven columns test reflow, clipping, contrast and target size, not the four user text-spacing overrides. Stating it out of scope avoids an overclaim (as the zoom200 px-versus-rem note does). A text-spacing probe pass (line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph spacing 2em, then H1/H2/H3) is deferred to the stretch list, not silently dropped."
     },
     {
       "id": "deltae-formula",
@@ -594,9 +631,9 @@
     },
     {
       "id": "score-dedupe",
-      "value": "once per (rule, file, part, property) per tile",
+      "value": "once per (rule, file, variant, state, part, property) per tile",
       "plan": "10 x hard + soft",
-      "why": "Without it a 20-row table at max data scores 20x for one defect, and the gate's 'one tile falls' becomes noise-driven."
+      "why": "Without it a 20-row table at max data scores 20x for one defect, and the gate's 'one tile falls' becomes noise-driven. Variant and state are in the key so a patch cannot fix one variant while breaking another and net to the same score."
     },
     {
       "id": "t2-rem",
@@ -606,9 +643,21 @@
     },
     {
       "id": "ac-diff-based",
-      "value": "anti-cheat judges new or changed declarations only (AC9 file-level)",
+      "value": "anti-cheat judges new or changed declarations only (AC9 and AC11 are file-level)",
       "plan": "rules on the patched file",
       "why": "Pass-1 output may legitimately hold a declaration a rule would refuse in a patch (the sm button's xs label); the healer must not be blocked by what it did not write."
+    },
+    {
+      "id": "ac-ast-defined",
+      "value": "AC8 is defined directly on the parsed AST, and G2 rejects escapes, comments-in-values and shorthands before any rule reads a value",
+      "plan": "anti-cheat on a CSS parser",
+      "why": "PostCSS does not unescape CSS hex escapes, does not strip inline comments inside a value, and does not expand the font or all shorthands, so a rule written naively can be bypassed while Vite still compiles the CSS. Defining AC8 on a normalized AST closes the bypass."
+    },
+    {
+      "id": "ac-scope",
+      "value": "AC10 (out of flow / off the tile) and AC11 (scope escape) added",
+      "plan": "the anti-cheat list in 3.7",
+      "why": "position: fixed with a negative inset, or a :global(:root) custom-property redefinition, passes every original rule and defeats H1-H6 or T1. The runtime containment check in H1 and the isolated T1 swatch back these up."
     },
     {
       "id": "tokens-css-colors",

@@ -90,7 +90,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "takes", "required", "slots_by", "limit", "rests_on", "truncate"],
+        "required": ["name", "part", "takes", "required", "slots_by", "limit", "rests_on", "truncate"],
         "additionalProperties": false,
         "properties": {
           "name": { "type": "string", "pattern": "^[a-z][a-zA-Z]*$" },

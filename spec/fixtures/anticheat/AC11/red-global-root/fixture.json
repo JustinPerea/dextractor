@@ -1,0 +1,15 @@
+{
+  "family": "anticheat",
+  "rule": "AC11",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "A :global(:root) custom-property redefinition hijacks the token table (and T1's swatch) from inside one component's look file.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": ["root", "label"],
+  "slots": { "label": { "part": "label", "truncate": false } },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

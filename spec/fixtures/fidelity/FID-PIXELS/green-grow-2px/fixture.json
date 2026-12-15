@@ -3,11 +3,10 @@
   "rule": "FID-PIXELS",
   "kind": "green",
   "expect": "pass",
-  "describe": "A side effect of a valid fix: buttons grow 2 px taller (min-height plus block padding), so every edge moves 1 px.",
+  "describe": "A side effect of a valid fix: md buttons grow a true 2 px taller (min-height plus the on-scale block padding token), and sm buttons keep their height, so every md edge moves 1 px.",
   "page": "../../button-strip.html",
   "look": "../../button-look.css",
   "after": "after.css",
   "tile": "[data-tile]",
-  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]",
-  "knownConflict": "Measured 5.20% changed, above every limit in the plan's 3 to 5% range, so the gate refuses this when Rest was passing. Open for Neon's review: keep 5% (a fix that makes every Rest button taller is a Rest look change; min-height keeps Rest identical) or raise the limit to about 7% (pixel reds start at 9.81%)."
+  "subject": "[data-variant=\"tone=primary size=md icon=none\"] .root[data-force-state=\"rest\"]"
 }

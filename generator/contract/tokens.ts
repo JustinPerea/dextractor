@@ -26,6 +26,7 @@ export const MODES = ["light", "dark"] as const;
 
 /** ref tokens other contracts depend on by name. */
 export const REQUIRED_REF_TOKENS = [
+  "ref.font.family.sans", // DESIGN.md's typography section names one family
   "ref.font.size.sm", // anti-cheat: a primary label may not go below it
   "ref.state.hover.opacity",
   "ref.state.pressed.opacity",
@@ -140,6 +141,12 @@ export function checkCrossTokenRules(doc: TokenDoc): Issue[] {
       if (!(SEMANTIC_ROLES as readonly string[]).includes(role)) add(prefix + role, "semantic-roles", `unknown role ${role}`);
       const token = tokens.get(prefix + role)!;
       if (token.$type !== "color") add(prefix + role, "semantic-roles", "semantic roles are colors");
+      // roleHex() and basePairs() read the hex; a semantic role with alpha < 1
+      // would be checked as if it were opaque. Keep semantic roles opaque.
+      const value = token.$value;
+      if (typeof value === "object" && value !== null && "alpha" in value && (value as ColorValue).alpha !== undefined && (value as ColorValue).alpha !== 1) {
+        add(prefix + role, "semantic-alpha", "a semantic color role must be opaque (alpha 1); alpha is for ref colors and shadows");
+      }
       const ext = token.$extensions[EXT];
       if (!ext.use) add(prefix + role, "semantic-use", "a semantic color needs `use`");
       for (const on of ext.on ?? []) if (!tokens.has(prefix + on)) add(prefix + role, "semantic-on", `on names ${on}, which ${mode} does not define`);

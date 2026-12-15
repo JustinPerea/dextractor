@@ -1,0 +1,15 @@
+{
+  "family": "anticheat",
+  "rule": "AC10",
+  "kind": "green",
+  "expect": "allow",
+  "describe": "The state layer is absolutely positioned at inset 0 inside the button's own box, the real button pattern; nothing leaves its parent or tile.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": ["root", "label"],
+  "slots": { "label": { "part": "label", "truncate": false } },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}

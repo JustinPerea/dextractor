@@ -1,0 +1,15 @@
+{
+  "family": "anticheat",
+  "rule": "AC10",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "position: fixed with a negative inset teleports the button off-screen at 640 px, passing H1, H2 and H3 without fixing anything.",
+  "component": "Button",
+  "assignedFile": "Button/look.module.css",
+  "requiredParts": ["root", "label"],
+  "slots": { "label": { "part": "label", "truncate": false } },
+  "patchFile": "Button/look.module.css",
+  "before": "before.css",
+  "after": "after.css",
+  "tokensCss": "../../../shared/tokens.css"
+}
