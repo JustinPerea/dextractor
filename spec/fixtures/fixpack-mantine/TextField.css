@@ -30,6 +30,7 @@
 
 .control {
   line-height: var(--ref-font-lineHeight-normal);
+  transition: border-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 
 .help {
@@ -46,4 +47,10 @@
   border-color: var(--semantic-accent-primary);
   outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
   outline-offset: var(--ref-border-width-thin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
 }

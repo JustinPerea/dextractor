@@ -60,3 +60,12 @@
 
 .danger {
 }
+
+/* Hand-written motion patch (round 54, not a model patch): Chakra's Button transitions background-color 200ms ease in its layered recipe; this unlayered rule puts the transition on the motion tokens and turns it off under reduced motion. */
+.root {
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { transition: none; }
+}

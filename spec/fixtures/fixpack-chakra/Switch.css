@@ -42,3 +42,17 @@
 .label {
   line-height: var(--ref-font-lineHeight-normal);
 }
+
+/* Hand-written motion patch (round 54, not a model patch): Chakra's Switch recipe transitions the track's background (cubic-bezier(0.4, 0, 0.2, 1)) and the thumb's translate (ease); these unlayered rules put both on the motion tokens and turn them off under reduced motion. */
+.track {
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+.thumb {
+  transition: translate var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { transition: none; }
+  .thumb { transition: none; }
+}

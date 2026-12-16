@@ -35,3 +35,12 @@
   outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
   outline-offset: var(--ref-border-width-thick);
 }
+
+/* Hand-written motion patch (round 54, not a model patch): the adapter maps Mantine's inner span to .inner, so the inner span's own transition (transform 150ms ease, opacity 100ms ease in Mantine's stylesheet) uses the motion tokens and is off under reduced motion. */
+.inner {
+  transition: transform var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), opacity var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+}

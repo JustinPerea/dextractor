@@ -58,6 +58,9 @@ export function Select({ label, options, value, disabled, forceState, open, id }
         // for the options plus the dropdown's padding); past that Mantine scrolls
         // the list (its default, 250 px, overruns the tile when long copy wraps).
         maxDropdownHeight={160}
+        // The dropdown's scrollbar thumb transitions background-color in Mantine's
+        // own CSS; map it to a look-file class so the motion tokens can reach it.
+        scrollAreaProps={{ classNames: { thumb: styles.thumb } }}
         id={id}
       />
     </MantineShell>

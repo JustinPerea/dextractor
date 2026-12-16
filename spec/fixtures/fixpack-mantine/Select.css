@@ -3,6 +3,10 @@
    tokens, the one custom-property shape the gate allows; shared.tsx points
    Mantine own variables at these names. The part classes below are attached
    to Mantine inner elements through classNames, so a heal can reach them. */
+.root {
+  line-height: var(--ref-font-lineHeight-normal);
+}
+
 .root,
 .popup {
   --adapter-body: var(--semantic-bg-canvas);
@@ -24,10 +28,6 @@
   --adapter-disabled-border: var(--semantic-disabled-border);
 }
 
-.root {
-  line-height: var(--ref-font-lineHeight-normal);
-}
-
 .label {
   line-height: var(--ref-font-lineHeight-normal);
 }
@@ -35,7 +35,8 @@
 .trigger {
   line-height: var(--ref-font-lineHeight-tight);
   padding-block: var(--ref-space-2);
-  padding-inline-end: var(--ref-space-10);
+  padding-inline: var(--ref-space-3) var(--ref-space-6);
+  transition: border-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 
 .popup {
@@ -50,4 +51,19 @@
 .root[data-force-state="focus-visible"] .trigger, .trigger:focus-visible {
   border-color: var(--semantic-accent-primary);
   outline: var(--ref-border-width-thick) solid var(--semantic-accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}
+
+/* Hand-written motion patch (round 54, not a model patch): the adapter maps the dropdown scrollbar thumb to .thumb, so its transition (background-color 150ms ease in Mantine's stylesheet) uses the motion tokens and is off under reduced motion. */
+.thumb {
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
 }

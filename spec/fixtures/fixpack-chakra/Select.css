@@ -77,3 +77,12 @@
   overflow-wrap: anywhere;
   line-height: var(--ref-font-lineHeight-tight);
 }
+
+/* Hand-written motion patch (round 54, not a model patch): Chakra's Select popup slides in with its own 150ms ease animation; this unlayered rule keeps the same keyframes on the motion tokens and turns the animation off under reduced motion. */
+.popup {
+  animation: slide-from-top var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup { animation: none; }
+}

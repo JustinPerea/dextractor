@@ -20,7 +20,7 @@ export function Checkbox({ label, checked, description, disabled, forceState, id
   return (
     <MantineShell>
       <MantineCheckbox
-        classNames={{ root: styles.root, labelWrapper: styles.labelWrapper, input: styles.box, label: styles.label, description: styles.description }}
+        classNames={{ root: styles.root, labelWrapper: styles.labelWrapper, input: styles.box, label: styles.label, description: styles.description, icon: styles.icon }}
         attributes={{
           input: part("box", "box"),
           label: part("label", "label"),

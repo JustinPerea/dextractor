@@ -37,3 +37,12 @@
 
 .label {
 }
+
+/* Hand-written motion patch (round 54, not a model patch): rc-switch's own stylesheet transitions `all` for 0.3s with its own curve on the switch button; the adapter marks that button data-part="track", so this selector (a local class plus the adapter's mark) outranks rc-switch's single class and puts the transition on the motion tokens, off under reduced motion. rc-switch's inner spans keep their own 0.3s left transition (their classes are rc-switch's, not ours), so the motion tile stays red. */
+.track[data-part] {
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track[data-part] { transition: none; }
+}

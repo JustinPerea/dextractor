@@ -26,6 +26,9 @@
 }
 
 .box {
+  transition:
+    border-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard),
+    transform var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 
 .label {
@@ -47,4 +50,19 @@
    classNames so a heal reaches it without Mantine's generated class name. */
 .labelWrapper {
   line-height: var(--ref-font-lineHeight-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}
+
+/* Hand-written motion patch (round 54, not a model patch): the adapter maps Mantine's icon span to .icon, so its transition (transform 100ms ease, opacity 100ms ease in Mantine's stylesheet) uses the motion tokens and is off under reduced motion. */
+.icon {
+  transition: transform var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), opacity var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon { transition: none; }
 }

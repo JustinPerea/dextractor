@@ -25,9 +25,11 @@
 
 .track {
   font-size: var(--ref-font-size-xs);
+  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 
 .thumb {
+  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
 }
 
 .label {
@@ -43,4 +45,19 @@
    classNames so a heal reaches it without depending on its DOM position. */
 .trackLabel {
   padding-inline: var(--ref-space-1);
+  transition: margin var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+
+  .thumb {
+    transition: none;
+  }
+
+  .trackLabel {
+    transition: none;
+  }
 }

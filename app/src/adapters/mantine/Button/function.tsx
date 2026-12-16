@@ -26,7 +26,7 @@ export function Button({ tone = "primary", size = "md", icon, loading, label, fo
   return (
     <MantineShell>
       <MantineButton
-        classNames={{ root: styles.root, label: styles.label }}
+        classNames={{ root: styles.root, label: styles.label, inner: styles.inner }}
         attributes={{ label: part("label", "label") }}
         // A filled Button's label: Mantine's white, or the reference's own on-accent colour.
         style={bridge(variant === "filled" ? { "--button-color": "var(--adapter-on-accent)" } : {}, style)}
