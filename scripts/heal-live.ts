@@ -44,6 +44,7 @@ const BUDGET = Math.max(1000, Number(arg("--budget-tokens", "60000")));
 const ROWS_ARG = (arg("--rows", "") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const LIBRARY = arg("--library");
 const FIXPACK_DIR = arg("--fixpack-dir");
+const BASE_FIXPACK = arg("--base-fixpack"); // replay an existing fixpack through the gate first, then heal what is left
 const BASE = (process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference").replace(/\/+$/, "");
 const KEY = process.env.FIREWORKS_API_KEY ?? "";
 const COST_NOTE = `one Fireworks request per failing row per round, up to ${ROUNDS} rounds per row, stopped early when the grid is green or ${BUDGET.toLocaleString("en-US")} tokens (input + output, --budget-tokens) are spent; at the DeepSeek V4.1 Flash standard list prices published at build time ($1.20 per 1M input, $4.80 per 1M output) a typical run is a few cents and a full budget is at most about 30 cents; check your account's rates`;
@@ -171,6 +172,22 @@ async function main(): Promise<void> {
   const pass1 = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
   console.log(`  pass 1     ${pass1.total} tiles · ${pass1.total - red(pass1.tiles)} green · ${red(pass1.tiles)} red`);
+  if (BASE_FIXPACK) {
+    // Start from the state an existing fixpack heals to (each file replayed
+    // through the same gate), then heal what is still red.
+    let baseAcc = 0, baseRef = 0;
+    for (const row of existsSync(BASE_FIXPACK) ? (await import("node:fs")).readdirSync(BASE_FIXPACK).filter((f: string) => f.endsWith(".css")).map((f: string) => f.slice(0, -4)) : []) {
+      const file = join(root, "app/src/generated/library", row, "look.module.css");
+      if (!existsSync(file)) continue;
+      const before = readFileSync(file, "utf8");
+      const after = readFileSync(join(BASE_FIXPACK, `${row}.css`), "utf8");
+      if (before === after) continue;
+      const out = (await tool("submit_patch", { file, hunks: [{ old: before, new: after, reason: `replay of the accepted fix for ${row}` }] })) as { accepted: boolean; why?: string };
+      if (out.accepted) baseAcc++; else { baseRef++; console.log(`  base       ${row.padEnd(10)} refused: ${String(out.why ?? "").slice(0, 90)}`); }
+    }
+    const g = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
+    console.log(`  base       ${baseAcc} accepted, ${baseRef} refused · ${g.total} tiles · ${g.total - red(g.tiles)} green · ${red(g.tiles)} red`);
+  }
 
   const failingRows = [...new Set(pass1.tiles.filter((t) => t.score > 0).map((t) => t.id.split("@")[0]))].filter((r) => existsSync(join(root, "app/src/generated/library", r, "look.module.css")));
   const rows = ROWS_ARG.length ? ROWS_ARG : failingRows;

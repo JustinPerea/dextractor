@@ -1,0 +1,239 @@
+{
+  "what": "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate (round 50)",
+  "at": "2026-12-16T12:51:06.681Z",
+  "transport": "messages",
+  "model": "auto",
+  "base": "https://api.fireworks.ai/inference",
+  "limits": {
+    "roundsPerRow": 3,
+    "budgetTokens": 150000,
+    "maxTokensPerCall": 3000
+  },
+  "pass1": {
+    "total": 97,
+    "red": 97
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "calls": 6,
+      "inputTokens": 35034,
+      "outputTokens": 4978,
+      "accepted": 4,
+      "refused": 2,
+      "withoutHunks": 0,
+      "red": 20,
+      "green": 77
+    },
+    {
+      "round": 2,
+      "calls": 4,
+      "inputTokens": 23017,
+      "outputTokens": 6700,
+      "accepted": 0,
+      "refused": 3,
+      "withoutHunks": 1,
+      "red": 20,
+      "green": 77
+    },
+    {
+      "round": 3,
+      "calls": 4,
+      "inputTokens": 13926,
+      "outputTokens": 7301,
+      "accepted": 0,
+      "refused": 2,
+      "withoutHunks": 2,
+      "red": 20,
+      "green": 77
+    }
+  ],
+  "attempts": [
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 6237,
+      "outputTokens": 2025,
+      "ms": 2919,
+      "hunks": 2,
+      "accepted": false,
+      "why": "NO_IMPROVEMENT"
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4998,
+      "outputTokens": 432,
+      "ms": 1184,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 37,
+      "tilesAfter": 36,
+      "recheckMs": 1217
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 7145,
+      "outputTokens": 389,
+      "ms": 5428,
+      "hunks": 5,
+      "accepted": true,
+      "tilesBefore": 36,
+      "tilesAfter": 21,
+      "recheckMs": 1318
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 6613,
+      "outputTokens": 1012,
+      "ms": 1722,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 21,
+      "tilesAfter": 21,
+      "recheckMs": 1379
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5602,
+      "outputTokens": 929,
+      "ms": 1512,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 21,
+      "tilesAfter": 20,
+      "recheckMs": 1466
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 4439,
+      "outputTokens": 191,
+      "ms": 3042,
+      "hunks": 1,
+      "accepted": false,
+      "why": "FIDELITY_INVARIANT: instance 0: font-size changed; instance 0: font-weight changed; instance 1: font-size changed; instance 1: font-weight changed; instance 2: font-size changed; instance 2: font-weight changed; instance 3: font-size changed; instance 3: font-weight changed; instance 4: font-size changed; instance 4: font-weight changed; instance 5: font-size changed; instance 5: font-weight changed"
+    },
+    {
+      "round": 2,
+      "attempt": 2,
+      "served": "glm-5p3",
+      "inputTokens": 6376,
+      "outputTokens": 1079,
+      "ms": 11783,
+      "hunks": 2,
+      "accepted": false,
+      "why": "NO_IMPROVEMENT",
+      "feedback": "refusal: NO_IMPROVEMENT"
+    },
+    {
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5483,
+      "outputTokens": 1737,
+      "ms": 3641,
+      "hunks": 2,
+      "accepted": false,
+      "why": "NO_IMPROVEMENT"
+    },
+    {
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 6167,
+      "outputTokens": 884,
+      "ms": 1891,
+      "hunks": 2,
+      "accepted": false,
+      "why": "NO_IMPROVEMENT"
+    },
+    {
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4991,
+      "outputTokens": 3000,
+      "ms": 4844,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 3000)",
+      "feedback": "refusal: FIDELITY_INVARIANT: instance 0: font-size changed; instance 0: font-weight changed; instance 1: font-size changed; instance 1: font-weight changed; instance 2: ",
+      "reply": ""
+    },
+    {
+      "round": 3,
+      "attempt": 3,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 1429,
+      "outputTokens": 3000,
+      "ms": 5042,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 3000)",
+      "feedback": "refusal: NO_IMPROVEMENT",
+      "reply": ""
+    },
+    {
+      "round": 3,
+      "attempt": 3,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5884,
+      "outputTokens": 3000,
+      "ms": 5085,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 3000)",
+      "feedback": "refusal: NO_IMPROVEMENT",
+      "reply": ""
+    },
+    {
+      "round": 3,
+      "attempt": 3,
+      "served": "glm-5p3",
+      "inputTokens": 6430,
+      "outputTokens": 669,
+      "ms": 7690,
+      "hunks": 2,
+      "accepted": false,
+      "why": "NO_IMPROVEMENT",
+      "feedback": "refusal: NO_IMPROVEMENT"
+    },
+    {
+      "round": 3,
+      "attempt": 3,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 183,
+      "outputTokens": 632,
+      "ms": 1417,
+      "hunks": 1,
+      "accepted": false,
+      "why": "FIDELITY_INVARIANT: instance 0: font-size changed; instance 0: font-weight changed; instance 1: font-size changed; instance 1: font-weight changed; instance 2: font-size changed; instance 2: font-weight changed; instance 3: font-size changed; instance 3: font-weight changed; instance 4: font-size changed; instance 4: font-weight changed; instance 5: font-size changed; instance 5: font-weight changed",
+      "feedback": "no parsable hunks"
+    }
+  ],
+  "summary": {
+    "accepted": 4,
+    "refused": 7,
+    "withoutHunks": 3,
+    "calls": 14,
+    "rounds": 3,
+    "stopReason": "rounds per row used",
+    "redBefore": 97,
+    "redAfter": 20,
+    "inputTokens": 71977,
+    "outputTokens": 18979,
+    "tokensSpent": 90956,
+    "estimatedCostUsdAtListPrice": 0.1775
+  },
+  "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers. Input token counts are as the endpoint reports them; a cached prefix can show as 1 input token."
+}
