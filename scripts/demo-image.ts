@@ -20,9 +20,12 @@
 
 import { createServer } from "node:http";
 import { spawn, spawnSync, execFileSync, type ChildProcess } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSync } from "node:fs";
 import { join, relative, resolve, isAbsolute, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { PNG } from "pngjs";
+import { readImage } from "../generator/image.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated", "app/public/grid-data.json", "docs/assets"];
@@ -71,6 +74,75 @@ function stopAll(): void {
     if (!c.pid) continue;
     try { process.kill(-c.pid, "SIGTERM"); } catch { try { c.kill("SIGTERM"); } catch {} }
   }
+}
+
+const COMPONENTS = ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"];
+const KIND_TO_COMPONENT: Record<string, string> = { button: "Button", pill: "Badge", card: "Card" };
+
+/** Render the generated library's components at rest and lay them beside the measured crops they came from. */
+async function buildFidelity(appUrl: string, slug: string, imagePath: string, label: string, meta: any): Promise<{ rendered: string[]; matched: Record<string, string>; dir: string; rows: { component: string; rendered: string | null; crop: string | null; kind: string | null }[] }> {
+  const dir = join(root, "extractions", slug);
+  const fdir = join(dir, "fidelity");
+  mkdirSync(fdir, { recursive: true });
+  // Source thumbnail (320 px wide) for components with no matching measured region.
+  const src = readImage(imagePath);
+  const tw = 320, th = Math.max(1, Math.round((src.height / src.width) * tw));
+  const thumb = new PNG({ width: tw, height: th });
+  for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
+    const sx = Math.min(src.width - 1, Math.floor((x / tw) * src.width));
+    const sy = Math.min(src.height - 1, Math.floor((y / th) * src.height));
+    const si = (src.width * sy + sx) << 2, di = (tw * y + x) << 2;
+    for (let k = 0; k < 4; k++) thumb.data[di + k] = src.data[si + k];
+  }
+  writeFileSync(join(fdir, "source.png"), PNG.sync.write(thumb));
+  const crops: { region: number; kind: string; file: string }[] = meta.crops ?? [];
+  const matched: Record<string, string> = {};
+  const rows: { component: string; rendered: string | null; crop: string | null; kind: string | null }[] = [];
+  const rendered: string[] = [];
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    await page.goto(`${appUrl}/?page=showcase&fixture=en&mode=light&dir=ltr&column=rest`, { waitUntil: "networkidle" });
+    await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+    await page.evaluate(async () => { await (document as any).fonts.ready; });
+    for (const name of COMPONENTS) {
+      const el = page.locator(`section[aria-labelledby="h-${name}"]`).first();
+      if (!(await el.count())) continue;
+      const file = `fidelity/${name}.png`;
+      await el.screenshot({ path: join(dir, file) });
+      rendered.push(name);
+      const kind = Object.keys(KIND_TO_COMPONENT).find((k) => KIND_TO_COMPONENT[k] === name);
+      const crop = kind ? crops.find((c) => c.kind === kind) : undefined;
+      let cropFile: string | null = null;
+      if (crop) {
+        cropFile = `fidelity/crop-${name}.png`;
+        copyFileSync(join(dir, crop.file), join(dir, cropFile));
+        matched[name] = crop.file;
+      }
+      rows.push({ component: name, rendered: file, crop: cropFile, kind: crop?.kind ?? null });
+    }
+  } finally {
+    await browser.close();
+  }
+  const rowHtml = rows.map((r) => {
+    const source = r.crop ? `<img src="${r.crop}" alt="measured ${r.kind} crop">` : `<img src="fidelity/source.png" alt="source image">`;
+    const caption = r.crop ? `measured ${r.kind} crop, region #${crops.find((c) => c.kind === r.kind)?.region ?? "?"}` : "no matching measured region: generated from the token set (source image shown)";
+    return `<tr><td><strong>${r.component}</strong></td><td>${r.rendered ? `<img src="${r.rendered}" alt="${r.component} rendered from the generated library">` : "not rendered"}</td><td>${source}</td><td>${caption}</td></tr>`;
+  }).join("\n");
+  const style = "body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:22px}h2{font-size:17px;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:10px 12px 10px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}img{display:block;max-width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12);background:#fff}td:nth-child(2){width:46%}td:nth-child(3){width:36%}";
+  const section = `<h2>Fidelity: the generated library beside the crops it came from</h2>
+<p>Each component rendered at rest from the library generated from these tokens (left), beside the measured region crop it was generated from (right); components with no matching measured region are shown beside the source image.</p>
+<table><thead><tr><th>Component</th><th>Generated library (rendered)</th><th>Measured source</th><th>Source</th></tr></thead><tbody>${rowHtml}</tbody></table>`;
+  writeFileSync(join(fdir, "fidelity.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${label} — fidelity</title><style>${style}</style></head><body><h1>${label} — fidelity</h1>${section}</body></html>\n`);
+  // Put the same side-by-side view into the extraction report.
+  const reportPath = join(dir, "report.html");
+  if (existsSync(reportPath)) {
+    const report = readFileSync(reportPath, "utf8");
+    const placeholder = /<p class="kind">Fidelity view:[^<]*<code>[^<]*<\/code>[^<]*<\/p>/;
+    const replaced = placeholder.test(report) ? report.replace(placeholder, section) : report.replace("</body>", `${section}</body>`);
+    writeFileSync(reportPath, replaced);
+  }
+  return { rendered, matched, dir: fdir, rows };
 }
 
 async function main(): Promise<void> {
@@ -159,15 +231,31 @@ async function main(): Promise<void> {
     for (const f of failing) log(`    red        ${f.tile} · score ${f.score} · ${f.rules.join(", ")}`);
     log(`  findings     ${Object.entries(byRule).sort().map(([r, n]) => `${r}=${n}`).join(" ")}`);
 
+    // 3b. Fidelity view: the generated library's components beside the crops
+    // they came from, rendered by the app that was just scored.
+    let fidelity: Awaited<ReturnType<typeof buildFidelity>> | null = null;
+    try {
+      fidelity = await buildFidelity(appUrl, slug, imagePath, label, meta);
+      log(`  fidelity     ${fidelity.rendered.length} components rendered beside ${Object.keys(fidelity.matched).length} measured crop(s) (extractions/${slug}/report.html, fidelity/fidelity.html)`);
+    } catch (err) {
+      log(`  fidelity     could not render the components: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
     // 4. Keep a copy of the run before the tree is restored.
     if (recordDir) {
       const outDir = isAbsolute(recordDir) ? recordDir : join(root, recordDir);
       mkdirSync(outDir, { recursive: true });
       copyFileSync(join(root, "docs/assets/piece-7-grid.png"), join(outDir, "grid.png"));
       copyFileSync(join(root, "docs/assets/grid.html"), join(outDir, "grid.html"));
-      if (visionRead) {
-        copyFileSync(visionPathOut, join(outDir, "vision-read.json"));
-        copyFileSync(join(root, "extractions", slug, "report.html"), join(outDir, "report.html"));
+      if (visionRead) copyFileSync(visionPathOut, join(outDir, "vision-read.json"));
+      // The report (with its fidelity section), the fidelity renders and the
+      // crops travel with the record so the view works from the record folder.
+      const reportSrc = join(root, "extractions", slug, "report.html");
+      if (existsSync(reportSrc)) copyFileSync(reportSrc, join(outDir, "report.html"));
+      if (fidelity) {
+        cpSync(join(root, "extractions", slug, "fidelity"), join(outDir, "fidelity"), { recursive: true });
+        copyFileSync(join(root, "extractions", slug, "fidelity", "fidelity.html"), join(outDir, "fidelity.html"));
+        cpSync(join(root, "extractions", slug, "crops"), join(outDir, "crops"), { recursive: true });
       }
       // A third-party image carries its credit in SOURCE.md beside it; copy
       // the source page, creator and license into the run log.
@@ -202,6 +290,11 @@ async function main(): Promise<void> {
           polarity: meta.polarity,
           abstained: meta.abstained,
         },
+        ...(meta.background ? { background: meta.background } : {}),
+        ...(meta.glows !== undefined ? { glows: meta.glows } : {}),
+        ...(meta.translucentRegions ? { translucentRegions: meta.translucentRegions } : {}),
+        ...(meta.type ? { type: meta.type } : {}),
+        ...(fidelity ? { fidelity: { rendered: fidelity.rendered, matchedCrops: fidelity.matched, view: "fidelity.html", report: "report.html" } } : {}),
         ...(visionRead ? {
           vision: {
             served: visionRead.served,
@@ -231,10 +324,10 @@ async function main(): Promise<void> {
           red: failing,
         },
         elapsedMs: Date.now() - started,
-        note: `Every step is the real code path: extract:image reads the pixels${visionRead ? `, and a Fireworks vision pass through Nexus (served ${visionRead.served}) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred` : " (no model call; type, spacing and radii abstain)"}, generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck.`,
+        note: `Every step is the real code path: extract:image reads the pixels${visionRead ? `, and a Fireworks vision pass through Nexus (served ${visionRead.served}) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred` : " (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred)"}, generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from.`,
       };
       writeFileSync(join(outDir, "run.json"), JSON.stringify(record, null, 2) + "\n");
-      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html${visionRead ? ", vision-read.json, report.html" : ""}`);
+      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html, report.html${visionRead ? ", vision-read.json" : ""}${fidelity ? ", fidelity.html, fidelity/" : ""}`);
     }
     restore();
     log(`\n${slug}: ${meta.tokenCounts?.total ?? "?"} tokens -> 10 components -> ${s.total} tiles scored: ${s.green} green, ${s.failing} red, deterministic ${s.deterministic ? "yes" : "no"} (${((Date.now() - started) / 1000).toFixed(1)} s).`);

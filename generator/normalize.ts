@@ -105,9 +105,9 @@ function measured(source: string, evidence: string, confidence = 0.85, instances
 function derived(evidence: string, confidence = 0.6): DextractorExt {
   return { provenance: [prov("dextractor", "derived", evidence, confidence)], reason_kind: "derived" };
 }
-/** A value a vision pass read from a picture: evidence, but weaker than a measurement. */
-function inferred(evidence: string, confidence = 0.45): DextractorExt {
-  return { provenance: [prov("dextractor", "vision-read", evidence, confidence)], reason_kind: "inferred" };
+/** A value a vision pass or the pixel type pass inferred from a picture: evidence, but weaker than a measurement. */
+function inferred(evidence: string, confidence = 0.45, method: "vision-read" | "pixel-band" = "vision-read"): DextractorExt {
+  return { provenance: [prov("dextractor", method, evidence, confidence)], reason_kind: "inferred" };
 }
 function deflt(evidence: string): DextractorExt {
   return { provenance: [prov("dextractor", "default", evidence, 0.4)], reason_kind: "default" };
@@ -138,7 +138,16 @@ export type Signal = {
   url: string;
   result: {
     colors: { palette?: { normalized: string; count: number; confidence: string }[]; semantic?: Record<string, string>; cssVariables?: Record<string, unknown> };
-    typography: { styles: Style[]; sources?: { googleFonts?: string[] } };
+    typography: {
+      styles: Style[];
+      sources?: { googleFonts?: string[] };
+      /** Type estimated from measured pixel text bands (image route): sizes and weights are inferred, never measured. */
+      pixel?: {
+        sizes: { bandHeightPx: number; fontSizePx: number; weight: number | null; weightBasis?: string | null; lineHeightPx: number | null; lineHeightRatio: number | null; count: number }[];
+        lineHeight: { normal: number; spacingPx: number; sizePx: number; count: number } | null;
+        weights: number[];
+      };
+    };
     spacing: { scaleType?: string; commonValues: { px: number | string; count?: number }[] };
     borderRadius: { values: { value: string; count: number }[] };
     borders?: { widths?: { value: string; count: number }[] };
@@ -322,24 +331,51 @@ export function normalize(signal: Signal): NormalizeResult {
   b.set("ref.font.family.mono", "fontFamily", monoValue, monoEntry ? `Measured monospace family on ${signal.sourceLabel}.` : "Monospace family for code and numeric cells.", monoEntry ? measured(src, `typography family ${monoEntry[0]}`, 0.8, monoEntry[1].n) : deflt("monospace is a stable default, not measured per site"));
 
   const measuredSizes = styles.map((s) => pxOf(s.size)).filter((n): n is number => n !== null);
+  const pixelSizes = signal.result.typography.pixel?.sizes ?? [];
   for (const [name, target] of SIZE_STEPS) {
     const near = measuredSizes.reduce<number | null>((best, n) => (best === null || Math.abs(n - target) < Math.abs(best - target) ? n : best), null);
     const useMeasured = near !== null && Math.abs(near - target) <= 1;
+    // A pixel text band gives an inferred size: the band height is measured,
+    // the font size is estimated from it (0.72 cap-height ratio). The estimate
+    // is only trusted to confirm a step it matches exactly (within 0.5 px):
+    // moving a step by 1 px would push the default 16 px inherited text off
+    // the scale and turn every such element into a T1 finding.
+    const pixelNear = pixelSizes.reduce<{ s: (typeof pixelSizes)[number]; d: number } | null>((best, s) => {
+      const d = Math.abs(s.fontSizePx - target);
+      return d <= 0.5 && (!best || d < best.d) ? { s, d } : best;
+    }, null);
     const seen = signal.vision?.typeSizes?.[name];
-    const value = useMeasured ? near! : seen ?? target;
+    const value = useMeasured ? near! : pixelNear ? pixelNear.s.fontSizePx : seen ?? target;
     const prov = useMeasured
       ? measured(src, `computed font-size ${value}px`, 0.85, measuredSizes.filter((n) => n === value).length)
-      : seen !== undefined
-        ? inferred(`vision read of the type scale: ${name} at ${seen}px${signal.vision?.note ? ` (${signal.vision.note})` : ""}`, signal.vision?.confidence ?? 0.45)
-        : deflt(`default size ${target}px`);
-    b.set(`ref.font.size.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured type size near ${target}px on ${signal.sourceLabel}.` : seen !== undefined ? `Type size ${name} read from the picture by a vision pass; lower confidence than a measurement.` : `Type size ${name}, a default where the source had no matching measured size.`, prov);
+      : pixelNear
+        ? inferred(`measured ink band ${pixelNear.s.bandHeightPx}px tall -> estimated font size ${pixelNear.s.fontSizePx}px (0.72 cap-height ratio), ${pixelNear.s.count} band(s)`, 0.45, "pixel-band")
+        : seen !== undefined
+          ? inferred(`vision read of the type scale: ${name} at ${seen}px${signal.vision?.note ? ` (${signal.vision.note})` : ""}`, signal.vision?.confidence ?? 0.45)
+          : deflt(`default size ${target}px`);
+    b.set(`ref.font.size.${name}`, "dimension", { value, unit: "px" }, useMeasured ? `Measured type size near ${target}px on ${signal.sourceLabel}.` : pixelNear ? `Type size ${name} inferred from a measured ${pixelNear.s.bandHeightPx}px ink band in the picture; lower confidence than a measurement.` : seen !== undefined ? `Type size ${name} read from the picture by a vision pass; lower confidence than a measurement.` : `Type size ${name}, a default where the source had no matching measured size.`, prov);
   }
   const measuredWeights = styles.map((s) => (typeof s.weight === "number" ? s.weight : Number(s.weight))).filter((n) => Number.isFinite(n));
+  const pixelWeights = signal.result.typography.pixel?.weights ?? [];
+  const pixelWeightSizes = pixelSizes.filter((s) => s.weight !== null);
   for (const [name, target] of [["regular", 400], ["medium", 500], ["semibold", 600]] as [string, number][]) {
     const near = measuredWeights.reduce<number | null>((best, n) => (best === null || Math.abs(n - target) < Math.abs(best - target) ? n : best), null);
     const useMeasured = near !== null && Math.abs(near - target) <= 50;
-    const value = useMeasured ? near! : target;
-    b.set(`ref.font.weight.${name}`, "fontWeight", value, useMeasured ? `Measured font weight near ${target} on ${signal.sourceLabel}.` : `Font weight ${name}, a default where the source had no matching measured weight.`, useMeasured ? measured(src, `computed font-weight ${value}`, 0.8) : deflt(`default weight ${target}`));
+    // Pixel weights are inferred from ink stroke thickness: regular (400) or
+    // bold (700) only, and only when the stroke ratio separates cleanly. A
+    // bold band fills the semibold step with 700 (the source has no 600).
+    const pWeight = !useMeasured && target === 400 && pixelWeights.includes(400) ? 400
+      : !useMeasured && target === 600 && pixelWeights.includes(600) ? 600
+      : !useMeasured && target === 600 && pixelWeights.includes(700) ? 700
+      : null;
+    const value = useMeasured ? near! : pWeight ?? target;
+    const pSize = pWeight === null ? null : pixelWeightSizes.find((s) => s.weight === pWeight);
+    const prov = useMeasured
+      ? measured(src, `computed font-weight ${value}`, 0.8)
+      : pWeight !== null
+        ? inferred(`pixel text bands: stroke thickness ${pSize?.weightBasis ?? "separates as " + pWeight} -> ${pWeight === 700 ? "bold (700)" : "regular (400)"}`, 0.45, "pixel-band")
+        : deflt(`default weight ${target}`);
+    b.set(`ref.font.weight.${name}`, "fontWeight", value, useMeasured ? `Measured font weight near ${target} on ${signal.sourceLabel}.` : pWeight !== null ? `Font weight ${name} inferred from measured ink stroke thickness in the picture.` : `Font weight ${name}, a default where the source had no matching measured weight.`, prov);
   }
   // Line-height as a unitless ratio derived from measured lineHeight / size.
   const ratios = styles
@@ -349,10 +385,15 @@ export function normalize(signal: Signal): NormalizeResult {
       return size && lh ? lh / size : null;
     })
     .filter((n): n is number => n !== null && n > 0.8 && n < 2.2);
-  const normal = ratios.length ? round(ratios.reduce((a, n) => a + n, 0) / ratios.length, 2) : 1.5;
-  const lhExt = ratios.length ? derived(`mean measured line-height ratio ${round(normal, 3)} over ${ratios.length} styles`, 0.7) : deflt("no line-height measured; 1.5 assumed");
+  const pixelLh = signal.result.typography.pixel?.lineHeight;
+  const normal = ratios.length ? round(ratios.reduce((a, n) => a + n, 0) / ratios.length, 2) : pixelLh ? pixelLh.normal : 1.5;
+  const lhExt = ratios.length
+    ? derived(`mean measured line-height ratio ${round(normal, 3)} over ${ratios.length} styles`, 0.7)
+    : pixelLh
+      ? inferred(`measured line spacing ${pixelLh.spacingPx}px over an inferred ${pixelLh.sizePx}px size, ${pixelLh.count} line pair(s)`, 0.45, "pixel-band")
+      : deflt("no line-height measured; 1.5 assumed");
   b.set("ref.font.lineHeight.tight", "number", round(normal * 0.83, 2), `Tight line height, ${round(normal * 0.83, 2)}× the body ratio.`, lhExt);
-  b.set("ref.font.lineHeight.normal", "number", normal, ratios.length ? `Normal line height, the mean measured line-height ratio on ${signal.sourceLabel}.` : `Normal line height, 1.5 where the source gave none.`, lhExt);
+  b.set("ref.font.lineHeight.normal", "number", normal, ratios.length ? `Normal line height, the mean measured line-height ratio on ${signal.sourceLabel}.` : pixelLh ? `Normal line height, inferred from the measured pixel line spacing on ${signal.sourceLabel}.` : `Normal line height, 1.5 where the source gave none.`, lhExt);
 
   // --- space ----------------------------------------------------------------
   const measuredSpace = (signal.result.spacing.commonValues ?? []).map((v) => pxOf(v.px)).filter((n): n is number => n !== null && n > 0);

@@ -33,6 +33,9 @@ export const REQUIRED_REF_TOKENS = [
 ] as const;
 
 const MEASURED_METHODS = new Set(["computed-style", "pixel-cluster", "pdf-text"]);
+// A guess read from a picture: a vision model (vision-read) or the pixel type
+// pass estimating font size and weight from measured ink bands (pixel-band).
+const INFERRED_METHODS = new Set(["vision-read", "pixel-band"]);
 
 export type Provenance = { source: string; method: string; evidence: string; confidence: number; instances?: number };
 export type DextractorExt = {
@@ -126,10 +129,10 @@ export function checkCrossTokenRules(doc: TokenDoc): Issue[] {
     const methods = ext.provenance.map((p) => p.method);
     const kind = ext.reason_kind;
     if (kind === "measured" && !methods.some((m) => MEASURED_METHODS.has(m))) add(path, "reason-kind", "measured needs a computed-style, pixel-cluster or pdf-text entry");
-    if (kind === "inferred" && !methods.includes("vision-read")) add(path, "reason-kind", "inferred needs a vision-read entry");
+    if (kind === "inferred" && !methods.some((m) => INFERRED_METHODS.has(m))) add(path, "reason-kind", "inferred needs a vision-read or pixel-band entry");
     if (kind === "derived" && !methods.includes("derived")) add(path, "reason-kind", "derived needs a derived entry");
     if (kind === "default" && methods.some((m) => m !== "default")) add(path, "reason-kind", "default allows only default entries");
-    if (methods.includes("vision-read") && kind === "measured") add(path, "reason-kind", "a vision-read value is a guess and cannot be measured");
+    if (methods.some((m) => INFERRED_METHODS.has(m)) && kind === "measured") add(path, "reason-kind", "a vision-read or pixel-band value is a guess and cannot be measured");
   }
 
   // Semantic roles: the same full set in every mode, colors with `use`, `on` targets that exist.

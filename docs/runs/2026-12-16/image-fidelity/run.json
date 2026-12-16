@@ -1,0 +1,242 @@
+{
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T13:16:55.481Z",
+  "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-fidelity",
+  "image": "spec/fixtures/design-mockup/mockup.png",
+  "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
+  "slug": "design-mockup",
+  "tokens": {
+    "total": 137,
+    "measured": 29,
+    "derived": 66,
+    "default": 42,
+    "colors": 81,
+    "clusters": 4,
+    "regions": 3,
+    "gaps": 3,
+    "shadows": 1,
+    "polarity": "light",
+    "abstained": [
+      "typeFamily",
+      "fontWeight",
+      "componentNames"
+    ]
+  },
+  "background": {
+    "kind": "flat",
+    "gradient": false,
+    "blurred": false,
+    "stops": {
+      "top": "#f4f5f8",
+      "bottom": "#f4f5f8",
+      "left": "#f4f5f8",
+      "right": "#f4f5f8"
+    },
+    "luma": 245,
+    "stripStd": {
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "glows": 0,
+  "type": {
+    "method": "text bands measured from pixels: ink height and line spacing measured; font size inferred at a 0.72 cap-height ratio; weight inferred from median stroke width where it separates",
+    "bands": 0,
+    "sizes": [],
+    "lineHeight": null,
+    "weights": []
+  },
+  "fidelity": {
+    "rendered": [
+      "Button",
+      "TextField",
+      "Select",
+      "Checkbox",
+      "Switch",
+      "Tabs",
+      "Badge",
+      "Card",
+      "Table",
+      "EmptyState"
+    ],
+    "matchedCrops": {
+      "Button": "crops/01-button.png",
+      "Badge": "crops/02-pill.png",
+      "Card": "crops/00-card.png"
+    },
+    "view": "fidelity.html",
+    "report": "report.html"
+  },
+  "steps": [
+    {
+      "label": "extract:image",
+      "ms": 1802
+    },
+    {
+      "label": "generate:library",
+      "ms": 202
+    },
+    {
+      "label": "run-grid",
+      "ms": 40381
+    }
+  ],
+  "grid": {
+    "total": 97,
+    "green": 78,
+    "failing": 19,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 557,
+    "findingsByRule": {
+      "H7": 32,
+      "H1": 7,
+      "H2": 9,
+      "H3": 6,
+      "RTL": 6,
+      "H4": 2,
+      "M2": 14
+    },
+    "red": [
+      {
+        "tile": "Checkbox@rest",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@w320",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "TextField@zoom200",
+        "score": 140,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@zoom200",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Tabs@zoom200",
+        "score": 80,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@long",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "TextField@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Select@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Checkbox@rtl",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@dark",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@maxdata",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 10,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 44292,
+  "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
+}

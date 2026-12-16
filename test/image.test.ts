@@ -4,15 +4,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
+import { writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PNG } from "pngjs";
-import { clusterColors, extractImage, findRegions, cornerRadius, textBands, shadowRows } from "../generator/image.ts";
+import { clusterColors, extractImage, findRegions, cornerRadius, textBands, shadowRows, measureBackground, measureGlow, weightFromStroke } from "../generator/image.ts";
 import { PNG as Png } from "pngjs";
+import { readImage } from "../generator/image.ts";
 
 const board = fileURLToPath(new URL("../spec/fixtures/mood-board/mood-board.png", import.meta.url));
 const mockup = fileURLToPath(new URL("../spec/fixtures/design-mockup/mockup.png", import.meta.url));
 const wikidata = fileURLToPath(new URL("../spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png", import.meta.url));
 const appDesign = fileURLToPath(new URL("../spec/fixtures/real-designs/app-design/app-design.jpg", import.meta.url));
 const businessCard = fileURLToPath(new URL("../spec/fixtures/real-designs/business-card/business-card.jpg", import.meta.url));
+const uniswap = fileURLToPath(new URL("../spec/fixtures/dark-designs/uniswap-dark/swap.png", import.meta.url));
+const visionosApp = fileURLToPath(new URL("../spec/fixtures/dark-designs/visionos-app/app.png", import.meta.url));
+const visionosStore = fileURLToPath(new URL("../spec/fixtures/dark-designs/visionos-store/store.png", import.meta.url));
 
 test("the mood board's navy and orange are both in the measured palette", () => {
   const r = extractImage(board);
@@ -139,3 +146,110 @@ test("a cluster reports the mean of its pixels, not a bucket centre", () => {
   const v = parseInt(hex.slice(1, 3), 16);
   assert.ok(v > 0xf0 && v < 0xf6, `expected a mean between f0 and f6, got ${hex}`);
 });
+
+test("a flat background stays flat; a gradient and a blurred background are measured by their stops", () => {
+  const flat = measureBackground(readImage(mockup));
+  assert.equal(flat.kind, "flat");
+  assert.equal(flat.stops.top, flat.stops.bottom);
+  const grad = measureBackground(readImage(uniswap));
+  assert.equal(grad.gradient, true);
+  assert.equal(grad.blurred, false);
+  assert.notEqual(grad.stops.top, grad.stops.bottom);
+  const blurred = measureBackground(readImage(visionosApp));
+  assert.equal(blurred.blurred, true);
+  assert.equal(blurred.kind, "blurred");
+  const store = measureBackground(readImage(visionosStore));
+  assert.equal(store.kind, "blurred");
+});
+
+test("a dark card over a gradient background is found, marked a container and translucent", () => {
+  const r = extractImage(uniswap);
+  const card = (r.regions ?? []).find((g) => g.kind === "card");
+  assert.ok(card, "the swap card is measured");
+  assert.equal(card!.container, true, "its inputs and button sit inside it");
+  assert.equal(card!.translucent, true, "its fill sits close to the gradient background");
+  assert.ok((card!.radiusPx ?? 0) >= 8, `rounded card, got radius ${card!.radiusPx}`);
+  assert.ok((r.regions ?? []).length >= 6, "the inputs, button and tabs inside it are kept too");
+  assert.equal(r.background?.kind, "gradient");
+});
+
+test("a soft glow is measured around a region and a hard edge is not", () => {
+  const W = 240, H = 160;
+  const png = new Png({ width: W, height: H });
+  const set = (x: number, y: number, r: number, g: number, b: number) => { const i = (W * y + x) << 2; png.data[i] = r; png.data[i + 1] = g; png.data[i + 2] = b; png.data[i + 3] = 255; };
+  const rect = { x: 70, y: 50, w: 100, h: 60 };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    // dark background with a green halo that fades over 20 px outside the rect
+    const dx = Math.max(rect.x - x, x - (rect.x + rect.w - 1), 0);
+    const dy = Math.max(rect.y - y, y - (rect.y + rect.h - 1), 0);
+    const dist = Math.hypot(dx, dy);
+    const inside = x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
+    if (inside) set(x, y, 40, 190, 110);
+    else {
+      const k = dist < 20 ? (1 - dist / 20) ** 2 * 0.5 : 0;
+      set(x, y, Math.round(16 + (40 - 16) * k), Math.round(20 + (190 - 20) * k), Math.round(24 + (110 - 24) * k));
+    }
+  }
+  const glow = measureGlow(png, rect);
+  assert.ok(glow, "the halo is measured");
+  assert.ok(glow!.radiusPx >= 8, `radius ${glow!.radiusPx}`);
+  assert.ok(glow!.deltaLuma > 2, `halo delta ${glow!.deltaLuma}`);
+  // the same rect on a flat background has no halo
+  const plain = new Png({ width: W, height: H });
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (W * y + x) << 2;
+    const inside = x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
+    plain.data[i] = inside ? 40 : 16; plain.data[i + 1] = inside ? 190 : 20; plain.data[i + 2] = inside ? 110 : 24; plain.data[i + 3] = 255;
+  }
+  assert.equal(measureGlow(plain, rect), null);
+});
+
+test("text bands become an inferred type scale: sizes, line height and weights where they separate", () => {
+  // The real UI screenshot has glyph-like bands: sizes are inferred from the
+  // measured ink heights and weights from stroke thickness.
+  const r = extractImage(wikidata);
+  const pt = r.typography.pixel!;
+  assert.ok(pt.sizes.length >= 2, `expected size groups, got ${JSON.stringify(pt.sizes)}`);
+  assert.ok(pt.sizes.every((s) => s.bandHeightPx >= 5 && s.bandHeightPx <= 120));
+  assert.ok(pt.sizes.every((s) => s.fontSizePx === Math.round(s.bandHeightPx / 0.72)));
+  assert.ok(pt.weights.length >= 1 && pt.weights.every((w) => w === 400 || w === 700));
+  // A skeleton mockup's solid bars are not text: type abstains.
+  const m = extractImage(mockup);
+  assert.equal(m.typography.pixel!.bands.filter((b) => b.textLike).length, 0);
+  assert.deepEqual(m.typography.pixel!.sizes, []);
+  assert.deepEqual(m.meta.abstained, ["typeFamily", "fontWeight", "componentNames"]);
+  // Stroke ratio bands: regular, bold, and abstain between them.
+  assert.equal(weightFromStroke(0.1), 400);
+  assert.equal(weightFromStroke(0.25), 700);
+  assert.equal(weightFromStroke(0.18), null);
+});
+
+test("two lines of glyph-like bars give a measured line spacing and an inferred line height", () => {
+  const W = 260, H = 140;
+  const png = new Png({ width: W, height: H });
+  const set = (x: number, y: number, v: number) => { const i = (W * y + x) << 2; png.data[i] = v; png.data[i + 1] = v; png.data[i + 2] = v; png.data[i + 3] = 255; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, 0xdd);
+  for (let y = 20; y < 120; y++) for (let x = 20; x < 240; x++) set(x, y, 0xff);
+  // two text lines: 12 px tall bars, 3 px wide, 3 px gaps, lines 24 px apart
+  for (const top of [40, 64]) for (let y = top; y < top + 12; y++) for (let x = 36; x < 220; x++) if ((x - 36) % 6 < 3) set(x, y, 0x11);
+  const tmp = fileURLToPathSafe(png);
+  try {
+    const r = extractImage(tmp);
+    const pt = r.typography.pixel!;
+    assert.equal(pt.sizes.length, 1, `sizes: ${JSON.stringify(pt.sizes)}`);
+    assert.equal(pt.sizes[0].bandHeightPx, 12);
+    assert.equal(pt.sizes[0].fontSizePx, 17);
+    assert.equal(pt.sizes[0].weight, 700);
+    assert.equal(pt.sizes[0].lineHeightPx, 24);
+    assert.equal(pt.lineHeight?.spacingPx, 24);
+    assert.equal(pt.lineHeight?.normal, Math.round((24 / 17) * 100) / 100);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
+});
+
+function fileURLToPathSafe(png: Png): string {
+  const p = join(tmpdir(), `dex-type-test-${process.pid}.png`);
+  writeFileSync(p, PNG.sync.write(png));
+  return p;
+}

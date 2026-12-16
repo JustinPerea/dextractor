@@ -10,7 +10,7 @@
 // Colours are measured from the pixels; type, spacing and radii abstain and the
 // normalizer marks its defaults. Everything downstream is unchanged.
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
@@ -107,7 +107,10 @@ async function main() {
     });
   }
 
-  // Report: every token next to the crop it came from.
+  const backgroundForReport = result.background;
+  const polarityForReport = result.meta.dominant ? (oklchOf(result.meta.dominant).l < 0.5 ? "dark" : "light") : "light";
+  // Report: every token next to the crop it came from, the measured
+  // background, glows and type, and (after demo:image) the fidelity view.
   {
     const rows: string[] = [];
     for (const [path, t] of flat2(tokens)) {
@@ -132,14 +135,40 @@ async function main() {
     };
     const regionRows = (result.regions ?? []).map((r: Region, i: number) => {
       const crop = cropFiles.find((c) => c.region === i);
-      return `<tr><td>#${i} ${r.kind}${nameFor(i)}</td><td><code>${r.color}</code></td><td>${r.x},${r.y} ${r.w}x${r.h}</td><td>${r.radiusPx ?? "—"}</td><td>${r.textBands.length} text band(s)</td><td>${r.shadowPx ? `shadow ${r.shadowPx}px` : "—"}</td><td>${crop ? `<img src="${crop.file}" width="160">` : ""}</td></tr>`;
+      const notes = [r.translucent ? "translucent: fill blends with the " + (result.background?.kind ?? "gradient") + " background" : "", r.container ? "container: children inside" : ""].filter(Boolean).join("; ") || "opaque";
+      const halo = r.shadowPx ? `shadow ${r.shadowPx}px` : r.glow ? `glow ${r.glow.radiusPx}px, ${r.glow.deltaLuma > 0 ? "+" : ""}${r.glow.deltaLuma} luma` : "—";
+      return `<tr><td>#${i} ${r.kind}${nameFor(i)}</td><td><code>${r.color}</code></td><td>${notes}</td><td>${r.x},${r.y} ${r.w}x${r.h}</td><td>${r.radiusPx ?? "—"}</td><td>${r.textBands.length} text band(s)</td><td>${halo}</td><td>${crop ? `<img src="${crop.file}" width="160">` : ""}</td></tr>`;
     });
+    const bg = result.background;
+    const bgHtml = bg
+      ? `<h2>Background (measured)</h2>
+<p>Kind: <code>${bg.kind}</code>${bg.gradient ? " (a gradient)" : ""}${bg.blurred ? " (blurred or photographic)" : ""}; stops: top <code>${bg.stops.top}</code>, bottom <code>${bg.stops.bottom}</code>, left <code>${bg.stops.left}</code>, right <code>${bg.stops.right}</code>; mean luma ${bg.luma} -> ${polarityForReport}; strip variation (luma std): top ${bg.stripStd.top}, bottom ${bg.stripStd.bottom}. ${bg.kind === "flat" ? "A flat background: one modal colour." : "The stops are measured palette entries, and polarity follows their mean luma."}</p>`
+      : "";
+    const glows = result.glows ?? [];
+    const glowHtml = `<h2>Soft glows (measured)</h2>
+<p>${glows.length ? glows.map((g) => `region #${g.region}: <code>box-shadow: ${g.glow}</code> (radius ${g.radiusPx}px, halo ${g.deltaLuma > 0 ? "+" : ""}${g.deltaLuma} luma against the nearby background)`).join("; ") : "None measured: no ring just outside a region differs from the nearby background on three sides and fades with distance."}</p>`;
+    const pt = result.typography.pixel;
+    const typeHtml = pt && pt.sizes.length
+      ? `<h2>Type from pixels (measured bands, inferred sizes and weights)</h2>
+<p>${pt.method}. Line spacing is measured top-to-top between consecutive bands of the same ink; a font size is inferred from the ink height, so it is marked <code>inferred</code> (method <code>pixel-band</code>), never measured.</p>
+<table><thead><tr><th>Measured ink band</th><th>Inferred font size</th><th>Inferred weight</th><th>Measured line spacing</th><th>Inferred line height</th><th>Bands</th></tr></thead><tbody>${pt.sizes.map((sz) => `<tr><td>${sz.bandHeightPx}px tall</td><td>${sz.fontSizePx}px</td><td>${sz.weight === null ? "abstained (stroke between bands)" : `${sz.weight} — ${sz.weightBasis ?? ""}`}</td><td>${sz.lineHeightPx ? `${sz.lineHeightPx}px` : "—"}</td><td>${sz.lineHeightRatio ? `${sz.lineHeightRatio}× (inferred)` : "—"}</td><td>${sz.count}</td></tr>`).join("")}</tbody></table>
+${pt.lineHeight ? `<p>Line height: measured line spacing <code>${pt.lineHeight.spacingPx}px</code> over inferred size <code>${pt.lineHeight.sizePx}px</code> -> <code>${pt.lineHeight.normal}</code>× (inferred from ${pt.lineHeight.count} line pair(s)).</p>` : "<p>Line height: no repeated-line bands of the same size were found, so line height abstains.</p>"}`
+      : `<h2>Type from pixels</h2>
+<p>No glyph-like text bands were measured (solid bars or no text inside the regions); type abstains and the normalizer's defaults apply.</p>`;
+    const fidelityHtml = existsSync(join(dir, "fidelity.html"))
+      ? `<h2>Fidelity: the generated library beside the crops it came from</h2>
+<p>Side by side, from <code>npm run demo:image</code>: <a href="fidelity.html">fidelity.html</a> (each generated component rendered from the tokens next to the measured crop it was generated from).</p>`
+      : `<p class="kind">Fidelity view: run <code>npm run demo:image</code> to render the generated library's components beside the crops they came from.</p>`;
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${label} — extracted tokens</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:22px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:6px 8px 6px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.kind{text-transform:uppercase;font:600 10px/1 ui-monospace,monospace;letter-spacing:.05em;color:rgba(23,24,28,.55)}img{border-radius:6px;border:1px solid rgba(23,24,28,.12)}</style></head><body>
 <h1>${label} — extracted tokens</h1>
-<p>Source image <code>${basename(file)}</code> (${result.meta.width}x${result.meta.height}, scale ${scale}). Measured from pixels: ${result.meta.clusters} colour clusters, ${result.meta.regions ?? 0} regions, ${result.meta.gaps ?? 0} gap values, ${result.meta.shadows ?? 0} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands. Abstained (needs a vision pass): ${result.meta.abstained.join(", ")}.</p>
+<p>Source image <code>${basename(file)}</code> (${result.meta.width}x${result.meta.height}, scale ${scale}). Measured from pixels: ${result.meta.clusters} colour clusters, ${result.meta.regions ?? 0} regions, ${result.meta.gaps ?? 0} gap values, ${result.meta.shadows ?? 0} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.meta.glows ?? 0)} soft glow${(result.meta.glows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands. Abstained (needs a vision pass): ${result.meta.abstained.join(", ")}.</p>
+${fidelityHtml}
+${bgHtml}
+${glowHtml}
+${typeHtml}
 <h2>Regions and their crops</h2>
-<table><thead><tr><th>Region</th><th>Colour</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow</th><th>Crop</th></tr></thead><tbody>${regionRows.join("")}</tbody></table>
+<table><thead><tr><th>Region</th><th>Colour</th><th>Fill</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow / glow</th><th>Crop</th></tr></thead><tbody>${regionRows.join("")}</tbody></table>
 ${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>
 <p>Type family guess: <code>${String((visionLog.read as { fontFamilyGuess?: string }).fontFamilyGuess ?? "—")}</code>; type scale (CSS px): <code>${JSON.stringify((visionLog.read as { typeScalePx?: unknown }).typeScalePx ?? {})}</code>; radii: <code>${JSON.stringify((visionLog.read as { radiusPx?: unknown }).radiusPx ?? {})}</code>; spacing: <code>${JSON.stringify((visionLog.read as { spacingPx?: unknown }).spacingPx ?? {})}</code>; confidence ${(visionLog.read as { confidence?: number }).confidence}. Model ${(visionLog.served as string) ?? "?"}, ${(visionLog.inputTokens as number) ?? 0} in / ${(visionLog.outputTokens as number) ?? 0} out tokens. Dropped claims: ${((visionLog.dropped as { claim: string; why: string }[]) ?? []).map((d) => `${d.claim} (${d.why})`).join("; ") || "none"}.</p>` : ""}
 <h2>Tokens (${rows.length})</h2>
@@ -151,7 +180,12 @@ ${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>
   const flat = flattenTokens(tokens);
   const byTier = (t: string) => [...flat.keys()].filter((p) => p.startsWith(t + ".")).length;
   const dominant = result.meta.dominant;
+  const background = result.background;
+  // Polarity follows the largest measured colour cluster (the palette's first
+  // entry), as before; the background section reports the gradient stops and
+  // their mean luma beside it.
   const polarity = dominant ? (oklchOf(dominant).l < 0.5 ? "dark" : "light") : "light";
+  const pixelType = result.typography.pixel;
 
   writeFileSync(join(dir, "meta.json"), JSON.stringify({
     slug,
@@ -168,6 +202,10 @@ ${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>
     regions: result.meta.regions,
     gaps: result.meta.gaps,
     shadows: result.meta.shadows,
+    glows: result.meta.glows,
+    background: background ? { kind: background.kind, gradient: background.gradient, blurred: background.blurred, stops: background.stops, luma: background.luma, stripStd: background.stripStd } : undefined,
+    translucentRegions: (result.regions ?? []).filter((r) => r.translucent).length,
+    type: pixelType ? { method: pixelType.method, bands: pixelType.bands.filter((b) => b.textLike).length, sizes: pixelType.sizes, lineHeight: pixelType.lineHeight, weights: pixelType.weights } : undefined,
     scale,
     crops: cropFiles,
     dominantFill: dominant,
@@ -176,8 +214,10 @@ ${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>
     stats,
   }, null, 2) + "\n");
 
-  console.log(`${slug}: ${flat.size} tokens (${stats.measured} measured, ${stats.derived} derived, ${stats.default} default) from ${result.meta.clusters} colour clusters, ${polarity}, ${((Date.now() - started) / 1000).toFixed(2)}s`);
-  console.log(`  measured  ${result.meta.regions ?? 0} regions (corner radii ${(result.regions ?? []).filter((r) => (r.radiusPx ?? 0) > 0).map((r) => r.radiusPx).join(", ") || "none"} px), ${(result.meta.gaps ?? 0)} gap values, ${(result.meta.shadows ?? 0)} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands`);
+  console.log(`${slug}: ${flat.size} tokens (${stats.measured} measured, ${stats.derived} derived, ${stats.inferred} inferred, ${stats.default} default) from ${result.meta.clusters} colour clusters, ${polarity}, ${((Date.now() - started) / 1000).toFixed(2)}s`);
+  console.log(`  measured  ${result.meta.regions ?? 0} regions (corner radii ${(result.regions ?? []).filter((r) => (r.radiusPx ?? 0) > 0).map((r) => r.radiusPx).join(", ") || "none"} px), ${(result.meta.gaps ?? 0)} gap values, ${(result.meta.shadows ?? 0)} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.meta.glows ?? 0)} soft glow${(result.meta.glows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands`);
+  if (background) { const bgLabel = background.kind === "flat" ? "flat" : [background.gradient ? "gradient" : "", background.blurred ? "blurred or photographic" : ""].filter(Boolean).join(" + ") || background.kind; console.log(`  background ${bgLabel}: top ${background.stops.top}, bottom ${background.stops.bottom}, luma ${background.luma} -> ${polarity}`); }
+  if (pixelType && pixelType.sizes.length) console.log(`  type      from pixels: ${pixelType.sizes.length} size group(s) (inferred sizes ${pixelType.sizes.map((s) => s.fontSizePx + "px").join(", ")}; weights ${pixelType.weights.join(", ") || "abstained"}${pixelType.lineHeight ? `; line height ${pixelType.lineHeight.normal}×` : ""})`);
   console.log(`  abstained: ${result.meta.abstained.join(", ")}${vision ? " (filled by the vision read, marked inferred)" : " (defaults, marked default)"}`);
   console.log(`  report    ${join(dir, "report.html")} (${cropFiles.length} crops)`);
 }

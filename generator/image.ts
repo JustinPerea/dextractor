@@ -14,17 +14,52 @@ import { join } from "node:path";
 import { PNG } from "pngjs";
 import { differenceCiede2000, formatHex, parse } from "culori";
 
+export type Background = {
+  kind: "flat" | "gradient" | "blurred";
+  gradient: boolean;
+  blurred: boolean;
+  stops: { top: string; bottom: string; left: string; right: string };
+  /** Mean luma (0-255) of the top and bottom background strips; polarity follows it. */
+  luma: number;
+  /** Per-strip spatial variation (luma std): high on a blurred or photo background. */
+  stripStd: { top: number; bottom: number };
+  dominant: string;
+};
+
+export type Glow = {
+  /** CSS box-shadow form of the soft glow, e.g. "0 0 18px rgba(52,199,123,0.35)". */
+  glow: string;
+  radiusPx: number;
+  color: string;
+  alpha: number;
+  /** Signed luma difference of the halo against the far background (positive = brighter). */
+  deltaLuma: number;
+  region: number;
+};
+
+export type PixelType = {
+  /** Text bands that look like glyphs (several short ink runs per row), measured from pixels. */
+  bands: { region: number; y0: number; y1: number; height: number; x0: number; x1: number; ink: string; strokePx: number; runsPerRow: number; weight: number | null; textLike: boolean }[];
+  /** Size groups: measured ink band height -> inferred font size, with weight and line height where measurable. */
+  sizes: { bandHeightPx: number; fontSizePx: number; weight: number | null; weightBasis: string | null; lineHeightPx: number | null; lineHeightRatio: number | null; count: number }[];
+  lineHeight: { normal: number; spacingPx: number; sizePx: number; count: number } | null;
+  weights: number[];
+  method: string;
+};
+
 export type ImageExtraction = {
   colors: { palette: { normalized: string; count: number }[]; occurrences: { hex: string; paints: "fill"; area: number }[] };
-  typography: { styles: { size: string; family: string; count: number }[] };
+  typography: { styles: { size: string; family: string; count: number }[]; pixel?: PixelType };
   spacing: { commonValues: { px: number; count: number }[] };
   borderRadius: { values: { value: string; count: number }[] };
   shadows?: { shadow: string }[];
+  glows?: Glow[];
+  background?: Background;
   components: Record<string, unknown>;
   regions?: Region[];
   textBands?: { y0: number; y1: number; height: number; x0: number; x1: number; ink: string; region: number }[];
   gaps?: { px: number; count: number }[];
-  meta: { width: number; height: number; sampled: number; clusters: number; dominant: string | null; abstained: string[]; regions?: number; gaps?: number; shadows?: number; scale?: number };
+  meta: { width: number; height: number; sampled: number; clusters: number; dominant: string | null; abstained: string[]; regions?: number; gaps?: number; shadows?: number; glows?: number; scale?: number };
 };
 
 const toLab = (hex: string) => parse(hex)!;
@@ -100,11 +135,21 @@ export function clusterColors(png: PNG, opts: { step?: number; mergeDeltaE?: num
 export function extractImage(path: string, opts: { scale?: number } = {}): ImageExtraction {
   const scale = opts.scale ?? 1;
   const png = readImage(path);
-  const bg = dominantColor(png);
-  const raw = findRegions(png);
+  const background = measureBackground(png);
+  const bg = background.dominant;
+  const raw = findRegions(png, { bgStops: [background.stops.top, background.stops.bottom] });
   // Drop thin bands and regions contained in a bigger one: those are the text
   // and content of the region that holds them, not components of their own.
-  const kept = raw.filter((r) => r.h > 8 && !raw.some((o) => o !== r && o.area > r.area && o.x <= r.x && o.y <= r.y && o.x + o.w >= r.x + r.w && o.y + o.h >= r.y + r.h));
+  // Drop thin bands and small children contained in a bigger region: those
+  // are the text and content of the region that holds them. A child that fills
+  // at least 10% of its container's box is a component of its own (an input or
+  // button inside a card), so it stays.
+  const kept = raw.filter((r) => {
+    if (r.h <= 8) return false;
+    const container = raw.find((o) => o !== r && o.area > r.area && o.x <= r.x && o.y <= r.y && o.x + o.w >= r.x + r.w && o.y + o.h >= r.y + r.h);
+    if (!container) return true;
+    return (r.w * r.h) >= 0.1 * (container.w * container.h);
+  });
   const regions: Region[] = kept.map((r) => {
     const radiusPx = cornerRadius(png, r, bg);
     const bands = textBands(png, { ...r, radiusPx });
@@ -116,7 +161,14 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
     const accentish = (() => { const n = parseInt(r.color.slice(1), 16); const mx = Math.max((n >> 16) & 255, (n >> 8) & 255, n & 255), mn = Math.min((n >> 16) & 255, (n >> 8) & 255, n & 255); return mx - mn > 60; })();
     const kind: Region["kind"] = pill ? "pill" : accentish && r.h >= 20 && r.h <= 80 && r.w >= 60 && bands.length ? "button" : r.w >= 150 && r.h >= 80 && (radiusPx ?? 0) >= 4 ? "card" : "region";
     const shadowPx = kind === "card" ? shadowRows(png, r) : null;
-    return { x: r.x, y: r.y, w: r.w, h: r.h, area: r.area, color: r.color, radiusPx, kind, labelInk, textBands: bands, padInline, padBlock, shadowPx };
+    const container = r.area / (r.w * r.h) < 0.5;
+    // A card whose fill sits close to a gradient or blurred background is a
+    // translucent glass surface: the colour measured is the blend, not an
+    // opaque fill.
+    const translucent = kind === "card" && background.kind !== "flat" &&
+      Math.min(deltaE(toLab(r.color), toLab(background.stops.top)), deltaE(toLab(r.color), toLab(background.stops.bottom))) <= 14;
+    const glow = shadowPx || container ? null : measureGlow(png, r);
+    return { x: r.x, y: r.y, w: r.w, h: r.h, area: r.area, color: r.color, radiusPx, kind, labelInk, textBands: bands, padInline, padBlock, shadowPx, container, translucent, glow };
   });
   const css = (n: number) => Math.round((n / scale) * 10) / 10;
   // Gaps: horizontally or vertically aligned non-overlapping region pairs.
@@ -146,19 +198,45 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
     crop: { x: r.x, y: r.y, w: r.w, h: r.h },
   }));
   const clusters = clusterColors(png);
-  const total = clusters.reduce((a, c) => a + c.count, 0) || 1;
-  const palette = clusters.map((c) => ({ normalized: c.hex, count: c.count }));
-  const occurrences = clusters.map((c) => ({ hex: c.hex, paints: "fill" as const, area: Math.round((c.count / total) * png.width * png.height) }));
+  // Gradient and blurred backgrounds are described by their stops, and
+  // translucent card fills by the colour measured over them: both are measured
+  // palette entries, so the tokens see them instead of only the modal colour.
+  const paletteClusters = [...clusters];
+  const addColour = (hex: string, count: number) => {
+    if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+    if (paletteClusters.some((c) => deltaE(toLab(c.hex), toLab(hex)) <= 4)) return;
+    paletteClusters.push({ hex, count });
+  };
+  if (background.kind !== "flat") {
+    addColour(background.stops.top, Math.round(png.width * png.height * 0.02));
+    addColour(background.stops.bottom, Math.round(png.width * png.height * 0.02));
+  }
+  for (const r of regions) if (r.translucent) addColour(r.color, Math.round(r.area));
+  paletteClusters.sort((a, b) => b.count - a.count);
+  const glows: Glow[] = [];
+  regions.forEach((r, i) => {
+    if (!r.glow) return;
+    const n = parseInt(r.glow.color.slice(1), 16);
+    const rgb = `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+    glows.push({ glow: `0 0 ${css(r.glow.radiusPx)}px rgba(${rgb},${r.glow.alpha})`, radiusPx: r.glow.radiusPx, color: r.glow.color, alpha: r.glow.alpha, deltaLuma: r.glow.deltaLuma, region: i });
+  });
+  const total = paletteClusters.reduce((a, c) => a + c.count, 0) || 1;
+  const palette = paletteClusters.map((c) => ({ normalized: c.hex, count: c.count }));
+  const occurrences = paletteClusters.map((c) => ({ hex: c.hex, paints: "fill" as const, area: Math.round((c.count / total) * png.width * png.height) }));
+  const pixel = measurePixelType(png, regions);
   return {
     colors: { palette, occurrences },
     // Measured from pixels: corner radii, the gaps between regions, the text
-    // line bands and the shadows. What pixels cannot say — the type family and
-    // weight, the component names — abstains (or comes from a vision pass that
-    // names them, marked inferred).
-    typography: { styles: [] },
+    // line bands, the shadows and glows, the background gradient or blur, and
+    // translucent fills. What pixels cannot say — the type family, and the
+    // weight where stroke thickness does not separate — abstains (or comes
+    // from a vision pass that names them, marked inferred).
+    typography: { styles: [], pixel },
     spacing: { commonValues: gaps.map((g) => ({ px: g.px, count: g.count })) },
     borderRadius: { values: [...radii.entries()].sort((a, b) => a[0] - b[0]).map(([px, count]) => ({ value: `${px}px`, count })) },
     shadows,
+    glows,
+    background,
     components: { buttons, inputs: [], badges },
     regions,
     textBands: textBandsAll,
@@ -169,10 +247,11 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
       sampled: palette.reduce((a, c) => a + c.count, 0),
       clusters: clusters.length,
       dominant: palette[0]?.normalized ?? null,
-      abstained: ["typeFamily", "fontWeight", "componentNames"],
+      abstained: ["typeFamily", ...(pixel.weights.length ? [] : ["fontWeight"]), "componentNames"],
       regions: regions.length,
       gaps: gaps.length,
       shadows: shadows.length,
+      glows: glows.length,
       scale,
     },
   };
@@ -188,6 +267,12 @@ export type Region = {
   color: string; radiusPx: number | null; kind: "card" | "button" | "pill" | "region";
   labelInk: string | null; textBands: { y0: number; y1: number; height: number; x0: number; x1: number; ink: string }[];
   padInline: number | null; padBlock: number | null; shadowPx: number | null;
+  /** True when the region is a container with children inside it (its own pixels fill < 50% of its box). */
+  container?: boolean;
+  /** True when the fill blends with a gradient or blurred background: a translucent glass surface. */
+  translucent?: boolean;
+  /** Soft halo measured around the region, brighter or darker than the far background. */
+  glow?: { radiusPx: number; deltaLuma: number; color: string; alpha: number } | null;
 };
 
 const lum = (hex: string) => {
@@ -196,13 +281,17 @@ const lum = (hex: string) => {
 };
 
 /** Connected components of non-background pixels, per quantized colour. */
-export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: number; minFill?: number } = {}): { x: number; y: number; w: number; h: number; area: number; color: string }[] {
+export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: number; minCoverage?: number; bgStops?: string[] } = {}): { x: number; y: number; w: number; h: number; area: number; color: string }[] {
   const minArea = opts.minArea ?? 400;
   const maxRegions = opts.maxRegions ?? 40;
-  // A real UI region is a solid rectangle-like shape; a patch of a photograph
-  // (fur, desk texture) is an irregular blob of the same quantized colour, so
-  // its area fills only a small part of its bounding box. Abstain on those.
-  const minFill = opts.minFill ?? 0.6;
+  // A real UI region fills its bounding box along the box's border: a solid
+  // card, button or pill, or a card container whose children sit inside it
+  // (its own pixels cover the border ring even when they fill only a fraction
+  // of the box). A patch of a photograph (fur, desk texture) is an irregular
+  // blob of the same quantized colour, so its bbox border is mostly other
+  // colours. Measuring the border coverage, not the area fill, keeps cards
+  // with children and still abstains on photo texture.
+  const minCoverage = opts.minCoverage ?? 0.6;
   const w = png.width, h = png.height;
   const key = (i: number) => String(((png.data[i] >> 3) << 10) | ((png.data[i + 1] >> 3) << 5) | (png.data[i + 2] >> 3));
   // The background is the modal quantized colour of the top and bottom rows
@@ -211,6 +300,8 @@ export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: num
   // modal colour, so taking one corner would turn the whole page into a
   // "region" that contains, and so hides, every element on it.
   const bgKey = modalBorderKey(png) ?? key(0);
+  const stopsLab = (opts: string[]) => opts.map((s) => toLab(s));
+  const bgLabs = stopsLab(opts.bgStops ?? []);
   const seen = new Uint8Array(w * h);
   const out: { x: number; y: number; w: number; h: number; area: number; color: string; sums: { r: number; g: number; b: number; n: number } }[] = [];
   const stack: number[] = [];
@@ -250,8 +341,19 @@ export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: num
         const fullHeightBar = bh >= h * 0.95 && (minX === 0 || maxX === w - 1);
         const fullWidthBar = bw >= w * 0.95 && (minY === 0 || maxY === h - 1);
         if (fullHeightBar || fullWidthBar) continue;
-        if (area / (bw * bh) < minFill) continue;
+        // Border coverage: sample the bbox perimeter, inset 1 px, corners excluded.
+        const c = Math.min(8, Math.floor(Math.min(bw, bh) / 4));
+        let tot = 0, hit = 0;
+        const check = (x: number, y: number) => { tot++; if (key(((w * y + x) << 2)) === colorKey) hit++; };
+        for (let x = minX + 1 + c; x <= maxX - 1 - c; x += 2) { check(x, minY + 1); check(x, maxY - 1); }
+        for (let y = minY + 1 + c; y <= maxY - 1 - c; y += 2) { check(minX + 1, y); check(maxX - 1, y); }
+        if (!tot || hit / tot < minCoverage) continue;
         const hex = `#${[r / area, g / area, b / area].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+        // A blurred or gradient background band that touches the image border
+        // and matches the top or bottom background stop is page backdrop, not a
+        // component (the dark sky band beside a glass window, the page margins).
+        const touchesBorder = minX === 0 || minY === 0 || maxX === w - 1 || maxY === h - 1;
+        if (touchesBorder && area >= w * h * 0.01 && bgLabs.some((lab) => deltaE(toLab(hex), lab) <= 10)) continue;
         out.push({ x: minX, y: minY, w: bw, h: bh, area, color: hex, sums: { r, g, b, n: area } });
       }
     }
@@ -260,6 +362,124 @@ export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: num
     .sort((a, b) => b.area - a.area)
     .slice(0, maxRegions)
     .map(({ x, y, w, h, area, color }) => ({ x, y, w, h, area, color }));
+}
+
+function stripStats(png: PNG, kind: "top" | "bottom" | "left" | "right"): { hex: string; luma: number; std: number; share: number } {
+  const w = png.width, h = png.height;
+  // Sample a few rows/columns just inside the border (1% in): a 1-px page
+  // border line or a drop shadow along the very edge is chrome, not the page
+  // background, and would otherwise read as a gradient stop.
+  const inset = Math.max(2, Math.round(Math.min(w, h) * 0.01));
+  const lines: number[][] = [];
+  if (kind === "top") for (let y = inset; y < inset + 3; y++) lines.push(Array.from({ length: Math.floor(w / 2) }, (_, k) => (y * w + k * 2) << 2));
+  else if (kind === "bottom") for (let y = h - 1 - inset; y > h - 4 - inset; y--) lines.push(Array.from({ length: Math.floor(w / 2) }, (_, k) => (y * w + k * 2) << 2));
+  else if (kind === "left") for (let x = inset; x < inset + 3; x++) lines.push(Array.from({ length: Math.floor(h / 2) }, (_, k) => ((k * 2) * w + x) << 2));
+  else for (let x = w - 1 - inset; x > w - 4 - inset; x--) lines.push(Array.from({ length: Math.floor(h / 2) }, (_, k) => ((k * 2) * w + x) << 2));
+  const lineStats = lines.map((pxs) => {
+    const buckets = new Map<string, { n: number; r: number; g: number; b: number }>();
+    let n = 0, l = 0, l2 = 0;
+    for (const i of pxs) {
+      const r = png.data[i], g = png.data[i + 1], b = png.data[i + 2];
+      const lv = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      n++; l += lv; l2 += lv * lv;
+      const k = String(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
+      const cur = buckets.get(k) ?? { n: 0, r: 0, g: 0, b: 0 };
+      cur.n++; cur.r += r; cur.g += g; cur.b += b;
+      buckets.set(k, cur);
+    }
+    const best = [...buckets.values()].sort((a, b) => b.n - a.n)[0];
+    const hex = best ? `#${[best.r / best.n, best.g / best.n, best.b / best.n].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}` : "#000000";
+    const mean = n ? l / n : 0;
+    const std = n ? Math.sqrt(Math.max(0, l2 / n - mean * mean)) : 0;
+    return { hex, luma: mean, std, share: best && n ? best.n / n : 0 };
+  });
+  // Representative line: the one with the median modal share; share is the mean.
+  const byShare = lineStats.slice().sort((a, b) => a.share - b.share);
+  const rep = byShare[Math.floor(byShare.length / 2)];
+  const share = lineStats.reduce((a, s) => a + s.share, 0) / Math.max(1, lineStats.length);
+  const std = lineStats.reduce((a, s) => a + s.std, 0) / Math.max(1, lineStats.length);
+  return { hex: rep.hex, luma: Math.round(rep.luma * 10) / 10, std: Math.round(std * 10) / 10, share };
+}
+
+/**
+ * Measure the background from its four border strips: the modal colour of each
+ * strip, whether it is a gradient (top differs from bottom, or left from
+ * right) and whether it is blurred or photographic (the top or bottom strip is
+ * spread over many colours, not one). A flat background is the old single
+ * modal colour; a gradient or blurred one is described by its stops instead.
+ */
+export function measureBackground(png: PNG): Background {
+  const top = stripStats(png, "top"), bottom = stripStats(png, "bottom"), left = stripStats(png, "left"), right = stripStats(png, "right");
+  const gradient = deltaE(toLab(top.hex), toLab(bottom.hex)) >= 4 || deltaE(toLab(left.hex), toLab(right.hex)) >= 4;
+  const blurred = top.share < 0.6 || bottom.share < 0.6;
+  const kind: Background["kind"] = blurred ? "blurred" : gradient ? "gradient" : "flat";
+  return {
+    kind,
+    gradient,
+    blurred,
+    stops: { top: top.hex, bottom: bottom.hex, left: left.hex, right: right.hex },
+    luma: Math.round(((top.luma + bottom.luma) / 2) * 10) / 10,
+    stripStd: { top: top.std, bottom: bottom.std },
+    dominant: dominantColor(png),
+  };
+}
+
+/** A soft halo around a region: rings just outside each side differ in luma from the nearby background on at least three sides and fade with distance. */
+export function measureGlow(png: PNG, r: { x: number; y: number; w: number; h: number }): { radiusPx: number; deltaLuma: number; color: string; alpha: number } | null {
+  const w = png.width, h = png.height;
+  if (Math.min(r.w, r.h) < 28) return null;
+  type Side = "top" | "bottom" | "left" | "right";
+  const sides: Side[] = ["top", "bottom", "left", "right"];
+  const sample = (side: Side, d: number) => {
+    let sr = 0, sg = 0, sb = 0, sl = 0, n = 0;
+    const add = (x: number, y: number) => {
+      if (x < 0 || y < 0 || x >= w || y >= h) return;
+      const i = (w * y + x) << 2;
+      sr += png.data[i]; sg += png.data[i + 1]; sb += png.data[i + 2];
+      sl += 0.2126 * png.data[i] + 0.7152 * png.data[i + 1] + 0.0722 * png.data[i + 2];
+      n++;
+    };
+    const xa = r.x + Math.round(r.w * 0.2), xb = r.x + Math.round(r.w * 0.8);
+    const ya = r.y + Math.round(r.h * 0.2), yb = r.y + Math.round(r.h * 0.8);
+    if (side === "top") for (let x = xa; x <= xb; x += 2) add(x, r.y - d);
+    else if (side === "bottom") for (let x = xa; x <= xb; x += 2) add(x, r.y + r.h - 1 + d);
+    else if (side === "left") for (let y = ya; y <= yb; y += 2) add(r.x - d, y);
+    else for (let y = ya; y <= yb; y += 2) add(r.x + r.w - 1 + d, y);
+    return n ? { r: sr / n, g: sg / n, b: sb / n, l: sl / n } : null;
+  };
+  const valid: { side: Side; dNear: number; near: { r: number; g: number; b: number; l: number }; far: { l: number } }[] = [];
+  for (const side of sides) {
+    const near = sample(side, 4), mid = sample(side, 8), far = sample(side, 16);
+    if (!near || !mid || !far) continue;
+    const dNear = near.l - far.l;
+    if (Math.abs(dNear) < 1.5) continue;
+    // A halo fades with distance: the ring at 8 px is closer to the far
+    // background than the ring at 4 px. A hard edge (a bezel, a neighbour) does
+    // not fade and is not a glow.
+    if (Math.abs(mid.l - far.l) > Math.abs(dNear) * 0.92) continue;
+    valid.push({ side, dNear, near, far });
+  }
+  if (valid.length < 3) return null;
+  const sign = valid.filter((v) => v.dNear > 0).length >= 3 ? 1 : valid.filter((v) => v.dNear < 0).length >= 3 ? -1 : 0;
+  if (!sign) return null;
+  const agree = valid.filter((v) => Math.sign(v.dNear) === sign);
+  const dNear = medianOf(agree.map((v) => v.dNear));
+  let radius = 4;
+  for (const d of [8, 12, 16]) {
+    const ok = sides.filter((side) => {
+      const near = sample(side, d), far = sample(side, 16);
+      return near && far && Math.sign(near.l - far.l) === sign && Math.abs(near.l - far.l) >= 0.6;
+    }).length;
+    if (ok >= 3) radius = d;
+    else break;
+  }
+  if (radius < 8) return null; // a 4 px falloff is antialiasing at an edge, not a glow
+  const cr = agree.reduce((a, v) => a + v.near.r, 0) / agree.length;
+  const cg = agree.reduce((a, v) => a + v.near.g, 0) / agree.length;
+  const cb = agree.reduce((a, v) => a + v.near.b, 0) / agree.length;
+  const hex = `#${[cr, cg, cb].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  const alpha = Math.min(0.6, Math.max(0.08, Math.round((Math.abs(dNear) / 255) * 2.5 * 100) / 100));
+  return { radiusPx: radius, deltaLuma: Math.round(dNear * 10) / 10, color: hex, alpha };
 }
 
 /** The modal quantized colour key of the top and bottom rows (the background). */
@@ -382,4 +602,118 @@ export function shadowRows(png: PNG, r: { x: number; y: number; w: number; h: nu
     else if (rows > 0) break;
   }
   return rows >= 1 && rows <= 8 ? rows : null;
+}
+
+// ---- type from pixels (round 54): measured text bands -> a type scale -------
+//
+// A text band's ink height and its line-to-line spacing are measured from the
+// pixels. A font size is inferred from the ink height with an assumed
+// cap-height ratio (0.72 em, typical of a sans face), so sizes are marked
+// inferred, never measured. A weight is told apart only when the ink's median
+// stroke width relative to the band height separates cleanly into the regular,
+// medium, semibold and bold bands; otherwise the weight abstains. A solid bar
+// (a skeleton placeholder, a rule) has one ink run per row and is not text.
+
+const CAP_RATIO = 0.72;
+
+function hexAt(png: PNG, x: number, y: number): string {
+  const i = ((png.width * y + x) << 2);
+  return `#${[png.data[i], png.data[i + 1], png.data[i + 2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function medianOf(a: number[]): number {
+  if (!a.length) return 0;
+  const s = a.slice().sort((x, y) => x - y);
+  return s[Math.floor(s.length / 2)];
+}
+
+/** Stroke thickness in px relative to ink height -> 700 or 400, or null when the ratio sits between the bands and cannot be told apart. */
+export function weightFromStroke(ratio: number): number | null {
+  if (ratio >= 0.22) return 700;
+  if (ratio <= 0.15) return 400;
+  return null;
+}
+
+export function measurePixelType(png: PNG, regions: Region[]): PixelType {
+  const bands: PixelType["bands"] = [];
+  for (let ri = 0; ri < regions.length; ri++) {
+    const r = regions[ri];
+    const regLab = toLab(r.color);
+    for (const b of r.textBands) {
+      const runs: number[] = [];
+      const rowRuns: number[] = [];
+      for (let y = b.y0; y <= b.y1; y++) {
+        let run = 0, count = 0;
+        for (let x = b.x0; x <= b.x1 + 1; x++) {
+          const ink = x <= b.x1 && deltaE(toLab(hexAt(png, x, y)), regLab) > 25;
+          if (ink) run++;
+          else if (run > 0) { runs.push(run); count++; run = 0; }
+        }
+        rowRuns.push(count);
+      }
+      const strokePx = Math.round(medianOf(runs) * 10) / 10;
+      const runsPerRow = Math.round(medianOf(rowRuns) * 10) / 10;
+      const width = b.x1 - b.x0 + 1;
+      const textLike = runsPerRow >= 3 && strokePx > 0 && strokePx <= 0.4 * b.height && width >= 8 && b.height >= 5 && b.height <= 120;
+      const ratio = b.height ? strokePx / b.height : 0;
+      bands.push({ region: ri, y0: b.y0, y1: b.y1, height: b.height, x0: b.x0, x1: b.x1, ink: b.ink, strokePx, runsPerRow, weight: textLike ? weightFromStroke(ratio) : null, textLike });
+    }
+  }
+  // Line spacing: consecutive text-like bands in one region, similar height and
+  // ink, overlapping horizontally -> top-to-top distance in px (measured).
+  const spacings: { px: number; sizePx: number; weight: number | null }[] = [];
+  for (let ri = 0; ri < regions.length; ri++) {
+    const bs = bands.filter((b) => b.region === ri && b.textLike).sort((a, b) => a.y0 - b.y0);
+    for (let i = 1; i < bs.length; i++) {
+      const a = bs[i - 1], b = bs[i];
+      const sameSize = Math.abs(a.height - b.height) <= Math.max(1, a.height * 0.2);
+      const sameInk = deltaE(toLab(a.ink), toLab(b.ink)) <= 10;
+      const overlap = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0;
+      const gap = b.y0 - a.y0;
+      if (sameSize && sameInk && overlap && gap > b.height && gap <= b.height * 4) {
+        spacings.push({ px: gap, sizePx: Math.round(a.height / CAP_RATIO), weight: a.weight });
+      }
+    }
+  }
+  // Size groups: measured ink height -> inferred font size.
+  const text = bands.filter((b) => b.textLike);
+  const sorted = text.slice().sort((a, b) => b.height - a.height);
+  const groups: { heights: number[]; weights: (number | null)[]; bands: typeof bands }[] = [];
+  for (const b of sorted) {
+    const g = groups.find((x) => Math.abs(medianOf(x.heights) - b.height) <= Math.max(1, b.height * 0.12));
+    if (g) { g.heights.push(b.height); g.weights.push(b.weight); g.bands.push(b); }
+    else groups.push({ heights: [b.height], weights: [b.weight], bands: [b] });
+  }
+  const sizes = groups.map((g) => {
+    const bandHeightPx = medianOf(g.heights);
+    const fontSizePx = Math.round(bandHeightPx / CAP_RATIO);
+    const ws = g.weights.filter((w): w is number => w !== null);
+    const weight = ws.length ? Math.round(medianOf(ws)) : null;
+    const sp = spacings.filter((s) => Math.abs(s.sizePx - fontSizePx) <= 1).map((s) => s.px);
+    const lineHeightPx = sp.length ? medianOf(sp) : null;
+    return {
+      bandHeightPx,
+      fontSizePx,
+      weight,
+      weightBasis: weight === null ? null : `median ink stroke ${medianOf(g.bands.filter((b) => b.weight !== null).map((b) => b.strokePx))}px over a ${bandHeightPx}px band`,
+      lineHeightPx,
+      lineHeightRatio: lineHeightPx ? Math.round((lineHeightPx / fontSizePx) * 100) / 100 : null,
+      count: g.bands.length,
+    };
+  }).sort((a, b) => b.fontSizePx - a.fontSizePx);
+  const allSp = spacings.map((s) => s.px);
+  const lineHeight = allSp.length
+    ? (() => {
+      const spacingPx = medianOf(allSp);
+      const sizePx = Math.round(medianOf(spacings.map((s) => s.sizePx)));
+      return { normal: Math.round((spacingPx / sizePx) * 100) / 100, spacingPx, sizePx, count: allSp.length };
+    })()
+    : null;
+  return {
+    bands,
+    sizes,
+    lineHeight,
+    weights: [...new Set(sizes.map((s) => s.weight).filter((w): w is number => w !== null))].sort((a, b) => a - b),
+    method: "text bands measured from pixels: ink height and line spacing measured; font size inferred at a 0.72 cap-height ratio; weight inferred from median stroke width where it separates",
+  };
 }
