@@ -38,7 +38,9 @@ const APPROVED_END_CARD_HTML = END_CARD.html
 // originals), with the start time in the new take for each original start.
 const RETAKE: Record<string, Record<string, { src: string; start: number }>> = {
   "02-red-grid": { "2.5": { src: "02-red-grid-97", start: 2.5 }, "0.5": { src: "02-red-grid-97", start: 0.8 }, "4.3": { src: "02-red-grid-97", start: 5.0 } },
-  "03-heal": { "2.5": { src: "03-heal-97", start: 2.5 }, "36": { src: "03-heal-97", start: 21.5 }, "52": { src: "03-heal-97", start: 38.5 } },
+  // The live heal re-filmed on Dec 16 at 16:20 UTC: seven fixer subagents, first
+  // accepted patch at about 13.5 s of the take, 97 of 97 at about 43.5 s.
+  "03-heal": { "2.5": { src: "03-heal-97", start: 12.0 }, "36": { src: "03-heal-97", start: 31.0 }, "52": { src: "03-heal-97", start: 41.0 } },
   "04a-b-pass1": { "1.5": { src: "04a-b-pass1-97", start: 1.5 } },
   "04b-swap": { "0.6": { src: "04b-swap-97", start: 0.6 }, "20.4": { src: "04b-swap-97", start: 6.8 }, "25.3": { src: "04b-swap-97", start: 10.0 } },
   "04c-swap-back": { "17": { src: "04c-swap-back-97", start: 12.0 } },
@@ -47,16 +49,19 @@ const RETAKE: Record<string, Record<string, { src: string; start: number }>> = {
 
 // Text edits the new footage forces (not yet approved): each maps the exact
 // original string to its replacement. The tile count change is the approved one.
-const REPLAY_CORNER = "replay of a recorded live heal · real gate";
+// The heal scene is live (re-filmed after the usage cap reset), so the corner
+// labels say real time as in the original; segments 1 and 2 are contiguous and
+// 4 s are skipped before segment 3.
+const HEAL_CORNER: Record<string, string> = { "12": "real time · not sped up", "31": "real time · not sped up", "41": "real time · one cut, 4 s skipped" };
 const FORCED: [string, string][] = [
   ["Under real conditions, 15 of 85 tiles fail.", "Under real conditions, 20 of 97 tiles fail."],
   ["85-tile stress grid", "97-tile stress grid"],
   ["Reference B, goodmachines.ai, on a fresh pass-1 library: 14 red.", "Reference B, goodmachines.ai, on a fresh pass-1 library: 19 red."],
-  ["/heal: six fixers patch the failing look files in parallel.", "A recorded live heal: the model's patches for each failing look file."],
-  ["The gate refuses what doesn't hold: a TextField fix that grew every Rest instance 18 px.", "The gate refuses what doesn't hold: a Switch patch with an unpaired disabled state."],
+  ["/heal: six fixers patch the failing look files in parallel.", "/heal: seven fixers patch the failing look files in parallel."],
+  ["The gate refuses what doesn't hold: a TextField fix that grew every Rest instance 18 px.", "The gate refuses what doesn't hold: a Checkbox fix with an unpaired disabled state."],
   ["FIDELITY_PIXELS · the file is restored byte for byte", "UNPAIRED_FORCE_STATE · the file is restored byte for byte"],
-  ["85 of 85 green in 56 s. 7 patches accepted, 8 refused.", "97 of 97 green. 7 patches accepted, 3 refused."],
-  ["Every fixer turn served by DeepSeek V4.1 Flash on Ultra-fast, via Nexus Auto.", "Every reply served through Nexus Auto: DeepSeek V4.1 Flash on Ultra-fast, and GLM."],
+  ["85 of 85 green in 56 s. 7 patches accepted, 8 refused.", "97 of 97 green in 30 s. 7 patches accepted, 4 refused."],
+  ["Every fixer turn served by DeepSeek V4.1 Flash on Ultra-fast, via Nexus Auto.", "Every fixer turn routed by Nexus Auto; this run it chose Claude Opus."],
 ];
 const forced = (s?: string) => { if (!s) return s; let out = s; for (const [a, b] of FORCED) out = out.split(a).join(b); return out; };
 
@@ -66,7 +71,7 @@ const segs: Seg[] = draft.map((s, i): Seg => {
   const r = RETAKE[s.src]?.[String(s.start)];
   if (!r) return s;
   const isHeal = s.src === "03-heal";
-  return { ...s, src: r.src, start: r.start, caption: forced(s.caption), sub: forced(s.sub), corner: isHeal ? REPLAY_CORNER : s.corner };
+  return { ...s, src: r.src, start: r.start, caption: forced(s.caption), sub: forced(s.sub), corner: isHeal ? HEAL_CORNER[String(r.start)] : s.corner };
 });
 
 async function main() {
@@ -103,7 +108,7 @@ async function main() {
   const list = join(WORK, "list.txt");
   writeFileSync(list, files.map((f) => `file '${f}'`).join("\n") + "\n");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", OUT]);
-  writeFileSync(join(root, "footage/dextractor-preview-97.json"), JSON.stringify({ out: OUT, segments: manifest, approved: ["tile count 97", "224 planning messages", "29 fixer turns"], forced: FORCED, replayCorner: REPLAY_CORNER }, null, 2) + "\n");
+  writeFileSync(join(root, "footage/dextractor-preview-97.json"), JSON.stringify({ out: OUT, segments: manifest, approved: ["tile count 97", "224 planning messages", "29 fixer turns"], forced: FORCED, healCorner: HEAL_CORNER }, null, 2) + "\n");
   const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", OUT]).toString().trim());
   console.log(`preview cut: ${OUT} · ${dur.toFixed(1)} s (planned ${total.toFixed(1)} s) · ${segs.length} segments`);
 }
