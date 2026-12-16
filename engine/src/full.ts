@@ -199,6 +199,31 @@ async function replayHeal(library: string): Promise<ReplayState> {
   await writeGridFeed();
   return state;
 }
+// Swap reference: extract another source (default goodmachines.ai) and swap its
+// tokens onto the current library, which keeps its healed look files; the feed
+// reports how many tiles stayed green through the swap.
+type SwapState = { startedAt: number; done: boolean; phase: string; ref: string; sourceId: string; carried?: number; newlyFailing?: number; failing?: number; error?: string };
+let engineSwap: SwapState | null = null;
+async function swapReference(ref: string, sourceId: string): Promise<void> {
+  engineSwap = { startedAt: Date.now(), done: false, phase: "Extracting", ref, sourceId };
+  const state = engineSwap;
+  try {
+    const ex = (await handlers.extract_source!({ ref, sourceId })) as { refused?: boolean; reason?: string };
+    if (ex.refused) throw new Error(`robots.txt refuses this crawl: ${ex.reason}`);
+    state.phase = "Swapping tokens";
+    await writeGridFeed();
+    const out = (await handlers.swap_reference!({ sourceId })) as { carriedOver?: string[]; newlyFailing?: string[]; failingTiles?: string[] };
+    state.carried = out.carriedOver?.length ?? 0;
+    state.newlyFailing = out.newlyFailing?.length ?? 0;
+    state.failing = out.failingTiles?.length ?? 0;
+    state.phase = "Done";
+    state.done = true;
+  } catch (e) {
+    state.error = e instanceof Error ? e.message : String(e);
+    state.done = true;
+  }
+  await writeGridFeed();
+}
 async function unmountLibrary(): Promise<void> {
   adapterScript(["unmount"]);
   await engine.start();
@@ -224,7 +249,7 @@ async function writeGridFeed() {
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
   const policyFeed = { file: policyFile, entries: policy.accepted, ...(policyError ? { error: policyError } : {}) };
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, replay: engineReplay, adapter: adapterMounted(), engine: { url: engineUrl() } };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, replay: engineReplay, swap: engineSwap, adapter: adapterMounted(), engine: { url: engineUrl() } };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 
@@ -354,6 +379,7 @@ const server = createServer(async (req, res) => {
       // progress in the grid feed.
       if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
       if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
+      if (engineSwap && !engineSwap.done) return send(res, 409, { ok: false, error: "a swap is already going" });
       if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; replay is refused while heal mode is on" });
       const body = await readJson(req).catch(() => ({}));
       const library = String((body as { library?: string }).library ?? "justinperea");
@@ -361,11 +387,27 @@ const server = createServer(async (req, res) => {
       void replayHeal(library);
       return send(res, 200, { ok: true, started: { library, rows: REPLAY_LIBRARIES[library].rows.length } });
     }
+    if (req.method === "POST" && url.pathname === "/swap") {
+      // Extract another source and swap its tokens onto the current library
+      // (the healed look files stay); starts in the background and reports
+      // progress and carried-over tiles in the grid feed.
+      if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
+      if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
+      if (engineSwap && !engineSwap.done) return send(res, 409, { ok: false, error: "a swap is already going" });
+      if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; swap is refused while heal mode is on" });
+      const body = await readJson(req).catch(() => ({}));
+      const ref = String((body as { ref?: string }).ref ?? "https://goodmachines.ai");
+      const sourceId = String((body as { sourceId?: string }).sourceId ?? "goodmachines");
+      if (!/^https?:\/\//.test(ref)) return send(res, 400, { ok: false, error: "ref must be an http(s) URL" });
+      void swapReference(ref, sourceId);
+      return send(res, 200, { ok: true, started: { ref, sourceId } });
+    }
     if (req.method === "POST" && url.pathname === "/unmount") {
       // Put our own rows back (regenerates them from the extraction or the
       // committed library) and restart the engine's pages.
       if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
       if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
+      if (engineSwap && !engineSwap.done) return send(res, 409, { ok: false, error: "a swap is already going" });
       if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; unmount is refused while heal mode is on" });
       void unmountLibrary();
       return send(res, 200, { ok: true, started: true });
@@ -376,6 +418,7 @@ const server = createServer(async (req, res) => {
       if (!ref) return send(res, 400, { ok: false, error: "ref required" });
       const sourceId = String(body.sourceId ?? new URL(ref).hostname.replace(/[^a-z0-9]+/gi, "-").toLowerCase());
       if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
+      if (engineSwap && !engineSwap.done) return send(res, 409, { ok: false, error: "a swap is already going" });
       void runSource(ref, sourceId);
       return send(res, 200, { ok: true, started: { ref, sourceId } });
     }

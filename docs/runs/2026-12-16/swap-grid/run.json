@@ -1,0 +1,24 @@
+{
+  "what": "Swap reference on the grid page: after Replay heal (85 of 85), swapping tokens to goodmachines.ai and back to justinperea.com keeps the healed look files and carries 85 of 85 green (round 47, piece 2)",
+  "at": "2026-12-16T10:14:17.189Z",
+  "healed": {
+    "green": "85/85",
+    "red": 0,
+    "status": "Replayed: 6 accepted, 0 refused",
+    "subtitle": "Reference justinperea · 10 components and 2 screens under 7 conditions"
+  },
+  "swapToGoodmachines": {
+    "green": "85/85",
+    "red": 0,
+    "status": "Swapped to https://goodmachines.ai: 85 of 85 carried, 0 new failures",
+    "subtitle": "Reference goodmachines · 10 components and 2 screens under 7 conditions",
+    "ms": 28164
+  },
+  "swapBack": {
+    "green": "85/85",
+    "red": 0,
+    "status": "Swapped to https://justinperea.com: 85 of 85 carried, 0 new failures",
+    "subtitle": "Reference justinperea · 10 components and 2 screens under 7 conditions",
+    "ms": 28102
+  }
+}

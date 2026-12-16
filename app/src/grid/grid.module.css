@@ -34,6 +34,9 @@
 .restoreBtn { flex: none; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .restoreBtn:hover:not(:disabled) { color: var(--fg); border-color: var(--fg); }
 .restoreBtn:disabled { opacity: 0.45; cursor: default; }
+.swapBtn { flex: none; background: transparent; color: var(--fw); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.swapBtn:hover:not(:disabled) { border-color: var(--fw); }
+.swapBtn:disabled { opacity: 0.45; cursor: default; }
 .phase { flex: 1 1 180px; min-width: 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .hint strong { color: var(--fg); font-weight: 600; }

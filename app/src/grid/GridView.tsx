@@ -25,6 +25,7 @@ type GridData = {
   run?: { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number } | null;
   replay?: { startedAt: number; done: boolean; total: number; accepted: number; refused: number; library?: string; error?: string } | null;
   adapter?: { library: string; version: string } | null;
+  swap?: { startedAt: number; done: boolean; phase: string; ref: string; sourceId: string; carried?: number; newlyFailing?: number; failing?: number; error?: string } | null;
 };
 
 const LIBRARIES = [
@@ -52,11 +53,12 @@ const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoo
 // carries each finished step back to this bar.
 type Run = { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number };
 
-function RunBar({ run, replay, adapter, source, engine }: { run?: Run | null; replay?: GridData["replay"]; adapter?: GridData["adapter"]; source?: string; engine?: string }) {
+function RunBar({ run, replay, swap, adapter, source, engine }: { run?: Run | null; replay?: GridData["replay"]; swap?: GridData["swap"]; adapter?: GridData["adapter"]; source?: string; engine?: string }) {
   const refFor = (slug?: string) => SOURCES.find((s) => s.id === slug)?.ref ?? SOURCES[0].ref;
   const [url, setUrl] = useState(refFor(source));
   const [error, setError] = useState("");
   const [replayError, setReplayError] = useState("");
+  const [swapError, setSwapError] = useState("");
   const [library, setLibrary] = useState("justinperea");
   const [now, setNow] = useState(Date.now());
   // Only this reference's run belongs in this bar; a swap leaves the old one.
@@ -83,6 +85,19 @@ function RunBar({ run, replay, adapter, source, engine }: { run?: Run | null; re
     }
   };
   const replayBusy = !!replay && !replay.done;
+  const swapBusy = !!swap && !swap.done;
+  const onOther = (source ?? "").startsWith("goodmachines");
+  const swapTo = onOther ? { ref: refFor("justinperea"), sourceId: "justinperea", label: "Swap to justinperea.com" } : { ref: refFor("goodmachines"), sourceId: "goodmachines", label: "Swap to goodmachines.ai" };
+  const startSwap = async () => {
+    setSwapError("");
+    try {
+      const res = await fetch(`${engine ?? ENGINE_FALLBACK}/swap`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ref: swapTo.ref, sourceId: swapTo.sourceId }) });
+      const j = await res.json();
+      if (!j.ok) setSwapError(String(j.error ?? "the engine refused the swap"));
+    } catch (e) {
+      setSwapError(`engine not reachable: ${String((e as Error).message).slice(0, 80)}`);
+    }
+  };
   const startReplay = async () => {
     setReplayError("");
     try {
@@ -104,9 +119,12 @@ function RunBar({ run, replay, adapter, source, engine }: { run?: Run | null; re
     }
   };
   const secs = busy && mine ? Math.max(0, (now - mine.startedAt) / 1000).toFixed(1) : "";
-  const status = error || replayError || (replayBusy && replay
+  const status = error || replayError || swapError || (swapBusy && swap
+    ? `Swapping to ${swap.ref} · ${swap.phase}`
+    : replayBusy && replay
     ? `Replaying ${libLabel(replay.library)} through the gate · ${replay.accepted + replay.refused} of ${replay.total}`
     : mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}`
+    : swap && swap.done ? (swap.error ? `Swap stopped: ${swap.error.slice(0, 80)}` : `Swapped to ${swap.ref}: ${swap.carried ?? 0} of 85 carried, ${swap.newlyFailing ?? 0} new failures`)
     : replay && replay.done ? (replay.error ? `Replay stopped: ${replay.error.slice(0, 80)}` : `Replayed${replay.library && replay.library !== "justinperea" ? ` ${libLabel(replay.library)}` : ""}: ${replay.accepted} accepted, ${replay.refused} refused`)
     : adapter ? `Adapter mounted: ${adapter.library} ${adapter.version}` : "Type a URL and press Run.");
   return (
@@ -114,12 +132,13 @@ function RunBar({ run, replay, adapter, source, engine }: { run?: Run | null; re
       <div className={styles.sourceRow}>
         <label className={styles.sourceLabel} htmlFor="source-url">Source</label>
         <input id="source-url" className={styles.sourceInput} value={url} onChange={(e) => setUrl(e.target.value)} spellCheck={false} />
-        <button type="button" className={styles.runBtn} onClick={start} disabled={busy || replayBusy}>{busy ? "Running…" : "Run"}</button>
-        <select className={styles.libSelect} aria-label="Library to replay" value={library} onChange={(e) => setLibrary(e.target.value)} disabled={busy || replayBusy}>
+        <button type="button" className={styles.runBtn} onClick={start} disabled={busy || replayBusy || swapBusy}>{busy ? "Running…" : "Run"}</button>
+        <select className={styles.libSelect} aria-label="Library to replay" value={library} onChange={(e) => setLibrary(e.target.value)} disabled={busy || replayBusy || swapBusy}>
           {LIBRARIES.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
         </select>
-        <button type="button" className={styles.replayBtn} onClick={startReplay} disabled={busy || replayBusy} title="Replay the accepted heal patches for the chosen library through the gate (no model, no session)">{replayBusy ? "Replaying…" : "Replay heal"}</button>
-        <button type="button" className={styles.restoreBtn} onClick={restore} disabled={busy || replayBusy || !adapter} title="Put our own generated rows back (unmount the adapter)">Restore</button>
+        <button type="button" className={styles.replayBtn} onClick={startReplay} disabled={busy || replayBusy || swapBusy} title="Replay the accepted heal patches for the chosen library through the gate (no model, no session)">{replayBusy ? "Replaying…" : "Replay heal"}</button>
+        <button type="button" className={styles.restoreBtn} onClick={restore} disabled={busy || replayBusy || swapBusy || !adapter} title="Put our own generated rows back (unmount the adapter)">Restore</button>
+        <button type="button" className={styles.swapBtn} onClick={startSwap} disabled={busy || replayBusy || swapBusy} title="Extract the other reference and swap its tokens onto this library; the healed look files stay">{swapBusy ? "Swapping…" : swapTo.label}</button>
         <span className={styles.phase} aria-live="polite">{status}</span>
       </div>
       {!mine && !error ? (
@@ -267,7 +286,7 @@ export function GridView() {
         </dl>
       </header>
 
-      <RunBar run={data.run} replay={data.replay} adapter={data.adapter} source={data.source} engine={data.engine?.url} />
+      <RunBar run={data.run} replay={data.replay} swap={data.swap} adapter={data.adapter} source={data.source} engine={data.engine?.url} />
       <Intro />
 
       <section className={styles.layout}>
