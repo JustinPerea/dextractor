@@ -51,7 +51,8 @@
     "bench:nexus": "tsx scripts/bench-nexus.ts",
     "check:walkthrough": "tsx scripts/check-walkthrough.ts",
     "attribute:patches": "tsx scripts/attribute-patches.ts",
-    "fix:nexus": "tsx scripts/fix-nexus.ts"
+    "fix:nexus": "tsx scripts/fix-nexus.ts",
+    "check:tokens": "tsx scripts/check-tokens.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

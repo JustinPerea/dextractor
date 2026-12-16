@@ -355,3 +355,9 @@ Cut a 7 s clip from the filmed heal take (14.5 to 21.5 s) showing one refused pa
 ## Round 39 (Dec 15): two fresh readers; per-patch model attribution; the turn-count correction
 
 Fireworks engineer: fix:nexus (router hunks through the gate), per-patch model attribution, paired streaming comparison. Design-systems lead: check:tokens regression gate (2), generic Storybook adapter (2-3), policy.json for intentional deviations (1). Ranked by impact and risk; built the top one: `npm run attribute:patches` joins the filmed heal's six fixer transcripts to its 15 gate decisions — 7 accepted, 8 refused, all deepseek-v4p1-flash-1017-ultrafast (log film-heal-A-attribution.json). Found that the 70-turn / 169,631-token figures counted transcript lines: by assistant message it is 29 turns and 63,006 tokens (main session 19, not 32); corrected in speed.md, both logs, the index, README and the overview page, with a note under Justin's approved line. Remaining queue: fix:nexus (2), check:tokens (3), paired comparison (4), policy.json (5), Storybook adapter (6).
+
+## Round 40 (Dec 16): fix:nexus and check:tokens (pieces 2 and 3)
+
+1. `npm run fix:nexus`: the Nexus router heals the Button look file from its real defect packet and the model's own hunks go through the gate — served glm-5p3, one hunk, accepted, red tiles 15 to 13 (log 2026-12-16/fix-nexus.json).
+2. `npm run check:tokens -- --base v1.json --head v2.json`: scores 85 tiles under two DTCG token files, prints newly-red tiles with rules and changed tokens, exits nonzero on regression. The bundled pair (pale brand primary) passes: the token route's normalizer absorbs colour and size edits. Log 2026-12-16/check-tokens.txt.
+Remaining queue: paired streaming comparison (4), policy.json (5), Storybook adapter (6); out of scope: motion column, signed-in extraction, demo repo CI and public PRs.

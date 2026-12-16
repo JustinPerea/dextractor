@@ -1,0 +1,76 @@
+{
+  "$description": "The same small DTCG export with one token changed: color.brand.primary is a pale lavender (#c9c4ff). Used as the head file for the token-regression gate (npm run check:tokens).",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "primary": {
+        "$value": "#c9c4ff"
+      },
+      "primary-hover": {
+        "$value": "#4526e0"
+      }
+    },
+    "ink": {
+      "100": {
+        "$value": "#e8eaef"
+      },
+      "600": {
+        "$value": "#5c6270"
+      },
+      "900": {
+        "$value": "#111318"
+      }
+    },
+    "surface": {
+      "canvas": {
+        "$value": "#ffffff"
+      },
+      "muted": {
+        "$value": "#f4f5f8"
+      }
+    },
+    "status": {
+      "danger": {
+        "$value": "#b3261e"
+      },
+      "success": {
+        "$value": "#1f7a3d"
+      }
+    }
+  },
+  "type": {
+    "size": {
+      "$type": "dimension",
+      "display": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "title": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "caption": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

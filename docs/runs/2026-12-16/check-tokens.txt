@@ -1,0 +1,11 @@
+
+> dextractor@0.0.1 check:tokens
+> tsx scripts/check-tokens.ts --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-v2.json
+
+dextractor check:tokens · a token change scored against the previous tokens
+
+  base  spec/fixtures/tokens-source/design-tokens.json
+  head  spec/fixtures/tokens-source/design-tokens-v2.json
+  tiles base: 15 of 85 red · head: 15 of 85 red
+
+  PASS: no tile regressed against the base tokens.

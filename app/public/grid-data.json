@@ -181,13 +181,12 @@
       }
     },
     "TextField@zoom200": {
-      "score": 140,
-      "hard": 14,
+      "score": 100,
+      "hard": 10,
       "soft": 0,
       "rules": {
         "H1": 4,
-        "H2": 6,
-        "H3": 4
+        "H2": 6
       }
     },
     "Select@zoom200": {
