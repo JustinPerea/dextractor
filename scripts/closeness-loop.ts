@@ -14,8 +14,7 @@
 // token budget. A reply that carries no JSON is retried once asking for JSON
 // only (the token cap is 16,384).
 
-import { OUT_OF_CREDITS, fireworksHttpError, isOutOfCredits } from "../generator/fireworks.ts";
-const OUT_OF_CREDITS_STOP = "Fireworks refused: out of credits (HTTP 402)";
+import { OUT_OF_CREDITS_STOP, fireworksHttpError, isOutOfCredits } from "../generator/fireworks.ts";
 import { createServer } from "node:http";
 import { spawn, spawnSync, execFileSync, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSync } from "node:fs";
@@ -80,7 +79,7 @@ async function callModel(system: string, user: string, model: string): Promise<M
     body: JSON.stringify({ model, max_tokens: 16384, system, messages: [{ role: "user", content: [{ type: "text", text: user }] }] }),
   });
   const body = await res.text();
-  if (res.status === 402) throw fireworksHttpError("model", res.status, body);
+  if (res.status === 402) throw fireworksHttpError("model", res.status, body, res.headers);
   if (!res.ok) fail(`model HTTP ${res.status}: ${body.slice(0, 200).replace(/fw_[A-Za-z0-9]+/g, "[redacted]")}`);
   const j = JSON.parse(body) as { model?: string; content?: { type: string; text?: string; thinking?: string }[]; usage?: { input_tokens?: number; output_tokens?: number }; stop_reason?: string };
   const text = (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("");
@@ -238,21 +237,21 @@ async function main(): Promise<void> {
       const roundLogs: RoundLog[] = [];
       let usedTokens = 0;
       let stopReason = `after ${rounds} round${rounds === 1 ? "" : "s"}`;
-      let outOfCredits = false;
+      let outOfCredits = "";
       const tokensPath = join(dir, "tokens.json");
       for (let round = 1; round <= rounds; round++) {
         if (usedTokens >= budget) { stopReason = "token budget"; break; }
         const { system, user } = promptFor(current, workingTokens, label, width, height, insideRepo ? imageRel : imageArg, demoScreenVars());
         let reply: ModelReply;
         try { reply = await callModel(system, user, model); }
-        catch (err) { if (!isOutOfCredits(err)) throw err; log(`  round ${round}    ${err.message}`); stopReason = OUT_OF_CREDITS_STOP; outOfCredits = true; break; }
+        catch (err) { if (!isOutOfCredits(err)) throw err; log(`  round ${round}    ${err.message}`); stopReason = OUT_OF_CREDITS_STOP; outOfCredits = err.message; break; }
         usedTokens += reply.inputTokens + reply.outputTokens;
         let retryLog: RoundLog["retry"];
         if (reply.changes.length === 0 && reply.note) {
           // Retry once asking for JSON only when the first reply carried no JSON.
           let retry: ModelReply;
           try { retry = await callModel(system, `${user}\n\nIMPORTANT: your previous reply had no JSON object. Reply now with ONLY the JSON object (no prose, no thinking text): {"changes":[...]}.`, model); }
-          catch (err) { if (!isOutOfCredits(err)) throw err; log(`  retry ${round}    ${err.message}`); stopReason = OUT_OF_CREDITS_STOP; outOfCredits = true; break; }
+          catch (err) { if (!isOutOfCredits(err)) throw err; log(`  retry ${round}    ${err.message}`); stopReason = OUT_OF_CREDITS_STOP; outOfCredits = err.message; break; }
           usedTokens += retry.inputTokens + retry.outputTokens;
           retryLog = { served: retry.served, inputTokens: retry.inputTokens, outputTokens: retry.outputTokens, ms: retry.ms, ...(retry.note ? { note: retry.note } : {}) };
           log(`  retry ${round}    model ${model} (served ${retry.served}) · ${retry.inputTokens} in / ${retry.outputTokens} out tokens · ${retry.ms} ms · proposed ${retry.changes.length}${retry.note ? ` (${retry.note})` : ""}`);
@@ -336,7 +335,7 @@ async function main(): Promise<void> {
       };
       writeFileSync(join(cdir, "loop.json"), JSON.stringify(loop, null, 2) + "\n");
 
-      if (outOfCredits) { log(`\n  ${OUT_OF_CREDITS}`); process.exitCode = 3; }
+      if (outOfCredits) { log(`\n  ${outOfCredits}`); process.exitCode = 3; }
       // Put the before/after result (source, rebuild and heatmap side by side) in the design sheet and report.
       const summary = `${loop.totals.accepted} change(s) accepted, ${loop.totals.refused} refused over ${loop.totals.rounds} round(s); stop: ${stopReason}; ${usedTokens} tokens.`;
       const section = closenessHtml({ ...afterPair, source: sourceRel }, { beforeAfter: { before, after: afterPair, summary } });

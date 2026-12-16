@@ -25,7 +25,7 @@
 // without a key and without model calls.
 //
 // Never prints the key. Log: docs/runs/<date>/heal-live.json.
-import { OUT_OF_CREDITS, fireworksHttpError, isOutOfCredits } from "../generator/fireworks.ts";
+import { OUT_OF_CREDITS_STOP, fireworksHttpError, isOutOfCredits } from "../generator/fireworks.ts";
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -105,7 +105,7 @@ async function callModel(system: string, user: string, maxTokens: number = MAX_T
       body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
     });
     const body = await res.text();
-    if (!res.ok) throw fireworksHttpError("Fireworks", res.status, body);
+    if (!res.ok) throw fireworksHttpError("Fireworks", res.status, body, res.headers);
     const j = JSON.parse(body) as { model?: string; choices?: { message?: { content?: string }; finish_reason?: string }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
     return { served: j.model ?? MODEL, inputTokens: j.usage?.prompt_tokens ?? 0, outputTokens: j.usage?.completion_tokens ?? 0, ms: Math.round(performance.now() - t0), stop: j.choices?.[0]?.finish_reason, text: j.choices?.[0]?.message?.content ?? "" };
   }
@@ -115,7 +115,7 @@ async function callModel(system: string, user: string, maxTokens: number = MAX_T
     headers: { "content-type": "application/json", "x-fireworks-api-key": KEY, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, stream: true, system, messages: [{ role: "user", content: user }] }),
   });
-  if (!res.ok || !res.body) throw fireworksHttpError("Fireworks", res.status, res.ok ? "" : await res.text().catch(() => ""));
+  if (!res.ok || !res.body) throw fireworksHttpError("Fireworks", res.status, res.ok ? "" : await res.text().catch(() => ""), res.headers);
   const reader = res.body.getReader(); const dec = new TextDecoder();
   let buf = "", text = "", served = "", out = 0, inp = 0, firstByte = 0, stopReason = "";
   for (;;) {
@@ -204,7 +204,7 @@ async function main(): Promise<void> {
   const spent = () => inTok + outTok;
   let redNow = red(pass1.tiles);
 
-  let outOfCredits = false;
+  let outOfCredits = "";
   for (let round = 1; round <= ROUNDS && redNow > 0 && spent() < BUDGET && !outOfCredits; round++) {
     console.log(`  round ${round}`);
     let rCalls = 0, rIn = 0, rOut = 0, rAcc = 0, rRef = 0, rNo = 0;
@@ -263,8 +263,8 @@ async function main(): Promise<void> {
         if (isOutOfCredits(e)) {
           // No credits: stop every model call now; a retry would be refused the same way.
           console.log(`  ${row.padEnd(10)} ${msg}`);
-          attempts.push({ row, round, attempt: attemptNo, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: "Fireworks refused: out of credits (HTTP 402)", feedback });
-          outOfCredits = true;
+          attempts.push({ row, round, attempt: attemptNo, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: OUT_OF_CREDITS_STOP, feedback });
+          outOfCredits = msg;
           break;
         }
         console.log(`  ${row.padEnd(10)} request failed: ${msg.slice(0, 160)}`);
@@ -285,12 +285,12 @@ async function main(): Promise<void> {
   const refused = attempts.filter((a) => !a.accepted && a.hunks > 0).length;
   const withoutHunks = attempts.filter((a) => a.hunks === 0).length;
   const est = (inTok * 1.2 + outTok * 4.8) / 1_000_000;
-  const stopReason = outOfCredits ? "Fireworks refused: out of credits (HTTP 402)" : redNow === 0 ? "grid green" : spent() >= BUDGET ? "token budget spent" : "rounds per row used";
+  const stopReason = outOfCredits ? OUT_OF_CREDITS_STOP : redNow === 0 ? "grid green" : spent() >= BUDGET ? "token budget spent" : "rounds per row used";
   console.log(`  ${accepted} accepted, ${refused} refused, ${withoutHunks} without hunks across ${calls} model call${calls === 1 ? "" : "s"} in ${roundsLog.length} round${roundsLog.length === 1 ? "" : "s"} (stopped: ${stopReason})`);
   console.log(`  final      ${end.total} tiles · ${end.total - redNow} green · ${redNow} red`);
   console.log(`  tokens     ${inTok} input, ${outTok} output (${spent().toLocaleString("en-US")} of ${BUDGET.toLocaleString("en-US")} budget) · about $${est.toFixed(3)} at DeepSeek V4.1 Flash standard list prices`);
 
-  // A run that got no reply at all (out of credits before the first answer)
+  // A run that got no reply at all (a 402 before the first answer)
   // writes no log, so it cannot overwrite a recorded run with an empty one.
   if (calls === 0) console.log("  log        not written: no model replied, nothing to record");
   else {
@@ -325,7 +325,7 @@ async function main(): Promise<void> {
   while (Date.now() < until) { try { const r = await fetch(`${engineUrl}/health`); if (!r.ok) break; } catch { break; } await new Promise((r) => setTimeout(r, 150)); }
   await new Promise((r) => setTimeout(r, 300));
   try { if (LIBRARY) execFileSync("npx", ["tsx", "scripts/adapter.ts", "unmount"], { cwd: root, stdio: "ignore" }); execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); console.log("  restored   " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
-  if (outOfCredits) console.log(`\n  ${OUT_OF_CREDITS}`);
+  if (outOfCredits) console.log(`\n  ${outOfCredits}`);
   stop(outOfCredits ? 3 : accepted > 0 ? 0 : 1);
 }
 
