@@ -427,3 +427,7 @@ What a fresh full round (or two) would do, in order: (1) spec + probe + scoring 
 ## Round 55 (Dec 16): motion column steps 3-4
 
 - Step 3 finished (ce4eb15): README, JUDGE.md, docs/runs/README.md and the overview page (deployed, reviews-site 5d6f51d) renumbered to 97 tiles with the 85-tile figures side by side; video-recorded-on-85-tiles line in README and JUDGE.md; third-party-red and demo:image re-run at 97 tiles; Image lane wording kept. Step 4: check:judge --remote full.
+
+## Round 56 (Dec 16): third fresh-context judge review
+
+- docs/runs/2026-12-16/judge-review-3.md: all earlier findings still raised in some form, plus one new: the 85-to-97 renumbering left contradictions in README/JUDGE (fixed: video line 83, swap 184, Chakra 212, 6→7 patches 224, 14→16 policy tiles 278/280, JUDGE "seven conditions"/"14 to 16 red"); README's 5,033-char paragraph split; submission-packet internal note removed; planning-session model counts added as evidence for the end-card "32 planning turns" line (planning-session-models.json).

@@ -53,7 +53,7 @@ Also in the README under "Prior work and AI assistance". Paste this:
 
 ## 7. Private channel only
 
-- The redacted Nexus dashboard screenshot from Justin's registered account (Prime attached it to item 334), showing models, usage and spend, and estimated savings.
+- The redacted Nexus dashboard screenshot from Justin's registered account, showing models, usage and spend, and estimated savings.
 - The note in section 4.
 
 Nothing else goes through the private channel. The repo and the video contain no credentials, no usage evidence and no personal data.

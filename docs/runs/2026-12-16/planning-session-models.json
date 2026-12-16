@@ -1,0 +1,12 @@
+{
+  "what": "The planning session before the build: assistant messages by model, counted from the session transcript (redacted: counts and timestamps only, no content, no prompts)",
+  "session": "0c0a514f-45e9-44ac-abfc-fcb75166ea6b (the planning session, Dec 14 2026 21:14 to 21:54 ET; the build session 8c3b8e2c started 22:12 ET)",
+  "transcriptLines": 1075,
+  "userMessages": 4,
+  "assistantMessages": 224,
+  "assistantMessagesWithText": 17,
+  "byModel": {
+    "claude-opus-5-5": 224
+  },
+  "note": "The film end card says \"My 32 planning turns stayed on Claude Opus\". The claim that the planning stayed on Claude Opus holds (every assistant message in the planning session is Claude Opus 5.5). The 32 figure does not reproduce as an assistant-message count (224 messages, 17 of them with text); like the fixer-turn figure it counts transcript lines. The film text is unchanged until the Sunday re-render, where only the 70-to-29 fixer-turn line changes."
+}
