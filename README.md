@@ -62,7 +62,7 @@ Every row links to its log in the last column; `docs/runs/README.md` indexes eve
 
 To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
 
-How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54). Every token says which it is; `npm run explain` prints the evidence and the confidence.
+How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54), counted in [provenance-shares.json](docs/runs/2026-12-15/provenance-shares.json). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 
 Swapping the reference is the other half. The healed library keeps its fixes, so a new brand's tokens run on it with no new patches: 85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com.
 
@@ -114,7 +114,7 @@ Type any public `http(s)` URL into the grid page after `npm run demo`, or run `n
 
 What it does not do yet: there is no way to supply login cookies, auth headers or a browser session, so a site behind SSO or on a staging domain is refused, and there is no robots override for a domain you own. Authenticated extraction is left out of this week: handling a team's credentials needs its own design.
 
-`npm run crawl:site -- <url> <slug> --pages 4` reads the start page plus a few same-origin links that robots.txt allows, merges colours and type across pages by weight and writes `crawl.json` with each page it read. On vercel.com four pages took 46 s against 10 s for one, gave 47 measured tokens against 42, and scored the same 15 red of 85.
+`npm run crawl:site -- <url> <slug> --pages 4` reads the start page plus a few same-origin links that robots.txt allows, merges colours and type across pages by weight and writes `crawl.json` with each page it read. On vercel.com four pages took 46 s in all (44 s of page time) against 10 s for one, gave 47 measured tokens against 42, and scored the same 15 red of 85 ([crawl-vercel.json](docs/runs/2026-12-15/known-sites/crawl-vercel.json), [other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json)).
 
 ## Bring your own components
 

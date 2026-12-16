@@ -56,7 +56,7 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 ## The checks
 
 ```sh
-npm test                    # 154 tests
+npm test                    # 192 tests
 npm run check:judge         # the judge path in a scratch clone, as a pass/fail table (--remote clones GitHub)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
 npm run check:motion        # every transition names the motion tokens, not a literal

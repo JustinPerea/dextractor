@@ -1,6 +1,6 @@
 # Run logs: where every number comes from
 
-Each figure in the README, the overview page and the video has a file here. The logs are the engine's own output, written during the runs on December 15, 2026.
+Each figure in the README and the overview page traces to a file here or is printed by a command; the gaps are listed under What is not logged here. The logs are the engine's own output, written during the runs on December 15, 2026.
 
 ## Pass 1: the first build of each site, before any heal
 
@@ -22,7 +22,9 @@ Each figure in the README, the overview page and the video has a file here. The 
 
 The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
 
-The other sources (picture, vision read, merge, clip, token file) are scored in `2026-12-15/known-sites/other-sources.json`, and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
+The other sources (picture, vision read, merge, clip, token file, brand-guide PDF) are scored in `2026-12-15/known-sites/other-sources.json`, the bounded crawl of vercel.com in `2026-12-15/known-sites/crawl-vercel.json` (with its score in `other-sources.json`), and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
+
+The measured, derived and default shares per source are counted from the extraction artifacts in `2026-12-15/provenance-shares.json`. The first four known-site logs (linear.app, stripe.com, vercel.com, github.com) record 136 tokens, the count when those heals ran; one weight token was added afterwards, so the current extraction yields 137 (`2026-12-15/stage-timings.json`).
 
 Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, the Nexus usage snapshot is `2026-12-15/nexus-split.json`, and the Ultra-fast tokens-per-second measurement is `2026-12-15/ultrafast-measurement.json`.
 
@@ -60,7 +62,7 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 
 ## Known sites, second round
 
-`2026-12-15/known-sites/second-round.json`: after stripe.com and github.com reached 85 of 85 in round one, a second round returned an empty file list on both.
+`2026-12-15/known-sites/second-round.json`: a later from-scratch re-heal of stripe.com and github.com (7 and 6 accepted, 0 restored), separate from the first runs in `known-sites/stripe.json` and `github.json`; after each reached 85 of 85 in round one, a second round returned an empty file list on both.
 
 ## The soak
 
@@ -72,6 +74,6 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 
 ## What is not logged here
 
-- The heals of the four known sites are summarised in `2026-12-15/known-sites/*.json` (red before and after, accepted, restored), not stored as full event logs.
+- The heals of the known sites are summarised in `2026-12-15/known-sites/*.json` (red before and after, accepted, restored), not stored as full event logs.
 - A picture, a clip, a PDF and a token file produce tokens only; their scores are printed by the commands that run them.
 - The vision read of the stripe screenshot is `spec/fixtures/stripe/vision.json`; its comparison with stripe.com's computed styles is in `implementation-notes.md` under round 5.

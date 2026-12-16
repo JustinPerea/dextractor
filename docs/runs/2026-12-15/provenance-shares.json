@@ -1,0 +1,54 @@
+{
+  "what": "Provenance shares per source, counted from the extraction artifacts (extractions/<slug>/tokens.json): each token carries a reason_kind in its com.justinperea.dextractor extension",
+  "date": "2026-12-15",
+  "sources": {
+    "justinperea": {
+      "slug": "justinperea",
+      "total": 137,
+      "measured": 30,
+      "derived": 77,
+      "default": 30,
+      "inferred": 0
+    },
+    "stripe": {
+      "slug": "stripe",
+      "total": 137,
+      "measured": 42,
+      "derived": 69,
+      "default": 26,
+      "inferred": 0
+    },
+    "brand-guide PDF": {
+      "slug": "brand-guide",
+      "total": 136,
+      "measured": 21,
+      "derived": 67,
+      "default": 48,
+      "inferred": 0
+    },
+    "token export": {
+      "slug": "token-source",
+      "total": 137,
+      "measured": 19,
+      "derived": 69,
+      "default": 49,
+      "inferred": 0
+    },
+    "mood board": {
+      "slug": "mood-board",
+      "total": 137,
+      "measured": 7,
+      "derived": 76,
+      "default": 54,
+      "inferred": 0
+    },
+    "vercel crawl (4 pages)": {
+      "slug": "vercel-crawl",
+      "total": 137,
+      "measured": 47,
+      "derived": 66,
+      "default": 24,
+      "inferred": 0
+    }
+  }
+}

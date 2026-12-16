@@ -6,7 +6,7 @@ Every figure is measured on the runs of December 15, 2026, on one Mac, against t
 
 | Stage | Time | Notes |
 | --- | --- | --- |
-| Extract, website (robots.txt, dembrandt in Chromium) | 9.8 s to 24.4 s | justinperea 9.8, goodmachines 9.9, MDN 10.1, vercel 10.2, caniuse 13.4, stripe 17.8, linear 21.8, figma 22.7, github 24.4 |
+| Extract, website (robots.txt, dembrandt in Chromium) | 9.3 s to 24.4 s | stage-timings.json: justinperea 10.0, goodmachines 9.9, MDN 10.1, vercel 10.2, caniuse 10.5, stripe 17.8, figma 20.0, linear 21.8, github 24.4, supabase 10.8, excalidraw 9.3 |
 | Extract, PDF brand guide | 1.7 s | pdf.js, no browser |
 | Extract, image or mood board | 1.5 s | OKLab clustering |
 | Extract, video clip | 3.7 s | six keyframes plus the motion measurement |

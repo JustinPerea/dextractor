@@ -332,3 +332,7 @@ Chakra UI 3.38.0 (MIT) mounted in all ten rows (Chakra's own EmptyState included
 Chakra UI 3.38.0 (MIT) in all ten rows healed through the strict gate from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted, 17 refused; hygiene clean (no doubled selectors, generated class names, position selectors or line-height: normal; only layout resets). `npm run demo:chakra` replays it with no model (10 accepted, 0 refused, 85 of 85), wired into `check:judge` (12 steps). README and Results table now tell the three-library story with every row linked to its log. Log `adapter/chakra.json`.
 
 Short trial of `demo:chakra`: ran clean and matched the logs; fixed stale two-library README leftovers (counts, paths, tables, Run it block, Third-party rows), dropped the misleading per-patch "fixed N tile(s)" count from the replay output, and updated the overview page to three libraries.
+
+## Round 35 (Dec 15): the tenth trial, a skeptical overclaim audit
+
+A fresh skeptical judge found 10 claims it could not trace or that logs contradicted; all fixed or logged: overview numbers reconciled (137 tokens, 71 of 85 demo site, seven known sites, github restored 0, three libraries), JUDGE test count 192, measured shares and crawl and PDF scores logged (`provenance-shares.json`, `crawl-vercel.json`, `other-sources.json`), speed.md extraction times aligned to stage-timings.json, second-round.json explained. Overview redeployed.

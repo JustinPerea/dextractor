@@ -1,29 +1,29 @@
 {
- "what": "a second heal round after the first reached 85 of 85",
- "stripe": {
-  "round1": {
-   "accepted": 7,
-   "reverted": 0,
-   "greenBefore": 0,
-   "greenAfter": 85,
-   "needsYou": []
+  "what": "a later from-scratch re-heal of stripe.com and github.com (accepted 7 and 6, restored 0), separate from the first runs in stripe.json and github.json; a second round returned an empty file list on both",
+  "stripe": {
+    "round1": {
+      "accepted": 7,
+      "reverted": 0,
+      "greenBefore": 0,
+      "greenAfter": 85,
+      "needsYou": []
+    },
+    "round2": {
+      "files": 0,
+      "needsYou": []
+    }
   },
-  "round2": {
-   "files": 0,
-   "needsYou": []
+  "github": {
+    "round1": {
+      "accepted": 6,
+      "reverted": 0,
+      "greenBefore": 0,
+      "greenAfter": 85,
+      "needsYou": []
+    },
+    "round2": {
+      "files": 0,
+      "needsYou": []
+    }
   }
- },
- "github": {
-  "round1": {
-   "accepted": 6,
-   "reverted": 0,
-   "greenBefore": 0,
-   "greenAfter": 85,
-   "needsYou": []
-  },
-  "round2": {
-   "files": 0,
-   "needsYou": []
-  }
- }
 }

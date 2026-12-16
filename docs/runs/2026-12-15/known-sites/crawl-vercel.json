@@ -1,0 +1,38 @@
+{
+  "start": "https://vercel.com/",
+  "origin": "https://vercel.com",
+  "cap": 4,
+  "robotsStatus": 200,
+  "pagesRead": 4,
+  "pages": [
+    {
+      "url": "https://vercel.com/",
+      "ok": true,
+      "tokens": 1,
+      "ms": 10579
+    },
+    {
+      "url": "https://vercel.com/home",
+      "ok": true,
+      "tokens": 1,
+      "ms": 9830
+    },
+    {
+      "url": "https://vercel.com/ai-sdk",
+      "ok": true,
+      "tokens": 1,
+      "ms": 9878
+    },
+    {
+      "url": "https://vercel.com/ai-gateway",
+      "ok": true,
+      "tokens": 1,
+      "ms": 13975
+    }
+  ],
+  "merged": {
+    "paletteSize": 18,
+    "typeStyles": 35
+  },
+  "note": "colours and type are merged by weight across pages; spacing, radii, borders and shadows come from the start page"
+}
