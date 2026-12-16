@@ -10,7 +10,7 @@ import { chromium, type Page } from "playwright";
 import { PNG } from "pngjs";
 import { differenceCiede2000, parse } from "culori";
 import { extractImage, readImage, type ImageExtraction } from "../generator/image.ts";
-import { imageSimilarity, tokenCloseness } from "../generator/closeness.ts";
+import { imageSimilarity, tokenAgreement, tokenCloseness } from "../generator/closeness.ts";
 import { buildRebuildHtml, differenceHeatmap } from "../generator/rebuild.ts";
 import type { TokenDoc } from "../generator/contract/tokens.ts";
 
@@ -20,7 +20,7 @@ const de = (a: string, b: string) => { try { return dE(parse(a)!, parse(b)!); } 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 export type RegionDiff = { region: number; kind: string; source: { color: string; radiusPx: number | null; w: number; h: number }; rendered: { kind: string; color: string; radiusPx: number | null; w: number; h: number } | null; colourDeltaE: number | null; radiusDiffPx: number | null; crop: string | null };
-export type Score = { overall: number; similarity: ReturnType<typeof imageSimilarity>; tokens: ReturnType<typeof tokenCloseness>; regions: RegionDiff[]; screen: string };
+export type Score = { overall: number; similarity: ReturnType<typeof imageSimilarity>; agreement: ReturnType<typeof tokenAgreement>; tokens: ReturnType<typeof tokenCloseness>; regions: RegionDiff[]; screen: string };
 export type ClosenessPair = { rebuild: Score & { heatmap: string; heatmapMeanDeltaE: number; mapping: ReturnType<typeof buildRebuildHtml>["mapping"] }; settings: Score; source: string };
 
 export function regionDiffs(source: ImageExtraction, rendered: ImageExtraction, meta: any): RegionDiff[] {
@@ -53,9 +53,15 @@ function sourceTypeTokens(tokens: TokenDoc): number[] {
 export function measureImageCloseness(imagePath: string, sourcePng: PNG, source: ImageExtraction, tokens: TokenDoc, meta: any): Score {
   const renderedPng = readImage(imagePath);
   const rendered = extractImage(imagePath);
-  const similarity = imageSimilarity(sourcePng, renderedPng);
+  const regions = (source.regions ?? []).map((r) => ({ x: r.x, y: r.y, w: r.w, h: r.h }));
+  const similarity = imageSimilarity(sourcePng, renderedPng, { regions });
+  const agreement = tokenAgreement(source, tokens);
+  // Overall: 70% what the rendered rebuild looks like against the source
+  // (colour, structure, edges, weighted towards the component regions) and
+  // 30% how well the tokens agree with the source's measurements.
+  const overall = Math.round((0.7 * similarity.overall + 0.3 * agreement.overall) * 1000) / 1000;
   const tk = tokenCloseness(source, rendered, { sourceTypeTokens: sourceTypeTokens(tokens) });
-  return { overall: similarity.overall, similarity, tokens: tk, regions: regionDiffs(source, rendered, meta), screen: imagePath };
+  return { overall, similarity, agreement, tokens: tk, regions: regionDiffs(source, rendered, meta), screen: imagePath };
 }
 
 /** Render the rebuild of the source layout (an HTML page styled from tokens.json) and score it, with a difference heatmap. */
@@ -147,7 +153,9 @@ export function closenessHtml(pair: ClosenessPair, opts: { beforeAfter?: { befor
     : "";
   return `${fig}
 ${beforeAfterLine}
-<p><strong>Rebuild closeness (primary): ${rebuild.overall}</strong> (1 = identical; ${rebuild.similarity.grid} grid: colour similarity ${rebuild.similarity.colourSimilarity} from mean ΔE ${rebuild.similarity.meanDeltaE}, structure similarity ${rebuild.similarity.structureSimilarity}; heatmap mean ΔE ${rebuild.heatmapMeanDeltaE}). ${b ? `Before: ${b.rebuild.overall}. ` : ""}The source's own layout is rebuilt: the measured regions at their positions and sizes, styled from tokens.json, rendered at ${rebuild.similarity.grid === "32x32" ? "the source's size" : "the source's size"}. <a href="closeness/rebuild.png">rebuild.png</a> · <a href="closeness/heatmap.png">heatmap.png</a></p>
+<p><strong>Rebuild closeness (primary): ${rebuild.overall}</strong> (1 = identical; 0.7 × image ${rebuild.similarity.overall} + 0.3 × token agreement ${rebuild.agreement.overall}). ${b ? `Before: ${b.rebuild.overall}. ` : ""}<a href="closeness/rebuild.png">rebuild.png</a> · <a href="closeness/heatmap.png">heatmap.png</a></p>
+<p>Image part: on a ${rebuild.similarity.grid} grid weighted towards the component regions (1× background, up to 4× inside regions) — colour similarity ${rebuild.similarity.colourSimilarity} (mean ΔE ${rebuild.similarity.meanDeltaE}), structure similarity ${rebuild.similarity.structureSimilarity}, edge similarity ${rebuild.similarity.edgeSimilarity}; heatmap mean ΔE ${rebuild.heatmapMeanDeltaE}. Token agreement: colours ${rebuild.agreement.colour} (measured palette vs nearest token colour, mean ΔE ${rebuild.agreement.detail.colourDeltaE ?? "—"}), radii ${rebuild.agreement.radius} (measured radii vs nearest radius token, mean diff ${rebuild.agreement.detail.radiusDiffPx ?? "—"} px), type scale ${rebuild.agreement.typeSize}, spacing ${rebuild.agreement.spacing}.</p>
+<p class="muted"><strong>What this score measures, and what it can't.</strong> It measures, given the layout measured from the source (each region's position and size, each text band's box), how well tokens.json reproduces the look: colours, corner radii, type scale, spacing and shadows, rendered at the source's size and compared with the source image, plus how closely the tokens agree with the source's own measurements. It cannot tell whether the layout was inferred well — the layout is copied from the source's measurements — and it is not a judgement of content, text legibility or originality; a small detail can still be wrong without moving the number much. The Settings-screen score below compares unlike layouts, so it tracks palette and type far more than layout.</p>
 ${tokenTable(rebuild)}
 <p><strong>Settings-screen closeness (second number, the old score): ${settings.overall}</strong> — the generated Settings screen rendered at the source's size in the extracted style, which compares unlike layouts. ${b ? `Before: ${b.settings.overall}. ` : ""}<a href="closeness/screen.png">screen.png</a></p>
 ${tokenTable(settings)}`;

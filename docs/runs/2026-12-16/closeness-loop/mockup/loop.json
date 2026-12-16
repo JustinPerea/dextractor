@@ -1,6 +1,6 @@
 {
   "what": "closeness loop — primary score: rebuild of the source layout styled from tokens.json; second number: the old Settings-screen score; a Fireworks model through Nexus proposes token changes; a change is accepted only if the re-rendered rebuild closeness goes up and every measured value stays within its pixel tolerance",
-  "at": "2026-12-16T13:58:18.569Z",
+  "at": "2026-12-16T14:21:59.291Z",
   "command": "tsx scripts/closeness-loop.ts spec/fixtures/design-mockup/mockup.png closeness-mockup --label Owned mockup --record docs/runs/2026-12-16/closeness-loop/mockup",
   "image": "spec/fixtures/design-mockup/mockup.png",
   "slug": "closeness-mockup",
@@ -15,14 +15,16 @@
     "ratio": 0.05
   },
   "before": {
-    "rebuild": 0.994,
-    "settings": 0.753,
+    "rebuild": 0.978,
+    "settings": 0.64,
     "similarity": {
-      "meanDeltaE": 0.81,
-      "colourSimilarity": 0.992,
-      "structureSimilarity": 0.995,
-      "overall": 0.994,
-      "grid": "32x32"
+      "meanDeltaE": 1.21,
+      "colourSimilarity": 0.976,
+      "structureSimilarity": 0.997,
+      "edgeSimilarity": 0.934,
+      "overall": 0.969,
+      "grid": "32x32",
+      "weightedRegions": 3
     },
     "perToken": {
       "colour": {
@@ -211,14 +213,16 @@
     ]
   },
   "after": {
-    "rebuild": 0.994,
-    "settings": 0.753,
+    "rebuild": 0.978,
+    "settings": 0.64,
     "similarity": {
-      "meanDeltaE": 0.81,
-      "colourSimilarity": 0.992,
-      "structureSimilarity": 0.995,
-      "overall": 0.994,
-      "grid": "32x32"
+      "meanDeltaE": 1.21,
+      "colourSimilarity": 0.976,
+      "structureSimilarity": 0.997,
+      "edgeSimilarity": 0.934,
+      "overall": 0.969,
+      "grid": "32x32",
+      "weightedRegions": 3
     },
     "perToken": {
       "colour": {
@@ -411,42 +415,42 @@
       "round": 1,
       "model": "auto",
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 2019,
-      "outputTokens": 9478,
-      "ms": 20803,
+      "inputTokens": 1831,
+      "outputTokens": 7854,
+      "ms": 11585,
       "proposed": [
-        {
-          "path": "component.button.radius",
-          "value": 9,
-          "why": "Button radius measured 7px vs source 8px; +1 within tolerance."
-        },
         {
           "path": "ref.radius.lg",
           "value": 11,
-          "why": "Card radius rendered 13px vs source 12px; lower within tolerance."
+          "why": "Card source radius 12 renders 13; lower lg by 1 within tolerance to render 12."
         },
         {
           "path": "ref.radius.pill",
           "value": 16,
-          "why": "Pill renders 13px vs source 16px; explicit pill radius."
+          "why": "Pill source radius 16 renders 13; set explicit pill radius 16."
+        },
+        {
+          "path": "component.button.radius",
+          "value": 9,
+          "why": "Button source radius 8 renders 7; raise by 1 within tolerance to render 8."
         }
       ],
       "accepted": [],
       "refused": [
         {
-          "path": "component.button.radius",
-          "value": 9,
-          "why": "rebuild closeness did not go up: 0.994 -> 0.994"
-        },
-        {
           "path": "ref.radius.lg",
           "value": 11,
-          "why": "rebuild closeness did not go up: 0.994 -> 0.994"
+          "why": "rebuild closeness did not go up: 0.978 -> 0.975"
         },
         {
           "path": "ref.radius.pill",
           "value": 16,
-          "why": "rebuild closeness did not go up: 0.994 -> 0.994"
+          "why": "rebuild closeness did not go up: 0.978 -> 0.978"
+        },
+        {
+          "path": "component.button.radius",
+          "value": 9,
+          "why": "rebuild closeness did not go up: 0.978 -> 0.978"
         }
       ]
     }
@@ -455,7 +459,7 @@
     "rounds": 1,
     "accepted": 0,
     "refused": 3,
-    "tokens": 11497,
+    "tokens": 9685,
     "budgetTokens": 60000
   },
   "stopReason": "no improvement",
@@ -468,5 +472,5 @@
     "settingsBefore": "closeness/before-settings.png",
     "settingsAfter": "closeness/after-settings.png"
   },
-  "elapsedMs": 33679
+  "elapsedMs": 23157
 }

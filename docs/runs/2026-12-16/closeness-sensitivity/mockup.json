@@ -1,0 +1,237 @@
+{
+  "what": "closeness sensitivity check: the rebuild is re-scored with deliberately wrong tokens and with a blank page, and each case's drop from the baseline is recorded",
+  "at": "2026-12-16T14:19:24.367Z",
+  "command": "tsx scripts/closeness-sensitivity.ts spec/fixtures/design-mockup/mockup.png sens-mockup --label Owned mockup --out docs/runs/2026-12-16/closeness-sensitivity/mockup.json",
+  "image": "spec/fixtures/design-mockup/mockup.png",
+  "slug": "sens-mockup",
+  "label": "Owned mockup",
+  "baseline": {
+    "overall": 0.978,
+    "similarity": {
+      "meanDeltaE": 1.21,
+      "colourSimilarity": 0.976,
+      "structureSimilarity": 0.997,
+      "edgeSimilarity": 0.934,
+      "overall": 0.969,
+      "grid": "32x32",
+      "weightedRegions": 3
+    },
+    "agreement": {
+      "colour": 1,
+      "radius": 1,
+      "typeSize": 1,
+      "spacing": 1,
+      "overall": 1,
+      "detail": {
+        "colourDeltaE": 0,
+        "radiusDiffPx": 0,
+        "typeRelative": 0,
+        "spacingRelative": 0
+      }
+    },
+    "colourDeltaE": 0,
+    "radiusDiffPx": 1.67,
+    "spacingDiffPx": 28,
+    "typeDiffPx": null
+  },
+  "cases": [
+    {
+      "name": "palette shifted (hue +120)",
+      "overall": 0.784,
+      "drop": 0.194,
+      "similarity": {
+        "meanDeltaE": 13.55,
+        "colourSimilarity": 0.729,
+        "structureSimilarity": 0.994,
+        "edgeSimilarity": 0.675,
+        "overall": 0.799,
+        "grid": "32x32",
+        "weightedRegions": 3
+      },
+      "agreement": {
+        "colour": 0,
+        "radius": 1,
+        "typeSize": 1,
+        "spacing": 1,
+        "overall": 0.75,
+        "detail": {
+          "colourDeltaE": 12.1,
+          "radiusDiffPx": 0,
+          "typeRelative": 0,
+          "spacingRelative": 0
+        }
+      }
+    },
+    {
+      "name": "radii zeroed",
+      "overall": 0.898,
+      "drop": 0.08,
+      "similarity": {
+        "meanDeltaE": 1.24,
+        "colourSimilarity": 0.975,
+        "structureSimilarity": 0.997,
+        "edgeSimilarity": 0.915,
+        "overall": 0.962,
+        "grid": "32x32",
+        "weightedRegions": 3
+      },
+      "agreement": {
+        "colour": 1,
+        "radius": 0,
+        "typeSize": 1,
+        "spacing": 1,
+        "overall": 0.75,
+        "detail": {
+          "colourDeltaE": 0,
+          "radiusDiffPx": 12,
+          "typeRelative": 0,
+          "spacingRelative": 0
+        }
+      }
+    },
+    {
+      "name": "type scale off by two steps",
+      "overall": 0.844,
+      "drop": 0.134,
+      "similarity": {
+        "meanDeltaE": 1.86,
+        "colourSimilarity": 0.963,
+        "structureSimilarity": 0.984,
+        "edgeSimilarity": 0.708,
+        "overall": 0.885,
+        "grid": "32x32",
+        "weightedRegions": 3
+      },
+      "agreement": {
+        "colour": 1,
+        "radius": 1,
+        "typeSize": 0,
+        "spacing": 1,
+        "overall": 0.75,
+        "detail": {
+          "colourDeltaE": 0,
+          "radiusDiffPx": 0,
+          "typeRelative": 0.333,
+          "spacingRelative": 0
+        }
+      }
+    },
+    {
+      "name": "spacing doubled",
+      "overall": 0.688,
+      "drop": 0.29,
+      "similarity": {
+        "meanDeltaE": 3.58,
+        "colourSimilarity": 0.928,
+        "structureSimilarity": 0.895,
+        "edgeSimilarity": 0.16,
+        "overall": 0.661,
+        "grid": "32x32",
+        "weightedRegions": 3
+      },
+      "agreement": {
+        "colour": 1,
+        "radius": 1,
+        "typeSize": 1,
+        "spacing": 0,
+        "overall": 0.75,
+        "detail": {
+          "colourDeltaE": 0,
+          "radiusDiffPx": 0,
+          "typeRelative": 0,
+          "spacingRelative": 1
+        }
+      }
+    },
+    {
+      "name": "blank page",
+      "overall": 0.505,
+      "drop": 0.473,
+      "similarity": {
+        "meanDeltaE": 6.03,
+        "colourSimilarity": 0.879,
+        "structureSimilarity": 0,
+        "edgeSimilarity": 0,
+        "overall": 0.293,
+        "grid": "32x32",
+        "weightedRegions": 3
+      },
+      "agreement": {
+        "colour": 1,
+        "radius": 1,
+        "typeSize": 1,
+        "spacing": 1,
+        "overall": 1,
+        "detail": {
+          "colourDeltaE": 0,
+          "radiusDiffPx": 0,
+          "typeRelative": 0,
+          "spacingRelative": 0
+        }
+      }
+    }
+  ],
+  "note": "The rebuild places the measured regions at their measured positions and sizes and styles them from tokens.json: colours, radii, shadows, type-scale-driven bar heights and spacing-driven offsets. The score compares the rebuild with the source on a 32x32 grid weighted towards the component regions: colour (deltaE2000), luma structure and edges, averaged with token-vs-measurement agreement (colours, radii, type sizes, spacing).",
+  "beforeScoringChange": {
+    "baselineOverall": 0.994,
+    "cases": [
+      {
+        "name": "palette shifted (hue +120)",
+        "overall": 0.984,
+        "drop": 0.01
+      },
+      {
+        "name": "radii zeroed",
+        "overall": 0.994,
+        "drop": 0
+      },
+      {
+        "name": "type scale off by two steps",
+        "overall": 0.994,
+        "drop": 0
+      },
+      {
+        "name": "spacing doubled",
+        "overall": 0.994,
+        "drop": 0
+      },
+      {
+        "name": "blank page",
+        "overall": 0.729,
+        "drop": 0.265
+      }
+    ],
+    "note": "Round 58 scoring: image similarity on a 32x32 grid (colour 1 - deltaE/100 and luma correlation), no region weighting, no edges, no token agreement; the rebuild did not use type-size or spacing tokens. With that scoring a wrong palette moved the score by 0.010, zeroed radii, a shifted type scale and doubled spacing moved it by 0.000, and a blank page scored 0.729 (mockup) / 0.370 (glass)."
+  },
+  "afterScoringChange": {
+    "baselineOverall": 0.978,
+    "cases": [
+      {
+        "name": "palette shifted (hue +120)",
+        "overall": 0.784,
+        "drop": 0.194
+      },
+      {
+        "name": "radii zeroed",
+        "overall": 0.898,
+        "drop": 0.08
+      },
+      {
+        "name": "type scale off by two steps",
+        "overall": 0.844,
+        "drop": 0.134
+      },
+      {
+        "name": "spacing doubled",
+        "overall": 0.688,
+        "drop": 0.29
+      },
+      {
+        "name": "blank page",
+        "overall": 0.505,
+        "drop": 0.473
+      }
+    ],
+    "note": "Round 59 scoring: overall = 0.7 x image similarity + 0.3 x token agreement. Image similarity: 32x32 grid weighted towards the component regions (1x background, up to 4x inside regions), colour 1 - deltaE/50, luma correlation (a blank image scores 0), edge-map overlap. Token agreement: measured palette vs nearest token colour (1 - deltaE/12), measured radii vs nearest radius token, type scale vs measured bands (or band heights via the font-size token ratio), spacing vs measured gaps (via the spacing token ratio). The rebuild now also sizes text bars from the type-scale token and positions bars and regions from the spacing tokens (ratio 1 at the defaults)."
+  }
+}

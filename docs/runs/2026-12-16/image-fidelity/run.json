@@ -1,6 +1,6 @@
 {
   "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
-  "at": "2026-12-16T13:56:34.814Z",
+  "at": "2026-12-16T14:20:32.250Z",
   "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-fidelity",
   "image": "spec/fixtures/design-mockup/mockup.png",
   "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
@@ -49,8 +49,8 @@
   "designSheet": "design-sheet.html",
   "closeness": {
     "primary": "rebuild",
-    "rebuildOverallSimilarity": 0.994,
-    "settingsOverallSimilarity": 0.753,
+    "rebuildOverallSimilarity": 0.978,
+    "settingsOverallSimilarity": 0.64,
     "screenSize": "640x420",
     "images": {
       "source": "closeness/source.png",
@@ -84,15 +84,15 @@
   "steps": [
     {
       "label": "extract:image",
-      "ms": 2853
+      "ms": 3036
     },
     {
       "label": "generate:library",
-      "ms": 352
+      "ms": 321
     },
     {
       "label": "run-grid",
-      "ms": 45020
+      "ms": 44620
     }
   ],
   "grid": {
@@ -101,7 +101,7 @@
     "failing": 19,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 734,
+    "medianRecheckMs": 688,
     "findingsByRule": {
       "H7": 32,
       "H1": 7,
@@ -251,6 +251,6 @@
       }
     ]
   },
-  "elapsedMs": 52109,
+  "elapsedMs": 51605,
   "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
 }

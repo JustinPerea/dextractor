@@ -21,7 +21,7 @@ import { join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Page } from "playwright";
 import { extractImage, readImage } from "../generator/image.ts";
-import { applyTokenChange, checkMeasuredTolerance, editableTokens, type TokenChange } from "../generator/closeness-loop.ts";
+import { applyTokenChange, checkMeasuredTolerance, editableTokens, noJsonRefusal, type TokenChange } from "../generator/closeness-loop.ts";
 import { aliasTarget, flattenTokens, validateTokens, type TokenDoc } from "../generator/contract/tokens.ts";
 import { cssVarName } from "../generator/tokens-css.ts";
 import { closenessHtml, scoreRebuild, scoreSettings, writeSourceThumb, type ClosenessPair, type Score } from "./closeness-run.ts";
@@ -231,7 +231,7 @@ async function main(): Promise<void> {
       log(`  before       ${summarize(before)}`);
       const tokensBefore = structuredClone(workingTokens) as TokenDoc;
 
-      type RoundLog = { round: number; model: string; served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string; retry?: { served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string }; proposed: TokenChange[]; accepted: { path: string; from: string; to: string; why?: string; rebuildBefore: number; rebuildAfter: number; settingsBefore: number; settingsAfter: number }[]; refused: { path: string; value: unknown; why: string }[] };
+      type RoundLog = { round: number; model: string; served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string; retry?: { served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string }; proposed: TokenChange[]; accepted: { path: string; from: string; to: string; why?: string; rebuildBefore: number; rebuildAfter: number; settingsBefore: number; settingsAfter: number }[]; refused: { path: string; value: unknown; why: string; served?: string }[] };
       const roundLogs: RoundLog[] = [];
       let usedTokens = 0;
       let stopReason = `after ${rounds} round${rounds === 1 ? "" : "s"}`;
@@ -253,6 +253,14 @@ async function main(): Promise<void> {
         const accepted: RoundLog["accepted"] = [];
         const refused: RoundLog["refused"] = [];
         log(`  round ${round}    model ${model} (served ${reply.served}) · ${reply.inputTokens} in / ${reply.outputTokens} out tokens · ${reply.ms} ms · proposed ${reply.changes.length}${reply.note ? ` (${reply.note})` : ""}`);
+        if (reply.changes.length === 0 && reply.note) {
+          // No JSON object even after the JSON-only retry: record it as a
+          // refusal with the served model's name.
+          const servedName = retryLog?.served ?? reply.served;
+          const refusal = noJsonRefusal(servedName, reply.note);
+          refused.push(refusal);
+          log(`    refused  no JSON reply from ${servedName} after retry: ${reply.note}`);
+        }
         for (const change of reply.changes) {
           const path = String(change.path ?? "");
           const from = tokenValue(workingTokens, path);

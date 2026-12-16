@@ -145,3 +145,12 @@ export function editableTokens(doc: TokenDoc): { path: string; type: string; val
   }
   return out;
 }
+
+/**
+ * A model reply that carried no JSON object even after the JSON-only retry is
+ * recorded as a refusal, naming the model that served the reply.
+ */
+export function noJsonRefusal(served: string, note: string): { path: string; value: null; why: string; served: string } {
+  const model = served || "unknown model";
+  return { path: "(reply)", value: null, why: `no JSON object in the reply from ${model} after a retry (${note})`, served: model };
+}

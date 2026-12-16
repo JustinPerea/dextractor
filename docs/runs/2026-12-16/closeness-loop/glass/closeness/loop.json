@@ -1,6 +1,6 @@
 {
   "what": "closeness loop — primary score: rebuild of the source layout styled from tokens.json; second number: the old Settings-screen score; a Fireworks model through Nexus proposes token changes; a change is accepted only if the re-rendered rebuild closeness goes up and every measured value stays within its pixel tolerance",
-  "at": "2026-12-16T14:04:35.865Z",
+  "at": "2026-12-16T14:23:31.329Z",
   "command": "tsx scripts/closeness-loop.ts spec/fixtures/dark-designs/owned-glass/glass.png closeness-glass --label Owned dark glass --record docs/runs/2026-12-16/closeness-loop/glass",
   "image": "spec/fixtures/dark-designs/owned-glass/glass.png",
   "slug": "closeness-glass",
@@ -15,14 +15,16 @@
     "ratio": 0.05
   },
   "before": {
-    "rebuild": 0.923,
-    "settings": 0.708,
+    "rebuild": 0.85,
+    "settings": 0.596,
     "similarity": {
-      "meanDeltaE": 7.97,
-      "colourSimilarity": 0.92,
-      "structureSimilarity": 0.925,
-      "overall": 0.923,
-      "grid": "32x32"
+      "meanDeltaE": 8.58,
+      "colourSimilarity": 0.828,
+      "structureSimilarity": 0.934,
+      "edgeSimilarity": 0.699,
+      "overall": 0.821,
+      "grid": "32x32",
+      "weightedRegions": 4
     },
     "perToken": {
       "colour": {
@@ -227,14 +229,16 @@
     ]
   },
   "after": {
-    "rebuild": 0.938,
-    "settings": 0.735,
+    "rebuild": 0.921,
+    "settings": 0.635,
     "similarity": {
-      "meanDeltaE": 5.19,
-      "colourSimilarity": 0.948,
-      "structureSimilarity": 0.928,
-      "overall": 0.938,
-      "grid": "32x32"
+      "meanDeltaE": 5.89,
+      "colourSimilarity": 0.882,
+      "structureSimilarity": 0.965,
+      "edgeSimilarity": 0.813,
+      "overall": 0.887,
+      "grid": "32x32",
+      "weightedRegions": 4
     },
     "perToken": {
       "colour": {
@@ -439,40 +443,19 @@
       "round": 1,
       "model": "auto",
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 3836,
-      "outputTokens": 22130,
-      "ms": 160565,
-      "retry": {
-        "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "inputTokens": 1915,
-        "outputTokens": 5746,
-        "ms": 11155
-      },
+      "inputTokens": 1894,
+      "outputTokens": 9554,
+      "ms": 13709,
       "proposed": [
         {
           "path": "semantic.dark.bg.surface",
           "value": "#2e4645",
-          "why": "matches source card fill and fixes largest region mismatch"
-        },
-        {
-          "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "matches source secondary dark surface color"
-        },
-        {
-          "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "matches source dark border/divider tone"
+          "why": "Card surface is too dark; source card fill is #2e4645."
         },
         {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "brings pill radius closer to source 14px"
-        },
-        {
-          "path": "semantic.dark.accent.primary",
-          "value": "#22c55e",
-          "why": "aligns dark accent with source green button fill"
+          "why": "Source pill radius is 14px; rebuild renders 10px."
         }
       ],
       "accepted": [
@@ -480,33 +463,18 @@
           "path": "semantic.dark.bg.surface",
           "from": "#0e1615",
           "to": "#2e4645",
-          "why": "matches source card fill and fixes largest region mismatch",
-          "rebuildBefore": 0.923,
-          "rebuildAfter": 0.937,
-          "settingsBefore": 0.708,
-          "settingsAfter": 0.726
+          "why": "Card surface is too dark; source card fill is #2e4645.",
+          "rebuildBefore": 0.85,
+          "rebuildAfter": 0.874,
+          "settingsBefore": 0.596,
+          "settingsAfter": 0.61
         }
       ],
       "refused": [
         {
-          "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
-        },
-        {
-          "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
-        },
-        {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
-        },
-        {
-          "path": "semantic.dark.accent.primary",
-          "value": "#22c55e",
-          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
+          "why": "rebuild closeness did not go up: 0.874 -> 0.874"
         }
       ]
     },
@@ -514,34 +482,34 @@
       "round": 2,
       "model": "auto",
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 1939,
-      "outputTokens": 6400,
-      "ms": 11816,
+      "inputTokens": 1893,
+      "outputTokens": 10692,
+      "ms": 16737,
       "proposed": [
         {
           "path": "semantic.dark.bg.canvas",
           "value": "#14202d",
-          "why": "Source canvas/background is #14202d; current near-black canvas misses it."
+          "why": "Match source dark navy canvas instead of too-dark rebuild background"
         },
         {
           "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "Matches source subtle surface #1e353c instead of greenish #192121."
+          "value": "#303943",
+          "why": "Match source subtle slate surface currently rendering too dark"
         },
         {
           "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "Source border/glass tone #303943 is much darker than current #5a6464."
+          "value": "#1e353c",
+          "why": "Match source dark teal border/edge colour"
         },
         {
           "path": "ref.radius.sm",
           "value": 8,
-          "why": "Card radius renders 4px vs source 8px; sm drives that small radius."
+          "why": "Card source radius 8px vs rebuild 4px"
         },
         {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "Pill radius renders 9px vs source 14px; lg drives that radius."
+          "why": "Pill source radius 14px vs rebuild 9px"
         }
       ],
       "accepted": [
@@ -549,33 +517,43 @@
           "path": "semantic.dark.bg.canvas",
           "from": "#040b0a",
           "to": "#14202d",
-          "why": "Source canvas/background is #14202d; current near-black canvas misses it.",
-          "rebuildBefore": 0.937,
-          "rebuildAfter": 0.938,
-          "settingsBefore": 0.726,
-          "settingsAfter": 0.735
+          "why": "Match source dark navy canvas instead of too-dark rebuild background",
+          "rebuildBefore": 0.874,
+          "rebuildAfter": 0.897,
+          "settingsBefore": 0.61,
+          "settingsAfter": 0.618
+        },
+        {
+          "path": "semantic.dark.bg.subtle",
+          "from": "#192121",
+          "to": "#303943",
+          "why": "Match source subtle slate surface currently rendering too dark",
+          "rebuildBefore": 0.897,
+          "rebuildAfter": 0.91,
+          "settingsBefore": 0.618,
+          "settingsAfter": 0.632
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "from": "#5a6464",
+          "to": "#1e353c",
+          "why": "Match source dark teal border/edge colour",
+          "rebuildBefore": 0.91,
+          "rebuildAfter": 0.921,
+          "settingsBefore": 0.632,
+          "settingsAfter": 0.635
         }
       ],
       "refused": [
         {
-          "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
-        },
-        {
-          "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
-        },
-        {
           "path": "ref.radius.sm",
           "value": 8,
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         },
         {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         }
       ]
     },
@@ -583,35 +561,34 @@
       "round": 3,
       "model": "auto",
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 3533,
-      "outputTokens": 20842,
-      "ms": 151701,
-      "retry": {
-        "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "inputTokens": 1919,
-        "outputTokens": 4458,
-        "ms": 11936
-      },
+      "inputTokens": 1886,
+      "outputTokens": 10608,
+      "ms": 16347,
       "proposed": [
         {
           "path": "ref.radius.sm",
           "value": 8,
-          "why": "Card rebuild radius 4px vs source 8px; increase small radius to match card corners."
+          "why": "card rebuild radius 4px vs source 8px"
         },
         {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "Pill source radius 14px vs rebuild 10px; raise large radius toward source."
+          "why": "pill rebuild radius 10px vs source 14px"
         },
         {
-          "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "Source has #1e353c subtle background areas; rebuild lacks this dark teal surface."
+          "path": "ref.border.width.thin",
+          "value": 2,
+          "why": "make source border colour #1e353c visible instead of surface #2e4645"
         },
         {
-          "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "Source has #303943 blue-gray border/edge colour missing from rebuild."
+          "path": "ref.space.6",
+          "value": 12,
+          "why": "reduce oversized rebuild gap 28px toward source 14px"
+        },
+        {
+          "path": "component.button.line-height",
+          "value": 14,
+          "why": "reduce rebuild button height 55px toward source 49px"
         }
       ],
       "accepted": [],
@@ -619,31 +596,36 @@
         {
           "path": "ref.radius.sm",
           "value": 8,
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         },
         {
           "path": "ref.radius.lg",
           "value": 14,
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         },
         {
-          "path": "semantic.dark.bg.subtle",
-          "value": "#1e353c",
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "path": "ref.border.width.thin",
+          "value": 2,
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         },
         {
-          "path": "semantic.dark.border.default",
-          "value": "#303943",
-          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+          "path": "ref.space.6",
+          "value": 12,
+          "why": "rebuild closeness did not go up: 0.921 -> 0.906"
+        },
+        {
+          "path": "component.button.line-height",
+          "value": 14,
+          "why": "rebuild closeness did not go up: 0.921 -> 0.921"
         }
       ]
     }
   ],
   "totals": {
     "rounds": 3,
-    "accepted": 2,
-    "refused": 12,
-    "tokens": 58680,
+    "accepted": 4,
+    "refused": 8,
+    "tokens": 36527,
     "budgetTokens": 60000
   },
   "stopReason": "no improvement",
@@ -656,5 +638,5 @@
     "settingsBefore": "closeness/before-settings.png",
     "settingsAfter": "closeness/after-settings.png"
   },
-  "elapsedMs": 369827
+  "elapsedMs": 86162
 }

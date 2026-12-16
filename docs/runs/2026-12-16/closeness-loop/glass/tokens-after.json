@@ -2415,11 +2415,11 @@
           "$value": {
             "colorSpace": "oklch",
             "components": [
-              0.2399,
-              0.0115,
-              196.41
+              0.3404,
+              0.0214,
+              251.19
             ],
-            "hex": "#192121"
+            "hex": "#303943"
           },
           "$description": "Dark-mode bg.subtle, derived from elevation-ordered lightness bands.",
           "$extensions": {
@@ -2508,11 +2508,11 @@
           "$value": {
             "colorSpace": "oklch",
             "components": [
-              0.4946,
-              0.0124,
-              196.76
+              0.3131,
+              0.0315,
+              219.22
             ],
-            "hex": "#5a6464"
+            "hex": "#1e353c"
           },
           "$description": "Dark-mode border.default, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
           "$extensions": {

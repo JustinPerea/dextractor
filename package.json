@@ -15,6 +15,7 @@
     "demo:extract": "tsx scripts/demo-extract.ts",
     "demo:image": "tsx scripts/demo-image.ts",
     "loop:closeness": "tsx scripts/closeness-loop.ts",
+    "sensitivity:closeness": "tsx scripts/closeness-sensitivity.ts",
     "extract:site": "tsx scripts/extract-site.ts",
     "contact-sheet": "tsx scripts/contact-sheet.ts",
     "generate:library": "tsx scripts/generate-library.ts",

@@ -1,6 +1,6 @@
 {
   "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
-  "at": "2026-12-16T13:57:35.557Z",
+  "at": "2026-12-16T14:21:30.613Z",
   "command": "npm run demo:image -- spec/fixtures/dark-designs/owned-glass/glass.png dark-glass --label Dark glass --record docs/runs/2026-12-16/image-dark-designs/owned-glass",
   "image": "spec/fixtures/dark-designs/owned-glass/glass.png",
   "license": "third-party: MIT (same as the repository) (spec/fixtures/dark-designs/owned-glass/SOURCE.md)",
@@ -57,8 +57,8 @@
   "designSheet": "design-sheet.html",
   "closeness": {
     "primary": "rebuild",
-    "rebuildOverallSimilarity": 0.923,
-    "settingsOverallSimilarity": 0.708,
+    "rebuildOverallSimilarity": 0.85,
+    "settingsOverallSimilarity": 0.596,
     "screenSize": "900x600",
     "images": {
       "source": "closeness/source.png",
@@ -92,15 +92,15 @@
   "steps": [
     {
       "label": "extract:image",
-      "ms": 2687
+      "ms": 2344
     },
     {
       "label": "generate:library",
-      "ms": 262
+      "ms": 249
     },
     {
       "label": "run-grid",
-      "ms": 44215
+      "ms": 43018
     }
   ],
   "grid": {
@@ -109,7 +109,7 @@
     "failing": 33,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 656,
+    "medianRecheckMs": 675,
     "findingsByRule": {
       "H7": 32,
       "H4": 14,
@@ -358,6 +358,6 @@
       }
     ]
   },
-  "elapsedMs": 51986,
+  "elapsedMs": 50262,
   "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
 }

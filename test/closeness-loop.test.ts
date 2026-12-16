@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { applyTokenChange, checkMeasuredTolerance, editableTokens } from "../generator/closeness-loop.ts";
+import { applyTokenChange, checkMeasuredTolerance, editableTokens, noJsonRefusal } from "../generator/closeness-loop.ts";
 import { flattenTokens, validateTokens, EXT } from "../generator/contract/tokens.ts";
 
 const example = JSON.parse(readFileSync(fileURLToPath(new URL("../spec/examples/tokens.example.json", import.meta.url)), "utf8"));
@@ -87,4 +87,13 @@ test("editable tokens list direct values with their provenance and exclude alias
   const measured = list.find((t) => t.path === "ref.color.neutral.900")!;
   assert.equal(measured.reason, "measured");
   assert.match(measured.tolerance, /deltaE <= 2/);
+});
+
+test("a reply with no JSON after the retry is a refusal naming the served model", () => {
+  const r = noJsonRefusal("glm-5p3", "reply had no JSON object (stop max_tokens, content thinking(52960))");
+  assert.equal(r.path, "(reply)");
+  assert.equal(r.served, "glm-5p3");
+  assert.match(r.why, /no JSON object in the reply from glm-5p3 after a retry/);
+  assert.match(r.why, /max_tokens/);
+  assert.equal(noJsonRefusal("", "empty").served, "unknown model");
 });
