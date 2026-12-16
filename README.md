@@ -8,7 +8,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 A design-systems team has a brand and a component library, and a long list of conditions nobody has time to check by hand: 320 px screens, 200% zoom, right-to-left, dark mode, long copy, dense data.
 
-Dextractor takes a design reference: a public website, a screenshot, a brand-guide PDF, a DTCG token export, a screen recording, or a merge of several. It turns that into DTCG tokens that each say whether they were measured or derived, and generates a ten-component React library and two demo screens from those tokens. It then scores the library on 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case. Failing tiles go to fixer subagents, and every patch they write passes a gate before a tile may turn green. The healed library keeps its fixes, so a new brand's tokens can be swapped in without new patches. A team can also bring its own component library: Mantine (MIT) mounts in all ten rows, is scored and healed by the same grid and gate, and the healed files are what a pull request would carry.
+Dextractor takes a design reference: a public website, a screenshot, a brand-guide PDF, a DTCG token export, a screen recording, or a merge of several. It turns that into DTCG tokens that each say whether they were measured or derived, and generates a ten-component React library and two demo screens from those tokens. It then scores the library on 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case. Failing tiles go to fixer subagents, and every patch they write passes a gate before a tile may turn green. The healed library keeps its fixes, so a new brand's tokens can be swapped in without new patches. A team can also bring its own component library: three widely used MIT libraries (Mantine, Radix Themes and Chakra UI) mount in the grid rows, are scored and healed by the same grid and gate, and the healed files are what a pull request would carry.
 
 ## The loop in one picture
 
@@ -35,7 +35,7 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website. The last two rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website. The last three rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
 
 Every row links to its log in the last column; `docs/runs/README.md` indexes every other figure. The wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
@@ -96,6 +96,7 @@ npm run demo            # the app and the full engine on ports of their own; pri
 npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about a minute)
 npm run demo:mantine    # an outside library: Mantine (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 71 of 85 (about a minute)
 npm run demo:radix      # a second outside library: Radix Themes (MIT) mounted in nine rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
+npm run demo:chakra     # a third outside library: Chakra UI (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles, swaps the tokens to
@@ -125,10 +126,10 @@ Three widely used MIT component libraries are mounted in the grid rows under one
 | Radix Themes 3.3.0 (MIT) | 9 of 10 | 79 of 85 | 85 of 85, including our own Select's rtl patch |
 | Chakra UI 3.38.0 (MIT) | 10 of 10 | 85 of 85 | 85 of 85 (20 patches accepted, 17 refused along the way) |
 
-- **Mantine** (`npm run adapter -- mount mantine`): all ten rows (Button, TextField, Checkbox, Switch, Badge, Select, Tabs, Card, Table, and an EmptyState composed from Mantine's Stack, Title and Text). The heal was 13 accepted patches and 3 refused, all three for widening the orders screen at 320 px; the no-model replay submits the 10 changed look files, one hunk each, and earlier heal rounds (rounds 27 and 28, 20 and 12 accepted) are listed in `docs/runs/README.md`. Logs: `docs/runs/2026-12-15/adapter/gate-screens.json` and `mantine-cleanup.json`; healed files in `adapter/mantine-healed/` and `spec/fixtures/fixpack-mantine/`.
-- **Radix Themes** (`npm run adapter -- mount radix`): nine rows (the same list, with an EmptyState composed from Flex, Heading and Text). Radix styles differently from Mantine: one theme wrapper and CSS variables, variants in `:where()`, every rule scoped to the wrapper or an `.rt-*` class, so its stylesheets load as is and a single local class overrides them. Logs: `docs/runs/2026-12-15/adapter/radix.json`; healed files in `adapter/radix-healed/` and `spec/fixtures/fixpack-radix/`.
+- **Mantine** (`npm run adapter -- mount mantine`): all ten rows (Button, TextField, Checkbox, Switch, Badge, Select, Tabs, Card, Table, and an EmptyState composed from Mantine's Stack, Title and Text). The heal was 13 accepted patches and 3 refused, all three for widening the orders screen at 320 px; the no-model replay submits the 10 changed look files, one hunk each, and earlier heal rounds (rounds 27 and 28, 20 and 12 accepted) are listed in `docs/runs/README.md`. Logs: `docs/runs/2026-12-15/adapter/gate-screens.json` and `mantine-cleanup.json`; healed files in `docs/runs/2026-12-15/adapter/mantine-healed/` and `spec/fixtures/fixpack-mantine/`.
+- **Radix Themes** (`npm run adapter -- mount radix`): nine rows (the same list, with an EmptyState composed from Flex, Heading and Text). Radix styles differently from Mantine: one theme wrapper and CSS variables, variants in `:where()`, every rule scoped to the wrapper or an `.rt-*` class, so its stylesheets load as is and a single local class overrides them. Logs: `docs/runs/2026-12-15/adapter/radix.json`; healed files in `docs/runs/2026-12-15/adapter/radix-healed/` and `spec/fixtures/fixpack-radix/`.
 - **Why Radix's Select is not mounted:** Radix positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid. A look file cannot override inline positioning within the anti-cheat rules, so our own Base UI Select keeps that row.
-- **Chakra UI** (`npm run adapter -- mount chakra`): all ten rows, Chakra's own EmptyState included. Chakra styles through Emotion at runtime, wrapped in cascade layers by default, so an unlayered rule in a look file still wins with a single local class; its preflight is scoped to the adapter's wrapper and its variables are emitted on each mounted root. One round through the gate took it from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted and 17 refused along the way (a tone repaint frozen by the fidelity rule, an anti-cheat refusal on `-webkit-line-clamp: none`, no-improvement and tile-worse refusals). The healed look files pass the same hygiene checks (no doubled selectors, no Chakra generated class names, no position-based selectors, no `line-height: normal`; only layout resets such as `min-width: 0`). Logs: `docs/runs/2026-12-15/adapter/chakra.json` and `chakra-piece1.json`; healed files in `adapter/chakra-healed/` and `spec/fixtures/fixpack-chakra/`, the adapter in `app/src/adapters/chakra/`. `npm run demo:chakra` replays it with no model: 10 accepted, 0 refused, 85 of 85 green.
+- **Chakra UI** (`npm run adapter -- mount chakra`): all ten rows, Chakra's own EmptyState included. Chakra styles through Emotion at runtime, wrapped in cascade layers by default, so an unlayered rule in a look file still wins with a single local class; its preflight is scoped to the adapter's wrapper and its variables are emitted on each mounted root. One round through the gate took it from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted and 17 refused along the way (a tone repaint frozen by the fidelity rule, an anti-cheat refusal on `-webkit-line-clamp: none`, no-improvement and tile-worse refusals). The healed look files pass the same hygiene checks (no doubled selectors, no Chakra generated class names, no position-based selectors, no `line-height: normal`; only layout resets such as `min-width: 0`). Logs: `docs/runs/2026-12-15/adapter/chakra.json` and `chakra-piece1.json`; healed files in `docs/runs/2026-12-15/adapter/chakra-healed/` and `spec/fixtures/fixpack-chakra/`, the adapter in `app/src/adapters/chakra/`. `npm run demo:chakra` replays it with no model: 10 accepted, 0 refused, 85 of 85 green.
 
 `npm run adapter -- unmount` puts our rows back. `npm run demo:mantine` (10 accepted, 0 refused, 71 of 85 green), `npm run demo:radix` (10 accepted, 0 refused, 85 of 85) and `npm run demo:chakra` (10 accepted, 0 refused, 85 of 85) replay the healed libraries through the gate with no model.
 
@@ -153,8 +154,8 @@ A value the extractor did not measure is labelled `derived`, never `measured`. `
 | `shared/` | The engine and adapter contract |
 | `generator/` | Normalizer, website route (robots gate), recipes and the component generator |
 | `app/` | Vite + React app: showcase, two screens, the grid UI |
-| `app/src/adapters/` | The adapter for an outside library (Mantine): the contract, the token bridge and one folder per row |
-| `scripts/` | `demo:extract`, `demo:heal`, `demo:mantine`, `extract:site`, `adapter`, `contact-sheet` and repo checks |
+| `app/src/adapters/` | The adapter for outside libraries (Mantine, Radix Themes, Chakra UI): the contract, the token bridge and one folder per row |
+| `scripts/` | `demo:extract`, `demo:heal`, `demo:mantine`, `demo:radix`, `demo:chakra`, `extract:site`, `adapter`, `contact-sheet` and repo checks |
 | `extractions/` | Per-site extraction output from the website route (gitignored) |
 | `workspace/` | Generated tokens and component files, written only by the engine (not committed) |
 
@@ -177,7 +178,10 @@ What the shipped code imports or calls, with its license:
 | dembrandt | MIT | Website measurement: colors, type, spacing, component geometry |
 | `@google/design.md` | Apache-2.0 | The DESIGN.md format and its lint |
 | Base UI (`@base-ui/react`) | MIT | Component behavior (Select, Checkbox, Switch, Tabs, Field, Input) |
-| Mantine (`@mantine/core`, `@mantine/hooks`) | MIT | The outside library the adapter mounts in all ten grid rows (bring your own components) |
+| Mantine (`@mantine/core`, `@mantine/hooks`) | MIT | An outside library the adapter mounts in all ten grid rows (bring your own components) |
+| Radix Themes (`@radix-ui/themes`) | MIT | An outside library the adapter mounts in nine grid rows |
+| Chakra UI (`@chakra-ui/react`) | MIT | An outside library the adapter mounts in all ten grid rows |
+| Emotion (`@emotion/react`) | MIT | Chakra UI's runtime style engine (a peer dependency) |
 | React, `react-dom` | MIT | The app |
 | Vite, `@vitejs/plugin-react` | MIT | Dev server and build |
 | Playwright | Apache-2.0 | Extraction, probes, screenshots, video capture |

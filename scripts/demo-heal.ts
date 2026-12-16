@@ -150,8 +150,7 @@ async function main(): Promise<void> {
     const out = await tool("submit_patch", { file, hunks });
     if (out.accepted) {
       accepted++;
-      const fixed = Object.keys(out.tilesAfter ?? {}).filter((id) => (out.tilesAfter[id] === 0) && (out.tilesBefore?.[id] ?? 1) > 0);
-      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · fixed ${fixed.length} tile(s) · recheck ${out.recheckMs} ms`);
+      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · recheck ${out.recheckMs} ms`);
     } else {
       refused++;
       console.log(`  refused  ${name.padEnd(11)} ${String(out.why ?? "").slice(0, 100)}`);

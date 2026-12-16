@@ -330,3 +330,5 @@ Chakra UI 3.38.0 (MIT) mounted in all ten rows (Chakra's own EmptyState included
 ## Round 34 (Dec 15): Chakra UI healed and replayed (piece 2 of 2)
 
 Chakra UI 3.38.0 (MIT) in all ten rows healed through the strict gate from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted, 17 refused; hygiene clean (no doubled selectors, generated class names, position selectors or line-height: normal; only layout resets). `npm run demo:chakra` replays it with no model (10 accepted, 0 refused, 85 of 85), wired into `check:judge` (12 steps). README and Results table now tell the three-library story with every row linked to its log. Log `adapter/chakra.json`.
+
+Short trial of `demo:chakra`: ran clean and matched the logs; fixed stale two-library README leftovers (counts, paths, tables, Run it block, Third-party rows), dropped the misleading per-patch "fixed N tile(s)" count from the replay output, and updated the overview page to three libraries.
