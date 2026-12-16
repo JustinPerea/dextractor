@@ -58,11 +58,30 @@ async function main(): Promise<void> {
   await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
   await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 });
   // A replay that regenerates the library makes Vite reload the page, which
-  // destroys the evaluation context for a moment; retry the read until the new
-  // document answers.
+  // destroys the evaluation context for a moment, and Chromium can disconnect
+  // under load; relaunch the browser when that happens and retry the read
+  // until the new document answers.
   let lastRead: Record<string, any> = {};
+  const ensurePage = async (): Promise<void> => {
+    if (browser.isConnected() && !page.isClosed()) return;
+    console.log(`  browser disconnected or page closed (connected=${browser.isConnected()}); relaunching`);
+    if (browser.isConnected()) await browser.close().catch(() => {});
+    browser = await chromium.launch();
+    page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
+    await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+  };
+  const clickButton = async (name: string): Promise<void> => {
+    for (let i = 0; i < 8; i++) {
+      await ensurePage();
+      try { await page.getByRole("button", { name }).click({ timeout: 10000 }); return; } catch { await page.waitForTimeout(400); }
+    }
+    throw new Error(`could not click ${name}`);
+  };
   const read = async (): Promise<Record<string, any>> => {
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 80; i++) {
+      await ensurePage();
       try { lastRead = await page.evaluate(() => {
     const cells = [...document.querySelectorAll('table[aria-label="Tile status"] td')];
     const counters = Object.fromEntries([...document.querySelectorAll("dl div")].map((d) => [d.querySelector("dt")?.textContent ?? "", d.querySelector("dd")?.textContent ?? ""]));
@@ -88,7 +107,7 @@ async function main(): Promise<void> {
   }
 
   const t0 = Date.now();
-  await page.getByRole("button", { name: "Replay heal" }).click();
+  await clickButton("Replay heal");
   let after = await read();
   const until = Date.now() + 120000;
   while (Date.now() < until && !after.status.startsWith("Replayed:")) { await page.waitForTimeout(300); after = await read(); }
@@ -101,7 +120,7 @@ async function main(): Promise<void> {
 
   // A second press replays from pass 1 again: the same six patches, the same result.
   const t1 = Date.now();
-  await page.getByRole("button", { name: "Replay heal" }).click();
+  await clickButton("Replay heal");
   let second = await read();
   const untilStart2 = Date.now() + 15000;
   while (Date.now() < untilStart2) { second = await read(); if (/^Replaying/.test(second.status)) break; await page.waitForTimeout(200); }
@@ -110,21 +129,14 @@ async function main(): Promise<void> {
   await page.waitForTimeout(1200);
   second = await read();
   console.log(`  again    ${Date.now() - t1} ms · green ${second.green} · accepted ${second.accepted} · accepted events ${second.acceptedEvents} · "${second.status}"`);
-  await browser.close();
 
   // Phase 2: pick Mantine and replay its heal through the gate (the adapter mounts).
-  if (page.isClosed() || !browser.isConnected()) {
-    console.log(`  browser disconnected or page closed (connected=${browser.isConnected()}); relaunching`);
-    if (browser.isConnected()) await browser.close().catch(() => {});
-    browser = await chromium.launch();
-    page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
-    await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
-    await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 });
-    await page.waitForTimeout(1200);
+  for (let i = 0; i < 8; i++) {
+    await ensurePage();
+    try { await page.selectOption('select[aria-label="Library to replay"]', "mantine", { timeout: 10000 }); break; } catch { await page.waitForTimeout(400); }
   }
-  await page.selectOption('select[aria-label="Library to replay"]', "mantine");
   const t2 = Date.now();
-  await page.getByRole("button", { name: "Replay heal" }).click();
+  await clickButton("Replay heal");
   let mantine = await read();
   const until3 = Date.now() + 120000;
   while (Date.now() < until3 && !mantine.status.startsWith("Replayed Mantine")) { await page.waitForTimeout(300); mantine = await read(); }
@@ -136,7 +148,7 @@ async function main(): Promise<void> {
 
   // Phase 3: Restore puts our own pass-1 rows back.
   const t3 = Date.now();
-  await page.getByRole("button", { name: "Restore" }).click();
+  await clickButton("Restore");
   let restored = await read();
   const until4 = Date.now() + 60000;
   while (Date.now() < until4 && (restored.green !== "70/85" || /adapter:/.test(restored.subtitle))) { await page.waitForTimeout(300); restored = await read(); }

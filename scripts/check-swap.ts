@@ -50,13 +50,31 @@ async function main(): Promise<void> {
   await waitFor(`${engineUrl}/health`, "the engine");
 
   console.log("dextractor check:swap · Swap reference on the grid page: 85 of 85 carried to goodmachines.ai\n");
-  const browser = await chromium.launch();
+  let browser = await chromium.launch();
   let page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
   await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 });
   let lastRead: Record<string, any> = {};
+  const ensurePage = async (): Promise<void> => {
+    if (browser.isConnected() && !page.isClosed()) return;
+    console.log(`  browser disconnected or page closed (connected=${browser.isConnected()}); relaunching`);
+    if (browser.isConnected()) await browser.close().catch(() => {});
+    browser = await chromium.launch();
+    page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
+    await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+  };
+  const clickButton = async (name: string): Promise<void> => {
+    for (let i = 0; i < 8; i++) {
+      await ensurePage();
+      try { await page.getByRole("button", { name }).click({ timeout: 10000 }); return; } catch { await page.waitForTimeout(400); }
+    }
+    throw new Error(`could not click ${name}`);
+  };
   const read = async (): Promise<Record<string, any>> => {
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 80; i++) {
+      await ensurePage();
       try {
         lastRead = await page.evaluate(() => {
           const cells = [...document.querySelectorAll('table[aria-label="Tile status"] td')];
@@ -76,7 +94,7 @@ async function main(): Promise<void> {
   let cur = await read();
   while (Date.now() < untilStart && cur.green === "") { await page.waitForTimeout(300); cur = await read(); }
   const t0 = Date.now();
-  await page.getByRole("button", { name: "Replay heal" }).click();
+  await clickButton("Replay heal");
   const until1 = Date.now() + 90000;
   while (Date.now() < until1 && !/^Replayed/.test((await read()).status)) { await page.waitForTimeout(300); }
   await page.waitForTimeout(1000);
@@ -85,7 +103,7 @@ async function main(): Promise<void> {
 
   // Swap to goodmachines.ai.
   const t1 = Date.now();
-  await page.getByRole("button", { name: "Swap to goodmachines.ai" }).click();
+  await clickButton("Swap to goodmachines.ai");
   let swap1 = await read();
   const until2 = Date.now() + 180000;
   while (Date.now() < until2 && !/^Swapped to/.test(swap1.status) && !/^Swap stopped/.test(swap1.status)) { await page.waitForTimeout(400); swap1 = await read(); }
@@ -97,7 +115,7 @@ async function main(): Promise<void> {
 
   // Swap back to justinperea.com.
   const t2 = Date.now();
-  await page.getByRole("button", { name: "Swap to justinperea.com" }).click();
+  await clickButton("Swap to justinperea.com");
   let swap2 = await read();
   const untilStartB = Date.now() + 15000;
   while (Date.now() < untilStartB) { swap2 = await read(); if (/^Swapping to https:\/\/justinperea\.com/.test(swap2.status)) break; await page.waitForTimeout(300); }
