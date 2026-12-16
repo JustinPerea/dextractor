@@ -8,8 +8,8 @@
 // tests what a judge actually fetches.
 //
 // --core is the fast judge path (about three minutes): clone, npm ci, vite
-// build, demo:extract, check:motion, extract:tokens, npm test, check:storybook
-// and npm run demo. The full table adds the heal replays for justinperea.com,
+// build, demo:extract, check:motion, extract:tokens, npm test, policy check,
+// check:storybook and npm run demo. The full table adds the heal replays for justinperea.com,
 // Mantine, Radix Themes, Chakra UI and the Storybook kit, the rc-switch
 // walkthrough and the token-regression pairs.
 //
@@ -62,6 +62,7 @@ try {
     run("check:motion", "npm", ["run", "check:motion"]);
     run("extract:tokens", "npx", ["--no-install", "tsx", "scripts/extract-tokens.ts", "spec/fixtures/tokens-source/design-tokens.json", "token-source"]);
     run("npm test", "npm", ["test"]);
+    run("policy check", "npm", ["run", "policy", "--", "check"]);
     if (!core) {
       run("demo:heal (no model)", "npm", ["run", "demo:heal"], noKeys);
       run("demo:mantine (no model)", "npm", ["run", "demo:mantine"], noKeys);

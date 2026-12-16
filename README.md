@@ -109,7 +109,7 @@ npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run check:judge -- --core  # the fast judge path from a fresh clone in a scratch folder: install, build,
-                        # demo:extract, tests, check:storybook, npm run demo (9 steps, about three minutes plus npm install)
+                        # demo:extract, tests, check:storybook, npm run demo (10 steps, about three minutes plus npm install)
 ```
 
 With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine:full` first, then open `/?page=grid`: the Source field runs a whole pipeline from the page, and the fixer subagents heal what it finds.
@@ -171,12 +171,13 @@ npm run check:fixtures  # every red rule fixture fails and every green one passe
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
 npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 16 steps
-npm run check:judge -- --core  # the fast path: the 9 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
+npm run check:judge -- --core  # the fast path: the 10 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
 npm run check:determinism # extract the same site twice and compare tokens and tiles (needs npm run engine:full and npm run dev running)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
 npm run check:storybook # the generic Storybook adapter on the bundled sample kit: mount ten CSF stories, score pass 1, restore
+npm run policy -- check  # validate policy.json, print the accepted entries with reasons, list the tiles the current grid feed accepts
 npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit 1 on a regression (bundled passing and regressing pairs under spec/fixtures/tokens-source/)
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter, auto and nexus in paired rounds, by served model
 npm run fix:nexus      # the Nexus router heals one look file from its real defect packet; the model's own hunks go through the gate (needs the Nexus profile key)
@@ -197,6 +198,8 @@ A value the extractor did not measure is labelled `derived`, never `measured`. `
     "decidedBy": "design systems", "decidedOn": "2026-12-16" }
 ] }
 ```
+
+`npm run policy -- check` validates the file, prints each accepted entry with its reason, and lists the tiles in the current grid feed that the policy accepts (0 on the shipped feed; 14 — Badge and orders — after `npm run demo:mantine`). It exits 1 on an invalid file.
 
 A waiver never hides a finding. The gate's score for the tile is unchanged; a tile is shown as **accepted** (amber, with the rule badge) only when every finding on it is covered, it is never counted green, and a tile with even one uncovered finding stays red. The grid lists each accepted entry with its reason under the matrix, adds an "Accepted by policy" counter when any tile is accepted, and re-reads the file on every feed write; a malformed file waives nothing and its error is shown on the grid. The bundled entry is Mantine's Badge: `npm run demo:mantine` reports 14 tiles accepted by `policy.json` (Badge and the orders screen that renders it, 2 T1 findings each) and exits nonzero if the policy stops covering them ([log](docs/runs/2026-12-16/policy-mantine/run.json), [grid screenshot](docs/runs/2026-12-16/policy-mantine/grid.png)). The shipped justinperea.com library has no tile matching the entry (its Badge fails H4 in dark mode, not T1 type), so it is unaffected: 15 red, 0 accepted by policy.
 

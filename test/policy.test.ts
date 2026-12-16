@@ -4,7 +4,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { emptyPolicy, parsePolicy, validatePolicy, verdictOf, type Policy } from "../shared/policy.ts";
 
@@ -63,4 +65,26 @@ test("validatePolicy names what is wrong with a malformed policy", () => {
   assert.ok(emptyRules.some((m) => /rules/.test(m)));
   assert.throws(() => parsePolicy("{ not json"), /not valid JSON/);
   assert.throws(() => parsePolicy(JSON.stringify({ version: 1, accepted: [{ component: "Badge", rules: ["T1"], reason: "" }] })), /invalid/);
+});
+
+test("npm run policy -- check validates policy.json and names the accepted entry", () => {
+  const r = spawnSync("npx", ["tsx", "scripts/policy.ts", "check"], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Badge · T1 \(font-size, font-weight\)/);
+  assert.match(r.stdout, /0 tiles accepted by policy/);
+  assert.match(r.stdout, /PASS: policy\.json is valid/);
+});
+
+test("policy check exits 1 on an invalid file and lists accepted tiles from a feed", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dex-policy-"));
+  const bad = join(dir, "bad.json");
+  writeFileSync(bad, JSON.stringify({ version: 1, accepted: [{ component: "Badge", rules: ["T1"] }] }));
+  const r1 = spawnSync("npx", ["tsx", "scripts/policy.ts", "check", "--file", bad], { cwd: root, encoding: "utf8" });
+  assert.equal(r1.status, 1);
+  assert.match(`${r1.stdout}${r1.stderr}`, /reason/);
+  const feed = join(dir, "feed.json");
+  writeFileSync(feed, JSON.stringify({ source: "mantine", tiles: { "Badge@rest": { score: 2, accepted: true }, "Button@rest": { score: 0 } } }));
+  const r2 = spawnSync("npx", ["tsx", "scripts/policy.ts", "check", "--feed", feed], { cwd: root, encoding: "utf8" });
+  assert.equal(r2.status, 0, r2.stderr);
+  assert.match(r2.stdout, /1 tile\(s\) accepted by policy: Badge@rest/);
 });
