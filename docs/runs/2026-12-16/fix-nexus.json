@@ -1,0 +1,32 @@
+{
+  "what": "The Nexus router's own hunks through the gate: a Fireworks model heals one look file from its real defect packet (no Claude Code session, no fixer subagent), and the engine's gate accepts or refuses the patch",
+  "date": "2026-12-16T04:41:00.482Z",
+  "reference": "https://justinperea.com",
+  "row": "Button",
+  "request": {
+    "model": "auto",
+    "max_tokens": 4000,
+    "streaming": true,
+    "packetBytes": 13010,
+    "defects": 3
+  },
+  "response": {
+    "servedModel": "glm-5p3",
+    "outputTokens": 174,
+    "firstByteMs": 1582,
+    "totalMs": 2875,
+    "stopReason": "end_turn",
+    "hunks": 1
+  },
+  "gate": {
+    "accepted": true,
+    "why": null,
+    "recheckMs": 1485,
+    "redTilesBefore": 15,
+    "redTilesAfter": 13
+  },
+  "hunkReasons": [
+    "H2: fixed height clips the label at 200% zoom, so switch to min-height with the same token; RTL: replace physical padding-left/right with logical padding-inline-start/end."
+  ],
+  "note": "the model's reply is nondeterministic; this is one run. Exit code 0 means the run completed with a gate decision (accepted or refused)."
+}

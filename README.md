@@ -166,6 +166,7 @@ npm run check:roundtrip # starts the engine and calls the MCP `hello` tool throu
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter against auto, by served model
+npm run fix:nexus      # the Nexus router heals one look file from its real defect packet; the model's own hunks go through the gate (needs the Nexus profile key)
 npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check
 npm test
 ```

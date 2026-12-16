@@ -50,7 +50,8 @@
     "demo:chakra": "tsx scripts/demo-heal.ts --library chakra",
     "bench:nexus": "tsx scripts/bench-nexus.ts",
     "check:walkthrough": "tsx scripts/check-walkthrough.ts",
-    "attribute:patches": "tsx scripts/attribute-patches.ts"
+    "attribute:patches": "tsx scripts/attribute-patches.ts",
+    "fix:nexus": "tsx scripts/fix-nexus.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
