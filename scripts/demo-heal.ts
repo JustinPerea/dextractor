@@ -16,6 +16,7 @@
 //
 //   npm run demo:mantine     (demo-heal.ts --library mantine)
 //   npm run demo:radix       (demo-heal.ts --library radix)
+//   npm run demo:chakra      (demo-heal.ts --library chakra)
 //
 // The same replay for an outside library: the library is mounted by the
 // adapter, pass 1 is scored, and the patches its heal accepted
@@ -27,6 +28,8 @@
 // - Radix Themes (MIT) mounts in nine rows; Select stays our own Base UI row
 //   because Radix positions its open list outside its tile (see the README),
 //   and that row's patch is replayed too.
+// - Chakra UI (MIT) mounts in all ten rows (its Emotion styles are in cascade
+//   layers, so single-class look files override them).
 
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
@@ -45,10 +48,13 @@ const ORDER: Record<string, string[]> = {
   mantine: ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"],
   // Radix Themes mounts nine rows; Select is our own Base UI row and its patch is replayed too.
   radix: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
+  // Chakra UI mounts all ten rows.
+  chakra: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
 };
 if (LIBRARY && !ORDER[LIBRARY]) { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
 const FIXPACK = LIBRARY ? `spec/fixtures/fixpack-${LIBRARY}` : "spec/fixtures/fixpack";
-const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)" };
+const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)", chakra: "Chakra UI 3.38.0 (MIT)" };
+const ROW_COUNT: Record<string, string> = { mantine: "all ten", radix: "nine", chakra: "all ten" };
 const ADAPTER_MARKER = join(root, "app/src/generated/library/.adapter.json");
 
 function freePort(): number {
@@ -125,7 +131,7 @@ async function main(): Promise<void> {
     execFileSync("npx", ["tsx", "scripts/adapter.ts", "mount", LIBRARY], { cwd: root, stdio: "ignore" });
     await fetch(`${engineUrl}/reload`, { method: "POST" });
     await new Promise((r) => setTimeout(r, 3000));
-    console.log(`  mount    ${LIBRARY_NAME[LIBRARY]} in ${LIBRARY === "mantine" ? "all ten" : "nine"} rows`);
+    console.log(`  mount    ${LIBRARY_NAME[LIBRARY]} in ${ROW_COUNT[LIBRARY]} rows`);
   }
   const pass1 = await tool("run_grid");
   console.log(`  pass 1   ${pass1.total} tiles · ${pass1.total - red(pass1.tiles)} green · ${red(pass1.tiles)} red\n`);
@@ -145,8 +151,7 @@ async function main(): Promise<void> {
     if (out.accepted) {
       accepted++;
       const fixed = Object.keys(out.tilesAfter ?? {}).filter((id) => (out.tilesAfter[id] === 0) && (out.tilesBefore?.[id] ?? 1) > 0);
-      const note = fixed.length === 0 ? " · no tile turns green: the findings left are frozen by G5 (the reference has no value for them)" : "";
-      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · fixed ${fixed.length} tile(s) · recheck ${out.recheckMs} ms${note}`);
+      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · fixed ${fixed.length} tile(s) · recheck ${out.recheckMs} ms`);
     } else {
       refused++;
       console.log(`  refused  ${name.padEnd(11)} ${String(out.why ?? "").slice(0, 100)}`);
@@ -155,6 +160,8 @@ async function main(): Promise<void> {
   const end = await tool("run_grid");
   console.log(`\n  ${accepted} accepted, ${refused} refused`);
   console.log(`  final    ${end.total} tiles · ${end.total - red(end.tiles)} green · ${red(end.tiles)} red`);
+  const stillRed = [...new Set(end.tiles.filter((t: { score: number }) => t.score > 0).map((t: { id: string }) => t.id.split("@")[0]))] as string[];
+  if (stillRed.length) console.log(`  still red: ${stillRed.join(", ")}`);
   if (LIBRARY === "mantine") {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
     console.log(`gate with no model. Badge stays red by design: Mantine's 11 px, 700-weight Badge type is`);
@@ -164,6 +171,9 @@ async function main(): Promise<void> {
     console.log(`through the same gate with no model. Select is our own Base UI Select: Radix positions its`);
     console.log(`open list outside its tile, so that row is not mounted from Radix; its one rtl patch is`);
     console.log(`replayed with the rest.`);
+  } else if (LIBRARY === "chakra") {
+    console.log(`\nChakra UI's own components in all ten rows (its EmptyState included), with the patches its`);
+    console.log(`heal accepted, replayed through the same gate with no model.`);
   } else {
     console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
     console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);

@@ -326,3 +326,7 @@ Radix Themes 3.3.0 mounted in nine rows (Button, TextField, Checkbox, Switch, Ba
 ## Round 33 (Dec 15): Chakra UI, third adapter, piece 1 of 2
 
 Chakra UI 3.38.0 (MIT) mounted in all ten rows (Chakra's own EmptyState included) under the same contract. Its Emotion styles are wrapped in cascade layers by default, so single-class look files override them (measured with a probe rule) and the hygiene bar is met; its preflight and variables are scoped to the mounted roots. Unhealed against justinperea.com: 85 of 85 red, total 1,296 (log `adapter/chakra-piece1.json`). Next round: the heal through the gate and a no-model replay.
+
+## Round 34 (Dec 15): Chakra UI healed and replayed (piece 2 of 2)
+
+Chakra UI 3.38.0 (MIT) in all ten rows healed through the strict gate from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted, 17 refused; hygiene clean (no doubled selectors, generated class names, position selectors or line-height: normal; only layout resets). `npm run demo:chakra` replays it with no model (10 accepted, 0 refused, 85 of 85), wired into `check:judge` (12 steps). README and Results table now tell the three-library story with every row linked to its log. Log `adapter/chakra.json`.

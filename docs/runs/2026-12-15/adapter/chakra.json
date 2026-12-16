@@ -1,0 +1,173 @@
+{
+  "what": "Chakra UI 3.38.0 (MIT) mounted in all ten rows by the adapter, healed against justinperea.com through the strict gate, December 15, 2026 (round 34, piece 2 of 2)",
+  "before": {
+    "red": 85,
+    "total": 1296
+  },
+  "after": {
+    "red": 0,
+    "total": 0
+  },
+  "total": 85,
+  "heal": {
+    "fixers": 10,
+    "accepted": 20,
+    "refused": 17,
+    "acceptedByComponent": {
+      "Card": 1,
+      "Tabs": 2,
+      "Table": 1,
+      "EmptyState": 2,
+      "TextField": 2,
+      "Button": 2,
+      "Switch": 2,
+      "Checkbox": 1,
+      "Select": 4,
+      "Badge": 3
+    },
+    "refusedByReason": {
+      "Select: ANTI_CHEAT": 1,
+      "Select: HARD_RULE_WORSE": 1,
+      "Badge: TILE_WORSE": 1,
+      "EmptyState: NO_IMPROVEMENT": 1,
+      "Switch: NO_IMPROVEMENT": 6,
+      "Button: NO_IMPROVEMENT": 2,
+      "Badge: FIDELITY_INVARIANT": 1,
+      "Badge: NO_IMPROVEMENT": 1,
+      "Switch: ANTI_CHEAT": 3
+    },
+    "notes": [
+      "Badge's tone repaint was refused FIDELITY_INVARIANT (the Rest instances' text colour is frozen); the accepted fix set the surface, padding and line-height on the root",
+      "Switch's RTL fix replaces Chakra's physical translateX on the checked thumb with logical auto-margin positioning",
+      "Select's -webkit-line-clamp: none was refused ANTI_CHEAT: AC6; the accepted fix wraps the value text with the tight line-height token so the popup stays inside its tile",
+      "EmptyState wraps its unclassed inner wrapper with .content * (anchored on the row's own local class)"
+    ]
+  },
+  "hygiene": "all ten healed look files: no doubled selectors, no Chakra generated class names (css-..., chakra-...), no position-based selectors, no line-height: normal; the only literals are layout resets (min-width: 0, max-width: 100%)",
+  "replay": {
+    "command": "npm run demo:chakra",
+    "accepted": 10,
+    "refused": 0,
+    "final": "85 of 85",
+    "note": "mounts all ten Chakra rows, scores pass 1 at 85 red, replays the ten healed look files through the gate, restores the tree"
+  },
+  "adapterNotes": "Select keeps sameWidth true and renders its Positioner inside the row root (no Portal, fixed strategy, flip and fitViewport off) so the list stays inside its tile; sameWidth false made the wider list escape its tile in four columns (H1)",
+  "healedLookFiles": "docs/runs/2026-12-15/adapter/chakra-healed/",
+  "screenshots": [
+    "docs/runs/2026-12-15/adapter/chakra-healed-rest.png",
+    "docs/runs/2026-12-15/adapter/chakra-healed-dark.png"
+  ],
+  "rows": {
+    "Button": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "TextField": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Select": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Checkbox": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Switch": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Tabs": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Badge": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Card": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Table": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "EmptyState": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "settings": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders-empty": {
+      "rest": 0
+    }
+  }
+}
