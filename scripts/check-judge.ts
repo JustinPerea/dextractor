@@ -60,6 +60,7 @@ try {
     run("demo:radix (no model)", "npm", ["run", "demo:radix"], noKeys);
     run("demo:chakra (no model)", "npm", ["run", "demo:chakra"], noKeys);
     run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
+    run("check:storybook (generic Storybook adapter)", "npm", ["run", "check:storybook"], noKeys);
 
     // The token gate: the bundled passing pair must exit 0, and the bundled
     // regressed pair (body size 16px -> 15px) must exit 1 naming the tiles and

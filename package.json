@@ -52,7 +52,8 @@
     "check:walkthrough": "tsx scripts/check-walkthrough.ts",
     "attribute:patches": "tsx scripts/attribute-patches.ts",
     "fix:nexus": "tsx scripts/fix-nexus.ts",
-    "check:tokens": "tsx scripts/check-tokens.ts"
+    "check:tokens": "tsx scripts/check-tokens.ts",
+    "check:storybook": "tsx scripts/check-storybook.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -62,11 +63,13 @@
     "@mantine/hooks": "^9.9.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@radix-ui/themes": "^3.3.0",
+    "@storybook/react": "11.0.6",
     "dembrandt": "^0.47.0",
     "pdfjs-dist": "^6.5.438",
     "rc-switch": "^4.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "storybook": "11.0.6",
     "zod": "^4.0.0"
   },
   "devDependencies": {

@@ -1,0 +1,13 @@
+/* TextField from the Storybook sample kit (MIT), mounted by the generic
+   Storybook adapter from stories/TextField.stories.tsx#Rest. The heal fills
+   these part classes with reference tokens. */
+.root {
+}
+.label {
+}
+.control {
+}
+.help {
+}
+.error {
+}

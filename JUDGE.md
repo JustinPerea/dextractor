@@ -43,6 +43,7 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 
 - A bounded crawl reads the start page plus up to three same-origin links that robots.txt allows: `npm run crawl:site -- https://vercel.com/ vercel-crawl --pages 4`.
 - `npm run adapter -- score <dir>` scores a team's own look file on the grid; `npm run adapter -- pr <owner/repo>` opens a pull request with the healed file.
+- `npm run adapter -- mount storybook` mounts five Storybook stories of a bundled sample kit through the generic Storybook adapter (`app/src/adapters/storybook/`, Storybook's portable stories API); `npm run check:storybook` scores them at pass 1 (52 red of 85) and restores the tree.
 - `npm run adapter -- mount mantine` puts Mantine (MIT) in all ten rows and the grid scores it against the same tokens; `npm run adapter -- unmount` puts our rows back.
 - `npm run adapter -- mount radix` puts Radix Themes (MIT) in nine rows (our Select keeps the tenth: Radix positions its open list outside its tile); `npm run demo:radix` replays its healed patches through the gate with no model, 85 of 85 green.
 - `npm run adapter -- mount chakra` puts Chakra UI (MIT) in all ten rows; `npm run demo:chakra` replays its healed patches through the gate with no model, 85 of 85 green (from 85 of 85 red). A heal through the gate took Mantine from 85 red to 71 of 85 green; Badge's 11 px, 700-weight type is Mantine's design and the gate will not change a component's type (`docs/runs/2026-12-15/adapter/mantine-cleanup.json`), so `policy.json` marks those 14 tiles accepted instead of red ([grid screenshot](docs/runs/2026-12-16/policy-mantine/grid.png)). The healed library is pull request #3 on the private demo repository.
@@ -64,6 +65,7 @@ npm run check:motion        # every transition names the motion tokens, not a li
 npm run check:fixtures      # every red rule fixture fails and every green one passes
 npm run check:screens       # the two screens use only library parts
 npm run check:roundtrip     # the MCP adapter reaches the engine
+npm run check:storybook     # the generic Storybook adapter mounts five stories and scores pass 1
 ```
 
 ## Limits a judge should know

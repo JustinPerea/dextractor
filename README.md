@@ -140,6 +140,8 @@ How a row is mounted: the reference's tokens reach the library through an `--ada
 
 A further library needs its own adapter module written against the same contract (`adapter.json`, one `function.tsx` and `look.module.css` per row, a shared module with the provider and variable mapping). Three libraries are written: Mantine, Radix Themes and Chakra UI. The step-by-step guide is [docs/adapter-walkthrough.md](docs/adapter-walkthrough.md), worked through on a small public sample (rc-switch, MIT, in the Switch row): `npm run check:walkthrough` mounts it, scores the row at 42, submits the healed look file through the gate and checks the row at 0 from a fresh clone (log: [adapter/rcswitch-walkthrough.json](docs/runs/2026-12-15/adapter/rcswitch-walkthrough.json)).
 
+**The generic Storybook adapter** (`app/src/adapters/storybook/`): a row can be a Storybook story instead of a hand-written wrapper. `adapter.json` maps each row to a CSF story file and export; `npm run adapter -- mount storybook` generates the row's `function.tsx` from that map, and one shared `StoryRow` composes the story with Storybook's portable stories API (`composeStories` from `@storybook/react`) and renders it with the row's props as args. The look file's classes reach the library through the same args: `className` is `.root`, `classNames` holds the part classes, and the row's marks (`data-component`, `data-variant`, `data-force-state`) ride in the args onto the library's own root element. The bundled sample kit (`app/src/adapters/storybook/kit/`, MIT, plain CSS with literal values) has stories for five rows: Button, Badge, TextField, Checkbox and Switch. `npm run check:storybook` mounts those five stories, scores pass 1 (52 red of 85: the kit's literals are off the scale, its small buttons and controls are under the 24 px hit target, its focus rings are missing and its help text is 3.09:1) and checks the five unmounted rows are untouched (log: [storybook-pass1.json](docs/runs/2026-12-16/storybook-pass1.json)).
+
 `npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes; the whole-library path is above.
 
 **The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 58 of 58.
@@ -162,11 +164,12 @@ npm run grid            # score all 85 tiles, check determinism and recheck, wri
 npm run check:fixtures  # every red rule fixture fails and every green one passes
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
-npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 14 steps
+npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 15 steps
 npm run check:determinism # extract the same site twice and compare tokens and tiles
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
+npm run check:storybook # the generic Storybook adapter on the bundled sample kit: mount five CSF stories, score pass 1, restore
 npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit 1 on a regression (bundled passing and regressing pairs under spec/fixtures/tokens-source/)
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter, auto and nexus in paired rounds, by served model
 npm run fix:nexus      # the Nexus router heals one look file from its real defect packet; the model's own hunks go through the gate (needs the Nexus profile key)
@@ -227,6 +230,7 @@ What the shipped code imports or calls, with its license:
 | Radix Themes (`@radix-ui/themes`) | MIT | An outside library the adapter mounts in nine grid rows |
 | Chakra UI (`@chakra-ui/react`) | MIT | An outside library the adapter mounts in all ten grid rows |
 | Emotion (`@emotion/react`) | MIT | Chakra UI's runtime style engine (a peer dependency) |
+| `@storybook/react`, `storybook` | MIT | Storybook's portable stories API (`composeStories`), which the generic Storybook adapter uses to render a story outside Storybook |
 | React, `react-dom` | MIT | The app |
 | Vite, `@vitejs/plugin-react` | MIT | Dev server and build |
 | Playwright | Apache-2.0 | Extraction, probes, screenshots, video capture |

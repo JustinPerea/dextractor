@@ -1,0 +1,25 @@
+{
+  "library": "Storybook sample kit",
+  "package": "storybook-kit (bundled sample)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://storybook.js.org/docs/api/portable-stories/portable-stories-react",
+  "storybook": true,
+  "rows": {
+    "Button": "Button",
+    "Badge": "Badge",
+    "TextField": "TextField",
+    "Checkbox": "Checkbox",
+    "Switch": "Switch"
+  },
+  "stories": {
+    "Button": { "file": "stories/Button.stories.tsx", "export": "Rest" },
+    "Badge": { "file": "stories/Badge.stories.tsx", "export": "Rest" },
+    "TextField": { "file": "stories/TextField.stories.tsx", "export": "Rest" },
+    "Checkbox": { "file": "stories/Checkbox.stories.tsx", "export": "Rest" },
+    "Switch": { "file": "stories/Switch.stories.tsx", "export": "Rest" }
+  },
+  "rowTypes": {
+    "Badge": ["export type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\";"]
+  }
+}

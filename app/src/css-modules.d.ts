@@ -4,3 +4,8 @@ declare module "*.module.css" {
 }
 
 declare module "*.css";
+
+// Vite's glob import (the Storybook adapter loads every story module with it).
+interface ImportMeta {
+  glob(pattern: string, options?: { eager?: boolean }): Record<string, unknown>;
+}

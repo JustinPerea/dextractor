@@ -50,3 +50,20 @@ npm run adapter -- unmount               # regenerates our own rows
 6. The healed file is `spec/fixtures/fixpack-rcswitch/Switch.css`; `npm run check:walkthrough` mounts the adapter, scores the row at 42, submits that file through the gate (accepted) and checks the row at 0, then restores the tree.
 
 The log of the run is `docs/runs/2026-12-15/adapter/rcswitch-walkthrough.json`.
+
+## C. A Storybook story (the generic adapter)
+
+If your components already have Storybook stories, a row can be a story instead of a hand-written wrapper. The adapter is one folder, `app/src/adapters/storybook/`, and it is the same for every library:
+
+1. **Stories** (`stories/<Row>.stories.tsx`): ordinary CSF3 modules (`Meta`, `StoryObj`) importing your components. The story the grid mounts must accept the row's props as args (`label`, `tone`, `size`, `forceState`, `className`, `classNames`, ...), because the adapter passes them straight through.
+2. **`adapter.json`**: `"storybook": true`, the mapped rows, and for each row the story file and export:
+   ```json
+   { "rows": { "Button": "Button" },
+     "stories": { "Button": { "file": "stories/Button.stories.tsx", "export": "Rest" } } }
+   ```
+   A row may also list extra type exports our screens import (`rowTypes`).
+3. **`<Row>/look.module.css`**: the same part classes as any adapter, seeded empty. The shared `StoryRow` passes the look file's classes to the story as args: `className` is `.root` (the component's root element) and `classNames` holds the other classes (`.label`, `.track`, ...), which the story forwards to its component's part props. The row's marks (`data-component`, `data-variant`, `data-force-state`) ride in the args too and land on the library's own root element, so the probe and the gate's G5 invariant capture name that element, not a wrapper. The look file is imported last in the generated row, so its single local class comes after the library's stylesheet in the bundle and wins a specificity tie.
+
+Then `npm run adapter -- mount storybook` generates each mapped row's `function.tsx` from `adapter.json` (no hand-written wrapper per row) and copies its look file; `npm run adapter -- unmount` puts our rows back.
+
+The bundled sample kit (`kit/`, MIT, plain CSS with literal values) is the worked example: five stories (Button, Badge, TextField, Checkbox, Switch). `npm run check:storybook` mounts them and scores pass 1: 52 red of 85 — the kit's literals are off the scale (10 px padding, 6 px gap, 20 px line-height, 2 px padding on the badge), its small buttons and its checkbox and switch are under the 24 px hit target, the focus rings are missing, and its help and description text is 3.09:1 on white. The five unmounted rows stay at 0. Log: `docs/runs/2026-12-16/storybook-pass1.json`.

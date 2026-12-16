@@ -1,0 +1,172 @@
+{
+  "what": "The generic Storybook adapter mounts five stories of the bundled sample kit through Storybook's portable stories API; pass 1 scored on the 85-tile grid (round 42, piece 1)",
+  "at": "2026-12-16T06:39:44.935Z",
+  "adapter": "app/src/adapters/storybook/adapter.json",
+  "stories": {
+    "Button": {
+      "file": "stories/Button.stories.tsx",
+      "export": "Rest"
+    },
+    "Badge": {
+      "file": "stories/Badge.stories.tsx",
+      "export": "Rest"
+    },
+    "TextField": {
+      "file": "stories/TextField.stories.tsx",
+      "export": "Rest"
+    },
+    "Checkbox": {
+      "file": "stories/Checkbox.stories.tsx",
+      "export": "Rest"
+    },
+    "Switch": {
+      "file": "stories/Switch.stories.tsx",
+      "export": "Rest"
+    }
+  },
+  "pass1": {
+    "total": 85,
+    "green": 33,
+    "red": 52,
+    "rows": {
+      "Button": {
+        "rest": 44,
+        "w320": 44,
+        "zoom200": 54,
+        "long": 44,
+        "rtl": 44,
+        "dark": 54,
+        "maxdata": 44
+      },
+      "Badge": {
+        "rest": 2,
+        "w320": 2,
+        "zoom200": 2,
+        "long": 2,
+        "rtl": 2,
+        "dark": 2,
+        "maxdata": 2
+      },
+      "TextField": {
+        "rest": 23,
+        "w320": 23,
+        "zoom200": 103,
+        "long": 23,
+        "rtl": 23,
+        "dark": 53,
+        "maxdata": 23
+      },
+      "Checkbox": {
+        "rest": 64,
+        "w320": 64,
+        "zoom200": 64,
+        "long": 64,
+        "rtl": 64,
+        "dark": 74,
+        "maxdata": 64
+      },
+      "Switch": {
+        "rest": 45,
+        "w320": 45,
+        "zoom200": 45,
+        "long": 45,
+        "rtl": 45,
+        "dark": 75,
+        "maxdata": 45
+      },
+      "Select": {
+        "rest": 0,
+        "w320": 0,
+        "zoom200": 0,
+        "long": 0,
+        "rtl": 2,
+        "dark": 0,
+        "maxdata": 0
+      },
+      "Tabs": {
+        "rest": 0,
+        "w320": 0,
+        "zoom200": 80,
+        "long": 0,
+        "rtl": 0,
+        "dark": 0,
+        "maxdata": 0
+      },
+      "Card": {
+        "rest": 0,
+        "w320": 0,
+        "zoom200": 0,
+        "long": 0,
+        "rtl": 0,
+        "dark": 0,
+        "maxdata": 0
+      },
+      "Table": {
+        "rest": 0,
+        "w320": 0,
+        "zoom200": 0,
+        "long": 0,
+        "rtl": 0,
+        "dark": 0,
+        "maxdata": 0
+      },
+      "EmptyState": {
+        "rest": 0,
+        "w320": 0,
+        "zoom200": 0,
+        "long": 0,
+        "rtl": 0,
+        "dark": 0,
+        "maxdata": 0
+      }
+    }
+  },
+  "restFindings": {
+    "Button": [
+      "H6 kit-btn: focus indicator none 3px at 1.00:1",
+      "H7 kit-btn: hit target 68.33px x 20px",
+      "H4 kit-btn__label: text contrast 3.13:1",
+      "H7 kit-btn: hit target 75.52px x 20px",
+      "T1 kit-btn: padding 10px is off the scale",
+      "T1 kit-btn: gap 6px is off the scale",
+      "T1 kit-btn: line-height 20px is off the scale",
+      "T1 kit-btn: padding 2px is off the scale"
+    ],
+    "Badge": [
+      "T1 kit-badge: padding 2px is off the scale",
+      "T1 kit-badge: gap 6px is off the scale"
+    ],
+    "TextField": [
+      "H6 kit-field__input: focus indicator none 3px at 15.90:1",
+      "H4 kit-field__help: text contrast 3.09:1",
+      "T1 kit-field: gap 6px is off the scale",
+      "T1 kit-field__label: line-height 20px is off the scale",
+      "T1 kit-field__input: padding 10px is off the scale"
+    ],
+    "Checkbox": [
+      "H7 kit-check__box: hit target 16px x 16px",
+      "H6 kit-check__box: focus indicator none 3px at 21.00:1",
+      "H4 kit-check__desc: text contrast 3.09:1",
+      "T1 kit-check: gap 6px is off the scale",
+      "T1 kit-check__box: font-size 13.33px is off the scale",
+      "T1 kit-check__box: font-family arial is off the scale",
+      "T1 kit-check__label: line-height 20px is off the scale"
+    ],
+    "Switch": [
+      "H7 kit-switch__track: hit target 36px x 20px",
+      "H6 kit-switch__track: focus indicator none 3px at 21.00:1",
+      "T1 kit-switch: gap 6px is off the scale",
+      "T1 kit-switch__track: padding 2px is off the scale",
+      "T1 kit-switch__track: font-size 13.33px is off the scale",
+      "T1 kit-switch__track: font-family arial is off the scale",
+      "T1 kit-switch__label: line-height 20px is off the scale"
+    ]
+  },
+  "unmountedRows": [
+    "Select",
+    "Tabs",
+    "Card",
+    "Table",
+    "EmptyState"
+  ]
+}

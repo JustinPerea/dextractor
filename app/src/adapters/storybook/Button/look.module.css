@@ -1,0 +1,12 @@
+/* Button from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter from stories/Button.stories.tsx#Rest. The kit paints with literals
+   (#2f6bff, 10px, 6px...); the heal fills these part classes with reference
+   tokens. StoryRow passes .root as className and the rest as classNames. */
+.root {
+}
+.label {
+}
+.icon {
+}
+.spinner {
+}

@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { storybookRowSource, type StorybookManifest } from "../shared/storybook.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 const ADAPTERS = join(root, "app/src/adapters");
@@ -19,7 +20,7 @@ const exportsOf = (code: string) =>
 for (const lib of readdirSync(ADAPTERS)) {
   const manifestPath = join(ADAPTERS, lib, "adapter.json");
   if (!existsSync(manifestPath)) continue;
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { library: string; license: string; rows: Record<string, string> };
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as StorybookManifest & { library: string; license: string; rows: Record<string, string> };
 
   test(`${lib}: adapter.json names a library, a licence and at least one row`, () => {
     assert.ok(manifest.library);
@@ -27,12 +28,31 @@ for (const lib of readdirSync(ADAPTERS)) {
     assert.ok(Object.keys(manifest.rows).length > 0);
   });
 
+  if (manifest.storybook) {
+    test(`${lib}: every mapped row is a Storybook story, and the shared StoryRow marks the root`, () => {
+      const shared = readFileSync(join(ADAPTERS, lib, "shared.tsx"), "utf8");
+      assert.match(shared, /data-component=\{row\}|"data-component":\s*row/, "StoryRow does not mark its root with data-component");
+      assert.match(shared, /composeStories\(/, "StoryRow does not use Storybook's portable stories API");
+      assert.deepEqual(Object.keys(manifest.stories ?? {}).sort(), Object.keys(manifest.rows).sort(), "every mapped row needs a stories entry");
+      for (const [row, cfg] of Object.entries(manifest.stories ?? {})) {
+        const storyPath = join(ADAPTERS, lib, cfg.file);
+        assert.ok(existsSync(storyPath), `${row}: story file ${cfg.file} is missing`);
+        const story = readFileSync(storyPath, "utf8");
+        assert.match(story, new RegExp(`export\\s+const\\s+${cfg.export}\\b`), `${row}: ${cfg.file} does not export ${cfg.export}`);
+      }
+    });
+  }
+
   for (const row of Object.keys(manifest.rows)) {
     test(`${lib}/${row}: same exports as our row, a data-component root, an AC11-clean bridge`, () => {
-      const fn = readFileSync(join(ADAPTERS, lib, row, "function.tsx"), "utf8");
+      // A Storybook row has no hand-written wrapper: adapter -- mount generates
+      // its function.tsx from adapter.json's stories entry.
+      const fn = manifest.storybook
+        ? storybookRowSource(row, manifest)
+        : readFileSync(join(ADAPTERS, lib, row, "function.tsx"), "utf8");
       const ours = readFileSync(join(LIB, row, "function.tsx"), "utf8");
       assert.deepEqual(exportsOf(fn), exportsOf(ours));
-      assert.match(fn, new RegExp(`data-component="${row}"|rowMarks\\("${row}"`), `${row}: no data-component on its root`);
+      assert.match(fn, new RegExp(`data-component="${row}"|rowMarks\\("${row}"|row="${row}"`), `${row}: no data-component on its root`);
       const css = readFileSync(join(ADAPTERS, lib, row, "look.module.css"), "utf8");
       for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
         assert.match(m[1], /^--adapter-[a-z0-9-]+$/i, `${row}: ${m[1]} is not an --adapter-* name`);

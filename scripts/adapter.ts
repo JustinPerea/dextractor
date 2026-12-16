@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { storybookRowSource, type StorybookManifest } from "../shared/storybook.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const LIB = join(root, "app/src/generated/library");
@@ -51,15 +52,21 @@ if (cmd === "mount") {
   const dir = join(root, "app/src/adapters", lib);
   const manifestPath = join(dir, "adapter.json");
   if (!existsSync(manifestPath)) throw new Error(`no app/src/adapters/${lib}/adapter.json`);
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { library: string; version: string; rows: Record<string, string> };
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as StorybookManifest & { library: string; version: string; rows: Record<string, string> };
   const rows = rest.length ? rest : Object.keys(manifest.rows);
   for (const row of rows) {
     if (!manifest.rows[row]) throw new Error(`${lib} does not map the ${row} row (adapter.json)`);
     const src = join(dir, row, "function.tsx");
     const css = join(dir, row, "look.module.css");
-    if (!existsSync(src)) throw new Error(`no app/src/adapters/${lib}/${row}/function.tsx`);
-    const code = readFileSync(src, "utf8").replace(/from "\.\.\/shared"/g, `from "../../../adapters/${lib}/shared"`);
-    writeFileSync(join(LIB, row, "function.tsx"), code);
+    if (manifest.storybook) {
+      // Generic Storybook adapter: the row's function.tsx is generated from
+      // adapter.json's stories entry (no hand-written wrapper per row).
+      writeFileSync(join(LIB, row, "function.tsx"), storybookRowSource(row, manifest));
+    } else {
+      if (!existsSync(src)) throw new Error(`no app/src/adapters/${lib}/${row}/function.tsx`);
+      const code = readFileSync(src, "utf8").replace(/from "\.\.\/shared"/g, `from "../../../adapters/${lib}/shared"`);
+      writeFileSync(join(LIB, row, "function.tsx"), code);
+    }
     if (existsSync(css)) copyFileSync(css, join(LIB, row, "look.module.css"));
   }
   writeFileSync(join(LIB, ".adapter.json"), JSON.stringify({ library: manifest.library, version: manifest.version, rows }, null, 2) + "\n");

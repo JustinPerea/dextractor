@@ -1,0 +1,96 @@
+/* The Storybook sample kit (MIT): a small plain-CSS component kit bundled with
+   the repo so the generic Storybook adapter has real stories to mount. It is
+   written the way a team's kit is written: global class names, literal colours
+   and sizes, no reference tokens. The adapter's look files are where the
+   reference's tokens reach it. */
+
+.kit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+.kit-btn--primary { background-color: #2456d6; color: #ffffff; }
+.kit-btn--secondary { background-color: #ffffff; color: #3d4452; border-color: #c9cfdb; }
+.kit-btn--ghost { background-color: transparent; color: #2456d6; }
+.kit-btn--danger { background-color: #b3261e; color: #ffffff; }
+.kit-btn--sm { height: 20px; padding: 2px 10px; }
+.kit-btn[data-force-state="hover"] { background-color: #1e46b0; }
+.kit-btn[data-force-state="pressed"] { background-color: #173a94; }
+.kit-btn:focus-visible { outline: none; }
+.kit-btn[data-force-state="disabled"], .kit-btn:disabled { background-color: #e8eaef; color: #7b8494; border-color: #d5dae3; cursor: not-allowed; }
+.kit-btn__spinner { width: 12px; height: 12px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 9999px; }
+.kit-btn__icon { display: inline-flex; align-items: center; }
+
+.kit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.kit-badge--neutral { background-color: #eef0f4; color: #3d4452; }
+.kit-badge--success { background-color: #e3f4e8; color: #17693a; }
+.kit-badge--warning { background-color: #fdf1d6; color: #7a4d00; }
+.kit-badge--danger { background-color: #fde7e5; color: #a3211a; }
+.kit-badge--info { background-color: #e6efff; color: #1f4fc4; }
+
+.kit-field { display: flex; flex-direction: column; gap: 6px; font-family: system-ui, sans-serif; }
+.kit-field__label { font-size: 14px; font-weight: 600; line-height: 20px; color: #1c2230; }
+.kit-field__input {
+  height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #c9cfdb;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #1c2230;
+  background-color: #ffffff;
+}
+.kit-field__input:focus-visible { outline: none; }
+.kit-field--invalid .kit-field__input { border-color: #b3261e; }
+.kit-field[data-force-state="disabled"] .kit-field__input, .kit-field__input:disabled { background-color: #eef0f4; color: #7b8494; }
+.kit-field__help { margin: 0; font-size: 12px; line-height: 18px; color: #8b93a3; }
+.kit-field__error { margin: 0; font-size: 12px; line-height: 18px; color: #b3261e; }
+
+.kit-check { display: inline-flex; align-items: flex-start; gap: 6px; font-family: system-ui, sans-serif; }
+.kit-check__box { width: 16px; height: 16px; margin: 2px 0 0; accent-color: #2f6bff; }
+.kit-check__text { display: flex; flex-direction: column; gap: 4px; }
+.kit-check__label { font-size: 14px; line-height: 20px; color: #1c2230; }
+.kit-check__desc { font-size: 12px; line-height: 18px; color: #8b93a3; }
+.kit-check[data-force-state="focus-visible"] .kit-check__box { outline: none; }
+
+.kit-switch { display: inline-flex; align-items: center; gap: 6px; font-family: system-ui, sans-serif; }
+.kit-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid #c9cfdb;
+  border-radius: 9999px;
+  background-color: #e8eaef;
+  cursor: pointer;
+}
+.kit-switch__track[data-checked] { background-color: #2f6bff; border-color: #2f6bff; }
+.kit-switch__track:focus-visible { outline: none; }
+.kit-switch[data-force-state="disabled"] .kit-switch__track, .kit-switch__track:disabled { background-color: #e8eaef; border-color: #d5dae3; cursor: not-allowed; }
+.kit-switch__thumb { display: block; width: 16px; height: 16px; border-radius: 9999px; background-color: #ffffff; }
+.kit-switch__track[data-checked] .kit-switch__thumb { transform: translateX(16px); }
+.kit-switch__label { font-size: 14px; line-height: 20px; color: #1c2230; }
