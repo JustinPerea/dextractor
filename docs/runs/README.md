@@ -129,6 +129,10 @@ The 7-second refusal clip on the overview page (`docs/assets/refusal-clip.mp4`) 
 
 `2026-12-16/gate-suite-59.txt`: the adversarial suite, 59 cases (the anti-cheat cases, the G4 screen-scope fixtures, the live tool checks, and the AC10 token-name case); 59 of 59 pass. `2026-12-15/gate-suite-58.txt` is the earlier 58-case run. `2026-12-15/gate-suite-51.txt` is the earlier 51-case run from before the adapter and G4 additions.
 
+## The image route
+
+The image route's details, fixtures and licenses, commands, closeness score (what it measures and cannot), sensitivity check and closeness loop are on one page: [image-route.md](image-route.md). Its short version is the "Reading an image" section in README and JUDGE.md.
+
 ## What is not logged here
 
 - The heals of the known sites are summarised in `2026-12-15/known-sites/*.json` (red before and after, accepted, restored), not stored as full event logs.
