@@ -1,6 +1,6 @@
 {
   "what": "The Replay heal button on the grid page: the accepted patches for justinperea.com submitted through the engine's gate from the browser, no CLI and no Claude session (round 45, piece d)",
-  "at": "2026-12-16T10:04:00.130Z",
+  "at": "2026-12-16T11:22:16.162Z",
   "before": {
     "green": "70/85",
     "accepted": "0",
@@ -37,7 +37,7 @@
     "subtitle": "Reference justinperea · 10 components and 2 screens under 7 conditions",
     "policyPanel": ""
   },
-  "replayMs": 10632,
+  "replayMs": 9721,
   "mantine": {
     "green": "71/85",
     "accepted": "10",
@@ -49,7 +49,7 @@
     "status": "Replayed Mantine 9.9.1: 10 accepted, 0 refused",
     "subtitle": "Reference justinperea · adapter: Mantine 9.9.1 · 10 components and 2 screens under 7 conditions",
     "policyPanel": "Accepted by policy policy.jsonAcceptedBadge · T1 · font-size, font-weight — Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it. (design systems, 2026-12-16)",
-    "ms": 36088
+    "ms": 34219
   },
   "restored": {
     "green": "70/85",
@@ -62,7 +62,7 @@
     "status": "Replayed Mantine 9.9.1: 10 accepted, 0 refused",
     "subtitle": "Reference justinperea · 10 components and 2 screens under 7 conditions",
     "policyPanel": "",
-    "ms": 15142
+    "ms": 15073
   },
   "controls": "the Library picker, Replay heal and Restore buttons in the Run bar; every patch still goes through submit_patch (the gate)",
   "note": "Every patch goes through submit_patch: the same G1-G5 gate, anti-cheat rules, Vite build, fidelity diff and tile recheck a fixer's patch takes."
