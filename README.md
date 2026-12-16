@@ -26,6 +26,16 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
    swap the reference ◀── healed library, fixes kept ◀── patch accepted or refused
 ```
 
+## Where the red tiles come from
+
+Pass 1 is the generated library scored against the reference's own tokens under the seven conditions. The red tiles are what the generator's first-pass recipes produce — not planted faults and not hand-edited files.
+
+- Where dembrandt measures a component (buttons, inputs, links, badges), the generator copies what it measured: a computed height becomes a fixed height, measured padding becomes physical `padding-left`/`padding-right`, and the measured button fill and label are used as measured.
+- Where there is no measurement (Switch, Tabs, Select, Table, Card, EmptyState, Checkbox) the recipe uses ordinary single-locale desktop defaults, and `white-space: nowrap` is not added where dembrandt does not measure it.
+- Those choices are deliberate and shared by every source: they restore the plan's pass-1 behaviour (plan 3.3 and 3.6), which took justinperea.com from 7 red to 28 at the time (`implementation-notes.md`, "storyboard gap"; later normalizer repairs brought its pass 1 to the 15 in the table above). The same recipes run for every source, which is why every source starts with 14 to 16 red of 85: a property of the generator, not a count of each reference's own bugs.
+- The outside libraries mounted by the adapter are scored against justinperea.com's tokens, so their red tiles mean "does not follow this brand's tokens and the gate's rules". That is what the adapter is for — retuning the library to the reference — not a claim that the library is broken at 320 px or in RTL.
+- What the loop claims is narrow and checkable: the first pass breaks under conditions the reference never faced, the gate decides which patches may fix it, and the healed library keeps its fixes when another brand's tokens are swapped in.
+
 ## Words this README uses
 
 - **look file**: the CSS module that styles one component's parts (for example `Button/look.module.css`); it is the file a heal patches.

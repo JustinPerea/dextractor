@@ -87,6 +87,8 @@ npm run policy -- check     # validates policy.json and lists the tiles the curr
 
 ## Limits a judge should know
 
+- **What red means.** Pass-1 red tiles are the generator's first-pass library failing the gate's rules on the reference's own tokens under the seven conditions; the same recipes run for every source, so every source starts at 14 to 16 red (README, "Where the red tiles come from"). Outside libraries mounted by the adapter are scored against justinperea.com's tokens, so their red means off this brand's scale.
+
 - Extraction needs network access to the site you type; the bundled demo site and every fixture above do not. It reads public pages only: no cookies or auth headers, one page load, and robots.txt is respected (a refusal is shown, not bypassed).
 - The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents.
 - Figma variables are not shipped: they need a personal access token, so a judge could not run them.
