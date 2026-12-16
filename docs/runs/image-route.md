@@ -68,6 +68,8 @@ Recorded: owned mockup rebuild 0.978 / settings 0.64 (`2026-12-16/image-fidelity
 
 `heal:live` heals a picture's generated library the same way it heals a website's: `npm run extract:image -- spec/fixtures/design-mockup/mockup.png image-mockup`, `npm run generate:library -- image-mockup`, then `npm run heal:live -- --transport messages --model auto --rounds 4 --budget-tokens 150000 --fixpack-dir <dir>` with a Fireworks key. The recorded run (2026-12-16) went 19 red to 2 red on 97 tiles: 7 accepted, 5 refused, 12 calls, 67,009 tokens. The Switch row stayed red: every Switch patch was refused for an unpaired forced-disabled selector, so its motion tile and the Settings motion tile still fail M2. `npm run replay:image` replays the recorded replies through the gate with no key (`scripts/replay-nexus.ts --image`).
 
+When Fireworks answers HTTP 402 (out of credits, or the Nexus plan's usage cap), `heal:live`, `loop:closeness` and `extract:image --vision-model` stop at the first refusal without retrying, print "Fireworks refused (HTTP 402)" with what the server said and when the cap resets, restore the tree and exit 3; `heal:live` writes no log if no model replied. A re-run of this heal with the later prompt was stopped that way on 2026-12-16 (the plan's monthly cap, resetting December 23), so the recorded run above is the one shipped.
+
 ## Recorded runs
 
 - `2026-12-16/image-grid/` — `demo:image` pixels → tokens → library → grid (owned mockup).
