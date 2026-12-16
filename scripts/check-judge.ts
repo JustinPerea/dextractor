@@ -9,7 +9,7 @@
 //
 // --core is the fast judge path (about three minutes): clone, npm ci, vite
 // build, demo:extract, check:motion, extract:tokens, npm test, policy check,
-// check:storybook and npm run demo. The full table adds the heal replays for justinperea.com,
+// check:storybook, check:replay and npm run demo. The full table adds the heal replays for justinperea.com,
 // Mantine, Radix Themes, Chakra UI and the Storybook kit, the rc-switch
 // walkthrough and the token-regression pairs.
 //
@@ -71,6 +71,7 @@ try {
       run("demo:storybook (no model)", "npm", ["run", "demo:storybook"], noKeys);
     }
     run("check:storybook (generic Storybook adapter)", "npm", ["run", "check:storybook"], noKeys);
+    run("check:replay (Replay heal button)", "npm", ["run", "check:replay"], noKeys);
     if (!core) run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
 
     // The token gate: the bundled passing pair must exit 0, and the bundled

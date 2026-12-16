@@ -16,7 +16,7 @@ To see the heal itself without a Claude Code session, `npm run demo:heal` extrac
 
 ## What to look at
 
-1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; amber marks a finding `policy.json` accepts as an intentional deviation, and the accepted entries with their reasons are listed under the matrix. The legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused.
+1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; amber marks a finding `policy.json` accepts as an intentional deviation, and the accepted entries with their reasons are listed under the matrix. The legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused. Press **Replay heal** to watch the six accepted patches for justinperea.com go through the gate one by one: the Gate log fills with Accepted rows and the matrix turns from 15 red to 85 of 85 green in about 15 seconds, with no CLI and no session (a second press is a no-op).
 2. **A tile.** Hover one to see its score and rules; the preview pane on the right follows the last component a fixer touched.
 3. **The heal.** With a Claude Code session attached through `.mcp.json`, the fixer subagents patch the failing look files and every patch goes through the gate. The gate log shows each decision, and the Diff button shows the accepted hunks line by line. Without a session, the grid still extracts and scores.
 
@@ -58,7 +58,7 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 
 ```sh
 npm test                    # 217 tests
-npm run check:judge -- --core  # the judge path in a scratch clone in about three minutes plus npm install, as a pass/fail table (10 steps: clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, npm run demo)
+npm run check:judge -- --core  # the judge path in a scratch clone in about three minutes plus npm install, as a pass/fail table (11 steps: clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, npm run demo)
 npm run check:judge -- --remote # the full 16-step table, including every heal replay and the token-regression pairs (about 13 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
@@ -67,6 +67,7 @@ npm run check:fixtures      # every red rule fixture fails and every green one p
 npm run check:screens       # the two screens use only library parts
 npm run check:roundtrip     # the MCP adapter reaches the engine
 npm run check:storybook     # the generic Storybook adapter mounts all ten stories and scores pass 1
+npm run check:replay        # the Replay heal button on the grid page turns 15 red tiles to 85 of 85 green through the gate
 npm run policy -- check     # validates policy.json and lists the tiles the current grid feed accepts
 ```
 

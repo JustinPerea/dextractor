@@ -136,6 +136,36 @@ function readPolicy(): { policy: Policy; file: string; error?: string } {
   try { return { policy: parsePolicy(readFileSync(path, "utf8")), file }; } catch (e) { return { policy: emptyPolicy(), file, error: e instanceof Error ? e.message : String(e) }; }
 }
 
+// The Replay heal: submit the accepted heal patches for the current library
+// (spec/fixtures/fixpack/, one whole-file hunk per row) through the engine's
+// own gate, so the grid page can show the tiles turning green with no CLI and
+// no Claude session. The gate's submit_patch is the only path a patch takes.
+type ReplayState = { startedAt: number; done: boolean; total: number; accepted: number; refused: number; error?: string };
+let engineReplay: ReplayState | null = null;
+const REPLAY_ROWS = ["Checkbox", "Button", "TextField", "Tabs", "Select", "Badge"];
+async function replayHeal(): Promise<ReplayState> {
+  engineReplay = { startedAt: Date.now(), done: false, total: REPLAY_ROWS.length, accepted: 0, refused: 0 };
+  const state = engineReplay;
+  try {
+    for (const row of REPLAY_ROWS) {
+      const file = join(root, "app/src/generated/library", row, "look.module.css");
+      const after = readFileSync(join(root, "spec/fixtures/fixpack", `${row}.css`), "utf8");
+      const before = readFileSync(file, "utf8");
+      if (before === after) continue; // this row is already healed
+      const out = await engine.submitPatch({ file, hunks: [{ old: before, new: after, reason: `replay of the accepted fix for ${row}` }] });
+      if (out.accepted) state.accepted++;
+      else state.refused++;
+      await writeGridFeed();
+    }
+    state.done = true;
+  } catch (e) {
+    state.error = e instanceof Error ? e.message : String(e);
+    state.done = true;
+  }
+  await writeGridFeed();
+  return state;
+}
+
 async function writeGridFeed() {
   const scores = engine.lastScores;
   const rows = [...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.components, ...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.screens, "orders-empty"];
@@ -155,7 +185,7 @@ async function writeGridFeed() {
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
   const policyFeed = { file: policyFile, entries: policy.accepted, ...(policyError ? { error: policyError } : {}) };
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, engine: { url: engineUrl() } };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, replay: engineReplay, engine: { url: engineUrl() } };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 
@@ -277,6 +307,15 @@ const server = createServer(async (req, res) => {
       await engine.start();
       await writeGridFeed();
       return send(res, 200, { ok: true, reloaded: true });
+    }
+    if (req.method === "POST" && url.pathname === "/replay") {
+      // Replay the accepted heal patches for the current library through the
+      // gate; starts in the background and reports progress in the grid feed.
+      if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
+      if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
+      if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; replay is refused while heal mode is on" });
+      void replayHeal();
+      return send(res, 200, { ok: true, started: { rows: REPLAY_ROWS.length } });
     }
     if (req.method === "POST" && url.pathname === "/run") {
       const body = await readJson(req);

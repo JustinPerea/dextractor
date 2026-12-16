@@ -27,6 +27,9 @@
 .sourceInput:focus-visible { outline: 2px solid var(--fw); outline-offset: 1px; }
 .runBtn { flex: none; background: var(--fg); color: var(--bg); border: 0; border-radius: 7px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 200ms ease; }
 .runBtn:disabled { opacity: 0.55; cursor: default; }
+.replayBtn { flex: none; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 200ms ease, border-color 200ms ease, color 200ms ease; }
+.replayBtn:hover:not(:disabled) { border-color: var(--ok-line); color: var(--ok-fg); }
+.replayBtn:disabled { opacity: 0.55; cursor: default; }
 .phase { flex: none; min-width: 260px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .hint strong { color: var(--fg); font-weight: 600; }

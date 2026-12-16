@@ -1,0 +1,30 @@
+{
+  "what": "The Replay heal button on the grid page: the accepted patches for justinperea.com submitted through the engine's gate from the browser, no CLI and no Claude session (round 45, piece d)",
+  "at": "2026-12-16T09:12:21.501Z",
+  "before": {
+    "green": "70/85",
+    "accepted": "0",
+    "refused": "0",
+    "red": 15,
+    "acceptedEvents": 0,
+    "status": "Type a URL and press Run."
+  },
+  "after": {
+    "green": "85/85",
+    "accepted": "6",
+    "refused": "0",
+    "red": 0,
+    "acceptedEvents": 6,
+    "status": "Replayed: 6 accepted, 0 refused"
+  },
+  "secondPress": {
+    "green": "85/85",
+    "accepted": "6",
+    "refused": "0",
+    "red": 0,
+    "acceptedEvents": 6,
+    "status": "Replayed: 0 accepted, 0 refused"
+  },
+  "replayMs": 15213,
+  "note": "Every patch goes through submit_patch: the same G1-G5 gate, anti-cheat rules, Vite build, fidelity diff and tile recheck a fixer's patch takes."
+}

@@ -56,7 +56,8 @@
     "attribute:patches": "tsx scripts/attribute-patches.ts",
     "fix:nexus": "tsx scripts/fix-nexus.ts",
     "check:tokens": "tsx scripts/check-tokens.ts",
-    "check:storybook": "tsx scripts/check-storybook.ts"
+    "check:storybook": "tsx scripts/check-storybook.ts",
+    "check:replay": "tsx scripts/check-replay.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -109,8 +109,10 @@ npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run check:judge -- --core  # the fast judge path from a fresh clone in a scratch folder: install, build,
-                        # demo:extract, tests, check:storybook, npm run demo (10 steps, about three minutes plus npm install)
+                        # demo:extract, tests, check:storybook, npm run demo (11 steps, about three minutes plus npm install)
 ```
+
+On the grid page, **Run** scores any public URL, and **Replay heal** replays the six accepted patches for the current library through the gate: the tiles turn from 15 red to 85 of 85 green in the browser with the Gate log filling, no CLI and no Claude session (about 15 s).
 
 With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine:full` first, then open `/?page=grid`: the Source field runs a whole pipeline from the page, and the fixer subagents heal what it finds.
 
@@ -171,12 +173,13 @@ npm run check:fixtures  # every red rule fixture fails and every green one passe
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
 npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 16 steps
-npm run check:judge -- --core  # the fast path: the 10 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
+npm run check:judge -- --core  # the fast path: the 11 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
 npm run check:determinism # extract the same site twice and compare tokens and tiles (needs npm run engine:full and npm run dev running)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
 npm run check:storybook # the generic Storybook adapter on the bundled sample kit: mount ten CSF stories, score pass 1, restore
+npm run check:replay    # the Replay heal button on the grid page: start app and engine, press it in a browser, check 85 of 85 green and that a second press is a no-op
 npm run policy -- check  # validate policy.json, print the accepted entries with reasons, list the tiles the current grid feed accepts
 npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit 1 on a regression (bundled passing and regressing pairs under spec/fixtures/tokens-source/)
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter, auto and nexus in paired rounds, by served model
