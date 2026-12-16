@@ -84,7 +84,7 @@ Two live paths run on your own key and exit 2 without one: `FIREWORKS_API_KEY=<k
 ## The checks
 
 ```sh
-npm test                    # 258 tests
+npm test                    # 260 tests
 npm run check:judge -- --core  # the judge path in a scratch clone in about five minutes plus npm install, as a pass/fail table (13 steps: clone, npm ci, vite build, demo:extract, replay:nexus, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap, npm run demo)
 npm run check:judge -- --remote # the full 21-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 17 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)

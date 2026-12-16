@@ -5,6 +5,7 @@
 // pixels; numeric reads must be plausible. Claims that pass are marked
 // inferred (never measured); claims that fail are dropped and reported.
 
+import { fireworksHttpError } from "./fireworks.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -133,7 +134,7 @@ export async function visionRead(opts: { base: string; key: string; model: strin
     body: JSON.stringify({ model, max_tokens: 16384, messages: [{ role: "user", content: [ { type: "image", source: { type: "base64", media_type: "image/png", data: b64 } }, { type: "text", text: user } ] }], system }),
   });
   const body = await res.text();
-  if (!res.ok) throw new Error(`vision HTTP ${res.status}: ${body.slice(0, 200).replace(/fw_[A-Za-z0-9]+/g, "[redacted]")}`);
+  if (!res.ok) throw fireworksHttpError("vision", res.status, body);
   const j = JSON.parse(body) as { model?: string; content?: { type: string; text?: string; thinking?: string }[]; usage?: { input_tokens?: number; output_tokens?: number }; stop_reason?: string };
   const text = (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("");
   const first = text.indexOf("{"); const last = text.lastIndexOf("}");

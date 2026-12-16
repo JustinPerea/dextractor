@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { extractImage, readImage, type Region } from "../generator/image.ts";
 import { visionRead } from "../generator/vision.ts";
+import { isOutOfCredits } from "../generator/fireworks.ts";
 import { flattenTokens as flat2 } from "../generator/contract/tokens.ts";
 import { normalize, oklchOf, type Signal } from "../generator/normalize.ts";
 import { tokensToCss } from "../generator/tokens-css.ts";
@@ -58,7 +59,13 @@ async function main() {
       process.exit(2);
     }
     const base = (process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference").replace(/\/+$/, "");
-    const vr = await visionRead({ base, key, model: visionModel, png: readImage(file), scale });
+    let vr: Awaited<ReturnType<typeof visionRead>>;
+    try { vr = await visionRead({ base, key, model: visionModel, png: readImage(file), scale }); }
+    catch (err) {
+      if (!isOutOfCredits(err)) throw err;
+      console.error(`extract:image: ${err.message}`);
+      process.exit(3);
+    }
     const names = vr.checked.read.components.map((c) => `${c.kind}${c.label ? ` "${c.label}"` : ""} at [${c.bbox.join(",")}]${c.state && c.state !== "default" ? ` (${c.state})` : ""}`);
     console.log(`  vision    ${vr.served} · ${vr.inputTokens} in / ${vr.outputTokens} out tokens · ${vr.ms} ms · ${names.length} claim${names.length === 1 ? "" : "s"} pixel-checked, ${vr.checked.dropped.length} dropped`);
     for (const d of vr.checked.dropped) console.log(`            dropped ${d.claim}: ${d.why}`);
