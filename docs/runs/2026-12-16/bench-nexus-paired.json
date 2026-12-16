@@ -1,0 +1,626 @@
+{
+  "what": "The Nexus router on a real fixer-turn shape: a defect packet in, a long streaming answer out, firerouter / auto / nexus in rotating order, paired within each round and grouped by served model",
+  "date": "2026-12-16T06:12:24.821Z",
+  "rounds": 8,
+  "request": {
+    "shape": "streaming /v1/messages",
+    "max_tokens": 3000,
+    "input_tokens_estimate": 1120,
+    "prompt": "the Button pass-1 defect packet and look file from the justinperea.com run, and the fixer instruction"
+  },
+  "aliases": [
+    "firerouter",
+    "auto",
+    "nexus"
+  ],
+  "note": "the router picks the model per request; compare by served model. The stream arrives in buffered bursts, so tokens per second is output tokens over the whole request time. Each round runs the three aliases back to back in a rotating order; a pair is two samples from the same round served by the same model via different aliases, with ratio = b tok/s over a tok/s.",
+  "summary": {
+    "firerouter": {
+      "samples": [
+        {
+          "round": 1,
+          "order": 1,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1261,
+          "totalMs": 5489,
+          "outputTokens": 483,
+          "inputTokens": 1155,
+          "tokPerSec": 88,
+          "stop": "end_turn"
+        },
+        {
+          "round": 2,
+          "order": 3,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 961,
+          "totalMs": 4775,
+          "outputTokens": 456,
+          "inputTokens": 1,
+          "tokPerSec": 96,
+          "stop": "end_turn"
+        },
+        {
+          "round": 3,
+          "order": 2,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1118,
+          "totalMs": 4456,
+          "outputTokens": 379,
+          "inputTokens": 1,
+          "tokPerSec": 85,
+          "stop": "end_turn"
+        },
+        {
+          "round": 4,
+          "order": 1,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1203,
+          "totalMs": 5569,
+          "outputTokens": 538,
+          "inputTokens": 1,
+          "tokPerSec": 97,
+          "stop": "end_turn"
+        },
+        {
+          "round": 5,
+          "order": 3,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 949,
+          "totalMs": 4744,
+          "outputTokens": 460,
+          "inputTokens": 1,
+          "tokPerSec": 97,
+          "stop": "end_turn"
+        },
+        {
+          "round": 6,
+          "order": 2,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1243,
+          "totalMs": 4486,
+          "outputTokens": 391,
+          "inputTokens": 1,
+          "tokPerSec": 87,
+          "stop": "end_turn"
+        },
+        {
+          "round": 7,
+          "order": 1,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 926,
+          "totalMs": 4466,
+          "outputTokens": 431,
+          "inputTokens": 1,
+          "tokPerSec": 97,
+          "stop": "end_turn"
+        },
+        {
+          "round": 8,
+          "order": 3,
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1151,
+          "totalMs": 6756,
+          "outputTokens": 620,
+          "inputTokens": 1,
+          "tokPerSec": 92,
+          "stop": "end_turn"
+        }
+      ],
+      "servedModels": [
+        "glm-5p3"
+      ],
+      "medianTokPerSec": 96,
+      "medianFirstByteMs": 1151,
+      "medianTotalMs": 4775,
+      "medianOutputTokens": 460
+    },
+    "auto": {
+      "samples": [
+        {
+          "round": 1,
+          "order": 2,
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 638,
+          "totalMs": 2359,
+          "outputTokens": 2311,
+          "inputTokens": 1241,
+          "tokPerSec": 980,
+          "stop": "end_turn"
+        },
+        {
+          "round": 2,
+          "order": 1,
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 1030,
+          "totalMs": 4853,
+          "outputTokens": 452,
+          "inputTokens": 1,
+          "tokPerSec": 93,
+          "stop": "end_turn"
+        },
+        {
+          "round": 3,
+          "order": 3,
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 996,
+          "totalMs": 7008,
+          "outputTokens": 724,
+          "inputTokens": 1,
+          "tokPerSec": 103,
+          "stop": "end_turn"
+        },
+        {
+          "round": 4,
+          "order": 2,
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 1025,
+          "totalMs": 4405,
+          "outputTokens": 424,
+          "inputTokens": 1,
+          "tokPerSec": 96,
+          "stop": "end_turn"
+        },
+        {
+          "round": 5,
+          "order": 1,
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 594,
+          "totalMs": 3902,
+          "outputTokens": 2949,
+          "inputTokens": 129,
+          "tokPerSec": 756,
+          "stop": "end_turn"
+        },
+        {
+          "round": 6,
+          "order": 3,
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 1088,
+          "totalMs": 3943,
+          "outputTokens": 359,
+          "inputTokens": 1,
+          "tokPerSec": 91,
+          "stop": "end_turn"
+        },
+        {
+          "round": 7,
+          "order": 2,
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 651,
+          "totalMs": 3120,
+          "outputTokens": 3000,
+          "inputTokens": 129,
+          "tokPerSec": 961,
+          "stop": "max_tokens"
+        },
+        {
+          "round": 8,
+          "order": 1,
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 1019,
+          "totalMs": 4784,
+          "outputTokens": 488,
+          "inputTokens": 1,
+          "tokPerSec": 102,
+          "stop": "end_turn"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3"
+      ],
+      "medianTokPerSec": 103,
+      "medianFirstByteMs": 1019,
+      "medianTotalMs": 4405,
+      "medianOutputTokens": 724
+    },
+    "nexus": {
+      "samples": [
+        {
+          "round": 1,
+          "order": 3,
+          "alias": "nexus",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 601,
+          "totalMs": 1608,
+          "outputTokens": 1241,
+          "inputTokens": 129,
+          "tokPerSec": 772,
+          "stop": "end_turn"
+        },
+        {
+          "round": 2,
+          "order": 2,
+          "alias": "nexus",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 714,
+          "totalMs": 2634,
+          "outputTokens": 2549,
+          "inputTokens": 129,
+          "tokPerSec": 968,
+          "stop": "end_turn"
+        },
+        {
+          "round": 3,
+          "order": 1,
+          "alias": "nexus",
+          "served": "glm-5p3",
+          "firstByteMs": 1267,
+          "totalMs": 5856,
+          "outputTokens": 548,
+          "inputTokens": 1,
+          "tokPerSec": 94,
+          "stop": "end_turn"
+        },
+        {
+          "round": 4,
+          "order": 3,
+          "alias": "nexus",
+          "served": "glm-5p3",
+          "firstByteMs": 1838,
+          "totalMs": 4451,
+          "outputTokens": 357,
+          "inputTokens": 1,
+          "tokPerSec": 80,
+          "stop": "end_turn"
+        },
+        {
+          "round": 5,
+          "order": 2,
+          "alias": "nexus",
+          "served": "glm-5p3",
+          "firstByteMs": 1044,
+          "totalMs": 4821,
+          "outputTokens": 437,
+          "inputTokens": 1,
+          "tokPerSec": 91,
+          "stop": "end_turn"
+        },
+        {
+          "round": 6,
+          "order": 1,
+          "alias": "nexus",
+          "served": "glm-5p3",
+          "firstByteMs": 1709,
+          "totalMs": 4677,
+          "outputTokens": 392,
+          "inputTokens": 1,
+          "tokPerSec": 84,
+          "stop": "end_turn"
+        },
+        {
+          "round": 7,
+          "order": 3,
+          "alias": "nexus",
+          "served": "glm-5p3",
+          "firstByteMs": 977,
+          "totalMs": 6113,
+          "outputTokens": 566,
+          "inputTokens": 1,
+          "tokPerSec": 93,
+          "stop": "end_turn"
+        },
+        {
+          "round": 8,
+          "order": 2,
+          "alias": "nexus",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 586,
+          "totalMs": 2912,
+          "outputTokens": 3000,
+          "inputTokens": 1241,
+          "tokPerSec": 1030,
+          "stop": "max_tokens"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3"
+      ],
+      "medianTokPerSec": 94,
+      "medianFirstByteMs": 1044,
+      "medianTotalMs": 4677,
+      "medianOutputTokens": 566
+    }
+  },
+  "byServed": {
+    "glm-5p3": {
+      "n": 18,
+      "aliases": [
+        "firerouter",
+        "auto",
+        "nexus"
+      ],
+      "medianTokPerSec": 93,
+      "medianTotalMs": 4784,
+      "medianOutputTokens": 456,
+      "medianFirstByteMs": 1088
+    },
+    "deepseek-v4p1-flash-1214-ultrafast": {
+      "n": 6,
+      "aliases": [
+        "auto",
+        "nexus"
+      ],
+      "medianTokPerSec": 968,
+      "medianTotalMs": 2912,
+      "medianOutputTokens": 2949,
+      "medianFirstByteMs": 638
+    }
+  },
+  "byModelAlias": {
+    "glm-5p3": {
+      "firerouter": {
+        "n": 8,
+        "medianTokPerSec": 96,
+        "medianTotalMs": 4775,
+        "medianOutputTokens": 460,
+        "medianFirstByteMs": 1151
+      },
+      "auto": {
+        "n": 5,
+        "medianTokPerSec": 96,
+        "medianTotalMs": 4784,
+        "medianOutputTokens": 452,
+        "medianFirstByteMs": 1025
+      },
+      "nexus": {
+        "n": 5,
+        "medianTokPerSec": 91,
+        "medianTotalMs": 4821,
+        "medianOutputTokens": 437,
+        "medianFirstByteMs": 1267
+      }
+    },
+    "deepseek-v4p1-flash-1214-ultrafast": {
+      "auto": {
+        "n": 3,
+        "medianTokPerSec": 961,
+        "medianTotalMs": 3120,
+        "medianOutputTokens": 2949,
+        "medianFirstByteMs": 638
+      },
+      "nexus": {
+        "n": 3,
+        "medianTokPerSec": 968,
+        "medianTotalMs": 2634,
+        "medianOutputTokens": 2549,
+        "medianFirstByteMs": 601
+      }
+    }
+  },
+  "pairs": [
+    {
+      "round": 1,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "a": "auto",
+      "b": "nexus",
+      "aTokPerSec": 980,
+      "bTokPerSec": 772,
+      "ratio": 0.7877551020408163,
+      "aTotalMs": 2359,
+      "bTotalMs": 1608,
+      "aOutputTokens": 2311,
+      "bOutputTokens": 1241
+    },
+    {
+      "round": 2,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "auto",
+      "aTokPerSec": 96,
+      "bTokPerSec": 93,
+      "ratio": 0.96875,
+      "aTotalMs": 4775,
+      "bTotalMs": 4853,
+      "aOutputTokens": 456,
+      "bOutputTokens": 452
+    },
+    {
+      "round": 3,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "auto",
+      "aTokPerSec": 85,
+      "bTokPerSec": 103,
+      "ratio": 1.2117647058823529,
+      "aTotalMs": 4456,
+      "bTotalMs": 7008,
+      "aOutputTokens": 379,
+      "bOutputTokens": 724
+    },
+    {
+      "round": 3,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "nexus",
+      "aTokPerSec": 85,
+      "bTokPerSec": 94,
+      "ratio": 1.1058823529411765,
+      "aTotalMs": 4456,
+      "bTotalMs": 5856,
+      "aOutputTokens": 379,
+      "bOutputTokens": 548
+    },
+    {
+      "round": 3,
+      "model": "glm-5p3",
+      "a": "auto",
+      "b": "nexus",
+      "aTokPerSec": 103,
+      "bTokPerSec": 94,
+      "ratio": 0.912621359223301,
+      "aTotalMs": 7008,
+      "bTotalMs": 5856,
+      "aOutputTokens": 724,
+      "bOutputTokens": 548
+    },
+    {
+      "round": 4,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "auto",
+      "aTokPerSec": 97,
+      "bTokPerSec": 96,
+      "ratio": 0.9896907216494846,
+      "aTotalMs": 5569,
+      "bTotalMs": 4405,
+      "aOutputTokens": 538,
+      "bOutputTokens": 424
+    },
+    {
+      "round": 4,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "nexus",
+      "aTokPerSec": 97,
+      "bTokPerSec": 80,
+      "ratio": 0.8247422680412371,
+      "aTotalMs": 5569,
+      "bTotalMs": 4451,
+      "aOutputTokens": 538,
+      "bOutputTokens": 357
+    },
+    {
+      "round": 4,
+      "model": "glm-5p3",
+      "a": "auto",
+      "b": "nexus",
+      "aTokPerSec": 96,
+      "bTokPerSec": 80,
+      "ratio": 0.8333333333333334,
+      "aTotalMs": 4405,
+      "bTotalMs": 4451,
+      "aOutputTokens": 424,
+      "bOutputTokens": 357
+    },
+    {
+      "round": 5,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "nexus",
+      "aTokPerSec": 97,
+      "bTokPerSec": 91,
+      "ratio": 0.9381443298969072,
+      "aTotalMs": 4744,
+      "bTotalMs": 4821,
+      "aOutputTokens": 460,
+      "bOutputTokens": 437
+    },
+    {
+      "round": 6,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "auto",
+      "aTokPerSec": 87,
+      "bTokPerSec": 91,
+      "ratio": 1.0459770114942528,
+      "aTotalMs": 4486,
+      "bTotalMs": 3943,
+      "aOutputTokens": 391,
+      "bOutputTokens": 359
+    },
+    {
+      "round": 6,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "nexus",
+      "aTokPerSec": 87,
+      "bTokPerSec": 84,
+      "ratio": 0.9655172413793104,
+      "aTotalMs": 4486,
+      "bTotalMs": 4677,
+      "aOutputTokens": 391,
+      "bOutputTokens": 392
+    },
+    {
+      "round": 6,
+      "model": "glm-5p3",
+      "a": "auto",
+      "b": "nexus",
+      "aTokPerSec": 91,
+      "bTokPerSec": 84,
+      "ratio": 0.9230769230769231,
+      "aTotalMs": 3943,
+      "bTotalMs": 4677,
+      "aOutputTokens": 359,
+      "bOutputTokens": 392
+    },
+    {
+      "round": 7,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "nexus",
+      "aTokPerSec": 97,
+      "bTokPerSec": 93,
+      "ratio": 0.9587628865979382,
+      "aTotalMs": 4466,
+      "bTotalMs": 6113,
+      "aOutputTokens": 431,
+      "bOutputTokens": 566
+    },
+    {
+      "round": 8,
+      "model": "glm-5p3",
+      "a": "firerouter",
+      "b": "auto",
+      "aTokPerSec": 92,
+      "bTokPerSec": 102,
+      "ratio": 1.108695652173913,
+      "aTotalMs": 6756,
+      "bTotalMs": 4784,
+      "aOutputTokens": 620,
+      "bOutputTokens": 488
+    }
+  ],
+  "pairSummary": {
+    "deepseek-v4p1-flash-1214-ultrafast · auto vs nexus": {
+      "n": 1,
+      "medianRatio": 0.79,
+      "medianATokPerSec": 980,
+      "medianBTokPerSec": 772,
+      "medianATotalMs": 2359,
+      "medianBTotalMs": 1608
+    },
+    "glm-5p3 · firerouter vs auto": {
+      "n": 5,
+      "medianRatio": 1.05,
+      "medianATokPerSec": 92,
+      "medianBTokPerSec": 96,
+      "medianATotalMs": 4775,
+      "medianBTotalMs": 4784
+    },
+    "glm-5p3 · firerouter vs nexus": {
+      "n": 5,
+      "medianRatio": 0.96,
+      "medianATokPerSec": 97,
+      "medianBTokPerSec": 91,
+      "medianATotalMs": 4486,
+      "medianBTotalMs": 4821
+    },
+    "glm-5p3 · auto vs nexus": {
+      "n": 3,
+      "medianRatio": 0.91,
+      "medianATokPerSec": 96,
+      "medianBTokPerSec": 84,
+      "medianATotalMs": 4405,
+      "medianBTotalMs": 4677
+    }
+  }
+}
