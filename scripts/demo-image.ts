@@ -166,7 +166,7 @@ async function main(): Promise<void> {
       const record = {
         what: `demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (${s.total} tiles)`,
         at: new Date().toISOString(),
-        command: `npm run demo:image${positional.length ? ` -- ${positional.join(" ")}` : ""}${passthrough.length ? ` ${passthrough.join(" ")}` : ""}`,
+        command: `npm run demo:image${positional.length || passthrough.length ? ` -- ${[...positional, ...passthrough].join(" ")}` : ""}`,
         image: insideRepo ? imageRel : imageArg,
         license: imageArg === DEFAULT_IMAGE ? "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)" : "in-repository image; record its license beside it",
         slug,

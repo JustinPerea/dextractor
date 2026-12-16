@@ -1,7 +1,7 @@
 {
   "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (85 tiles)",
-  "at": "2026-12-16T12:38:09.287Z",
-  "command": "npm run demo:image --record docs/runs/2026-12-16/image-grid",
+  "at": "2026-12-16T12:47:34.808Z",
+  "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-grid",
   "image": "spec/fixtures/design-mockup/mockup.png",
   "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
   "slug": "design-mockup",
@@ -25,15 +25,15 @@
   "steps": [
     {
       "label": "extract:image",
-      "ms": 1804
+      "ms": 2077
     },
     {
       "label": "generate:library",
-      "ms": 194
+      "ms": 204
     },
     {
       "label": "run-grid",
-      "ms": 36403
+      "ms": 36733
     }
   ],
   "grid": {
@@ -42,7 +42,7 @@
     "failing": 14,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 529,
+    "medianRecheckMs": 524,
     "findingsByRule": {
       "H7": 28,
       "H1": 7,
@@ -156,6 +156,6 @@
       }
     ]
   },
-  "elapsedMs": 38675,
+  "elapsedMs": 39545,
   "note": "Every step is the real code path with no model call: extract:image reads the pixels (type, spacing and radii abstain unless a vision pass is passed with the runner's own key), generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck."
 }

@@ -8,7 +8,7 @@ Node 22, `npm install` and `npx playwright install chromium` first (if `npx` is 
 2. **Pick `Mantine 9.9.1` in the Library menu and press Replay heal** (about 36 s): the adapter mounts, ten patches go through the gate, and the grid ends at **71 of 85** with the 14 Badge and orders tiles **amber** — accepted by `policy.json`, the reason listed under the matrix. Press **Restore** and our pass-1 grid is back (70 of 85).
 3. **Heal our library again (Replay heal), then press `Swap to goodmachines.ai`** (about 28 s): the reference line reads goodmachines, the grid is still **85 of 85 green**, and the status says **85 of 85 carried, 0 new failures** — the healed look files stay, the tokens changed. `Swap to justinperea.com` swaps back the same way. Ctrl-C in the terminal restores the generated library.
 4. **`npm run demo:extract`** (about 75 s, no keys): the headless judge path — 14 red, six patches accepted to 85 of 85, swap to a second brand at 85 of 85, restores the tree.
-5. **`npm run demo:image`** (about 40 s, no keys): a picture takes the same path a website does. The bundled owned mockup (`spec/fixtures/design-mockup/mockup.png`, drawn by this repo, MIT) is measured from its pixels into 137 tokens (29 measured: corner radii 8/12/16 px, gaps 28/40/100 px, one soft shadow, button and pill geometry), generated into the ten components and two screens, and scored on the grid: **85 tiles, 71 green, 14 red**, deterministic, with each red tile and its rules printed. It restores the tree. Add `-- --vision-model auto` with your own `FIREWORKS_API_KEY` to let a Fireworks vision model through Nexus name the type scale, radii, spacing and components (checked against the pixels, marked inferred); without a key it exits 2 and writes nothing.
+5. **`npm run demo:image`** (about 40 s, no keys): a picture takes the same path a website does. The bundled owned mockup (`spec/fixtures/design-mockup/mockup.png`, drawn by this repo, MIT) becomes 137 tokens measured from its pixels (29 measured: radii 8/12/16 px, gaps 28/40/100 px, one soft shadow, button and pill geometry), then ten components and two screens, then **85 tiles scored: 71 green, 14 red**, deterministic, red tiles printed, tree restored. With your own `FIREWORKS_API_KEY`, `-- --vision-model auto` adds a Fireworks vision pass through Nexus (claims checked against the pixels, marked inferred); without a key it exits 2 and writes nothing.
 6. **`npm run check:judge -- --core`** (about 4 minutes plus npm install): the 12-step pass/fail table from a fresh clone — clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap and npm run demo.
 
 That is the five minutes. With more time: `npm run demo:mantine`, `demo:radix`, `demo:chakra`, `demo:storybook` (about 1 to 2.5 minutes each), `npm run check:storybook-custom` (a team's own stories folder), `npm run check:walkthrough`, and `npm run check:judge -- --remote` (the full 20-step table, about 16 minutes).
@@ -47,9 +47,9 @@ npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-s
 npm run merge:tokens   -- merged mood-board token-source   # after those two extractions above
 ```
 
-- **A picture** is read from its pixels: OKLab colour clusters weighted by area, corner radii, gaps between regions, soft shadows and text-line bands. Type family, weight and component names abstain unless a Fireworks vision pass names them, checked against the pixels and marked inferred (`--vision-model auto`; recorded runs: `docs/runs/2026-12-16/image-grid/` for the whole image-to-grid path, `image-vision/` and `image-mockup/` for the vision pass and pixel report).
-- **A vision pass** (`--vision file.json`, or `--vision-model auto` with your key) fills type scale, radii and spacing as `inferred` tokens at 0.45 confidence.
-- **A clip** gives colours from six keyframes and its transition duration and easing from the clip itself; **a brand-guide PDF** is measured with pdf.js; **a DTCG token export** (Figma variables, Style Dictionary) is read into the same shape; **a merge** picks the strongest evidence per token and records each source (`chosen_source`, `merged_from`).
+- **A picture** is read from its pixels: OKLab colour clusters by area, corner radii, gaps, soft shadows and text-line bands; type family, weight and component names abstain unless a vision pass names them, checked against the pixels and marked inferred (`--vision-model auto`; recorded runs: `docs/runs/2026-12-16/image-grid/`, `image-vision/`, `image-mockup/`).
+- **A vision pass** (`--vision file.json`) fills type scale, radii and spacing as `inferred` tokens at 0.45 confidence.
+- **A clip** gives colours from six keyframes and its transition from the clip itself; **a brand-guide PDF** is measured with pdf.js; **a DTCG token export** is read into the same shape; **a merge** keeps the strongest evidence per token and records each source (`chosen_source`, `merged_from`).
 
 Then build and score any extraction the way the engine does: `npm run generate:library -- <slug>` and `npm run grid` (with `npm run dev` running), or type a site's URL into the grid page after `npm run demo`. `npm run demo:image` runs that whole path for a picture, on a port of its own.
 
@@ -62,21 +62,18 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 
 ## What is measured, and where the numbers come from
 
-Every value in `tokens.json` carries its reason: `measured` (the extractor saw it), `derived` (computed from measurements), `inferred` (a vision pass read it), or `default` (a standard fallback). `npm run explain -- component.button.fill.primary` prints the provenance of any token; on a fresh clone, before any extraction, it falls back to the shipped example document and says so.
-
-The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
+Every value in `tokens.json` says why it is what it is: `measured`, `derived`, `inferred` (a vision pass read it) or `default`. `npm run explain -- component.button.fill.primary` prints the provenance of any token (before any extraction it falls back to the shipped example and says so). The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 
 ## Nexus's work, and how to check it with no key
 
-The judge-path commands make no model calls by design, so Nexus's work is in the recorded runs and transcripts committed in `docs/runs/`. With no key, all of it can be checked from the repository:
+The judge-path commands make no model calls by design, so Nexus's work is in the recorded runs and transcripts committed in `docs/runs/`. With no key you can check all of it from the repo:
 
-- **The filmed heal's fixer turns.** Six Claude Code subagents ran under `nexus claude`; Nexus Auto routed all 29 assistant messages (70 transcript lines, 63,006 output tokens) to `deepseek-v4p1-flash-1017-ultrafast`. [The attribution log](docs/runs/2026-12-15/film-heal-A-attribution.json) joins them to the 15 gate decisions (7 accepted, 8 refused); [the redacted transcript excerpt](docs/runs/2026-12-15/film-heal-A-fixer-transcript-excerpt.json) carries every message id, model, token count, tool name and `submit_patch` call, so the join can be checked without the author's transcripts.
-- **The router's own hunks through the gate.** [fix-nexus.json](docs/runs/2026-12-16/fix-nexus.json): served `glm-5p3`, one hunk, accepted, red tiles 15 → 13.
-- **The router measured.** [bench-nexus.json](docs/runs/2026-12-16/bench-nexus.json) and [bench-nexus-paired.json](docs/runs/2026-12-16/bench-nexus-paired.json), summarized in [docs/runs/speed.md](docs/runs/speed.md).
-- **A live heal through the router.** [heal-live.json](docs/runs/2026-12-16/heal-live.json): 7 accepted, 1 refused, 85 of 85 green on its own in two rounds, 39,619 tokens, about $0.073.
-- **A vision pass through Nexus.** [image-vision/image-vision.json](docs/runs/2026-12-16/image-vision/image-vision.json): served `deepseek-v4p1-flash-1214-ultrafast`, 129 in / 2,698 out tokens, 3 component claims pixel-checked, 0 dropped, 14 inferred tokens.
+- **The filmed heal's fixer turns:** six subagents under `nexus claude`, all 29 assistant messages (63,006 output tokens) routed by Nexus Auto to `deepseek-v4p1-flash-1017-ultrafast`. [film-heal-A-attribution.json](docs/runs/2026-12-15/film-heal-A-attribution.json) joins them to the 15 gate decisions (7 accepted, 8 refused); the [redacted transcript excerpt](docs/runs/2026-12-15/film-heal-A-fixer-transcript-excerpt.json) carries every message id, model, token count and `submit_patch` call, so the join can be checked without the author's transcripts.
+- **The router's own hunks through the gate:** [fix-nexus.json](docs/runs/2026-12-16/fix-nexus.json) (served `glm-5p3`, one hunk, accepted, red tiles 15 → 13); **measured:** [bench-nexus.json](docs/runs/2026-12-16/bench-nexus.json), [bench-nexus-paired.json](docs/runs/2026-12-16/bench-nexus-paired.json), [speed.md](docs/runs/speed.md).
+- **A live heal through the router:** [heal-live.json](docs/runs/2026-12-16/heal-live.json), 85 of 85 green on its own in two rounds, 39,619 tokens, about $0.073.
+- **A vision pass through Nexus:** [image-vision.json](docs/runs/2026-12-16/image-vision/image-vision.json), served `deepseek-v4p1-flash-1214-ultrafast`, 129 in / 2,698 out tokens, 3 claims pixel-checked, 0 dropped, 14 inferred tokens.
 
-Two live paths run on your own key and exit 2 without one: `FIREWORKS_API_KEY=<your key> npm run heal:live` writes fresh fixer rounds through the gate, and `FIREWORKS_API_KEY=<your key> npm run extract:image -- spec/fixtures/design-mockup/mockup.png design-mockup --vision-model auto` asks a Fireworks vision model to read the owned mockup. Neither is needed for the no-key tour above.
+Two live paths run on your own key and exit 2 without one: `FIREWORKS_API_KEY=<key> npm run heal:live` and `FIREWORKS_API_KEY=<key> npm run extract:image -- spec/fixtures/design-mockup/mockup.png design-mockup --vision-model auto`. Neither is needed for the no-key tour.
 
 ## The checks
 
