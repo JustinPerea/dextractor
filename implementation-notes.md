@@ -1,6 +1,6 @@
 # Implementation notes
 
-Running log of decisions made while building, newest last. The spec is `docs/plan.md`.
+Running log of decisions made while building, newest last, kept in the repository for audit. The spec is `docs/plan.md`.
 
 ## 2026-12-14, piece 1: kickoff checks and scaffold
 

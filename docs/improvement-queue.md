@@ -1,8 +1,8 @@
-# Improvement queue (Dec 15, after Justin said "not ready to submit")
+# Improvement queue (working notes, Dec 15-16, 2026 — kept for audit)
 
 Ranked by what raises the Indie criteria most: verified Nexus use, originality, ambition, and a project that works end to end. Each entry says what it costs and how it is checked. The judge path (fresh clone, `npm ci`, `npx playwright install chromium`, `npm run demo:extract`, `engine:full`) must pass after every piece, and main stays shippable.
 
-Credit watch: the Pro balance lives on the Fireworks dashboard; this repo can only count what it spent. Session so far: 1,511 requests, 1,392 of them Fireworks-served (`nexus claude usage --session <this session> --json`). Each report carries the number. Stop new work when the Fireworks count gets close to the cap, keeping enough for one final heal run on camera.
+These are the build's working notes, written round by round and kept in the repository for audit; status lines below describe the moment each entry was written.
 
 ## 1. Close the linear.app gap (end to end) — DONE (`e8a0037`)
 
