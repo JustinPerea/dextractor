@@ -403,3 +403,7 @@ Piece 2: fixes, one commit each: fix 1 d384921 where the red tiles come from; fi
 
 - Piece 1: `npm run heal:live` (your own FIREWORKS_API_KEY; chat completions by default, messages transport for router aliases): fresh fixer round from the real defect packets, every patch through the gate, prints model, tokens and gate decisions; fails cleanly without a key; no-key judge path unchanged. Recorded run: 4 accepted, 1 refused, 1 without hunks, 15 → 9 red, 76 of 85 green, ~$0.044 (log 2026-12-16/heal-live.json).
 - Piece 2: red our generator did not make: third-party-red.ts measures unmodified Mantine (58 hard-rule findings), Radix Themes (146 hard), Chakra UI (96 hard) and rc-switch (H7 44x22, H6) against justinperea.com's tokens and replays the heal through the gate: 10/10/10/1 accepted, 0 refused; after 71 of 85 (14 Badge T1 accepted by policy), 85 of 85, 85 of 85, 0 of 7; log 2026-12-16/third-party-red.json; README section added. Round 49 complete.
+
+## Round 50 (Dec 16)
+
+- Piece 1: heal:live loops: refusals and empty replies fed back per row, up to 3 rounds per row, 60,000-token budget, stop on green or budget, per-round summary; small-hunk prompt fixed TextField's no-hunks cap. Recorded run: 5 accepted, 2 refused, 1 without hunks, 8 calls, 15 → 7 red, 78 of 85 green, 35,001 tokens, ~$0.066 (log 2026-12-16/heal-live.json).

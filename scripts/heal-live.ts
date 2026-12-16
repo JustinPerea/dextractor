@@ -1,17 +1,25 @@
-// The optional live heal: a Fireworks model writes a fresh fixer round from the
+// The optional live heal: a Fireworks model writes fresh fixer rounds from the
 // real defect packets, and every patch it writes goes through the engine's gate
 // (G1-G5, anti-cheat, Vite build, fidelity, tile recheck). No Claude Code
 // session and no key of the project's: it uses YOUR Fireworks API key.
 //
-//   FIREWORKS_API_KEY=fw_... npm run heal:live [-- --model accounts/fireworks/models/deepseek-v4p1-flash-1214] [--rows Button,TextField] [--max-tokens 2000]
+//   FIREWORKS_API_KEY=fw_... npm run heal:live [-- --model accounts/fireworks/models/deepseek-v4p1-flash-1214]
+//       [--rounds 3] [--budget-tokens 60000] [--max-tokens 3000] [--rows Button,TextField]
+//
+// It loops the way a real fixer does: when the gate refuses a patch, the next
+// attempt for that row carries the gate's refusal reason and the look file as
+// it stands; when a reply has no parsable hunks (cut off, or prose with no JSON
+// array), the next attempt says so and asks for one or two small hunks only.
+// It stops when the grid is green, when every failing row has used its rounds
+// (--rounds, default 3 per row), or when the token budget is spent
+// (--budget-tokens, default 60000 input + output tokens across all calls).
 //
 // It costs your Fireworks account: one chat-completion request per failing row
-// per round (six on the shipped justinperea.com library), about 3 to 4 thousand
-// input tokens each (the defect packet and the look file) and up to --max-tokens
-// output tokens each. At the DeepSeek V4.1 Flash standard list prices published
-// at build time ($1.20 per 1M input, $4.80 per 1M output) a full six-row round
-// is roughly 3 to 9 cents; check your account's rates. It also makes one page
-// load to justinperea.com (no key) and restores the clone when it finishes.
+// per round. At the DeepSeek V4.1 Flash standard list prices published at build
+// time ($1.20 per 1M input, $4.80 per 1M output) a typical run is a few cents
+// and a full 60,000-token budget is at most about 30 cents; check your
+// account's rates. It also makes one page load to justinperea.com (no key) and
+// restores the clone when it finishes.
 //
 // The no-key judge path is unchanged: every demo:* and check:* command runs
 // without a key and without model calls.
@@ -30,11 +38,13 @@ const REF = arg("--ref", "https://justinperea.com")!;
 const SLUG = arg("--source", "justinperea")!;
 const TRANSPORT = arg("--transport", "chat")!; // "chat": Fireworks chat completions with your key; "messages": Anthropic-style /v1/messages (router aliases)
 const MODEL = arg("--model", TRANSPORT === "messages" ? "auto" : "accounts/fireworks/models/deepseek-v4p1-flash-1214")!;
-const MAX_TOKENS = Number(arg("--max-tokens", "4000"));
+const MAX_TOKENS = Number(arg("--max-tokens", "3000"));
+const ROUNDS = Math.max(1, Number(arg("--rounds", "3")));
+const BUDGET = Math.max(1000, Number(arg("--budget-tokens", "60000")));
 const ROWS_ARG = (arg("--rows", "") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const BASE = (process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference").replace(/\/+$/, "");
 const KEY = process.env.FIREWORKS_API_KEY ?? "";
-const COST_NOTE = "one Fireworks request per failing row per round (6 on the shipped library), about 3 to 4 thousand input tokens each and up to " + MAX_TOKENS + " output tokens each; at the DeepSeek V4.1 Flash standard list prices published at build time ($1.20 per 1M input, $4.80 per 1M output) a six-row round is roughly 3 to 5 cents in practice and at most about 15 cents if every reply runs to the output cap; check your account's rates";
+const COST_NOTE = `one Fireworks request per failing row per round, up to ${ROUNDS} rounds per row, stopped early when the grid is green or ${BUDGET.toLocaleString("en-US")} tokens (input + output, --budget-tokens) are spent; at the DeepSeek V4.1 Flash standard list prices published at build time ($1.20 per 1M input, $4.80 per 1M output) a typical run is a few cents and a full budget is at most about 30 cents; check your account's rates`;
 
 if (!KEY) {
   console.error(`dextractor heal:live · the optional live heal
@@ -42,7 +52,7 @@ if (!KEY) {
 This command needs YOUR OWN Fireworks API key, set as FIREWORKS_API_KEY:
   FIREWORKS_API_KEY=<your key> npm run heal:live
 
-It asks a Fireworks model to write a fresh fixer round from the real defect packets and submits every patch to the gate.
+It asks a Fireworks model to write fresh fixer rounds from the real defect packets and submits every patch to the gate.
 What it costs you: ${COST_NOTE}.
 What it needs: a Fireworks API key from https://fireworks.ai (Account > API keys) with access to ${MODEL} (pass --model to choose another Fireworks chat model).
 What runs without a key: every demo:* and check:* command, including npm run demo:extract and npm run check:judge -- --core.`);
@@ -122,11 +132,14 @@ async function callModel(system: string, user: string): Promise<CallResult> {
   return { served, inputTokens: inp, outputTokens: out, ms: Math.round(performance.now() - t0), firstByteMs: Math.round(firstByte), stop: stopReason, text };
 }
 
-const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. Reply with the JSON array only.";
+const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. Reply with the JSON array only.";
+
+type Attempt = { round: number; attempt: number; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; feedback?: string; reply?: string };
 
 async function main(): Promise<void> {
-  console.log("dextractor heal:live · a Fireworks model writes a fresh fixer round; the gate decides every patch\n");
+  console.log("dextractor heal:live · a Fireworks model writes fresh fixer rounds; the gate decides every patch\n");
   console.log(`  model      ${MODEL} (${TRANSPORT === "chat" ? "Fireworks chat completions" : "Anthropic-style /v1/messages"}) at ${BASE}`);
+  console.log(`  limits     up to ${ROUNDS} rounds per row · token budget ${BUDGET.toLocaleString("en-US")} (input + output) · max_tokens ${MAX_TOKENS} per call`);
   console.log(`  cost       your Fireworks key: ${COST_NOTE}`);
   console.log("");
 
@@ -152,63 +165,106 @@ async function main(): Promise<void> {
 
   const failingRows = [...new Set(pass1.tiles.filter((t) => t.score > 0).map((t) => t.id.split("@")[0]))].filter((r) => existsSync(join(root, "app/src/generated/library", r, "look.module.css")));
   const rows = ROWS_ARG.length ? ROWS_ARG : failingRows;
-  console.log(`  fixers     ${rows.join(", ")} (one model call each; each reply goes to the gate)\n`);
+  console.log(`  rows       ${rows.join(", ")}\n`);
 
-  type RowLog = { row: string; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; reply?: string };
-  const log: RowLog[] = [];
-  let inTok = 0, outTok = 0;
-  for (const row of rows) {
-    const file = join(root, "app/src/generated/library", row, "look.module.css");
-    if (!existsSync(file)) { console.log(`  ${row.padEnd(10)} no look file; skipped`); continue; }
-    const look = readFileSync(file, "utf8");
-    const packet = await tool("get_defects", { file });
-    const defects = packetDefects(packet);
-    const user = `Defect packet:\n${JSON.stringify(packet)}\n\nLook file (${row}/look.module.css):\n${look}\n\nReply with the JSON array of hunks only.`;
-    try {
-      const r = await callModel(SYSTEM, user);
-      inTok += r.inputTokens; outTok += r.outputTokens;
-      const hunks = parseHunks(r.text);
-      const tok = `${r.inputTokens} in / ${r.outputTokens} out tokens · ${r.ms} ms`;
-      if (!hunks) {
-        console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · no parsable hunks in the reply`);
-        log.push({ row, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: 0, accepted: false, why: "no parsable hunks", reply: r.text.slice(0, 400) });
-        continue;
+  const attempts: Attempt[] = [];
+  const lastOutcome = new Map<string, { kind: "refused"; why: string } | { kind: "nohunks" }>();
+  const used = new Map<string, number>();
+  const roundsLog: { round: number; calls: number; inputTokens: number; outputTokens: number; accepted: number; refused: number; withoutHunks: number; red: number; green: number }[] = [];
+  let inTok = 0, outTok = 0, calls = 0;
+  const spent = () => inTok + outTok;
+  let redNow = red(pass1.tiles);
+
+  for (let round = 1; round <= ROUNDS && redNow > 0 && spent() < BUDGET; round++) {
+    console.log(`  round ${round}`);
+    let rCalls = 0, rIn = 0, rOut = 0, rAcc = 0, rRef = 0, rNo = 0;
+    for (const row of rows) {
+      if (redNow === 0) break;
+      if (spent() >= BUDGET) { console.log(`  budget     spent (${spent().toLocaleString("en-US")} of ${BUDGET.toLocaleString("en-US")} tokens); stopping`); break; }
+      if ((used.get(row) ?? 0) >= ROUNDS) continue;
+      const file = join(root, "app/src/generated/library", row, "look.module.css");
+      if (!existsSync(file)) continue;
+      const look = readFileSync(file, "utf8");
+      const packet = await tool("get_defects", { file });
+      const defects = packetDefects(packet);
+      if (!defects) continue; // nothing left to ask about this row
+      const prior = lastOutcome.get(row);
+      let feedback: string | undefined;
+      let ask: string;
+      if (!prior) ask = "Reply with the JSON array of hunks only.";
+      else if (prior.kind === "refused") { feedback = `refusal: ${prior.why.slice(0, 160)}`; ask = `Your previous patch for this row was REFUSED by the gate: ${prior.why}\nThe look file below is the current file (the refused patch was reverted). Fix the cause of the refusal and reply with a corrected JSON array of one or two small hunks only.`; }
+      else { feedback = "no parsable hunks"; ask = "Your previous reply was cut off or contained no JSON array. Reply with ONLY the JSON array of one or two small hunks (short old/new excerpts that occur once in the file, and a reason each), no prose, and stay under about 1,200 tokens."; }
+      const user = `Defect packet:\n${JSON.stringify(packet)}\n\nLook file (${row}/look.module.css):\n${look}\n\n${ask}`;
+      const attemptNo = (used.get(row) ?? 0) + 1;
+      used.set(row, attemptNo);
+      try {
+        const r = await callModel(SYSTEM, user);
+        calls++; rCalls++; inTok += r.inputTokens; outTok += r.outputTokens; rIn += r.inputTokens; rOut += r.outputTokens;
+        const hunks = parseHunks(r.text);
+        const tok = `${r.inputTokens} in / ${r.outputTokens} out tokens · ${r.ms} ms`;
+        if (!hunks) {
+          rNo++;
+          lastOutcome.set(row, { kind: "nohunks" });
+          const cut = r.stop === "max_tokens" ? ` (cut off at max_tokens ${MAX_TOKENS})` : "";
+          console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · no parsable hunks${cut}${feedback ? ` · after ${feedback}` : ""}`);
+          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: 0, accepted: false, why: `no parsable hunks${cut}`, feedback, reply: r.text.slice(0, 300) });
+          continue;
+        }
+        const gate = (await tool("submit_patch", { file, hunks })) as { accepted: boolean; why?: string; tilesBefore?: Record<string, number>; tilesAfter?: Record<string, number>; recheckMs?: number };
+        const before = gate.tilesBefore ? red(Object.values(gate.tilesBefore).map((score) => ({ score }))) : undefined;
+        const after = gate.tilesAfter ? red(Object.values(gate.tilesAfter).map((score) => ({ score }))) : undefined;
+        if (gate.accepted) {
+          rAcc++;
+          if (after !== undefined) redNow = after;
+          lastOutcome.delete(row);
+          console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects) · gate ACCEPTED · red ${before} → ${after} · recheck ${gate.recheckMs} ms${feedback ? ` · after ${feedback}` : ""}`);
+          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: true, tilesBefore: before, tilesAfter: after, recheckMs: gate.recheckMs, feedback });
+        } else {
+          rRef++;
+          const why = String(gate.why ?? "");
+          lastOutcome.set(row, { kind: "refused", why });
+          console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects) · gate REFUSED: ${why.slice(0, 130)}${feedback ? ` · after ${feedback}` : ""}`);
+          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: false, why, feedback });
+        }
+        for (const h of hunks) console.log(`               · ${String(h.reason).slice(0, 100)}`);
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        console.log(`  ${row.padEnd(10)} request failed: ${msg.slice(0, 160)}`);
+        lastOutcome.set(row, { kind: "nohunks" });
+        attempts.push({ round, attempt: attemptNo, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: msg.slice(0, 200), feedback });
       }
-      const gate = (await tool("submit_patch", { file, hunks })) as { accepted: boolean; why?: string; tilesBefore?: Record<string, number>; tilesAfter?: Record<string, number>; recheckMs?: number };
-      const before = gate.tilesBefore ? red(Object.values(gate.tilesBefore).map((score) => ({ score }))) : undefined;
-      const after = gate.tilesAfter ? red(Object.values(gate.tilesAfter).map((score) => ({ score }))) : undefined;
-      const gateLine = gate.accepted
-        ? `gate ACCEPTED · red ${before} → ${after} · recheck ${gate.recheckMs} ms`
-        : `gate REFUSED: ${String(gate.why ?? "").slice(0, 140)}`;
-      console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects in the packet) · ${gateLine}`);
-      for (const h of hunks) console.log(`               · ${String(h.reason).slice(0, 100)}`);
-      log.push({ row, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: gate.accepted, why: gate.why, tilesBefore: before, tilesAfter: after, recheckMs: gate.recheckMs });
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      console.log(`  ${row.padEnd(10)} request failed: ${msg.slice(0, 160)}`);
-      log.push({ row, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: msg.slice(0, 200) });
     }
+    // Rescore after each round so the summary and the green stop use the grid.
+    const g = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
+    redNow = red(g.tiles);
+    roundsLog.push({ round, calls: rCalls, inputTokens: rIn, outputTokens: rOut, accepted: rAcc, refused: rRef, withoutHunks: rNo, red: redNow, green: g.total - redNow });
+    console.log(`  round ${round} summary: ${rCalls} call${rCalls === 1 ? "" : "s"} · ${rIn} in / ${rOut} out tokens · ${rAcc} accepted · ${rRef} refused · ${rNo} without hunks · grid ${g.total - redNow} green, ${redNow} red\n`);
   }
 
   const end = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
-  const accepted = log.filter((l) => l.accepted).length;
-  const refused = log.filter((l) => !l.accepted && l.hunks > 0).length;
-  const est = ((inTok * 1.2 + outTok * 4.8) / 1_000_000);
-  console.log(`\n  ${accepted} accepted, ${refused} refused, ${log.filter((l) => l.hunks === 0).length} without hunks`);
-  console.log(`  final      ${end.total} tiles · ${end.total - red(end.tiles)} green · ${red(end.tiles)} red`);
-  console.log(`  tokens     ${inTok} input, ${outTok} output across ${log.filter((l) => l.served).length} model calls · about $${est.toFixed(3)} at DeepSeek V4.1 Flash standard list prices`);
+  redNow = red(end.tiles);
+  const accepted = attempts.filter((a) => a.accepted).length;
+  const refused = attempts.filter((a) => !a.accepted && a.hunks > 0).length;
+  const withoutHunks = attempts.filter((a) => a.hunks === 0).length;
+  const est = (inTok * 1.2 + outTok * 4.8) / 1_000_000;
+  const stopReason = redNow === 0 ? "grid green" : spent() >= BUDGET ? "token budget spent" : "rounds per row used";
+  console.log(`  ${accepted} accepted, ${refused} refused, ${withoutHunks} without hunks across ${calls} model call${calls === 1 ? "" : "s"} in ${roundsLog.length} round${roundsLog.length === 1 ? "" : "s"} (stopped: ${stopReason})`);
+  console.log(`  final      ${end.total} tiles · ${end.total - redNow} green · ${redNow} red`);
+  console.log(`  tokens     ${inTok} input, ${outTok} output (${spent().toLocaleString("en-US")} of ${BUDGET.toLocaleString("en-US")} budget) · about $${est.toFixed(3)} at DeepSeek V4.1 Flash standard list prices`);
 
   const now = new Date();
   const outDir = join(root, "docs/runs", now.toISOString().slice(0, 10));
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "heal-live.json"), JSON.stringify({
-    what: "heal:live — a Fireworks model wrote a fresh fixer round from the real defect packets, and every patch went through the engine's gate (round 49)",
+    what: "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate (round 50)",
     at: now.toISOString(),
     transport: TRANSPORT, model: MODEL, base: BASE,
+    limits: { roundsPerRow: ROUNDS, budgetTokens: BUDGET, maxTokensPerCall: MAX_TOKENS },
     pass1: { total: pass1.total, red: red(pass1.tiles) },
-    rows: log,
-    summary: { accepted, refused, withoutHunks: log.filter((l) => l.hunks === 0).length, redBefore: red(pass1.tiles), redAfter: red(end.tiles), inputTokens: inTok, outputTokens: outTok, estimatedCostUsdAtListPrice: Number(est.toFixed(4)) },
-    note: "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers.",
+    rounds: roundsLog,
+    attempts,
+    summary: { accepted, refused, withoutHunks, calls, rounds: roundsLog.length, stopReason, redBefore: red(pass1.tiles), redAfter: redNow, inputTokens: inTok, outputTokens: outTok, tokensSpent: spent(), estimatedCostUsdAtListPrice: Number(est.toFixed(4)) },
+    note: "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers. Input token counts are as the endpoint reports them; a cached prefix can show as 1 input token.",
   }, null, 2) + "\n");
 
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }

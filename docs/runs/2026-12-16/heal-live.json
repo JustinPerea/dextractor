@@ -1,93 +1,169 @@
 {
-  "what": "heal:live — a Fireworks model wrote a fresh fixer round from the real defect packets, and every patch went through the engine's gate (round 49)",
-  "at": "2026-12-16T11:00:41.371Z",
+  "what": "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate (round 50)",
+  "at": "2026-12-16T11:31:46.366Z",
   "transport": "messages",
   "model": "auto",
   "base": "https://api.fireworks.ai/inference",
+  "limits": {
+    "roundsPerRow": 3,
+    "budgetTokens": 60000,
+    "maxTokensPerCall": 3000
+  },
   "pass1": {
     "total": 85,
     "red": 15
   },
-  "rows": [
+  "rounds": [
     {
-      "row": "Checkbox",
+      "round": 1,
+      "calls": 6,
+      "inputTokens": 26409,
+      "outputTokens": 2496,
+      "accepted": 5,
+      "refused": 1,
+      "withoutHunks": 0,
+      "red": 7,
+      "green": 78
+    },
+    {
+      "round": 2,
+      "calls": 1,
+      "inputTokens": 860,
+      "outputTokens": 1266,
+      "accepted": 0,
+      "refused": 1,
+      "withoutHunks": 0,
+      "red": 7,
+      "green": 78
+    },
+    {
+      "round": 3,
+      "calls": 1,
+      "inputTokens": 970,
+      "outputTokens": 3000,
+      "accepted": 0,
+      "refused": 0,
+      "withoutHunks": 1,
+      "red": 7,
+      "green": 78
+    }
+  ],
+  "attempts": [
+    {
+      "round": 1,
+      "attempt": 1,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 5453,
-      "outputTokens": 637,
-      "ms": 1928,
+      "inputTokens": 5493,
+      "outputTokens": 549,
+      "ms": 1596,
       "hunks": 1,
       "accepted": false,
       "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label"
     },
     {
-      "row": "Button",
-      "served": "glm-5p3",
-      "inputTokens": 4323,
-      "outputTokens": 279,
-      "ms": 4488,
-      "hunks": 2,
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4861,
+      "outputTokens": 661,
+      "ms": 1571,
+      "hunks": 1,
       "accepted": true,
       "tilesBefore": 15,
       "tilesAfter": 13,
-      "recheckMs": 1089
+      "recheckMs": 1218
     },
     {
-      "row": "TextField",
-      "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4801,
-      "outputTokens": 4000,
-      "ms": 4950,
-      "hunks": 0,
-      "accepted": false,
-      "why": "no parsable hunks",
-      "reply": ""
-    },
-    {
-      "row": "Tabs",
+      "round": 1,
+      "attempt": 1,
       "served": "glm-5p3",
-      "inputTokens": 1,
-      "outputTokens": 191,
-      "ms": 2805,
-      "hunks": 1,
+      "inputTokens": 4547,
+      "outputTokens": 782,
+      "ms": 8578,
+      "hunks": 2,
       "accepted": true,
       "tilesBefore": 13,
-      "tilesAfter": 12,
-      "recheckMs": 1017
-    },
-    {
-      "row": "Select",
-      "served": "glm-5p3",
-      "inputTokens": 1,
-      "outputTokens": 85,
-      "ms": 1940,
-      "hunks": 1,
-      "accepted": true,
-      "tilesBefore": 12,
       "tilesAfter": 11,
-      "recheckMs": 1234
+      "recheckMs": 1101
     },
     {
-      "row": "Badge",
+      "round": 1,
+      "attempt": 1,
       "served": "glm-5p3",
-      "inputTokens": 1,
-      "outputTokens": 309,
-      "ms": 3450,
+      "inputTokens": 3777,
+      "outputTokens": 221,
+      "ms": 3295,
       "hunks": 1,
       "accepted": true,
       "tilesBefore": 11,
+      "tilesAfter": 10,
+      "recheckMs": 966
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 4329,
+      "outputTokens": 84,
+      "ms": 2031,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 10,
       "tilesAfter": 9,
-      "recheckMs": 1000
+      "recheckMs": 999
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 3402,
+      "outputTokens": 199,
+      "ms": 2719,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 9,
+      "tilesAfter": 7,
+      "recheckMs": 982
+    },
+    {
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 860,
+      "outputTokens": 1266,
+      "ms": 2533,
+      "hunks": 2,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label"
+    },
+    {
+      "round": 3,
+      "attempt": 3,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 970,
+      "outputTokens": 3000,
+      "ms": 4803,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 3000)",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
+      "reply": ""
     }
   ],
   "summary": {
-    "accepted": 4,
-    "refused": 1,
+    "accepted": 5,
+    "refused": 2,
     "withoutHunks": 1,
+    "calls": 8,
+    "rounds": 3,
+    "stopReason": "rounds per row used",
     "redBefore": 15,
-    "redAfter": 9,
-    "inputTokens": 14580,
-    "outputTokens": 5501,
-    "estimatedCostUsdAtListPrice": 0.0439
+    "redAfter": 7,
+    "inputTokens": 28239,
+    "outputTokens": 6762,
+    "tokensSpent": 35001,
+    "estimatedCostUsdAtListPrice": 0.0663
   },
-  "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers."
+  "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers. Input token counts are as the endpoint reports them; a cached prefix can show as 1 input token."
 }
