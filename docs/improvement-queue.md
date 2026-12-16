@@ -305,3 +305,10 @@ Queued: the gate's no-regression check should cover the screens that embed the p
 2. **Reranked, top item built: `npm run demo:mantine`.** The no-model replay of the Mantine heal (mount, pass 1 at 85 red, 10 patches accepted, 71 of 85 green, tree restored), in `check:judge` (10 steps); both replays now fail on any refusal. It puts the newest claim on the same footing as `demo:heal`.
 
 Left, ranked, not started: (1) a fresh-clone trial by a judge who runs `demo:mantine`; (2) the 98-tile motion column (renumbers every published figure; a Sunday-stop decision); (3) authenticated extraction and a deeper crawl (needs Justin's credential design); (4) the docs read like an audit dossier (rewrite README narrative around adoption); (5) the demo repo's CI runs (needs Justin's billing or a public repo).
+
+## Round 30 (Dec 15): the eighth trial, and the README rewrite
+
+1. **Eighth trial** (15-minute judge wanting the bring-your-own-components story): `demo:mantine` reproduced the numbers and the mounted Mantine was real. Fixed: the private PR link 404s for a judge (README now points at the public copies); the Badge "fixed 0 tiles" line now says why (G5); the README says the adapter is written per library and what a second one needs. Queued: a second library adapter from a written contract (more than one round).
+2. **README rewritten**: leads with what Dextractor does for a team and the loop in one picture (GIF plus diagram), numbers traceable to docs/runs, stale round-28 figures corrected (13 accepted / 3 refused; gate suite 58 of 58), declauding pass done (three long sentences split, audit phrasing replaced, no filler words or em-dashes).
+
+Skipped as instructed: the 98-tile motion column, authenticated extraction, the demo repo CI.

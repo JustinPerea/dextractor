@@ -1,12 +1,30 @@
 # Dextractor
 
-Stress-test a design system until it breaks, then heal it.
+Measure a design reference, generate a component library from it, stress-test the library on an 85-tile grid, and heal what breaks through a gate that checks every patch.
 
 Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks Nexus (`nexus claude`). Work started Dec 14, 2026.
+
+## What it does for a team
+
+A design-systems team has a brand and a component library, and a long list of conditions nobody has time to check by hand: 320 px screens, 200% zoom, right-to-left, dark mode, long copy, dense data.
+
+Dextractor takes a design reference: a public website, a screenshot, a brand-guide PDF, a DTCG token export, a screen recording, or a merge of several. It turns that into DTCG tokens that each say whether they were measured or derived, and generates a ten-component React library and two demo screens from those tokens. It then scores the library on 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case. Failing tiles go to fixer subagents, and every patch they write passes a gate before a tile may turn green. The healed library keeps its fixes, so a new brand's tokens can be swapped in without new patches. A team can also bring its own component library: Mantine (MIT) mounts in all ten rows, is scored and healed by the same grid and gate, and the healed files are what a pull request would carry.
+
+## The loop in one picture
 
 ![The stress grid during a heal: 70 of 85 green with the failing tiles red, then 85 of 85 green after the fixers and the gate have run](docs/assets/loop.gif)
 
 *The heal loop, from the run in the demo video: the matrix fills as fixers patch the look files and the gate accepts or refuses each patch. 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case.*
+
+```
+reference ──▶ tokens with provenance ──▶ library + screens ──▶ 85 tiles scored
+ (site, PDF,                                                          │
+  image, clip,                           gate: five checks,     fixers patch
+  token file)                            twelve anti-cheat      the failing rows
+        ▲                                rules, no screen             │
+        │                                may get worse               ▼
+   swap the reference ◀── healed library, fixes kept ◀── patch accepted or refused
+```
 
 ## Words this README uses
 
@@ -17,7 +35,9 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 got one heal round with fixer subagents; the bundled demo site row stops at pass 1 by design, and excalidraw.com and supabase.com were healed in later runs of the same pipeline. The bundled demo site row is the one `npm run demo:extract` scores; the justinperea.com row is the website. Every figure links to its log in `docs/runs/README.md`; the wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website.
+
+Every figure links to its log in `docs/runs/README.md`. The wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
 | Source | Red at pass 1 | After one heal round |
 | --- | --- | --- |
@@ -37,17 +57,23 @@ Each row runs the same pipeline: extract, build the system, generate the library
 | a mood board clip, as a video | 15 of 85 | 85 of 85 (7 patches accepted, 1 restored) |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
 
-To see the heal itself with no model: `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
+To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
 
 How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 
-Swapping the reference is the other half: the healed library keeps its fixes, so a new brand's tokens run on it with no new patches (85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com).
+Swapping the reference is the other half. The healed library keeps its fixes, so a new brand's tokens run on it with no new patches: 85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com.
 
 The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no code; disclosed as prior work in its section 4). The pre-week research notes are in `docs/research-2026-12-10.md`. The kickoff check answers are in `docs/kickoff-checks-2026-12-14.md`.
 
-## Status
+## What is built
 
-Everything in the plan's core is built: the contract and its fixtures; the website extractor and the normalizer that turns an extraction into DTCG tokens with provenance; the ten-component library, its showcase and the two demo screens; the 85-tile stress grid with its probes and scoring; the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools; the heal loop with one fixer subagent per failing file; the token swap between references; the grid UI. The demo video (109 s, with a 60 s cut) is uploaded with the submission; the repo carries the storyboard, the takes it was cut from, and the loop GIF above.
+- the contract and its fixtures, the website extractor, and the normalizer that turns an extraction into DTCG tokens with provenance;
+- the ten-component library, its showcase and the two demo screens;
+- the 85-tile stress grid with its probes and scoring;
+- the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools;
+- the heal loop, one fixer subagent per failing file, and the token swap between references;
+- the grid UI, and the adapter that mounts an outside library in the grid;
+- the demo video (109 s, with a 60 s cut), uploaded with the submission; the repo carries the storyboard, the takes it was cut from, and the loop GIF above.
 
 Six source kinds run the same loop. A website is measured with dembrandt behind a robots.txt gate. A screenshot or mood board is read from its pixels: colours clustered in OKLab and weighted by area, with an optional vision pass filling the type scale, radii and spacing rhythm at lower confidence, marked inferred. A screen recording gives colours from its keyframes and its transition from the clip itself. A brand-guide PDF is measured with pdf.js. A DTCG token JSON export is read into the same shape. Several of them merge into one system, with every token recording the source it came from. Figma variables are not shipped: they need a personal access token, so a judge could not run them.
 
@@ -81,13 +107,30 @@ With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP serv
 
 Type any public `http(s)` URL into the grid page after `npm run demo`, or run `npm run extract:site -- <url> <slug>`. The extractor checks robots.txt first and refuses when the file disallows the crawler; the grid page shows that refusal as a card. It measures one page load per source, not a crawl.
 
-What it does not do yet: there is no way to supply login cookies, auth headers or a browser session, so a site behind SSO or on a staging domain is refused, and there is no robots override for a domain you own. Authenticated extraction is deliberately left out of this week: handling a team's credentials needs its own design and is not worth the risk before the deadline.
+What it does not do yet: there is no way to supply login cookies, auth headers or a browser session, so a site behind SSO or on a staging domain is refused, and there is no robots override for a domain you own. Authenticated extraction is left out of this week: handling a team's credentials needs its own design.
 
 `npm run crawl:site -- <url> <slug> --pages 4` reads the start page plus a few same-origin links that robots.txt allows, merges colours and type across pages by weight and writes `crawl.json` with each page it read. On vercel.com four pages took 46 s against 10 s for one, gave 47 measured tokens against 42, and scored the same 15 red of 85.
 
-`npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes; the next paragraph is the whole-library path.
+## Bring your own components
 
-**Bring your own components.** `npm run adapter -- mount mantine` mounts Mantine 9.9.1 (MIT) in all ten rows of the grid (Button, TextField, Checkbox, Switch, Badge, Select, Tabs, Card, Table, and an EmptyState composed from Mantine's Stack, Title and Text, since Mantine has none), each keeping Mantine's own markup, classes and behaviour; `npm run adapter -- unmount` puts our rows back. The reference's tokens reach Mantine through an `--adapter-*` bridge in each look file (each one a single `var()` to one of our tokens, the only custom-property shape the gate's AC11 allows), mapped onto Mantine's theme variables, including the colour families Mantine resolves by name and its disabled colours. Mantine's `classNames` and `attributes` props carry our part names and local classes onto its inner elements; Mantine's stylesheets load in their cascade-layered form, so a look file's single local class overrides them; the grid's forced disabled and loading states become Mantine's own props. Its global baseline is applied to the mounted subtree only: mounting Button alone moves Button and the rows that embed it, and nothing else. Mounted against justinperea.com, Mantine scores 85 of 85 red (total 1,069; our library is 15 red, 536). **The heal:** fixer subagents through the same gate took it to 71 of 85 green (total 28), and the healed look files hold 12 accepted patches, none refused, each a single local class with reference tokens only: no doubled selectors, literal values, Mantine generated class names or position-based selectors (`docs/runs/2026-12-15/adapter/mantine-cleanup.json`, healed files and rest and dark screenshots beside it). Button, TextField, Select, Checkbox, Switch, Tabs, Card, Table and EmptyState pass on all seven columns. **Not healed, because it is Mantine's design:** Badge, on all seven columns, and the orders screen that shows Badges. Mantine's Badge type is 11 px at weight 700, and the reference's scale has neither; the gate freezes a component's type on the rest column (G5), so a heal cannot change it, and the engine hands the row to a person. **The pull request:** the healed library, with the adapter contract and the bridge, is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on the private demo repository; CI does not run there, because GitHub refuses Actions jobs on this account for billing reasons. Three probe fixes came out of this work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3); our own library scores exactly as before and the gate suite is 54 of 54. Corrected from earlier rounds: the 3.56:1 label contrast first reported for Mantine's Button was Mantine's default blue, because the bridge pointed at a variable Mantine does not read for its colours. `npm run demo:mantine` replays the healed Mantine library's patches through the gate with no model (about a minute, 10 accepted, 0 refused, 71 of 85 green). The gate's no-regression rule (G4) now covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Re-run under it, our own heal's 6 patches are all still accepted, and Mantine's heal needed 13 accepted patches and 3 refusals, all three for widening the orders screen at 320 px; the fixes found instead are what the pull request holds, at the same 71 of 85 green (`docs/runs/2026-12-15/adapter/gate-screens.json`).
+`npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes. The whole-library path is below.
+
+`npm run adapter -- mount mantine` mounts Mantine 9.9.1 (MIT) in all ten rows of the grid: Button, TextField, Checkbox, Switch, Badge, Select, Tabs, Card, Table, and an EmptyState composed from Mantine's Stack, Title and Text, since Mantine has none. Each keeps Mantine's own markup, classes and behaviour. `npm run adapter -- unmount` puts our rows back.
+
+- The reference's tokens reach Mantine through an `--adapter-*` bridge in each look file, each one a single `var()` to one of our tokens (the only custom-property shape the gate's AC11 allows), mapped onto Mantine's theme variables, including the colour families Mantine resolves by name and its disabled colours.
+- Mantine's `classNames` and `attributes` props carry our part names and local classes onto its inner elements. Mantine's stylesheets load in their cascade-layered form, so a look file's single local class overrides them. The grid's forced disabled and loading states become Mantine's own props.
+- Mantine's global baseline is applied to the mounted subtree only: mounting Button alone moves Button and the rows that embed it, and nothing else.
+
+Mounted against justinperea.com, Mantine scores 85 of 85 red (total 1,069; our library is 15 red, 536). Fixer subagents through the same gate took it to 71 of 85 green (total 28): 13 patches accepted and 3 refused, all three for widening the orders screen at 320 px. The healed look files hold the accepted patches, each a single local class with reference tokens only: no doubled selectors, literal values, Mantine generated class names or position-based selectors. Button, TextField, Select, Checkbox, Switch, Tabs, Card, Table and EmptyState pass on all seven columns. Logs are in `docs/runs/2026-12-15/adapter/gate-screens.json` and `mantine-cleanup.json`, with the healed files in `docs/runs/2026-12-15/adapter/mantine-healed/` and the rest and dark screenshots beside them.
+
+**Not healed, because it is Mantine's design:** Badge, on all seven columns, and the orders screen that shows Badges. Mantine's Badge type is 11 px at weight 700, and the reference's scale has neither. The gate freezes a component's type on the rest column (G5), so a heal cannot change it, and the engine hands the row to a person.
+
+**The pull request** with the healed library, the adapter contract and the bridge is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on a private demo repository. A judge cannot open it, and CI does not run there (GitHub refuses Actions jobs on this account for billing reasons). The same files are in this repository: the healed look files in `docs/runs/2026-12-15/adapter/mantine-healed/` and `spec/fixtures/fixpack-mantine/`, the adapter in `app/src/adapters/mantine/`.
+
+**What a second library needs.** The adapter is written per library. A new library needs an `adapter.json` naming the rows it maps, one `function.tsx` per row with our props and part names on the library's inner elements, and a `look.module.css` bridge. Only Mantine is written; the contract is described in `implementation-notes.md` (rounds 25 to 28). `npm run demo:mantine` replays the healed Mantine library's patches through the gate with no model: 10 accepted, 0 refused, 71 of 85 green.
+
+**The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it, our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 58 of 58.
+
 
 The rest of the commands:
 
@@ -116,7 +159,7 @@ npm test
 
 ## Defect policy
 
-A value the extractor did not measure is labelled `derived`, never `measured`; `npm run explain -- component.button.fill.primary` shows the reason_kind and provenance of any token, and the grid marks derived fills. A contrast failure on a derived fill is the derivation's, not the reference site's defect: where dembrandt gives no button background (as on all four soak sites), the fill is the measured accent and the label is derived from that fill, so the pair is never presented as a defect of the site.
+A value the extractor did not measure is labelled `derived`, never `measured`. `npm run explain -- component.button.fill.primary` shows the reason_kind and provenance of any token, and the grid marks derived fills. A contrast failure on a derived fill belongs to the derivation, not to the reference site. Where dembrandt gives no button background (as on all four soak sites), the fill is the measured accent and the label is derived from that fill, so the pair is never reported as a defect of the site.
 
 ## Layout
 
@@ -127,7 +170,8 @@ A value the extractor did not measure is labelled `derived`, never `measured`; `
 | `shared/` | The engine and adapter contract |
 | `generator/` | Normalizer, website route (robots gate), recipes and the component generator |
 | `app/` | Vite + React app: showcase, two screens, the grid UI |
-| `scripts/` | `demo:extract`, `extract:site`, `contact-sheet` and repo checks |
+| `app/src/adapters/` | The adapter for an outside library (Mantine): the contract, the token bridge and one folder per row |
+| `scripts/` | `demo:extract`, `demo:heal`, `demo:mantine`, `extract:site`, `adapter`, `contact-sheet` and repo checks |
 | `extractions/` | Per-site extraction output from the website route (gitignored) |
 | `workspace/` | Generated tokens and component files, written only by the engine (not committed) |
 
@@ -139,17 +183,18 @@ Dextractor was started on December 14, 2026, in a new repository, and every line
 
 Two agents outside Nexus helped as read-only planning and review agents: Prime, my planning agent, wrote the build plan and read results during the week, and Neon, an outside review agent, reviewed the plan, the scoring spec, the gate and the submission (`docs/reviews/`). Neither wrote any code in the repository. Any Claude review subagents that read code during the week ran inside the Nexus-connected profile.
 
-It borrows ideas, not code, from my own earlier project design-agent (private, Nov-Dec 2026), a brand and design layer for agents: the model of a component as a function plus a look made of visible pieces; slots with machine-checkable limits that the product sets itself; reasons stored in DTCG `$description` and `$extensions`; color roles that name the roles they sit on, for contrast pairs; spring tokens and how their settle time is measured; and a set of UI lint rules whose thresholds come from WCAG 2.2. The default motion springs are the ones on design.justinperea.com. If the image route ships, it follows the measure-or-abstain rule from my earlier screenshot-token prototype, ui-lab. Plan section 4 has the full statement and the concept-by-concept table.
+It borrows ideas, not code, from my own earlier project design-agent (private, Nov-Dec 2026), a brand and design layer for agents. The ideas are: the model of a component as a function plus a look made of visible pieces; slots with machine-checkable limits that the product sets itself; reasons stored in DTCG `$description` and `$extensions`; color roles that name the roles they sit on, for contrast pairs; spring tokens and how their settle time is measured; and a set of UI lint rules whose thresholds come from WCAG 2.2. The default motion springs are the ones on design.justinperea.com. The image route follows the measure-or-abstain rule from my earlier screenshot-token prototype, ui-lab. Plan section 4 has the full statement and the concept-by-concept table.
 
 ## Third-party
 
-Everything the shipped code imports or calls, with its license:
+What the shipped code imports or calls, with its license:
 
 | Package or tool | License | Used for |
 |---|---|---|
 | dembrandt | MIT | Website measurement: colors, type, spacing, component geometry |
 | `@google/design.md` | Apache-2.0 | The DESIGN.md format and its lint |
 | Base UI (`@base-ui/react`) | MIT | Component behavior (Select, Checkbox, Switch, Tabs, Field, Input) |
+| Mantine (`@mantine/core`, `@mantine/hooks`) | MIT | The outside library the adapter mounts in all ten grid rows (bring your own components) |
 | React, `react-dom` | MIT | The app |
 | Vite, `@vitejs/plugin-react` | MIT | Dev server and build |
 | Playwright | Apache-2.0 | Extraction, probes, screenshots, video capture |

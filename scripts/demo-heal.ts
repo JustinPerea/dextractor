@@ -169,7 +169,8 @@ async function main(): Promise<void> {
     if (out.accepted) {
       accepted++;
       const fixed = Object.keys(out.tilesAfter ?? {}).filter((id) => (out.tilesAfter[id] === 0) && (out.tilesBefore?.[id] ?? 1) > 0);
-      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · fixed ${fixed.length} tile(s) · recheck ${out.recheckMs} ms`);
+      const note = fixed.length === 0 ? " · no tile turns green: the findings left are frozen by G5 (the reference has no value for them)" : "";
+      console.log(`  accepted ${name.padEnd(11)} ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} · fixed ${fixed.length} tile(s) · recheck ${out.recheckMs} ms${note}`);
     } else {
       refused++;
       console.log(`  refused  ${name.padEnd(11)} ${String(out.why ?? "").slice(0, 100)}`);
