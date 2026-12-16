@@ -436,3 +436,7 @@ What a fresh full round (or two) would do, in order: (1) spec + probe + scoring 
 
 - `npm run replay:nexus` (no key): replays the recorded heal:live replies (12 replies, 7 accepted, 3 refused, 2 without hunks) through the gate in order; reproduces the recorded run (96 of 97 green); prints served model, tokens, latency and gate decision per reply and links to heal-live-transcript.json#attempt-n; labelled a replay of recorded model output; in check:judge -- --core (13 steps; full 21).
 - heal:live re-run at 97 tiles with the motion rules, 4 rounds: 7 accepted, 3 refused, 2 without hunks, 12 calls, 69,067 tokens, 96 of 97 green (TextField@zoom200 left red); recorded honestly in heal-live.json and heal-live-transcript.json.
+
+## Round 58 (Dec 16): live heal reaches 97 of 97
+
+- heal-live prompt states the FIDELITY_PIXELS rule in plain terms and gains --row-max-tokens; run at 97 tiles: 7 accepted, 3 refused, 3 without hunks, 13 calls in 4 rounds, 97 of 97 green (stopped on grid green), 62,994 tokens, about $0.160 (TextField@zoom200 fixed in round 1). replay:nexus re-recorded from it: 97 of 97 green. Docs and overview updated.

@@ -39,6 +39,8 @@ const SLUG = arg("--source", "justinperea")!;
 const TRANSPORT = arg("--transport", "chat")!; // "chat": Fireworks chat completions with your key; "messages": Anthropic-style /v1/messages (router aliases)
 const MODEL = arg("--model", TRANSPORT === "messages" ? "auto" : "accounts/fireworks/models/deepseek-v4p1-flash-1214")!;
 const MAX_TOKENS = Number(arg("--max-tokens", "3000"));
+// Per-row output caps: --row-max-tokens TextField=8000,Select=6000
+const ROW_MAX = new Map((arg("--row-max-tokens", "") ?? "").split(",").map((x) => x.trim()).filter(Boolean).map((x) => x.split("=")).map(([k, v]) => [k.trim(), Number(v)] as [string, number]));
 const ROUNDS = Math.max(1, Number(arg("--rounds", "3")));
 const BUDGET = Math.max(1000, Number(arg("--budget-tokens", "60000")));
 const ROWS_ARG = (arg("--rows", "") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -93,13 +95,13 @@ async function waitFor(url: string, what: string, ms = 180000): Promise<void> {
 }
 
 type CallResult = { served: string; inputTokens: number; outputTokens: number; ms: number; firstByteMs?: number; stop?: string; text: string };
-async function callModel(system: string, user: string): Promise<CallResult> {
+async function callModel(system: string, user: string, maxTokens: number = MAX_TOKENS): Promise<CallResult> {
   const t0 = performance.now();
   if (TRANSPORT === "chat") {
     const res = await fetch(`${BASE}/v1/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${KEY}` },
-      body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, temperature: 0, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, temperature: 0, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
     });
     const body = await res.text();
     if (!res.ok) throw new Error(`Fireworks HTTP ${res.status}: ${body.slice(0, 200).replace(/fw_[A-Za-z0-9]+/g, "[redacted]")}`);
@@ -110,7 +112,7 @@ async function callModel(system: string, user: string): Promise<CallResult> {
   const res = await fetch(`${BASE}/v1/messages`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-fireworks-api-key": KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, stream: true, system, messages: [{ role: "user", content: user }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, stream: true, system, messages: [{ role: "user", content: user }] }),
   });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
   const reader = res.body.getReader(); const dec = new TextDecoder();
@@ -135,14 +137,14 @@ async function callModel(system: string, user: string): Promise<CallResult> {
   return { served, inputTokens: inp, outputTokens: out, ms: Math.round(performance.now() - t0), firstByteMs: Math.round(firstByte), stop: stopReason, text };
 }
 
-const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. A selector that uses [data-force-state=\"hover\"], [data-force-state=\"pressed\"], [data-force-state=\"focus-visible\"] or [data-force-state=\"disabled\"] must be paired with the real pseudo-class (:hover, :active, :focus-visible, :disabled) in the SAME selector list: the list must contain a selector with that pseudo-class (an attribute like [data-disabled] does not count). For the Checkbox disabled state add `.box:disabled` to the same list as `.box[data-disabled]` and `.root[data-force-state=\"disabled\"] .box`; for a label add `.root:disabled .label`. Motion rules: every transition must be `transition: <property> var(--ref-motion-duration-fast) var(--ref-motion-easing-standard)` or the normal duration token (M1), and under prefers-reduced-motion: reduce every transition and animation must be off: add one block `@media (prefers-reduced-motion: reduce) { .part { transition: none; } }` (and `animation: none;` for an animation) for each part that transitions or animates (M2). Do not change the Rest instance's height, colours, radius, font family, size or weight (G5 invariants): use min-height rather than height, and keep the .root element's colours, radius and type as they are. Reply with the JSON array only.";
+const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. A selector that uses [data-force-state=\"hover\"], [data-force-state=\"pressed\"], [data-force-state=\"focus-visible\"] or [data-force-state=\"disabled\"] must be paired with the real pseudo-class (:hover, :active, :focus-visible, :disabled) in the SAME selector list: the list must contain a selector with that pseudo-class (an attribute like [data-disabled] does not count). For the Checkbox disabled state add `.box:disabled` to the same list as `.box[data-disabled]` and `.root[data-force-state=\"disabled\"] .box`; for a label add `.root:disabled .label`. Motion rules: every transition must be `transition: <property> var(--ref-motion-duration-fast) var(--ref-motion-easing-standard)` or the normal duration token (M1), and under prefers-reduced-motion: reduce every transition and animation must be off: add one block `@media (prefers-reduced-motion: reduce) { .part { transition: none; } }` (and `animation: none;` for an animation) for each part that transitions or animates (M2). FIDELITY_PIXELS: the rendered size of every Rest instance is frozen — a patch that changes the height or width of any Rest instance, even by 1 px, is refused FIDELITY_PIXELS. To fix the 200% zoom tile without growing Rest, let the field shrink instead of widening it: put `min-width: 0` on `.root` so the flex item can shrink below its content's intrinsic width; do not add `width: 100%` or a box-sizing change that alters the control's size at Rest; let long text wrap (`overflow-wrap: anywhere` or `white-space: normal` on the label and help); and use `min-height` instead of a fixed height only where the Rest height stays the same. Do not change the Rest instance's height, colours, radius, font family, size or weight (G5 invariants): use min-height rather than height, and keep the .root element's colours, radius and type as they are. Reply with the JSON array only.";
 
 type Attempt = { row: string; round: number; attempt: number; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; feedback?: string; reply?: string; patch?: Hunk[] };
 
 async function main(): Promise<void> {
   console.log("dextractor heal:live · a Fireworks model writes fresh fixer rounds; the gate decides every patch\n");
   console.log(`  model      ${MODEL} (${TRANSPORT === "chat" ? "Fireworks chat completions" : "Anthropic-style /v1/messages"}) at ${BASE}`);
-  console.log(`  limits     up to ${ROUNDS} rounds per row · token budget ${BUDGET.toLocaleString("en-US")} (input + output) · max_tokens ${MAX_TOKENS} per call`);
+  console.log(`  limits     up to ${ROUNDS} rounds per row · token budget ${BUDGET.toLocaleString("en-US")} (input + output) · max_tokens ${MAX_TOKENS} per call${ROW_MAX.size ? ` (per-row: ${[...ROW_MAX.entries()].map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
   console.log(`  cost       your Fireworks key: ${COST_NOTE}`);
   console.log("");
 
@@ -224,14 +226,14 @@ async function main(): Promise<void> {
       const attemptNo = (used.get(row) ?? 0) + 1;
       used.set(row, attemptNo);
       try {
-        const r = await callModel(SYSTEM, user);
+        const r = await callModel(SYSTEM, user, ROW_MAX.get(row) ?? MAX_TOKENS);
         calls++; rCalls++; inTok += r.inputTokens; outTok += r.outputTokens; rIn += r.inputTokens; rOut += r.outputTokens;
         const hunks = parseHunks(r.text);
         const tok = `${r.inputTokens} in / ${r.outputTokens} out tokens · ${r.ms} ms`;
         if (!hunks) {
           rNo++;
           lastOutcome.set(row, { kind: "nohunks" });
-          const cut = r.stop === "max_tokens" ? ` (cut off at max_tokens ${MAX_TOKENS})` : "";
+          const cut = r.stop === "max_tokens" ? ` (cut off at max_tokens ${ROW_MAX.get(row) ?? MAX_TOKENS})` : "";
           console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · no parsable hunks${cut}${feedback ? ` · after ${feedback}` : ""}`);
           attempts.push({ row, round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: 0, accepted: false, why: `no parsable hunks${cut}`, feedback, reply: r.text.slice(0, 8000) });
           continue;
@@ -296,7 +298,7 @@ async function main(): Promise<void> {
     what: "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate",
     at: now.toISOString(),
     transport: TRANSPORT, model: MODEL, base: BASE,
-    limits: { roundsPerRow: ROUNDS, budgetTokens: BUDGET, maxTokensPerCall: MAX_TOKENS },
+    limits: { roundsPerRow: ROUNDS, budgetTokens: BUDGET, maxTokensPerCall: MAX_TOKENS, rowMaxTokens: Object.fromEntries(ROW_MAX) },
     pass1: { total: pass1.total, red: red(pass1.tiles) },
     rounds: roundsLog,
     attempts,

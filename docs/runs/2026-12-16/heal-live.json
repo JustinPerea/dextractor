@@ -1,13 +1,16 @@
 {
   "what": "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate",
-  "at": "2026-12-16T14:15:39.084Z",
+  "at": "2026-12-16T14:29:56.118Z",
   "transport": "messages",
   "model": "auto",
   "base": "https://api.fireworks.ai/inference",
   "limits": {
     "roundsPerRow": 4,
     "budgetTokens": 150000,
-    "maxTokensPerCall": 4000
+    "maxTokensPerCall": 4000,
+    "rowMaxTokens": {
+      "TextField": 8000
+    }
   },
   "pass1": {
     "total": 97,
@@ -17,46 +20,46 @@
     {
       "round": 1,
       "calls": 7,
-      "inputTokens": 33167,
-      "outputTokens": 4413,
-      "accepted": 5,
-      "refused": 2,
-      "withoutHunks": 0,
-      "red": 5,
-      "green": 92
+      "inputTokens": 32752,
+      "outputTokens": 11698,
+      "accepted": 4,
+      "refused": 1,
+      "withoutHunks": 2,
+      "red": 12,
+      "green": 85
     },
     {
       "round": 2,
       "calls": 3,
-      "inputTokens": 13819,
-      "outputTokens": 3365,
-      "accepted": 2,
-      "refused": 1,
+      "inputTokens": 4767,
+      "outputTokens": 4620,
+      "accepted": 1,
+      "refused": 2,
       "withoutHunks": 0,
-      "red": 1,
-      "green": 96
+      "red": 10,
+      "green": 87
     },
     {
       "round": 3,
-      "calls": 1,
-      "inputTokens": 5213,
-      "outputTokens": 4000,
-      "accepted": 0,
+      "calls": 2,
+      "inputTokens": 1765,
+      "outputTokens": 4218,
+      "accepted": 1,
       "refused": 0,
       "withoutHunks": 1,
-      "red": 1,
-      "green": 96
+      "red": 8,
+      "green": 89
     },
     {
       "round": 4,
       "calls": 1,
-      "inputTokens": 1090,
-      "outputTokens": 4000,
-      "accepted": 0,
+      "inputTokens": 184,
+      "outputTokens": 2990,
+      "accepted": 1,
       "refused": 0,
-      "withoutHunks": 1,
-      "red": 1,
-      "green": 96
+      "withoutHunks": 0,
+      "red": 0,
+      "green": 97
     }
   ],
   "attempts": [
@@ -64,131 +67,113 @@
       "row": "Checkbox",
       "round": 1,
       "attempt": 1,
-      "served": "glm-5p3",
-      "inputTokens": 5611,
-      "outputTokens": 455,
-      "ms": 5134,
-      "hunks": 3,
-      "accepted": true,
-      "tilesBefore": 20,
-      "tilesAfter": 12,
-      "recheckMs": 1267,
-      "patch": [
-        {
-          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
-          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
-          "reason": "H7 hit target: box was 18px including border, below 24px minimum; use the 24px space token."
-        },
-        {
-          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box {",
-          "new": ".box[data-disabled], .box:disabled, .root[data-force-state=\"disabled\"] .box {",
-          "reason": "Forced disabled state must be paired with the real :disabled pseudo-class on the box."
-        },
-        {
-          "old": ".root[data-force-state=\"disabled\"] .label {",
-          "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label {",
-          "reason": "Forced disabled state must be paired with a real :disabled selector for the label."
-        }
-      ],
-      "reply": "[{\"old\": \"  width: var(--ref-space-4);\\n  height: var(--ref-space-4);\", \"new\": \"  width: var(--ref-space-6);\\n  height: var(--ref-space-6);\", \"reason\": \"H7 hit target: box was 18px including border, below 24px minimum; use the 24px space token.\"}, {\"old\": \".box[data-disabled], .root[data-force-state=\\\"disabled\\\"] .box {\", \"new\": \".box[data-disabled], .box:disabled, .root[data-force-state=\\\"disabled\\\"] .box {\", \"reason\": \"Forced disabled state must be paired with the real :disabled pseudo-class on the box.\"}, {\"old\": \".root[data-force-state=\\\"disabled\\\"] .label {\", \"new\": \".root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label {\", \"reason\": \"Forced disabled state must be paired with a real :disabled selector for the label.\"}]"
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5845,
+      "outputTokens": 4000,
+      "ms": 7120,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 4000)",
+      "reply": ""
     },
     {
       "row": "Button",
       "round": 1,
       "attempt": 1,
-      "served": "glm-5p3",
-      "inputTokens": 4785,
-      "outputTokens": 298,
-      "ms": 4116,
-      "hunks": 2,
-      "accepted": true,
-      "tilesBefore": 12,
-      "tilesAfter": 10,
-      "recheckMs": 1232,
-      "patch": [
-        {
-          "old": "  height: var(--component-button-height-md);\n  padding-left: var(--component-button-padding-inline-md);\n  padding-right: var(--component-button-padding-inline-md);",
-          "new": "  min-height: var(--component-button-height-md);\n  padding-inline-start: var(--component-button-padding-inline-md);\n  padding-inline-end: var(--component-button-padding-inline-md);",
-          "reason": "Replace fixed height with min-height so the label can grow at 200% zoom (H2), and convert physical padding to logical inline properties for RTL mirroring."
-        },
-        {
-          "old": ".sm { height: var(--component-button-height-sm); }",
-          "new": ".sm { min-height: var(--component-button-height-sm); }",
-          "reason": "Match the small variant's fixed height with min-height so it also grows with the label instead of clipping it."
-        }
-      ],
-      "reply": "[\n  {\"old\": \"  height: var(--component-button-height-md);\\n  padding-left: var(--component-button-padding-inline-md);\\n  padding-right: var(--component-button-padding-inline-md);\", \"new\": \"  min-height: var(--component-button-height-md);\\n  padding-inline-start: var(--component-button-padding-inline-md);\\n  padding-inline-end: var(--component-button-padding-inline-md);\", \"reason\": \"Replace fixed height with min-height so the label can grow at 200% zoom (H2), and convert physical padding to logical inline properties for RTL mirroring.\"},\n  {\"old\": \".sm { height: var(--component-button-height-sm); }\", \"new\": \".sm { min-height: var(--component-button-height-sm); }\", \"reason\": \"Match the small variant's fixed height with min-height so it also grows with the label instead of clipping it.\"}\n]"
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4769,
+      "outputTokens": 4000,
+      "ms": 6684,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 4000)",
+      "reply": ""
     },
     {
       "row": "TextField",
       "round": 1,
       "attempt": 1,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 5187,
-      "outputTokens": 608,
-      "ms": 12744,
-      "hunks": 1,
+      "inputTokens": 5045,
+      "outputTokens": 2545,
+      "ms": 4726,
+      "hunks": 3,
       "accepted": true,
-      "tilesBefore": 10,
-      "tilesAfter": 9,
-      "recheckMs": 1250,
+      "tilesBefore": 20,
+      "tilesAfter": 18,
+      "recheckMs": 1218,
       "patch": [
         {
+          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\n.label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }",
+          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\n.label { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }",
+          "reason": "Let the root flex item shrink below its content's intrinsic width (min-width: 0) and wrap the label so it no longer escapes the tile at 200% zoom; Rest size, colours and type are unchanged."
+        },
+        {
           "old": "  height: var(--component-input-height);\n  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
-          "new": "  min-height: var(--component-input-height);\n  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Replace the fixed height with min-height so wrapped content no longer overflows/overlaps neighbouring controls (H3), and swap physical padding-left/right for logical padding-inline-start/end so the field mirrors in RTL (RTL)."
+          "new": "  height: var(--component-input-height);\n  min-width: 0;\n  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
+          "reason": "Use logical padding so the field mirrors in RTL, and allow the control to shrink with its root instead of overflowing the tile; height and token values are unchanged."
+        },
+        {
+          "old": ".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.error { font-size: var(--ref-font-size-xs); color: var(--semantic-status-danger-fg); }",
+          "new": ".help { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.error { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-xs); color: var(--semantic-status-danger-fg); }",
+          "reason": "Let the help and error text wrap inside the tile at 200% zoom instead of protruding past its edge."
         }
       ],
-      "reply": "[{\"old\":\"  height: var(--component-input-height);\\n  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\",\"new\":\"  min-height: var(--component-input-height);\\n  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\",\"reason\":\"Replace the fixed height with min-height so wrapped content no longer overflows/overlaps neighbouring controls (H3), and swap physical padding-left/right for logical padding-inline-start/end so the field mirrors in RTL (RTL).\"}]"
+      "reply": "[\n  {\n    \"old\": \".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\\n.label { font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }\",\n    \"new\": \".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\\n.label { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-sm); font-weight: var(--ref-font-weight-medium); color: var(--semantic-fg-primary); }\",\n    \"reason\": \"Let the root flex item shrink below its content's intrinsic width (min-width: 0) and wrap the label so it no longer escapes the tile at 200% zoom; Rest size, colours and type are unchanged.\"\n  },\n  {\n    \"old\": \"  height: var(--component-input-height);\\n  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\",\n    \"new\": \"  height: var(--component-input-height);\\n  min-width: 0;\\n  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\",\n    \"reason\": \"Use logical padding so the field mirrors in RTL, and allow the control to shrink with its root instead of overflowing the tile; height and token values are unchanged.\"\n  },\n  {\n    \"old\": \".help { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.error { font-size: var(--ref-font-size-xs); color: var(--semantic-status-danger-fg); }\",\n    \"new\": \".help { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.error { min-width: 0; overflow-wrap: anywhere; font-size: var(--ref-font-size-xs); color: var(--semantic-status-danger-fg); }\",\n    \"reason\": \"Let the help and error text wrap inside the tile at 200% zoom instead of protruding past its edge.\"\n  }\n]"
     },
     {
       "row": "Tabs",
       "round": 1,
       "attempt": 1,
-      "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4313,
-      "outputTokens": 1619,
-      "ms": 13238,
-      "hunks": 2,
+      "served": "glm-5p3",
+      "inputTokens": 4534,
+      "outputTokens": 465,
+      "ms": 4919,
+      "hunks": 3,
       "accepted": true,
-      "tilesBefore": 9,
-      "tilesAfter": 6,
-      "recheckMs": 1287,
+      "tilesBefore": 18,
+      "tilesAfter": 15,
+      "recheckMs": 1035,
       "patch": [
         {
-          "old": ".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "new": ".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
-          "reason": "H1/H2/H3: tabs are forced onto one row and overflow the narrow tile at 200% zoom; allowing the list to wrap keeps each tab inside its tile (Rest is unchanged because the row fits on one line there)."
+          "old": ".root { font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }",
+          "new": ".root { font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); min-width: 0; }",
+          "reason": "Let the flex item shrink below its intrinsic content width at 200% zoom so the list stays inside the viewport."
+        },
+        {
+          "old": "  font-weight: var(--ref-font-weight-medium);\n  cursor: pointer;\n}",
+          "new": "  font-weight: var(--ref-font-weight-medium);\n  min-width: 0;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}",
+          "reason": "Allow tab labels to shrink and wrap so tabs no longer protrude past the tile or overlap each other."
         },
         {
           "old": "  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}",
-          "new": "  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}\n@media (prefers-reduced-motion: reduce) { .indicator { transition: none; } }",
-          "reason": "M2: the indicator transition must be off under prefers-reduced-motion: reduce."
+          "new": "  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}\n@media (prefers-reduced-motion: reduce) {\n  .indicator { transition: none; }\n}",
+          "reason": "M2: disable the indicator transition under prefers-reduced-motion."
         }
       ],
-      "reply": "[{\"old\":\".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }\",\"new\":\".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }\",\"reason\":\"H1/H2/H3: tabs are forced onto one row and overflow the narrow tile at 200% zoom; allowing the list to wrap keeps each tab inside its tile (Rest is unchanged because the row fits on one line there).\"},{\"old\":\"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\",\"new\":\"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\\n@media (prefers-reduced-motion: reduce) { .indicator { transition: none; } }\",\"reason\":\"M2: the indicator transition must be off under prefers-reduced-motion: reduce.\"}]"
+      "reply": "[\n  {\"old\": \".root { font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\", \"new\": \".root { font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); min-width: 0; }\", \"reason\": \"Let the flex item shrink below its intrinsic content width at 200% zoom so the list stays inside the viewport.\"},\n  {\"old\": \"  font-weight: var(--ref-font-weight-medium);\\n  cursor: pointer;\\n}\", \"new\": \"  font-weight: var(--ref-font-weight-medium);\\n  min-width: 0;\\n  overflow-wrap: anywhere;\\n  cursor: pointer;\\n}\", \"reason\": \"Allow tab labels to shrink and wrap so tabs no longer protrude past the tile or overlap each other.\"},\n  {\"old\": \"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\", \"new\": \"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\\n@media (prefers-reduced-motion: reduce) {\\n  .indicator { transition: none; }\\n}\", \"reason\": \"M2: disable the indicator transition under prefers-reduced-motion.\"}\n]"
     },
     {
       "row": "Select",
       "round": 1,
       "attempt": 1,
-      "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4582,
-      "outputTokens": 106,
-      "ms": 9469,
+      "served": "glm-5p3",
+      "inputTokens": 4254,
+      "outputTokens": 84,
+      "ms": 1976,
       "hunks": 1,
       "accepted": true,
-      "tilesBefore": 6,
-      "tilesAfter": 5,
-      "recheckMs": 1232,
+      "tilesBefore": 15,
+      "tilesAfter": 14,
+      "recheckMs": 1067,
       "patch": [
         {
           "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
           "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
-          "reason": "Use logical padding-inline-start/end so the trigger mirrors in RTL, same token values."
+          "reason": "RTL: replace physical padding-left/right with logical padding-inline-start/end using the same token."
         }
       ],
-      "reply": "[{\"old\":\"  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\",\"new\":\"  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\",\"reason\":\"Use logical padding-inline-start/end so the trigger mirrors in RTL, same token values.\"}]"
+      "reply": "[{\"old\": \"  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\", \"new\": \"  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\", \"reason\": \"RTL: replace physical padding-left/right with logical padding-inline-start/end using the same token.\"}]"
     },
     {
       "row": "Badge",
@@ -196,158 +181,201 @@
       "attempt": 1,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
       "inputTokens": 3783,
-      "outputTokens": 422,
-      "ms": 17579,
+      "outputTokens": 417,
+      "ms": 1402,
       "hunks": 1,
-      "accepted": false,
-      "why": "HUNK_NOT_FOUND",
+      "accepted": true,
+      "tilesBefore": 14,
+      "tilesAfter": 12,
+      "recheckMs": 1013,
       "patch": [
         {
-          "old": "  .danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "new": "  .danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "reason": "H4: the danger badge's fixed light fill (#f4c7c3) pairs with the dark theme's --semantic-status-danger-fg (#ff9189), giving 1.43:1. The fixed ref token --ref-color-danger-fg (#9c1b21) is the same value the light/Rest theme already resolves to, so the Rest instance is unchanged while the dark tile regains contrast."
+          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
+          "new": ".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
+          "reason": "Badge@dark danger text measured 1.43:1 because the badge fill is the fixed light token --component-badge-fill-danger while --semantic-status-danger-fg flips to #ff9189 in dark. Use the fixed ref token of the same role (--ref-color-danger-fg, #9c1b21), identical to the semantic token in the light theme the Rest tile renders, so Rest is unchanged and dark text contrast rises."
         }
       ],
-      "reply": "[{\"old\":\"  .danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"new\":\"  .danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"reason\":\"H4: the danger badge's fixed light fill (#f4c7c3) pairs with the dark theme's --semantic-status-danger-fg (#ff9189), giving 1.43:1. The fixed ref token --ref-color-danger-fg (#9c1b21) is the same value the light/Rest theme already resolves to, so the Rest instance is unchanged while the dark tile regains contrast.\"}]"
+      "reply": "[{\"old\":\".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"new\":\".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"reason\":\"Badge@dark danger text measured 1.43:1 because the badge fill is the fixed light token --component-badge-fill-danger while --semantic-status-danger-fg flips to #ff9189 in dark. Use the fixed ref token of the same role (--ref-color-danger-fg, #9c1b21), identical to the semantic token in the light theme the Rest tile renders, so Rest is unchanged and dark text contrast rises.\"}]"
     },
     {
       "row": "Switch",
       "round": 1,
       "attempt": 1,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4906,
-      "outputTokens": 905,
-      "ms": 3999,
+      "inputTokens": 4522,
+      "outputTokens": 187,
+      "ms": 1189,
       "hunks": 1,
       "accepted": false,
-      "why": "UNPAIRED_FORCE_STATE: .track[data-disabled], .root[data-force-state=\"disabled\"] .track",
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
       "patch": [
         {
-          "old": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
-          "new": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }\n@media (prefers-reduced-motion: reduce) {\n  .track { transition: none; }\n  .thumb { transition: none; }\n}",
-          "reason": "M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce; pair the forced disabled label selector with the real :disabled pseudo-class."
+          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }\n@media (prefers-reduced-motion: reduce) {\n  .track { transition: none; }\n  .thumb { transition: none; }\n}",
+          "reason": "M2: turn off the track background-color and thumb inset-inline-start transitions under prefers-reduced-motion: reduce."
         }
       ],
-      "reply": "[{\"old\": \".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\", \"new\": \".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) {\\n  .track { transition: none; }\\n  .thumb { transition: none; }\\n}\", \"reason\": \"M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce; pair the forced disabled label selector with the real :disabled pseudo-class.\"}]"
+      "reply": "[{\"old\":\".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"new\":\".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) {\\n  .track { transition: none; }\\n  .thumb { transition: none; }\\n}\",\"reason\":\"M2: turn off the track background-color and thumb inset-inline-start transitions under prefers-reduced-motion: reduce.\"}]"
     },
     {
-      "row": "TextField",
+      "row": "Checkbox",
       "round": 2,
       "attempt": 2,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4547,
-      "outputTokens": 2461,
-      "ms": 15189,
+      "inputTokens": 186,
+      "outputTokens": 3708,
+      "ms": 6414,
       "hunks": 2,
       "accepted": false,
-      "why": "FIDELITY_PIXELS: instance 0: height grew 15px; instance 1: height grew 15px; instance 2: height grew 15px; instance 3: height grew 15px; instance 4: height grew 15px; instance 5: height grew 15px",
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "feedback": "no parsable hunks",
       "patch": [
         {
-          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }",
-          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; max-width: 100%; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }",
-          "reason": "The field root was sized by the control's intrinsic min-content width, so the whole stack (label, help, control) grew wider than its tile and escaped it; min-width: 0 and max-width: 100% let the root fit the tile."
+          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
+          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
+          "reason": "H7 hit target: the box measured 18px x 18px (16px + 2px border). Growing it to the 24px space token gives a 26px hit target (>= 24px); Rest was already failing H7, so this is not a fidelity regression."
         },
         {
-          "old": "  font-weight: var(--ref-font-weight-regular);\n  min-height: var(--component-input-height);",
-          "new": "  font-weight: var(--ref-font-weight-regular);\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  min-height: var(--component-input-height);",
-          "reason": "The control kept its intrinsic form-element width and overlapped sibling controls; width: 100% with border-box and min-width: 0 makes it fit the root's content box without changing its height, colours, radius or type."
+          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
+          "new": ".box[data-disabled], .box:disabled, .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
+          "reason": "Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for the box."
         }
       ],
-      "reply": "[{\"old\":\".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\",\"new\":\".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; max-width: 100%; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\",\"reason\":\"The field root was sized by the control's intrinsic min-content width, so the whole stack (label, help, control) grew wider than its tile and escaped it; min-width: 0 and max-width: 100% let the root fit the tile.\"},{\"old\":\"  font-weight: var(--ref-font-weight-regular);\\n  min-height: var(--component-input-height);\",\"new\":\"  font-weight: var(--ref-font-weight-regular);\\n  box-sizing: border-box;\\n  width: 100%;\\n  min-width: 0;\\n  min-height: var(--component-input-height);\",\"reason\":\"The control kept its intrinsic form-element width and overlapped sibling controls; width: 100% with border-box and min-width: 0 makes it fit the root's content box without changing its height, colours, radius or type.\"}]"
+      "reply": "[{\"old\":\"  width: var(--ref-space-4);\\n  height: var(--ref-space-4);\",\"new\":\"  width: var(--ref-space-6);\\n  height: var(--ref-space-6);\",\"reason\":\"H7 hit target: the box measured 18px x 18px (16px + 2px border). Growing it to the 24px space token gives a 26px hit target (>= 24px); Rest was already failing H7, so this is not a fidelity regression.\"},{\"old\":\".box[data-disabled], .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\",\"new\":\".box[data-disabled], .box:disabled, .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\",\"reason\":\"Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for the box.\"}]"
     },
     {
-      "row": "Badge",
+      "row": "Button",
       "round": 2,
       "attempt": 2,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4433,
-      "outputTokens": 328,
-      "ms": 6018,
-      "hunks": 1,
+      "inputTokens": 186,
+      "outputTokens": 769,
+      "ms": 1873,
+      "hunks": 2,
       "accepted": true,
-      "tilesBefore": 5,
-      "tilesAfter": 3,
-      "recheckMs": 1264,
-      "feedback": "refusal: HUNK_NOT_FOUND",
+      "tilesBefore": 12,
+      "tilesAfter": 10,
+      "recheckMs": 1271,
+      "feedback": "no parsable hunks",
       "patch": [
         {
-          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "new": ".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
-          "reason": "H4: the danger badge's fixed light fill (#f4c7c3) pairs with the dark theme's --semantic-status-danger-fg (#ff9189), giving 1.43:1. Using the fixed ref token --ref-color-danger-fg (#9c1b21), the same value the light/Rest theme already resolves to, leaves the Rest instance unchanged while the dark tile regains contrast. Hunk text now matches the file's unindented line exactly."
+          "old": "  height: var(--component-button-height-md);\n  padding-left: var(--component-button-padding-inline-md);\n  padding-right: var(--component-button-padding-inline-md);",
+          "new": "  min-width: 0;\n  min-height: var(--component-button-height-md);\n  padding-inline-start: var(--component-button-padding-inline-md);\n  padding-inline-end: var(--component-button-padding-inline-md);",
+          "reason": "RTL: use logical padding-inline-start/end; let the flex item shrink with min-width:0 and grow with min-height so a wrapped label no longer protrudes at 200% while Rest height stays 25px."
+        },
+        {
+          "old": ".label {\n  font-size: var(--ref-font-size-sm);",
+          "new": ".label {\n  overflow-wrap: anywhere;\n  font-size: var(--ref-font-size-sm);",
+          "reason": "Allow long label text to wrap instead of overflowing the button at 200% zoom."
         }
       ],
-      "reply": "[{\"old\":\".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"new\":\".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }\",\"reason\":\"H4: the danger badge's fixed light fill (#f4c7c3) pairs with the dark theme's --semantic-status-danger-fg (#ff9189), giving 1.43:1. Using the fixed ref token --ref-color-danger-fg (#9c1b21), the same value the light/Rest theme already resolves to, leaves the Rest instance unchanged while the dark tile regains contrast. Hunk text now matches the file's unindented line exactly.\"}]"
+      "reply": "[{\"old\":\"  height: var(--component-button-height-md);\\n  padding-left: var(--component-button-padding-inline-md);\\n  padding-right: var(--component-button-padding-inline-md);\",\"new\":\"  min-width: 0;\\n  min-height: var(--component-button-height-md);\\n  padding-inline-start: var(--component-button-padding-inline-md);\\n  padding-inline-end: var(--component-button-padding-inline-md);\",\"reason\":\"RTL: use logical padding-inline-start/end; let the flex item shrink with min-width:0 and grow with min-height so a wrapped label no longer protrudes at 200% while Rest height stays 25px.\"},{\"old\":\".label {\\n  font-size: var(--ref-font-size-sm);\",\"new\":\".label {\\n  overflow-wrap: anywhere;\\n  font-size: var(--ref-font-size-sm);\",\"reason\":\"Allow long label text to wrap instead of overflowing the button at 200% zoom.\"}]"
     },
     {
       "row": "Switch",
       "round": 2,
       "attempt": 2,
+      "served": "glm-5p3",
+      "inputTokens": 4395,
+      "outputTokens": 143,
+      "ms": 2354,
+      "hunks": 1,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .track[data-disabled], .root[data-force-state=\"disabled\"] .track",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }\n@media (prefers-reduced-motion: reduce) {\n  .track { transition: none; }\n  .thumb { transition: none; }\n}",
+          "reason": "M2: disable track and thumb transitions under prefers-reduced-motion; pair the forced disabled label selector with the real :disabled state (G4/UNPAIRED_FORCE_STATE)."
+        }
+      ],
+      "reply": "[\n  {\n    \"old\": \".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\n    \"new\": \".root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) {\\n  .track { transition: none; }\\n  .thumb { transition: none; }\\n}\",\n    \"reason\": \"M2: disable track and thumb transitions under prefers-reduced-motion; pair the forced disabled label selector with the real :disabled state (G4/UNPAIRED_FORCE_STATE).\"\n  }\n]"
+    },
+    {
+      "row": "Checkbox",
+      "round": 3,
+      "attempt": 3,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 4839,
-      "outputTokens": 576,
-      "ms": 3402,
+      "inputTokens": 1000,
+      "outputTokens": 4000,
+      "ms": 6638,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks (cut off at max_tokens 4000)",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "reply": ""
+    },
+    {
+      "row": "Switch",
+      "round": 3,
+      "attempt": 3,
+      "served": "glm-5p3",
+      "inputTokens": 765,
+      "outputTokens": 218,
+      "ms": 2614,
       "hunks": 2,
       "accepted": true,
-      "tilesBefore": 3,
-      "tilesAfter": 1,
-      "recheckMs": 1285,
+      "tilesBefore": 10,
+      "tilesAfter": 8,
+      "recheckMs": 1151,
       "feedback": "refusal: UNPAIRED_FORCE_STATE: .track[data-disabled], .root[data-force-state=\"disabled\"] .track",
       "patch": [
         {
           "old": ".track[data-disabled], .root[data-force-state=\"disabled\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
           "new": ".track:disabled, .track[data-disabled], .root[data-force-state=\"disabled\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }",
-          "reason": "Pair the forced disabled selector with the real :disabled pseudo-class in the same selector list."
+          "reason": "live fixer"
         },
         {
           "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
           "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }\n@media (prefers-reduced-motion: reduce) {\n  .track { transition: none; }\n  .thumb { transition: none; }\n}",
-          "reason": "M2: turn off track and thumb transitions under prefers-reduced-motion: reduce; pair the forced disabled label selector with .root:disabled."
+          "reason": "live fixer"
         }
       ],
-      "reply": "[{\"old\":\".track[data-disabled], .root[data-force-state=\\\"disabled\\\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\",\"new\":\".track:disabled, .track[data-disabled], .root[data-force-state=\\\"disabled\\\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\",\"reason\":\"Pair the forced disabled selector with the real :disabled pseudo-class in the same selector list.\"},{\"old\":\".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"new\":\".root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) {\\n  .track { transition: none; }\\n  .thumb { transition: none; }\\n}\",\"reason\":\"M2: turn off track and thumb transitions under prefers-reduced-motion: reduce; pair the forced disabled label selector with .root:disabled.\"}]"
+      "reply": "[\n  {\n    \"old\": \".track[data-disabled], .root[data-force-state=\\\"disabled\\\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\",\n    \"new\": \".track:disabled, .track[data-disabled], .root[data-force-state=\\\"disabled\\\"] .track { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\"\n  },\n  {\n    \"old\": \".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\n    \"new\": \".root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) {\\n  .track { transition: none; }\\n  .thumb { transition: none; }\\n}\"\n  }\n]"
     },
     {
-      "row": "TextField",
-      "round": 3,
-      "attempt": 3,
-      "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 5213,
-      "outputTokens": 4000,
-      "ms": 23864,
-      "hunks": 0,
-      "accepted": false,
-      "why": "no parsable hunks (cut off at max_tokens 4000)",
-      "feedback": "refusal: FIDELITY_PIXELS: instance 0: height grew 15px; instance 1: height grew 15px; instance 2: height grew 15px; instance 3: height grew 15px; instance 4: height grew",
-      "reply": ""
-    },
-    {
-      "row": "TextField",
+      "row": "Checkbox",
       "round": 4,
       "attempt": 4,
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 1090,
-      "outputTokens": 4000,
-      "ms": 11936,
-      "hunks": 0,
-      "accepted": false,
-      "why": "no parsable hunks (cut off at max_tokens 4000)",
+      "inputTokens": 184,
+      "outputTokens": 2990,
+      "ms": 4607,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 8,
+      "tilesAfter": 0,
+      "recheckMs": 1135,
       "feedback": "no parsable hunks",
-      "reply": ""
+      "patch": [
+        {
+          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
+          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
+          "reason": "H7 hit target: the box measured 18px x 18px (16px content + 2px border). Using the 24px space token yields a 26px hit target (>= 24px); Rest was already failing H7, so this is not a fidelity regression."
+        },
+        {
+          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".box[data-disabled], .box:disabled, .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.label:disabled, .root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "reason": "Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for both the box (.box:disabled) and the label (.label:disabled / .root:disabled .label), fixing the UNPAIRED_FORCE_STATE refusal."
+        }
+      ],
+      "reply": "[{\"old\":\"  width: var(--ref-space-4);\\n  height: var(--ref-space-4);\",\"new\":\"  width: var(--ref-space-6);\\n  height: var(--ref-space-6);\",\"reason\":\"H7 hit target: the box measured 18px x 18px (16px content + 2px border). Using the 24px space token yields a 26px hit target (>= 24px); Rest was already failing H7, so this is not a fidelity regression.\"},{\"old\":\".box[data-disabled], .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"new\":\".box[data-disabled], .box:disabled, .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.label:disabled, .root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"reason\":\"Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for both the box (.box:disabled) and the label (.label:disabled / .root:disabled .label), fixing the UNPAIRED_FORCE_STATE refusal.\"}]"
     }
   ],
   "summary": {
     "accepted": 7,
     "refused": 3,
-    "withoutHunks": 2,
-    "calls": 12,
+    "withoutHunks": 3,
+    "calls": 13,
     "rounds": 4,
-    "stopReason": "rounds per row used",
+    "stopReason": "grid green",
     "redBefore": 20,
-    "redAfter": 1,
-    "inputTokens": 53289,
-    "outputTokens": 15778,
-    "tokensSpent": 69067,
-    "estimatedCostUsdAtListPrice": 0.1397
+    "redAfter": 0,
+    "inputTokens": 39468,
+    "outputTokens": 23526,
+    "tokensSpent": 62994,
+    "estimatedCostUsdAtListPrice": 0.1603
   },
   "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers. Input token counts are as the endpoint reports them; a cached prefix can show as 1 input token."
 }
