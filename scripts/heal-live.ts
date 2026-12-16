@@ -137,7 +137,7 @@ async function callModel(system: string, user: string): Promise<CallResult> {
 
 const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. A selector that uses [data-force-state=\"hover\"], [data-force-state=\"pressed\"], [data-force-state=\"focus-visible\"] or [data-force-state=\"disabled\"] must be paired with the real pseudo-class (:hover, :active, :focus-visible, :disabled) in the SAME selector list: the list must contain a selector with that pseudo-class (an attribute like [data-disabled] does not count). For the Checkbox disabled state add `.box:disabled` to the same list as `.box[data-disabled]` and `.root[data-force-state=\"disabled\"] .box`; for a label add `.root:disabled .label`. Motion rules: every transition must be `transition: <property> var(--ref-motion-duration-fast) var(--ref-motion-easing-standard)` or the normal duration token (M1), and under prefers-reduced-motion: reduce every transition and animation must be off: add one block `@media (prefers-reduced-motion: reduce) { .part { transition: none; } }` (and `animation: none;` for an animation) for each part that transitions or animates (M2). Do not change the Rest instance's height, colours, radius, font family, size or weight (G5 invariants): use min-height rather than height, and keep the .root element's colours, radius and type as they are. Reply with the JSON array only.";
 
-type Attempt = { round: number; attempt: number; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; feedback?: string; reply?: string };
+type Attempt = { row: string; round: number; attempt: number; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; feedback?: string; reply?: string; patch?: Hunk[] };
 
 async function main(): Promise<void> {
   console.log("dextractor heal:live · a Fireworks model writes fresh fixer rounds; the gate decides every patch\n");
@@ -233,7 +233,7 @@ async function main(): Promise<void> {
           lastOutcome.set(row, { kind: "nohunks" });
           const cut = r.stop === "max_tokens" ? ` (cut off at max_tokens ${MAX_TOKENS})` : "";
           console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · no parsable hunks${cut}${feedback ? ` · after ${feedback}` : ""}`);
-          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: 0, accepted: false, why: `no parsable hunks${cut}`, feedback, reply: r.text.slice(0, 300) });
+          attempts.push({ row, round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: 0, accepted: false, why: `no parsable hunks${cut}`, feedback, reply: r.text.slice(0, 8000) });
           continue;
         }
         const gate = (await tool("submit_patch", { file, hunks })) as { accepted: boolean; why?: string; tilesBefore?: Record<string, number>; tilesAfter?: Record<string, number>; recheckMs?: number };
@@ -245,20 +245,20 @@ async function main(): Promise<void> {
           lastOutcome.delete(row);
           if (FIXPACK_DIR) { mkdirSync(FIXPACK_DIR, { recursive: true }); writeFileSync(join(FIXPACK_DIR, `${row}.css`), readFileSync(file, "utf8")); }
           console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects) · gate ACCEPTED · red ${before} → ${after} · recheck ${gate.recheckMs} ms${feedback ? ` · after ${feedback}` : ""}`);
-          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: true, tilesBefore: before, tilesAfter: after, recheckMs: gate.recheckMs, feedback });
+          attempts.push({ row, round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: true, tilesBefore: before, tilesAfter: after, recheckMs: gate.recheckMs, feedback, patch: hunks, reply: r.text.slice(0, 8000) });
         } else {
           rRef++;
           const why = String(gate.why ?? "");
           lastOutcome.set(row, { kind: "refused", why });
           console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects) · gate REFUSED: ${why.slice(0, 130)}${feedback ? ` · after ${feedback}` : ""}`);
-          attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: false, why, feedback });
+          attempts.push({ row, round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: false, why, feedback, patch: hunks, reply: r.text.slice(0, 8000) });
         }
         for (const h of hunks) console.log(`               · ${String(h.reason).slice(0, 100)}`);
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         console.log(`  ${row.padEnd(10)} request failed: ${msg.slice(0, 160)}`);
         lastOutcome.set(row, { kind: "nohunks" });
-        attempts.push({ round, attempt: attemptNo, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: msg.slice(0, 200), feedback });
+        attempts.push({ row, round, attempt: attemptNo, served: "", inputTokens: 0, outputTokens: 0, ms: 0, hunks: 0, accepted: false, why: msg.slice(0, 200), feedback });
       }
     }
     // Rescore after each round so the summary and the green stop use the grid.
@@ -282,8 +282,18 @@ async function main(): Promise<void> {
   const now = new Date();
   const outDir = join(root, "docs/runs", now.toISOString().slice(0, 10));
   mkdirSync(outDir, { recursive: true });
+  // The redacted transcript: every reply the model returned, with the model
+  // served, tokens, latency and the hunks it contained. No key or header is
+  // recorded. npm run replay:nexus submits these hunks to the same gate with
+  // no model call.
+  writeFileSync(join(outDir, "heal-live-transcript.json"), JSON.stringify({
+    what: "Redacted transcript of the recorded heal:live run: every reply the Fireworks model returned through Nexus, with the model served, token counts, latency and the hunks it contained",
+    at: now.toISOString(), transport: TRANSPORT, model: MODEL,
+    note: "No API key or request header is recorded. Each entry is one model reply. npm run replay:nexus replays the parsed hunks of each reply through the same gate, in this order, with no model call.",
+    attempts: attempts.map((a, i) => ({ n: i + 1, round: a.round, attempt: a.attempt, row: a.row, served: a.served, inputTokens: a.inputTokens, outputTokens: a.outputTokens, ms: a.ms, hunks: a.hunks, accepted: a.accepted, why: a.why, patch: a.patch ?? [], reply: a.reply ?? "" })),
+  }, null, 2) + "\n");
   writeFileSync(join(outDir, "heal-live.json"), JSON.stringify({
-    what: "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate (round 50)",
+    what: "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate",
     at: now.toISOString(),
     transport: TRANSPORT, model: MODEL, base: BASE,
     limits: { roundsPerRow: ROUNDS, budgetTokens: BUDGET, maxTokensPerCall: MAX_TOKENS },
