@@ -1,6 +1,6 @@
 {
   "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
-  "at": "2026-12-16T13:25:28.302Z",
+  "at": "2026-12-16T13:34:50.964Z",
   "command": "npm run demo:image -- spec/fixtures/dark-designs/owned-glass/glass.png dark-glass --label Dark glass --record docs/runs/2026-12-16/image-dark-designs/owned-glass",
   "image": "spec/fixtures/dark-designs/owned-glass/glass.png",
   "license": "third-party: MIT (same as the repository) (spec/fixtures/dark-designs/owned-glass/SOURCE.md)",
@@ -55,6 +55,154 @@
     "weights": []
   },
   "designSheet": "design-sheet.html",
+  "closeness": {
+    "overallImageSimilarity": 0.708,
+    "similarity": {
+      "meanDeltaE": 12.63,
+      "colourSimilarity": 0.874,
+      "structureSimilarity": 0.542,
+      "overall": 0.708,
+      "grid": "32x32"
+    },
+    "perToken": {
+      "colour": {
+        "meanDeltaE": 7.3,
+        "dominantDeltaE": 9.6,
+        "matched": [
+          {
+            "source": "#14202d",
+            "rendered": "#0a1110",
+            "deltaE": 9.6
+          },
+          {
+            "source": "#2e4645",
+            "rendered": "#384140",
+            "deltaE": 5.9
+          },
+          {
+            "source": "#1e353c",
+            "rendered": "#252d2c",
+            "deltaE": 6.5
+          },
+          {
+            "source": "#303943",
+            "rendered": "#384140",
+            "deltaE": 7.3
+          }
+        ]
+      },
+      "radius": {
+        "meanDiffPx": 2,
+        "source": [
+          8,
+          10,
+          14
+        ],
+        "rendered": [
+          10
+        ],
+        "pairs": [
+          {
+            "source": 8,
+            "rendered": 10,
+            "diff": 2
+          },
+          {
+            "source": 10,
+            "rendered": 10,
+            "diff": 0
+          },
+          {
+            "source": 14,
+            "rendered": 10,
+            "diff": 4
+          }
+        ]
+      },
+      "spacing": {
+        "meanDiffPx": 30.33,
+        "source": [
+          30,
+          14,
+          110
+        ],
+        "rendered": [
+          27,
+          19
+        ],
+        "pairs": [
+          {
+            "source": 30,
+            "rendered": 27,
+            "diff": 3
+          },
+          {
+            "source": 14,
+            "rendered": 19,
+            "diff": 5
+          },
+          {
+            "source": 110,
+            "rendered": 27,
+            "diff": 83
+          }
+        ]
+      },
+      "typeSize": {
+        "meanDiffPx": 1.17,
+        "source": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          24
+        ],
+        "rendered": [
+          24,
+          19,
+          15
+        ],
+        "pairs": [
+          {
+            "source": 12,
+            "rendered": 15,
+            "diff": 3
+          },
+          {
+            "source": 14,
+            "rendered": 15,
+            "diff": 1
+          },
+          {
+            "source": 16,
+            "rendered": 15,
+            "diff": 1
+          },
+          {
+            "source": 18,
+            "rendered": 19,
+            "diff": 1
+          },
+          {
+            "source": 20,
+            "rendered": 19,
+            "diff": 1
+          },
+          {
+            "source": 24,
+            "rendered": 24,
+            "diff": 0
+          }
+        ],
+        "basis": "type-scale tokens (the source image's text bands abstain)"
+      }
+    },
+    "screen": "closeness/screen.png",
+    "screenSize": "900x600",
+    "demoScreen": "settings",
+    "note": "The generated Settings screen rendered at the source image's size in the extracted style, compared with the source image: per-token differences between the source's measurements and the rendered screen's own measurements, and one overall image-similarity number (mean of colour similarity 1 - mean deltaE/100 and structure similarity from the luma correlation on a 32x32 grid)."
+  },
   "fidelity": {
     "rendered": [
       "Button",
@@ -79,15 +227,15 @@
   "steps": [
     {
       "label": "extract:image",
-      "ms": 4140
+      "ms": 2178
     },
     {
       "label": "generate:library",
-      "ms": 353
+      "ms": 203
     },
     {
       "label": "run-grid",
-      "ms": 44039
+      "ms": 46371
     }
   ],
   "grid": {
@@ -96,7 +244,7 @@
     "failing": 33,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 673,
+    "medianRecheckMs": 822,
     "findingsByRule": {
       "H7": 32,
       "H4": 14,
@@ -345,6 +493,6 @@
       }
     ]
   },
-  "elapsedMs": 50667,
+  "elapsedMs": 53161,
   "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
 }

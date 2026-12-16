@@ -176,6 +176,8 @@ ${typeRows}
 <p><strong>Soft glows:</strong> ${glowList}</p>
 <h2>Components</h2>
 <table><thead><tr><th>Component</th><th>Measured properties</th><th>Crop</th></tr></thead><tbody>${compRows.join("")}</tbody></table>
+<h2>Closeness to the source</h2>
+<p class="muted" id="closeness">Run <code>npm run demo:image</code> to render a demo screen in the extracted style at this image's size and score it against this image.</p>
 <p class="muted" style="margin-top:24px">Also see: <a href="report.html">report.html</a> (every token and its provenance)${existsSync(join(dir, "fidelity.html")) ? ` · <a href="fidelity.html">fidelity.html</a> (the generated library beside its crops)` : ""}.</p>
 </body></html>`;
     writeFileSync(join(dir, "design-sheet.html"), html);
@@ -240,6 +242,8 @@ ${fidelityHtml}
 ${bgHtml}
 ${glowHtml}
 ${typeHtml}
+<h2>Closeness to the source</h2>
+<p class="kind" id="closeness">Run <code>npm run demo:image</code> to render a demo screen in the extracted style at this image's size and score it against this image.</p>
 <h2>Regions and their crops</h2>
 <table><thead><tr><th>Region</th><th>Colour</th><th>Fill</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow / glow</th><th>Crop</th></tr></thead><tbody>${regionRows.join("")}</tbody></table>
 ${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>

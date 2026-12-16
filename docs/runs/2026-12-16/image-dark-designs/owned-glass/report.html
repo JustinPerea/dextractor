@@ -21,6 +21,15 @@
 <p>region #1: <code>box-shadow: 0 0 12px rgba(26, 99, 65,0.38)</code> (radius 12px, halo +39 luma against the nearby background)</p>
 <h2>Type from pixels</h2>
 <p>No glyph-like text bands were measured (solid bars or no text inside the regions); type abstains and the normalizer's defaults apply.</p>
+<h2>Closeness to the source</h2>
+<p><strong>Overall image similarity: 0.708</strong> (1 = identical; 32x32 grid: colour similarity 0.874 from mean ΔE 12.63, structure similarity 0.542).</p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered screen</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 7.3, dominant 9.6</td><td>#14202d → #0a1110 (ΔE 9.6); #2e4645 → #384140 (ΔE 5.9); #1e353c → #252d2c (ΔE 6.5); #303943 → #384140 (ΔE 7.3)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>2 px</td><td>source 8, 10, 14 px · rendered 10 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>30.33 px</td><td>source 30, 14, 110 px · rendered 27, 19 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>1.17 px</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered 24, 19, 15 px</td></tr>
+</tbody></table>
+<p>The demo screen (the generated Settings screen) rendered at 900x600 in the extracted style: <a href="closeness/screen.png"><img src="closeness/screen.png" width="320" alt="the generated Settings screen rendered at the source image's size"></a> <a href="closeness/screen.png">closeness/screen.png</a></p>
 <h2>Regions and their crops</h2>
 <table><thead><tr><th>Region</th><th>Colour</th><th>Fill</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow / glow</th><th>Crop</th></tr></thead><tbody><tr><td>#0 region</td><td><code>#141c26</code></td><td>opaque</td><td>92,196 357x67</td><td>10</td><td>2 text band(s)</td><td>—</td><td><img src="crops/00-region.png" width="160"></td></tr><tr><td>#1 button</td><td><code>#22c55e</code></td><td>opaque</td><td>96,292 181x49</td><td>10</td><td>1 text band(s)</td><td>glow 12px, +39 luma</td><td><img src="crops/01-button.png" width="160"></td></tr><tr><td>#2 pill</td><td><code>#123524</code></td><td>opaque</td><td>96,154 95x29</td><td>14</td><td>1 text band(s)</td><td>—</td><td><img src="crops/02-pill.png" width="160"></td></tr><tr><td>#3 card</td><td><code>#2e4645</code></td><td>translucent: fill blends with the gradient background</td><td>63,69 419x303</td><td>8</td><td>8 text band(s)</td><td>—</td><td><img src="crops/03-card.png" width="160"></td></tr></tbody></table>
 

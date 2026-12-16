@@ -25,7 +25,8 @@ import { join, relative, resolve, isAbsolute, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
-import { readImage } from "../generator/image.ts";
+import { extractImage, readImage } from "../generator/image.ts";
+import { imageSimilarity, tokenCloseness } from "../generator/closeness.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated", "app/public/grid-data.json", "docs/assets"];
@@ -145,6 +146,58 @@ async function buildFidelity(appUrl: string, slug: string, imagePath: string, la
   return { rendered, matched, dir: fdir, rows };
 }
 
+/** Render a demo screen (the generated Settings screen) in the extracted style at the source image's size and score its closeness to the source. */
+async function buildCloseness(appUrl: string, slug: string, imagePath: string, meta: any): Promise<{ overall: number; similarity: ReturnType<typeof imageSimilarity>; tokens: ReturnType<typeof tokenCloseness>; screen: string; width: number; height: number }> {
+  const dir = join(root, "extractions", slug);
+  const cdir = join(dir, "closeness");
+  mkdirSync(cdir, { recursive: true });
+  const sourcePng = readImage(imagePath);
+  const width = sourcePng.width, height = sourcePng.height;
+  const screenPath = join(cdir, "screen.png");
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const mode = meta.polarity === "dark" ? "dark" : "light";
+    await page.goto(`${appUrl}/?page=settings&fixture=en&mode=${mode}&dir=ltr`, { waitUntil: "networkidle" });
+    await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+    await page.evaluate(async () => { await (document as any).fonts.ready; });
+    await page.waitForTimeout(120);
+    await page.screenshot({ path: screenPath });
+  } finally {
+    await browser.close();
+  }
+  const renderedPng = readImage(screenPath);
+  const source = extractImage(imagePath);
+  const rendered = extractImage(screenPath);
+  const similarity = imageSimilarity(sourcePng, renderedPng);
+  const tokenSizes = (() => {
+    try {
+      const doc = JSON.parse(readFileSync(join(dir, "tokens.json"), "utf8"));
+      return Object.values(doc?.ref?.font?.size ?? {}).map((t: any) => Number(t?.$value?.value)).filter((n) => Number.isFinite(n));
+    } catch { return []; }
+  })();
+  const tokens = tokenCloseness(source, rendered, { sourceTypeTokens: tokenSizes });
+  const fmt = (v: number | null, unit = "") => (v === null ? "—" : `${v}${unit}`);
+  const list = (a: number[], unit = "") => (a.length ? a.join(", ") + unit : "—");
+  const row = (name: string, value: string, detail: string) => `<tr><td><strong>${name}</strong></td><td>${value}</td><td>${detail}</td></tr>`;
+  const section = `<p><strong>Overall image similarity: ${similarity.overall}</strong> (1 = identical; ${similarity.grid} grid: colour similarity ${similarity.colourSimilarity} from mean ΔE ${similarity.meanDeltaE}, structure similarity ${similarity.structureSimilarity}).</p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered screen</th></tr></thead><tbody>
+${row("Colour (ΔE2000)", `mean ${fmt(tokens.colour.meanDeltaE)}, dominant ${fmt(tokens.colour.dominantDeltaE)}`, tokens.colour.matched.map((m) => `${m.source} → ${m.rendered} (ΔE ${m.deltaE})`).join("; ") || "—")}
+${row("Corner radius", `${fmt(tokens.radius.meanDiffPx, " px")}`, `source ${list(tokens.radius.source, " px")} · rendered ${list(tokens.radius.rendered, " px")}`)}
+${row("Spacing gaps", `${fmt(tokens.spacing.meanDiffPx, " px")}`, `source ${list(tokens.spacing.source, " px")} · rendered ${list(tokens.spacing.rendered, " px")}`)}
+${row("Type size", `${fmt(tokens.typeSize.meanDiffPx, " px")}`, `source ${list(tokens.typeSize.source, " px")} (${tokens.typeSize.basis}) · rendered ${list(tokens.typeSize.rendered, " px")}`)}
+</tbody></table>
+<p>The demo screen (the generated Settings screen) rendered at ${width}x${height} in the extracted style: <a href="closeness/screen.png"><img src="closeness/screen.png" width="320" alt="the generated Settings screen rendered at the source image's size"></a> <a href="closeness/screen.png">closeness/screen.png</a></p>`;
+  for (const file of ["design-sheet.html", "report.html"]) {
+    const path = join(dir, file);
+    if (!existsSync(path)) continue;
+    const html = readFileSync(path, "utf8");
+    const re = /<p[^>]*id="closeness"[^>]*>[\s\S]*?<\/p>/;
+    if (re.test(html)) writeFileSync(path, html.replace(re, section));
+  }
+  return { overall: similarity.overall, similarity, tokens, screen: "closeness/screen.png", width, height };
+}
+
 async function main(): Promise<void> {
   // Positional arguments come before any --flag; anything after is passed to
   // extract:image (--scale, --vision, --vision-model, --label).
@@ -241,6 +294,17 @@ async function main(): Promise<void> {
       log(`  fidelity     could not render the components: ${err instanceof Error ? err.message : String(err)}`);
     }
 
+    // 3c. Closeness score: a demo screen rendered in the extracted style at the
+    // source image's size, scored against the source (per-token and overall).
+    let closeness: Awaited<ReturnType<typeof buildCloseness>> | null = null;
+    try {
+      closeness = await buildCloseness(appUrl, slug, imagePath, meta);
+      const c = closeness.tokens;
+      log(`  closeness    overall similarity ${closeness.overall} · colour ΔE ${c.colour.meanDeltaE ?? "—"} · radius Δ${c.radius.meanDiffPx ?? "—"}px · spacing Δ${c.spacing.meanDiffPx ?? "—"}px · type Δ${c.typeSize.meanDiffPx ?? "—"}px (extractions/${slug}/design-sheet.html)`);
+    } catch (err) {
+      log(`  closeness    could not render the demo screen: ${err instanceof Error ? err.message : String(err)}`);
+    }
+
     // 4. Keep a copy of the run before the tree is restored.
     if (recordDir) {
       const outDir = isAbsolute(recordDir) ? recordDir : join(root, recordDir);
@@ -259,6 +323,7 @@ async function main(): Promise<void> {
         copyFileSync(join(root, "extractions", slug, "fidelity", "fidelity.html"), join(outDir, "fidelity.html"));
         cpSync(join(root, "extractions", slug, "crops"), join(outDir, "crops"), { recursive: true });
       }
+      if (closeness) cpSync(join(root, "extractions", slug, "closeness"), join(outDir, "closeness"), { recursive: true });
       // A third-party image carries its credit in SOURCE.md beside it; copy
       // the source page, creator and license into the run log.
       const sourcePath = join(dirname(imagePath), "SOURCE.md");
@@ -297,6 +362,7 @@ async function main(): Promise<void> {
         ...(meta.translucentRegions ? { translucentRegions: meta.translucentRegions } : {}),
         ...(meta.type ? { type: meta.type } : {}),
         ...(existsSync(join(root, "extractions", slug, "design-sheet.html")) ? { designSheet: "design-sheet.html" } : {}),
+        ...(closeness ? { closeness: { overallImageSimilarity: closeness.overall, similarity: closeness.similarity, perToken: closeness.tokens, screen: closeness.screen, screenSize: `${closeness.width}x${closeness.height}`, demoScreen: "settings", note: "The generated Settings screen rendered at the source image's size in the extracted style, compared with the source image: per-token differences between the source's measurements and the rendered screen's own measurements, and one overall image-similarity number (mean of colour similarity 1 - mean deltaE/100 and structure similarity from the luma correlation on a 32x32 grid)." } } : {}),
         ...(fidelity ? { fidelity: { rendered: fidelity.rendered, matchedCrops: fidelity.matched, view: "fidelity.html", report: "report.html" } } : {}),
         ...(visionRead ? {
           vision: {
@@ -330,7 +396,7 @@ async function main(): Promise<void> {
         note: `Every step is the real code path: extract:image reads the pixels${visionRead ? `, and a Fireworks vision pass through Nexus (served ${visionRead.served}) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred` : " (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred)"}, generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from.`,
       };
       writeFileSync(join(outDir, "run.json"), JSON.stringify(record, null, 2) + "\n");
-      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html, report.html, design-sheet.html${visionRead ? ", vision-read.json" : ""}${fidelity ? ", fidelity.html, fidelity/" : ""}`);
+      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html, report.html, design-sheet.html${visionRead ? ", vision-read.json" : ""}${fidelity ? ", fidelity.html, fidelity/" : ""}${closeness ? ", closeness/" : ""}`);
     }
     restore();
     log(`\n${slug}: ${meta.tokenCounts?.total ?? "?"} tokens -> 10 components -> ${s.total} tiles scored: ${s.green} green, ${s.failing} red, deterministic ${s.deterministic ? "yes" : "no"} (${((Date.now() - started) / 1000).toFixed(1)} s).`);

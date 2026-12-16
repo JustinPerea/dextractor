@@ -21,6 +21,15 @@
 <p>None measured: no ring just outside a region differs from the nearby background on three sides and fades with distance.</p>
 <h2>Type from pixels</h2>
 <p>No glyph-like text bands were measured (solid bars or no text inside the regions); type abstains and the normalizer's defaults apply.</p>
+<h2>Closeness to the source</h2>
+<p><strong>Overall image similarity: 0.753</strong> (1 = identical; 32x32 grid: colour similarity 0.963 from mean ΔE 3.69, structure similarity 0.543).</p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered screen</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 6.4, dominant 0</td><td>#f6f7fa → #f6f7fa (ΔE 0); #2456d6 → #525662 (ΔE 20.8); #5c6270 → #525662 (ΔE 4.4); #1c2230 → #1d2331 (ΔE 0.3)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>8 px</td><td>source 8, 12, 16 px · rendered 4 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>41 px</td><td>source 100, 40, 28 px · rendered 15 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>1 px</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered 64, 24, 19, 14 px</td></tr>
+</tbody></table>
+<p>The demo screen (the generated Settings screen) rendered at 640x420 in the extracted style: <a href="closeness/screen.png"><img src="closeness/screen.png" width="320" alt="the generated Settings screen rendered at the source image's size"></a> <a href="closeness/screen.png">closeness/screen.png</a></p>
 <h2>Regions and their crops</h2>
 <table><thead><tr><th>Region</th><th>Colour</th><th>Fill</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow / glow</th><th>Crop</th></tr></thead><tbody><tr><td>#0 card</td><td><code>#ffffff</code></td><td>opaque</td><td>40,40 321x201</td><td>12</td><td>3 text band(s)</td><td>shadow 5px</td><td><img src="crops/00-card.png" width="160"></td></tr><tr><td>#1 button</td><td><code>#2456d6</code></td><td>opaque</td><td>40,340 201x49</td><td>8</td><td>1 text band(s)</td><td>—</td><td><img src="crops/01-button.png" width="160"></td></tr><tr><td>#2 pill</td><td><code>#e6efff</code></td><td>opaque</td><td>40,280 121x33</td><td>16</td><td>1 text band(s)</td><td>—</td><td><img src="crops/02-pill.png" width="160"></td></tr></tbody></table>
 

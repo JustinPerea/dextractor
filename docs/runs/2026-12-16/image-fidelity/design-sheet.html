@@ -17,5 +17,14 @@
 <p><strong>Soft glows:</strong> <span class="muted">none measured above threshold</span></p>
 <h2>Components</h2>
 <table><thead><tr><th>Component</th><th>Measured properties</th><th>Crop</th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>fill <code>#2456d6</code>, label <code>#ffffff</code>, padding 20px 24px, radius 8px, height 49px <span class="tag m">measured</span></td><td><a href="crops/01-button.png"><img src="crops/01-button.png" width="120" alt="crop of region #1"></a><br><a href="crops/01-button.png">crops/01-button.png</a></td></tr><tr><td><strong>Badge / pill</strong></td><td>fill <code>#e6efff</code>, padding 13px 16px, radius 16px <span class="tag m">measured</span></td><td><a href="crops/02-pill.png"><img src="crops/02-pill.png" width="120" alt="crop of region #2"></a><br><a href="crops/02-pill.png">crops/02-pill.png</a></td></tr><tr><td><strong>Card</strong> #0</td><td>fill <code>#ffffff</code>, radius 12px, 321x201px — flat fill; opaque <span class="tag m">measured</span></td><td><a href="crops/00-card.png"><img src="crops/00-card.png" width="120" alt="crop of region #0"></a><br><a href="crops/00-card.png">crops/00-card.png</a></td></tr></tbody></table>
+<h2>Closeness to the source</h2>
+<p><strong>Overall image similarity: 0.753</strong> (1 = identical; 32x32 grid: colour similarity 0.963 from mean ΔE 3.69, structure similarity 0.543).</p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered screen</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 6.4, dominant 0</td><td>#f6f7fa → #f6f7fa (ΔE 0); #2456d6 → #525662 (ΔE 20.8); #5c6270 → #525662 (ΔE 4.4); #1c2230 → #1d2331 (ΔE 0.3)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>8 px</td><td>source 8, 12, 16 px · rendered 4 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>41 px</td><td>source 100, 40, 28 px · rendered 15 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>1 px</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered 64, 24, 19, 14 px</td></tr>
+</tbody></table>
+<p>The demo screen (the generated Settings screen) rendered at 640x420 in the extracted style: <a href="closeness/screen.png"><img src="closeness/screen.png" width="320" alt="the generated Settings screen rendered at the source image's size"></a> <a href="closeness/screen.png">closeness/screen.png</a></p>
 <p class="muted" style="margin-top:24px">Also see: <a href="report.html">report.html</a> (every token and its provenance).</p>
 </body></html>
