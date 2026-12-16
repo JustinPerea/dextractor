@@ -407,3 +407,4 @@ Piece 2: fixes, one commit each: fix 1 d384921 where the red tiles come from; fi
 ## Round 50 (Dec 16)
 
 - Piece 1: heal:live loops: refusals and empty replies fed back per row, up to 3 rounds per row, 60,000-token budget, stop on green or budget, per-round summary; small-hunk prompt fixed TextField's no-hunks cap. Recorded run: 5 accepted, 2 refused, 1 without hunks, 8 calls, 15 → 7 red, 78 of 85 green, 35,001 tokens, ~$0.066 (log 2026-12-16/heal-live.json).
+- Piece 2: second fresh-context judge review (docs/runs/2026-12-16/judge-review-opus-2.md): all five first-review findings still raised in some form; fixed in repo: end-card answer recorded, video line/submission date noted, queue sanitized, notes marked; heal:live prompt now states the gate pairing and G5 rules → rerun reached 85 of 85 green on its own in 2 rounds (7 accepted, 1 refused then accepted, 8 calls, 39,619 tokens, ~$0.073). Round 50 complete.
