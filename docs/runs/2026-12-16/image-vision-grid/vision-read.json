@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-16T12:52:19.181Z",
+  "model": "auto",
+  "served": "deepseek-v4p1-flash-1214-ultrafast",
+  "inputTokens": 495,
+  "outputTokens": 987,
+  "ms": 7315,
+  "read": {
+    "fontFamilyGuess": null,
+    "typeScalePx": {
+      "xs": 12,
+      "sm": 14,
+      "md": 16,
+      "lg": 20,
+      "xl": 24,
+      "2xl": 32
+    },
+    "radiusPx": {
+      "sm": 6,
+      "md": 10,
+      "lg": 16
+    },
+    "spacingPx": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40
+    },
+    "components": [
+      {
+        "kind": "card",
+        "bbox": [
+          41,
+          39,
+          321,
+          202
+        ],
+        "label": null,
+        "state": "default"
+      },
+      {
+        "kind": "badge",
+        "bbox": [
+          41,
+          289,
+          128,
+          37
+        ],
+        "label": null,
+        "state": "default"
+      },
+      {
+        "kind": "button",
+        "bbox": [
+          41,
+          347,
+          200,
+          46
+        ],
+        "label": null,
+        "state": "default"
+      }
+    ],
+    "confidence": 0.55,
+    "notes": "Wireframe with placeholder text bars only; sizes inferred from bar heights, pill badge is fully rounded, card and button radii estimated visually."
+  },
+  "dropped": [],
+  "note": "Every claim was checked against the pixels (bbox inside the image and occupied by non-background pixels; numeric reads plausible). Claims that survived are marked inferred, never measured."
+}

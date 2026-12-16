@@ -1,0 +1,238 @@
+{
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T13:02:11.804Z",
+  "command": "npm run demo:image -- spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png real-wikidata-vision --label Wikidata UI mockup --vision-model auto --record docs/runs/2026-12-16/image-real-designs/wikidata-ui-mockup/vision",
+  "image": "spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png",
+  "license": "third-party: CC0 1.0 Universal (public domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/ (spec/fixtures/real-designs/wikidata-ui-mockup/SOURCE.md)",
+  "source": {
+    "file": "spec/fixtures/real-designs/wikidata-ui-mockup/SOURCE.md",
+    "creator": "Denny Vrandecic",
+    "sourcePage": "https://commons.wikimedia.org/w/index.php?curid=18388658",
+    "fileUrl": "`mockup.png`, downloaded unmodified on 2026-12-16 from https://upload.wikimedia.org/wikipedia/commons/1/18/Wikidata_UI_mockup.png",
+    "license": "CC0 1.0 Universal (public domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "slug": "real-wikidata-vision",
+  "tokens": {
+    "total": 137,
+    "measured": 18,
+    "derived": 68,
+    "default": 37,
+    "inferred": 14,
+    "colors": 81,
+    "clusters": 8,
+    "regions": 22,
+    "gaps": 8,
+    "shadows": 0,
+    "polarity": "light",
+    "abstained": [
+      "typeFamily",
+      "fontWeight",
+      "componentNames"
+    ]
+  },
+  "vision": {
+    "served": "deepseek-v4p1-flash-1214-ultrafast",
+    "model": "auto",
+    "inputTokens": 129,
+    "outputTokens": 3689,
+    "ms": 5842,
+    "components": 10,
+    "dropped": 0,
+    "confidence": 0.72,
+    "fontFamilyGuess": "Arial",
+    "typeScalePx": {
+      "xs": 11,
+      "sm": 12,
+      "md": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 32
+    },
+    "radiusPx": {
+      "sm": 2,
+      "md": 4,
+      "lg": 6
+    },
+    "spacingPx": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40
+    },
+    "note": "A Fireworks vision model through Nexus named the type scale, radii, spacing and components; every claim was checked against the pixels, and what survived is marked inferred, never measured."
+  },
+  "steps": [
+    {
+      "label": "extract:image",
+      "ms": 8016
+    },
+    {
+      "label": "generate:library",
+      "ms": 196
+    },
+    {
+      "label": "run-grid",
+      "ms": 40518
+    }
+  ],
+  "grid": {
+    "total": 97,
+    "green": 78,
+    "failing": 19,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 558,
+    "findingsByRule": {
+      "H7": 32,
+      "H2": 4,
+      "H1": 3,
+      "H3": 2,
+      "RTL": 6,
+      "H4": 2,
+      "M2": 14
+    },
+    "red": [
+      {
+        "tile": "Checkbox@rest",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@w320",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@zoom200",
+        "score": 10,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "Checkbox@zoom200",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Tabs@zoom200",
+        "score": 80,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@long",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "TextField@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Select@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Checkbox@rtl",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@dark",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@maxdata",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 10,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 49014,
+  "note": "Every step is the real code path: extract:image reads the pixels, and a Fireworks vision pass through Nexus (served deepseek-v4p1-flash-1214-ultrafast) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred, generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck."
+}

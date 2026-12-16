@@ -10,7 +10,7 @@
 // Colours are measured from the pixels; type, spacing and radii abstain and the
 // normalizer marks its defaults. Everything downstream is unchanged.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
@@ -78,7 +78,9 @@ async function main() {
   // --vision-model call needs) has been accepted, so a refused run leaves no
   // half-written extraction behind.
   mkdirSync(dir, { recursive: true });
+  // A re-run without a vision pass must not leave an earlier pass's file beside the new tokens.
   if (visionLog) writeFileSync(join(dir, "vision-read.json"), JSON.stringify(visionLog, null, 2) + "\n");
+  else rmSync(join(dir, "vision-read.json"), { force: true });
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
   writeFileSync(join(dir, "tokens.css"), tokensToCss(tokens));
   writeFileSync(join(dir, "DESIGN.md"), mapTokensToDesignMd(tokens, { name: label, sourceLabel: `${label} (${basename(file)})` }));

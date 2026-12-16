@@ -127,15 +127,24 @@ export async function visionRead(opts: { base: string; key: string; model: strin
   const res = await fetch(`${base}/v1/messages`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-fireworks-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model, max_tokens: 4096, messages: [{ role: "user", content: [ { type: "image", source: { type: "base64", media_type: "image/png", data: b64 } }, { type: "text", text: user } ] }], system }),
+    // A model that thinks before answering spends tokens on the reasoning
+    // block; 4096 was exhausted by the thinking alone on a real UI screenshot
+    // and the reply carried no text. Give the answer room to follow.
+    body: JSON.stringify({ model, max_tokens: 16384, messages: [{ role: "user", content: [ { type: "image", source: { type: "base64", media_type: "image/png", data: b64 } }, { type: "text", text: user } ] }], system }),
   });
   const body = await res.text();
   if (!res.ok) throw new Error(`vision HTTP ${res.status}: ${body.slice(0, 200).replace(/fw_[A-Za-z0-9]+/g, "[redacted]")}`);
-  const j = JSON.parse(body) as { model?: string; content?: { type: string; text?: string }[]; usage?: { input_tokens?: number; output_tokens?: number } };
+  const j = JSON.parse(body) as { model?: string; content?: { type: string; text?: string; thinking?: string }[]; usage?: { input_tokens?: number; output_tokens?: number }; stop_reason?: string };
   const text = (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("");
   const first = text.indexOf("{"); const last = text.lastIndexOf("}");
-  if (first < 0 || last <= first) throw new Error("vision reply has no JSON object");
-  const raw = JSON.parse(text.slice(first, last + 1)) as VisionReadRaw;
+  const snippet = (s: string) => s.replace(/\s+/g, " ").slice(0, 160);
+  if (first < 0 || last <= first) {
+    const types = (j.content ?? []).map((c) => `${c.type}(${String(c.text ?? c.thinking ?? "").length})`).join(", ") || "(no content)";
+    throw new Error(`vision reply has no JSON object (HTTP ${res.status}, ${text.length} chars: ${snippet(text) || "(empty)"}; content: ${types}; stop: ${j.stop_reason ?? "?"})`);
+  }
+  let raw: VisionReadRaw;
+  try { raw = JSON.parse(text.slice(first, last + 1)) as VisionReadRaw; }
+  catch (e) { throw new Error(`vision reply JSON did not parse (${text.length} chars: ${snippet(text.slice(first, first + 160))})`); }
   const checked = checkVisionRead(raw, png, dominantHex(png));
   return { checked, served: j.model ?? model, inputTokens: j.usage?.input_tokens ?? 0, outputTokens: j.usage?.output_tokens ?? 0, ms: Math.round(performance.now() - t0) };
 }

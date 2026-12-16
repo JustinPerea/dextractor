@@ -1,0 +1,240 @@
+{
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T12:53:02.460Z",
+  "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-vision-grid --vision-model auto",
+  "image": "spec/fixtures/design-mockup/mockup.png",
+  "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
+  "slug": "design-mockup",
+  "tokens": {
+    "total": 137,
+    "measured": 29,
+    "derived": 66,
+    "default": 28,
+    "inferred": 14,
+    "colors": 81,
+    "clusters": 4,
+    "regions": 3,
+    "gaps": 3,
+    "shadows": 1,
+    "polarity": "light",
+    "abstained": [
+      "typeFamily",
+      "fontWeight",
+      "componentNames"
+    ]
+  },
+  "vision": {
+    "served": "deepseek-v4p1-flash-1214-ultrafast",
+    "model": "auto",
+    "inputTokens": 495,
+    "outputTokens": 987,
+    "ms": 7315,
+    "components": 3,
+    "dropped": 0,
+    "confidence": 0.55,
+    "fontFamilyGuess": null,
+    "typeScalePx": {
+      "xs": 12,
+      "sm": 14,
+      "md": 16,
+      "lg": 20,
+      "xl": 24,
+      "2xl": 32
+    },
+    "radiusPx": {
+      "sm": 6,
+      "md": 10,
+      "lg": 16
+    },
+    "spacingPx": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40
+    },
+    "note": "A Fireworks vision model through Nexus named the type scale, radii, spacing and components; every claim was checked against the pixels, and what survived is marked inferred, never measured."
+  },
+  "steps": [
+    {
+      "label": "extract:image",
+      "ms": 9410
+    },
+    {
+      "label": "generate:library",
+      "ms": 204
+    },
+    {
+      "label": "run-grid",
+      "ms": 41107
+    }
+  ],
+  "grid": {
+    "total": 97,
+    "green": 77,
+    "failing": 20,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 575,
+    "findingsByRule": {
+      "H7": 32,
+      "H1": 7,
+      "H2": 11,
+      "H3": 6,
+      "RTL": 6,
+      "H4": 2,
+      "M2": 14
+    },
+    "red": [
+      {
+        "tile": "Checkbox@rest",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@w320",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "TextField@zoom200",
+        "score": 140,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@zoom200",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Tabs@zoom200",
+        "score": 80,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Card@zoom200",
+        "score": 20,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "Checkbox@long",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "TextField@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Select@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Checkbox@rtl",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@dark",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@maxdata",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 10,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 51001,
+  "note": "Every step is the real code path: extract:image reads the pixels, and a Fireworks vision pass through Nexus (served deepseek-v4p1-flash-1214-ultrafast) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred, generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck."
+}

@@ -1,0 +1,211 @@
+{
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T12:59:00.614Z",
+  "command": "npm run demo:image -- spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png real-wikidata --label Wikidata UI mockup --record docs/runs/2026-12-16/image-real-designs/wikidata-ui-mockup",
+  "image": "spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png",
+  "license": "third-party: CC0 1.0 Universal (public domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/ (spec/fixtures/real-designs/wikidata-ui-mockup/SOURCE.md)",
+  "source": {
+    "file": "spec/fixtures/real-designs/wikidata-ui-mockup/SOURCE.md",
+    "creator": "Denny Vrandecic",
+    "sourcePage": "https://commons.wikimedia.org/w/index.php?curid=18388658",
+    "fileUrl": "`mockup.png`, downloaded unmodified on 2026-12-16 from https://upload.wikimedia.org/wikipedia/commons/1/18/Wikidata_UI_mockup.png",
+    "license": "CC0 1.0 Universal (public domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "slug": "real-wikidata",
+  "tokens": {
+    "total": 137,
+    "measured": 18,
+    "derived": 68,
+    "default": 51,
+    "colors": 81,
+    "clusters": 8,
+    "regions": 22,
+    "gaps": 8,
+    "shadows": 0,
+    "polarity": "light",
+    "abstained": [
+      "typeFamily",
+      "fontWeight",
+      "componentNames"
+    ]
+  },
+  "steps": [
+    {
+      "label": "extract:image",
+      "ms": 1987
+    },
+    {
+      "label": "generate:library",
+      "ms": 185
+    },
+    {
+      "label": "run-grid",
+      "ms": 40458
+    }
+  ],
+  "grid": {
+    "total": 97,
+    "green": 77,
+    "failing": 20,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 570,
+    "findingsByRule": {
+      "H7": 32,
+      "H2": 10,
+      "H1": 7,
+      "H3": 6,
+      "RTL": 6,
+      "H4": 2,
+      "M2": 14
+    },
+    "red": [
+      {
+        "tile": "Checkbox@rest",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@w320",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@zoom200",
+        "score": 10,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "TextField@zoom200",
+        "score": 140,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@zoom200",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Tabs@zoom200",
+        "score": 80,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@long",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Button@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "TextField@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Select@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Checkbox@rtl",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@dark",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@dark",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@maxdata",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 10,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 42904,
+  "note": "Every step is the real code path: extract:image reads the pixels (no model call; type, spacing and radii abstain), generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck."
+}

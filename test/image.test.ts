@@ -10,6 +10,9 @@ import { PNG as Png } from "pngjs";
 
 const board = fileURLToPath(new URL("../spec/fixtures/mood-board/mood-board.png", import.meta.url));
 const mockup = fileURLToPath(new URL("../spec/fixtures/design-mockup/mockup.png", import.meta.url));
+const wikidata = fileURLToPath(new URL("../spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png", import.meta.url));
+const appDesign = fileURLToPath(new URL("../spec/fixtures/real-designs/app-design/app-design.jpg", import.meta.url));
+const businessCard = fileURLToPath(new URL("../spec/fixtures/real-designs/business-card/business-card.jpg", import.meta.url));
 
 test("the mood board's navy and orange are both in the measured palette", () => {
   const r = extractImage(board);
@@ -90,6 +93,34 @@ test("geometry helpers measure a synthetic rounded rect", () => {
   assert.equal(cornerRadius(png, regions[0]), 8);
   assert.equal(textBands(png, { ...regions[0], radiusPx: 8 }).length, 0);
   assert.equal(shadowRows(png, regions[0]), null);
+});
+
+test("a letterboxed UI screenshot finds its regions, not one page-sized region", () => {
+  // The real CC0 Wikidata mockup has black bars at its corners and a white page:
+  // the background must be the modal colour of the top and bottom rows.
+  const r = extractImage(wikidata);
+  const regions = r.regions ?? [];
+  assert.ok(regions.length >= 8, `expected the table rows and controls, got ${regions.length} regions`);
+  assert.ok(regions.every((g) => g.area < 100000), "letterbox bars and the page itself are not regions");
+  assert.ok(regions.some((g) => g.w > 800 && g.h >= 40 && g.h <= 60), "the wide grey table rows are measured");
+  assert.ok(regions.every((g) => g.kind === "region" || g.kind === "card"), "no photo-like false buttons or pills");
+  assert.ok((r.borderRadius?.values ?? []).every((v) => parseInt(v.value, 10) <= 20), "no bogus corner radius");
+});
+
+test("a photograph of a design abstains on geometry instead of inventing regions", () => {
+  const card = extractImage(businessCard);
+  assert.equal((card.regions ?? []).length, 0, "fur texture is not a component");
+  assert.deepEqual(card.borderRadius?.values ?? [], []);
+  assert.equal((card.components as { buttons: unknown[] }).buttons.length, 0);
+  assert.ok(card.colors.palette.length > 0, "the palette is still measured");
+  const desk = extractImage(appDesign);
+  assert.ok((desk.regions ?? []).length <= 6, `expected at most a few solid patches, got ${(desk.regions ?? []).length}`);
+  assert.ok((desk.regions ?? []).every((g) => g.kind === "region"), "no texture patch is named a card, button or pill");
+});
+
+test("the mood board's gradient panel no longer yields a bogus corner radius", () => {
+  const r = extractImage(board);
+  assert.ok((r.borderRadius?.values ?? []).every((v) => parseInt(v.value, 10) <= 20), `radii: ${JSON.stringify(r.borderRadius?.values)}`);
 });
 
 test("a cluster reports the mean of its pixels, not a bucket centre", () => {

@@ -47,7 +47,7 @@ npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-s
 npm run merge:tokens   -- merged mood-board token-source   # after those two extractions above
 ```
 
-- **A picture** is read from its pixels: OKLab colour clusters by area, corner radii, gaps, soft shadows and text-line bands; type family, weight and component names abstain unless a vision pass names them, checked against the pixels and marked inferred (`--vision-model auto`; recorded runs: `docs/runs/2026-12-16/image-grid/`, `image-vision/`, `image-mockup/`).
+- **A picture** is read from its pixels: OKLab colour clusters by area, corner radii, gaps, soft shadows and text-line bands; type family, weight and component names abstain unless a vision pass names them, checked against the pixels and marked inferred (`--vision-model auto`; recorded runs: `docs/runs/2026-12-16/image-grid/`, `image-vision/`, `image-mockup/`, and live keyed runs `image-vision-grid/` and `image-real-designs/wikidata-ui-mockup/vision/`). Three CC0 real-world designs in `spec/fixtures/real-designs/` (each with a `SOURCE.md`) exercise the route: the letterboxed UI screenshot measures its table rows and tabs; the two photographs abstain on geometry rather than inventing regions (`image-real-designs/`).
 - **A vision pass** (`--vision file.json`) fills type scale, radii and spacing as `inferred` tokens at 0.45 confidence.
 - **A clip** gives colours from six keyframes and its transition from the clip itself; **a brand-guide PDF** is measured with pdf.js; **a DTCG token export** is read into the same shape; **a merge** keeps the strongest evidence per token and records each source (`chosen_source`, `merged_from`).
 
@@ -78,7 +78,7 @@ Two live paths run on your own key and exit 2 without one: `FIREWORKS_API_KEY=<k
 ## The checks
 
 ```sh
-npm test                    # 231 tests
+npm test                    # 236 tests
 npm run check:judge -- --core  # the judge path in a scratch clone in about four minutes plus npm install, as a pass/fail table (12 steps: clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap, npm run demo)
 npm run check:judge -- --remote # the full 20-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 16 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)

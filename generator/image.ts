@@ -196,18 +196,21 @@ const lum = (hex: string) => {
 };
 
 /** Connected components of non-background pixels, per quantized colour. */
-export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: number } = {}): { x: number; y: number; w: number; h: number; area: number; color: string }[] {
+export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: number; minFill?: number } = {}): { x: number; y: number; w: number; h: number; area: number; color: string }[] {
   const minArea = opts.minArea ?? 400;
   const maxRegions = opts.maxRegions ?? 40;
+  // A real UI region is a solid rectangle-like shape; a patch of a photograph
+  // (fur, desk texture) is an irregular blob of the same quantized colour, so
+  // its area fills only a small part of its bounding box. Abstain on those.
+  const minFill = opts.minFill ?? 0.6;
   const w = png.width, h = png.height;
-  const bg = dominantColor(png);
   const key = (i: number) => String(((png.data[i] >> 3) << 10) | ((png.data[i + 1] >> 3) << 5) | (png.data[i + 2] >> 3));
-  const bgKey = (() => {
-    const i = 0;
-    // nearest of the four corners by count
-    const corners = [0, (w - 1) << 2, ((h - 1) * w) << 2, ((h - 1) * w + w - 1) << 2];
-    return key(corners[0]);
-  })();
+  // The background is the modal quantized colour of the top and bottom rows
+  // (the same rule as dominantColor), not the top-left pixel: a letterboxed or
+  // framed screenshot has black bars at its corners and the page itself is the
+  // modal colour, so taking one corner would turn the whole page into a
+  // "region" that contains, and so hides, every element on it.
+  const bgKey = modalBorderKey(png) ?? key(0);
   const seen = new Uint8Array(w * h);
   const out: { x: number; y: number; w: number; h: number; area: number; color: string; sums: { r: number; g: number; b: number; n: number } }[] = [];
   const stack: number[] = [];
@@ -240,20 +243,27 @@ export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: num
         }
       }
       if (area >= minArea) {
+        const bw = maxX - minX + 1, bh = maxY - minY + 1;
+        // Edge-to-edge strips (letterbox bars, full-bleed frames) are chrome,
+        // not components: a bar runs the full height at the left or right edge,
+        // or the full width at the top or bottom edge.
+        const fullHeightBar = bh >= h * 0.95 && (minX === 0 || maxX === w - 1);
+        const fullWidthBar = bw >= w * 0.95 && (minY === 0 || maxY === h - 1);
+        if (fullHeightBar || fullWidthBar) continue;
+        if (area / (bw * bh) < minFill) continue;
         const hex = `#${[r / area, g / area, b / area].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-        out.push({ x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1, area, color: hex, sums: { r, g, b, n: area } });
+        out.push({ x: minX, y: minY, w: bw, h: bh, area, color: hex, sums: { r, g, b, n: area } });
       }
     }
   }
-  void bg;
   return out
     .sort((a, b) => b.area - a.area)
     .slice(0, maxRegions)
     .map(({ x, y, w, h, area, color }) => ({ x, y, w, h, area, color }));
 }
 
-export function dominantColor(png: PNG): string {
-  // The background is the modal quantized colour of the four corners' rows.
+/** The modal quantized colour key of the top and bottom rows (the background). */
+function modalBorderKey(png: PNG): string | null {
   const w = png.width;
   const count = new Map<string, number>();
   for (const y of [0, 1, png.height - 2, png.height - 1]) {
@@ -263,7 +273,12 @@ export function dominantColor(png: PNG): string {
       count.set(k, (count.get(k) ?? 0) + 1);
     }
   }
-  const best = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  return [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+export function dominantColor(png: PNG): string {
+  // The background is the modal quantized colour of the top and bottom rows.
+  const best = modalBorderKey(png);
   if (!best) return "#000000";
   const r = (parseInt(best) >> 10) << 3, g = ((parseInt(best) >> 5) & 31) << 3, b = (parseInt(best) & 31) << 3;
   return `#${[r, g, b].map((v) => Math.min(255, v + 4).toString(16).padStart(2, "0")).join("")}`;

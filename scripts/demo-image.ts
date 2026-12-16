@@ -21,7 +21,7 @@
 import { createServer } from "node:http";
 import { spawn, spawnSync, execFileSync, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
-import { join, relative, resolve, isAbsolute } from "node:path";
+import { join, relative, resolve, isAbsolute, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -127,6 +127,8 @@ async function main(): Promise<void> {
     if (!existsSync(metaPath)) fail(`extract:image wrote no ${relative(root, metaPath)}`);
     const meta = JSON.parse(readFileSync(metaPath, "utf8"));
     for (const line of ex.out.trim().split("\n").filter((l) => l.trim() && !l.startsWith(">") && !l.includes("scripts/extract-image.ts"))) log(`  ${line}`);
+    const visionPathOut = join(root, "extractions", slug, "vision-read.json");
+    const visionRead = existsSync(visionPathOut) ? JSON.parse(readFileSync(visionPathOut, "utf8")) : undefined;
     if (!meta.ok) fail(`extract:image produced no tokens for ${imageArg}`);
     log(`  tokens       ${meta.tokenCounts?.total ?? "?"} total · ${meta.tokenCounts?.colors ?? "?"} colours · ${meta.polarity}`);
 
@@ -163,12 +165,28 @@ async function main(): Promise<void> {
       mkdirSync(outDir, { recursive: true });
       copyFileSync(join(root, "docs/assets/piece-7-grid.png"), join(outDir, "grid.png"));
       copyFileSync(join(root, "docs/assets/grid.html"), join(outDir, "grid.html"));
+      if (visionRead) {
+        copyFileSync(visionPathOut, join(outDir, "vision-read.json"));
+        copyFileSync(join(root, "extractions", slug, "report.html"), join(outDir, "report.html"));
+      }
+      // A third-party image carries its credit in SOURCE.md beside it; copy
+      // the source page, creator and license into the run log.
+      const sourcePath = join(dirname(imagePath), "SOURCE.md");
+      const sourceText = existsSync(sourcePath) ? readFileSync(sourcePath, "utf8") : "";
+      const field = (name: string) => new RegExp(`^- \\*\\*${name}:\\*\\* (.*)$`, "m").exec(sourceText)?.[1]?.trim();
       const record = {
         what: `demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (${s.total} tiles)`,
         at: new Date().toISOString(),
         command: `npm run demo:image${positional.length || passthrough.length ? ` -- ${[...positional, ...passthrough].join(" ")}` : ""}`,
         image: insideRepo ? imageRel : imageArg,
-        license: imageArg === DEFAULT_IMAGE ? "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)" : "in-repository image; record its license beside it",
+        license: imageArg === DEFAULT_IMAGE
+          ? "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)"
+          : sourceText
+            ? `third-party: ${field("License") ?? "license recorded in SOURCE.md"} (${relative(root, sourcePath)})`
+            : "in-repository image; record its license beside it",
+        ...(sourceText ? {
+          source: { file: relative(root, sourcePath), creator: field("Creator") ?? null, sourcePage: field("Source page") ?? null, fileUrl: field("File") ?? null, license: field("License") ?? null },
+        } : {}),
         slug,
         tokens: {
           total: meta.tokenCounts?.total,
@@ -184,6 +202,23 @@ async function main(): Promise<void> {
           polarity: meta.polarity,
           abstained: meta.abstained,
         },
+        ...(visionRead ? {
+          vision: {
+            served: visionRead.served,
+            model: visionRead.model,
+            inputTokens: visionRead.inputTokens,
+            outputTokens: visionRead.outputTokens,
+            ms: visionRead.ms,
+            components: (visionRead.read?.components ?? []).length,
+            dropped: (visionRead.dropped ?? []).length,
+            confidence: visionRead.read?.confidence,
+            fontFamilyGuess: visionRead.read?.fontFamilyGuess ?? null,
+            typeScalePx: visionRead.read?.typeScalePx,
+            radiusPx: visionRead.read?.radiusPx,
+            spacingPx: visionRead.read?.spacingPx,
+            note: "A Fireworks vision model through Nexus named the type scale, radii, spacing and components; every claim was checked against the pixels, and what survived is marked inferred, never measured.",
+          },
+        } : {}),
         steps,
         grid: {
           total: s.total,
@@ -196,15 +231,18 @@ async function main(): Promise<void> {
           red: failing,
         },
         elapsedMs: Date.now() - started,
-        note: "Every step is the real code path with no model call: extract:image reads the pixels (type, spacing and radii abstain unless a vision pass is passed with the runner's own key), generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck.",
+        note: `Every step is the real code path: extract:image reads the pixels${visionRead ? `, and a Fireworks vision pass through Nexus (served ${visionRead.served}) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred` : " (no model call; type, spacing and radii abstain)"}, generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck.`,
       };
       writeFileSync(join(outDir, "run.json"), JSON.stringify(record, null, 2) + "\n");
-      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html`);
+      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html${visionRead ? ", vision-read.json, report.html" : ""}`);
     }
     restore();
     log(`\n${slug}: ${meta.tokenCounts?.total ?? "?"} tokens -> 10 components -> ${s.total} tiles scored: ${s.green} green, ${s.failing} red, deterministic ${s.deterministic ? "yes" : "no"} (${((Date.now() - started) / 1000).toFixed(1)} s).`);
-    log("No key, no account, no model call. The tokens, the report and the crops stay under");
-    log(`extractions/${slug}/ (gitignored); the tree's generated files were restored.`);
+    log(visionRead
+      ? `The vision pass called ${visionRead.served} through Nexus with your key (${visionRead.inputTokens} in / ${visionRead.outputTokens} out tokens); every claim was checked against the pixels and marked inferred.`
+      : "No key, no account, no model call. The tokens, the report and the crops stay under");
+    if (!visionRead) log(`extractions/${slug}/ (gitignored); the tree's generated files were restored.`);
+    else log(`The tokens, the report and the crops stay under extractions/${slug}/ (gitignored); the tree's generated files were restored.`);
   } finally {
     stopAll();
     await new Promise((r) => setTimeout(r, 400));
