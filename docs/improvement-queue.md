@@ -393,3 +393,8 @@ Remaining queue: paired streaming comparison (4), policy.json (5), Storybook ada
 - Piece 3: five-minute tour at the top of JUDGE.md (050abff).
 - Piece 4: bring-your-own Storybook fixture healed end to end: looks/<Row>.css convention, class-based Card story + fixture.css, looks/Switch.css and looks/Card.css submitted through the gate in check:storybook-custom (29 red pass 1 → 2 accepted, 0 refused → rows and settings 0, grid back at shipped 15 red; log storybook-custom.json).
 - Piece 5: overview page swap section with screenshot (media/swap-reference.webp), corrected Replay heal timings, bring-your-own heal numbers; deployed dextractor/overview only (reviews-site dee8622 plus timing fix). Round 47 complete: the ranked list is built; Sunday 2 PM ET cutoff and 6 PM ET stop unchanged.
+
+## Round 48 (Dec 16): a fresh-context judge's review, and five fixes
+
+Piece 1: fresh-context judge review (Opus, medium, ten minutes from a fresh clone, given only the repo URL and the buildathon criteria): docs/runs/2026-12-16/judge-review-opus.md; five weakest points recorded.
+Piece 2: fixes, one commit each: fix 1 d384921 where the red tiles come from; fix 2 1d061a9 Nexus evidence (redacted fixer transcript excerpt + README/JUDGE section); fix 3 15e55bd end-card turn-count correction stated (film text untouched); fix 4 042842c short version, heal-count and swap-pair consistency, JUDGE timings and test count; fix 5 7801ad6 claims matched to GitHub (video/takes, local playwright binary, private dashboard screenshot, prior-work credit). Not fixed: "no real team or library pain" (no external user to cite; inventing one would be fabrication). Remaining before the Sunday 2 PM ET cutoff: none queued.
