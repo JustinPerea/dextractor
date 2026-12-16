@@ -6,7 +6,7 @@
 // It runs an image through the same pipeline a website goes through:
 // extract:image (pixels -> tokens.json, tokens.css, DESIGN.md, report.html and
 // crops under extractions/<slug>/), generate:library (ten components and two
-// screens into app/src/generated), then run-grid (the 85-tile grid, scored in a
+// screens into app/src/generated), then run-grid (the 97-tile grid, scored in a
 // real browser with the determinism check and the 20-sample recheck). Every
 // step is the real code path; no model is called unless --vision-model is
 // passed with your own FIREWORKS_API_KEY.

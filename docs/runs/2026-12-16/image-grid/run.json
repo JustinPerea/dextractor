@@ -1,6 +1,6 @@
 {
-  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (85 tiles)",
-  "at": "2026-12-16T12:47:34.808Z",
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T13:43:53.427Z",
   "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-grid",
   "image": "spec/fixtures/design-mockup/mockup.png",
   "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
@@ -22,34 +22,229 @@
       "componentNames"
     ]
   },
+  "background": {
+    "kind": "flat",
+    "gradient": false,
+    "blurred": false,
+    "stops": {
+      "top": "#f4f5f8",
+      "bottom": "#f4f5f8",
+      "left": "#f4f5f8",
+      "right": "#f4f5f8"
+    },
+    "luma": 245,
+    "stripStd": {
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "glows": 0,
+  "type": {
+    "method": "text bands measured from pixels: ink height and line spacing measured; font size inferred at a 0.72 cap-height ratio; weight inferred from median stroke width where it separates",
+    "bands": 0,
+    "sizes": [],
+    "lineHeight": null,
+    "weights": []
+  },
+  "designSheet": "design-sheet.html",
+  "closeness": {
+    "overallImageSimilarity": 0.753,
+    "similarity": {
+      "meanDeltaE": 3.69,
+      "colourSimilarity": 0.963,
+      "structureSimilarity": 0.543,
+      "overall": 0.753,
+      "grid": "32x32"
+    },
+    "perToken": {
+      "colour": {
+        "meanDeltaE": 6.4,
+        "dominantDeltaE": 0,
+        "matched": [
+          {
+            "source": "#f6f7fa",
+            "rendered": "#f6f7fa",
+            "deltaE": 0
+          },
+          {
+            "source": "#2456d6",
+            "rendered": "#525662",
+            "deltaE": 20.8
+          },
+          {
+            "source": "#5c6270",
+            "rendered": "#525662",
+            "deltaE": 4.4
+          },
+          {
+            "source": "#1c2230",
+            "rendered": "#1d2331",
+            "deltaE": 0.3
+          }
+        ]
+      },
+      "radius": {
+        "meanDiffPx": 8,
+        "source": [
+          8,
+          12,
+          16
+        ],
+        "rendered": [
+          4
+        ],
+        "pairs": [
+          {
+            "source": 8,
+            "rendered": 4,
+            "diff": 4
+          },
+          {
+            "source": 12,
+            "rendered": 4,
+            "diff": 8
+          },
+          {
+            "source": 16,
+            "rendered": 4,
+            "diff": 12
+          }
+        ]
+      },
+      "spacing": {
+        "meanDiffPx": 41,
+        "source": [
+          100,
+          40,
+          28
+        ],
+        "rendered": [
+          15
+        ],
+        "pairs": [
+          {
+            "source": 100,
+            "rendered": 15,
+            "diff": 85
+          },
+          {
+            "source": 40,
+            "rendered": 15,
+            "diff": 25
+          },
+          {
+            "source": 28,
+            "rendered": 15,
+            "diff": 13
+          }
+        ]
+      },
+      "typeSize": {
+        "meanDiffPx": 1,
+        "source": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          24
+        ],
+        "rendered": [
+          64,
+          24,
+          19,
+          14
+        ],
+        "pairs": [
+          {
+            "source": 12,
+            "rendered": 14,
+            "diff": 2
+          },
+          {
+            "source": 14,
+            "rendered": 14,
+            "diff": 0
+          },
+          {
+            "source": 16,
+            "rendered": 14,
+            "diff": 2
+          },
+          {
+            "source": 18,
+            "rendered": 19,
+            "diff": 1
+          },
+          {
+            "source": 20,
+            "rendered": 19,
+            "diff": 1
+          },
+          {
+            "source": 24,
+            "rendered": 24,
+            "diff": 0
+          }
+        ],
+        "basis": "type-scale tokens (the source image's text bands abstain)"
+      }
+    },
+    "screen": "closeness/screen.png",
+    "screenSize": "640x420",
+    "demoScreen": "settings",
+    "note": "The generated Settings screen rendered at the source image's size in the extracted style, compared with the source image: per-token differences between the source's measurements and the rendered screen's own measurements, and one overall image-similarity number (mean of colour similarity 1 - mean deltaE/100 and structure similarity from the luma correlation on a 32x32 grid)."
+  },
+  "fidelity": {
+    "rendered": [
+      "Button",
+      "TextField",
+      "Select",
+      "Checkbox",
+      "Switch",
+      "Tabs",
+      "Badge",
+      "Card",
+      "Table",
+      "EmptyState"
+    ],
+    "matchedCrops": {
+      "Button": "crops/01-button.png",
+      "Badge": "crops/02-pill.png",
+      "Card": "crops/00-card.png"
+    },
+    "view": "fidelity.html",
+    "report": "report.html"
+  },
   "steps": [
     {
       "label": "extract:image",
-      "ms": 2077
+      "ms": 2007
     },
     {
       "label": "generate:library",
-      "ms": 204
+      "ms": 176
     },
     {
       "label": "run-grid",
-      "ms": 36733
+      "ms": 40555
     }
   ],
   "grid": {
-    "total": 85,
-    "green": 71,
-    "failing": 14,
+    "total": 97,
+    "green": 78,
+    "failing": 19,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 524,
+    "medianRecheckMs": 552,
     "findingsByRule": {
-      "H7": 28,
+      "H7": 32,
       "H1": 7,
       "H2": 9,
       "H3": 6,
       "RTL": 6,
-      "H4": 2
+      "H4": 2,
+      "M2": 14
     },
     "red": [
       {
@@ -153,9 +348,44 @@
         "rules": [
           "H7"
         ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 10,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
       }
     ]
   },
-  "elapsedMs": 39545,
-  "note": "Every step is the real code path with no model call: extract:image reads the pixels (type, spacing and radii abstain unless a vision pass is passed with the runner's own key), generate:library writes the ten components and two screens, and run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck."
+  "elapsedMs": 45867,
+  "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
 }

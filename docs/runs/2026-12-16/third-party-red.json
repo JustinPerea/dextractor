@@ -1,20 +1,22 @@
 {
   "what": "Unmodified third-party components (Mantine 9.9.1, Radix Themes 3.3.0, Chakra UI 3.38.0, rc-switch 4.1.0; all MIT) mounted in the grid rows and scored against justinperea.com's tokens, then healed through the gate with the accepted fixpacks",
-  "at": "2026-12-16T11:02:25.215Z",
+  "at": "2026-12-16T13:39:48.503Z",
   "reference": "justinperea.com",
   "libraries": [
     {
       "library": "Mantine 9.9.1 (MIT)",
       "rows": 10,
       "pass1": {
-        "redTiles": 85,
-        "hardFindings": 58,
-        "softFindings": 489,
+        "redTiles": 97,
+        "hardFindings": 65,
+        "softFindings": 763,
         "byRule": {
-          "T1": 489,
-          "H6": 14,
-          "H7": 35,
-          "H2": 9
+          "T1": 566,
+          "H6": 16,
+          "H7": 40,
+          "H2": 9,
+          "M1": 138,
+          "M2": 59
         },
         "hardByColumn": {
           "rest": 7,
@@ -23,7 +25,8 @@
           "long": 7,
           "rtl": 7,
           "dark": 7,
-          "maxdata": 7
+          "maxdata": 7,
+          "motion": 7
         },
         "hardExamples": [
           "H6 control outline: focus indicator none 3px at 16.48:1",
@@ -83,11 +86,13 @@
         ]
       },
       "healed": {
-        "redTiles": 14,
+        "redTiles": 17,
         "hardFindings": 0,
-        "softFindings": 28,
+        "softFindings": 35,
         "byRule": {
-          "T1": 28
+          "T1": 32,
+          "M1": 2,
+          "M2": 1
         },
         "hardByColumn": {},
         "hardExamples": []
@@ -97,18 +102,20 @@
       "library": "Radix Themes 3.3.0 (MIT)",
       "rows": 10,
       "pass1": {
-        "redTiles": 79,
-        "hardFindings": 146,
-        "softFindings": 218,
+        "redTiles": 90,
+        "hardFindings": 165,
+        "softFindings": 273,
         "byRule": {
-          "H1": 9,
-          "H6": 35,
-          "H2": 42,
-          "T1": 216,
-          "H7": 7,
-          "H4": 49,
+          "H1": 10,
+          "H6": 40,
+          "H2": 46,
+          "T1": 249,
+          "H7": 8,
+          "H4": 57,
           "H3": 4,
-          "RTL": 2
+          "RTL": 2,
+          "M1": 17,
+          "M2": 5
         },
         "hardByColumn": {
           "rest": 19,
@@ -117,7 +124,8 @@
           "long": 23,
           "rtl": 19,
           "dark": 11,
-          "maxdata": 20
+          "maxdata": 20,
+          "motion": 19
         },
         "hardExamples": [
           "H1 _tile_k474w_21 containment: label escapes the viewport",
@@ -182,10 +190,14 @@
         ]
       },
       "healed": {
-        "redTiles": 0,
+        "redTiles": 3,
         "hardFindings": 0,
-        "softFindings": 0,
-        "byRule": {},
+        "softFindings": 25,
+        "byRule": {
+          "T1": 3,
+          "M1": 17,
+          "M2": 5
+        },
         "hardByColumn": {},
         "hardExamples": []
       }
@@ -194,16 +206,18 @@
       "library": "Chakra UI 3.38.0 (MIT)",
       "rows": 10,
       "pass1": {
-        "redTiles": 85,
-        "hardFindings": 96,
-        "softFindings": 336,
+        "redTiles": 97,
+        "hardFindings": 105,
+        "softFindings": 484,
         "byRule": {
-          "H6": 28,
-          "T1": 336,
-          "H1": 8,
-          "H2": 46,
-          "H4": 12,
-          "H3": 2
+          "H6": 32,
+          "T1": 385,
+          "H1": 9,
+          "H2": 48,
+          "H4": 14,
+          "H3": 2,
+          "M1": 73,
+          "M2": 26
         },
         "hardByColumn": {
           "rest": 9,
@@ -212,7 +226,8 @@
           "long": 18,
           "rtl": 17,
           "dark": 7,
-          "maxdata": 10
+          "maxdata": 10,
+          "motion": 9
         },
         "hardExamples": [
           "H6 chakra-button outline: focus indicator none 0px at 1.00:1",
@@ -277,10 +292,14 @@
         ]
       },
       "healed": {
-        "redTiles": 0,
+        "redTiles": 1,
         "hardFindings": 0,
-        "softFindings": 0,
-        "byRule": {},
+        "softFindings": 3,
+        "byRule": {
+          "T1": 1,
+          "M1": 1,
+          "M2": 1
+        },
         "hardByColumn": {},
         "hardExamples": []
       }
@@ -296,7 +315,8 @@
       "long": 42,
       "rtl": 42,
       "dark": 42,
-      "maxdata": 42
+      "maxdata": 42,
+      "motion": 187
     },
     "restFindings": [
       "H7 track target-size: hit target 44px x 22px",
@@ -312,7 +332,8 @@
       "long": 0,
       "rtl": 0,
       "dark": 0,
-      "maxdata": 0
+      "maxdata": 0,
+      "motion": 96
     }
   }
 }
