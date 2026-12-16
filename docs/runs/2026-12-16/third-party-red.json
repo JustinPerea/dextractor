@@ -1,0 +1,318 @@
+{
+  "what": "Unmodified third-party components (Mantine 9.9.1, Radix Themes 3.3.0, Chakra UI 3.38.0, rc-switch 4.1.0; all MIT) mounted in the grid rows and scored against justinperea.com's tokens, then healed through the gate with the accepted fixpacks",
+  "at": "2026-12-16T11:02:25.215Z",
+  "reference": "justinperea.com",
+  "libraries": [
+    {
+      "library": "Mantine 9.9.1 (MIT)",
+      "rows": 10,
+      "pass1": {
+        "redTiles": 85,
+        "hardFindings": 58,
+        "softFindings": 489,
+        "byRule": {
+          "T1": 489,
+          "H6": 14,
+          "H7": 35,
+          "H2": 9
+        },
+        "hardByColumn": {
+          "rest": 7,
+          "w320": 12,
+          "zoom200": 11,
+          "long": 7,
+          "rtl": 7,
+          "dark": 7,
+          "maxdata": 7
+        },
+        "hardExamples": [
+          "H6 control outline: focus indicator none 3px at 16.48:1",
+          "H6 trigger outline: focus indicator none 3px at 16.48:1",
+          "H7 box target-size: hit target 20px x 20px",
+          "H2 label text-overflow: ellipsis truncates without permission",
+          "H2 title block-size: text protrudes 6px beyond title",
+          "H6 control outline: focus indicator none 3px at 17.16:1",
+          "H6 trigger outline: focus indicator none 3px at 17.16:1"
+        ]
+      },
+      "heal": {
+        "accepted": 10,
+        "refused": 0,
+        "refusedRows": [],
+        "patches": [
+          {
+            "row": "Button",
+            "accepted": true
+          },
+          {
+            "row": "Tabs",
+            "accepted": true
+          },
+          {
+            "row": "Switch",
+            "accepted": true
+          },
+          {
+            "row": "Card",
+            "accepted": true
+          },
+          {
+            "row": "TextField",
+            "accepted": true
+          },
+          {
+            "row": "Select",
+            "accepted": true
+          },
+          {
+            "row": "EmptyState",
+            "accepted": true
+          },
+          {
+            "row": "Badge",
+            "accepted": true
+          },
+          {
+            "row": "Table",
+            "accepted": true
+          },
+          {
+            "row": "Checkbox",
+            "accepted": true
+          }
+        ]
+      },
+      "healed": {
+        "redTiles": 14,
+        "hardFindings": 0,
+        "softFindings": 28,
+        "byRule": {
+          "T1": 28
+        },
+        "hardByColumn": {},
+        "hardExamples": []
+      }
+    },
+    {
+      "library": "Radix Themes 3.3.0 (MIT)",
+      "rows": 10,
+      "pass1": {
+        "redTiles": 79,
+        "hardFindings": 146,
+        "softFindings": 218,
+        "byRule": {
+          "H1": 9,
+          "H6": 35,
+          "H2": 42,
+          "T1": 216,
+          "H7": 7,
+          "H4": 49,
+          "H3": 4,
+          "RTL": 2
+        },
+        "hardByColumn": {
+          "rest": 19,
+          "w320": 25,
+          "zoom200": 29,
+          "long": 23,
+          "rtl": 19,
+          "dark": 11,
+          "maxdata": 20
+        },
+        "hardExamples": [
+          "H1 _tile_k474w_21 containment: label escapes the viewport",
+          "H6 rt-reset outline: focus indicator none 3px at 1.00:1",
+          "H2 label block-size: text protrudes 8px beyond _tile_k474w_21",
+          "H2 label block-size: text protrudes 37.94px beyond span",
+          "H6 control outline: focus indicator none 3px at 16.48:1",
+          "H6 box outline: focus indicator none 3px at 16.48:1",
+          "H2 label overlap: text overlaps another box by 1918px²",
+          "H7 box target-size: hit target 16px x 16px",
+          "H6 track outline: focus indicator none 3px at 16.48:1",
+          "H6 list outline: focus indicator none 3px at 16.48:1",
+          "H4 root color: text contrast 3.92:1",
+          "H2 label overlap: text overlaps another box by 665px²"
+        ]
+      },
+      "heal": {
+        "accepted": 10,
+        "refused": 0,
+        "refusedRows": [],
+        "patches": [
+          {
+            "row": "Button",
+            "accepted": true
+          },
+          {
+            "row": "TextField",
+            "accepted": true
+          },
+          {
+            "row": "Select",
+            "accepted": true
+          },
+          {
+            "row": "Checkbox",
+            "accepted": true
+          },
+          {
+            "row": "Switch",
+            "accepted": true
+          },
+          {
+            "row": "Tabs",
+            "accepted": true
+          },
+          {
+            "row": "Badge",
+            "accepted": true
+          },
+          {
+            "row": "Card",
+            "accepted": true
+          },
+          {
+            "row": "Table",
+            "accepted": true
+          },
+          {
+            "row": "EmptyState",
+            "accepted": true
+          }
+        ]
+      },
+      "healed": {
+        "redTiles": 0,
+        "hardFindings": 0,
+        "softFindings": 0,
+        "byRule": {},
+        "hardByColumn": {},
+        "hardExamples": []
+      }
+    },
+    {
+      "library": "Chakra UI 3.38.0 (MIT)",
+      "rows": 10,
+      "pass1": {
+        "redTiles": 85,
+        "hardFindings": 96,
+        "softFindings": 336,
+        "byRule": {
+          "H6": 28,
+          "T1": 336,
+          "H1": 8,
+          "H2": 46,
+          "H4": 12,
+          "H3": 2
+        },
+        "hardByColumn": {
+          "rest": 9,
+          "w320": 13,
+          "zoom200": 22,
+          "long": 18,
+          "rtl": 17,
+          "dark": 7,
+          "maxdata": 10
+        },
+        "hardExamples": [
+          "H6 chakra-button outline: focus indicator none 0px at 1.00:1",
+          "H6 control outline: focus indicator none 0px at 16.48:1",
+          "H1 _tile_k474w_21 containment: item-text escapes the viewport",
+          "H6 trigger outline: focus indicator none 3px at 16.48:1",
+          "H2 item-text block-size: text protrudes 12px beyond item",
+          "H2 label overlap: text overlaps another box by 1777px²",
+          "H6 tab outline: focus indicator none 0px at 16.48:1",
+          "H4 root color: text contrast 3.92:1",
+          "H2 label overlap: text overlaps another box by 2035px²",
+          "H2 label block-size: text protrudes 11px beyond _content_154w1_29",
+          "H2 label overlap: text overlaps another box by 1399px²",
+          "H1 _tile_k474w_21 containment: root escapes the viewport"
+        ]
+      },
+      "heal": {
+        "accepted": 10,
+        "refused": 0,
+        "refusedRows": [],
+        "patches": [
+          {
+            "row": "Button",
+            "accepted": true
+          },
+          {
+            "row": "TextField",
+            "accepted": true
+          },
+          {
+            "row": "Select",
+            "accepted": true
+          },
+          {
+            "row": "Checkbox",
+            "accepted": true
+          },
+          {
+            "row": "Switch",
+            "accepted": true
+          },
+          {
+            "row": "Tabs",
+            "accepted": true
+          },
+          {
+            "row": "Badge",
+            "accepted": true
+          },
+          {
+            "row": "Card",
+            "accepted": true
+          },
+          {
+            "row": "Table",
+            "accepted": true
+          },
+          {
+            "row": "EmptyState",
+            "accepted": true
+          }
+        ]
+      },
+      "healed": {
+        "redTiles": 0,
+        "hardFindings": 0,
+        "softFindings": 0,
+        "byRule": {},
+        "hardByColumn": {},
+        "hardExamples": []
+      }
+    }
+  ],
+  "rcswitch": {
+    "library": "rc-switch 4.1.0 (MIT)",
+    "row": "Switch",
+    "pass1Scores": {
+      "rest": 42,
+      "w320": 42,
+      "zoom200": 12,
+      "long": 42,
+      "rtl": 42,
+      "dark": 42,
+      "maxdata": 42
+    },
+    "restFindings": [
+      "H7 track target-size: hit target 44px x 22px",
+      "H6 track outline: focus indicator none 3px at 21.00:1",
+      "T1 track font-size: font-size 13.33px is off the scale",
+      "T1 track font-family: font-family arial is off the scale"
+    ],
+    "accepted": true,
+    "healedScores": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    }
+  }
+}

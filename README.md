@@ -54,6 +54,19 @@ The build ran in one Claude Code session under `nexus claude` with Nexus Auto (m
 - **What needs the author's session:** a live heal with Claude Code fixer subagents and the Nexus-profile commands (`bench:nexus`, `fix:nexus`). Everything else — `demo:*`, `check:*`, `npm test` — runs with no keys and no model calls, by design: the judge path must not depend on a model being served.
 - **Private to the submission:** the redacted Nexus dashboard screenshot (models, usage and spend, estimated savings) goes to the organizers through the submission's private channel, not into the public repo; the rules ask for it private.
 
+## Red our generator did not make
+
+The 15 red tiles of the shipped library are our generator's first pass (previous section). To check that the loop also heals breakage our generator did not produce, the same grid scores unmodified third-party components against justinperea.com's tokens: each library's own published code and CSS, no edits, mounted by the adapter. `npx tsx scripts/third-party-red.ts` measures them fresh and replays each accepted fixpack through the gate (log: [third-party-red.json](docs/runs/2026-12-16/third-party-red.json)):
+
+| Third-party output (MIT, unmodified) | Rows | Pass 1 red tiles | Hard-rule findings (H1-H9) | Hard findings at rest / 320 px / 200% / long / RTL / dark / max data | Healed through the gate | After |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mantine 9.9.1 | 10 | 85 of 85 | 58 (H7 35, H6 14, H2 9): a 20 x 20 px checkbox box, focus rings with no indicator, an ellipsised Badge label, a title protruding 6 px | 7 / 12 / 11 / 7 / 7 / 7 / 7 | 10 accepted, 0 refused | 71 of 85 green; the 14 left are Badge's 11 px, 700-weight type (T1, accepted by `policy.json`) |
+| Radix Themes 3.3.0 | 9 | 79 of 85 | 146 (H4 49, H2 42, H6 35, H1 9, H7 7, H3 4): a label escaping the viewport at 200%, text protruding 38 px beyond its span, focus rings at 1.00:1 | 19 / 25 / 29 / 23 / 19 / 11 / 20 | 10 accepted, 0 refused | 85 of 85 green |
+| Chakra UI 3.38.0 | 10 | 85 of 85 | 96 (H2 46, H6 28, H4 12, H1 8, H3 2): focus outlines of 0 px, text overlapping another box by 1,777 px², item text escaping the viewport | 9 / 13 / 22 / 18 / 17 / 7 / 10 | 10 accepted, 0 refused | 85 of 85 green |
+| rc-switch 4.1.0 | 1 (Switch) | 7 of 7 (42 at rest, 12 at 200% zoom) | H7 a 44 x 22 px track, H6 no focus indicator | 42 at rest and in five columns, 12 at 200% zoom | 1 accepted, 0 refused | 0 of 7 red |
+
+The hard findings are the libraries' own defaults failing the gate's accessibility and responsive checks under the seven conditions — hit targets, focus visibility, contrast, text protruding or escaping at 200% zoom, overlap — not values compared with this brand's scale (those are the soft T1 findings counted separately: 489 for Mantine, 218 for Radix, 336 for Chakra). The heal fixes them with the libraries' own markup and classes kept, through the same gate; where a library's design cannot change (Mantine's Badge type, frozen on Rest by G5) the tiles stay red and `policy.json` records the reason.
+
 ## Words this README uses
 
 - **look file**: the CSS module that styles one component's parts (for example `Button/look.module.css`); it is the file a heal patches.

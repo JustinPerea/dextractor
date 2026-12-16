@@ -59,6 +59,7 @@
     "check:tokens": "tsx scripts/check-tokens.ts",
     "check:storybook": "tsx scripts/check-storybook.ts",
     "check:replay": "tsx scripts/check-replay.ts",
+    "third-party-red": "tsx scripts/third-party-red.ts",
     "check:swap": "tsx scripts/check-swap.ts",
     "check:storybook-custom": "tsx scripts/check-storybook-custom.ts"
   },
