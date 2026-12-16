@@ -1,0 +1,17 @@
+/* Switch from a bring-your-own Storybook folder (rc-switch 4.1.0, MIT), healed
+   through the gate. The story passes .root as className to its label, so the
+   look file reaches rc-switch's button as a descendant of .root. */
+.root {
+  gap: var(--ref-space-2);
+  font-family: var(--ref-font-family-sans);
+}
+.root button {
+  min-height: var(--ref-space-6);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-sm);
+  line-height: var(--ref-font-lineHeight-tight);
+}
+.root[data-force-state="focus-visible"] button, .root button:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thin);
+}

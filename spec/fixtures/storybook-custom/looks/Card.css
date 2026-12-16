@@ -1,0 +1,47 @@
+/* Card from a bring-your-own Storybook folder (a composed Card + Pill + Action
+   story), healed through the gate. The story passes .root as className to the
+   card and the other classes as classNames to its parts. G5 freezes the card's
+   Rest colours, radius and type; the heal fixes the padding and gap steps, the
+   action's hit target, radius, font and line-height, the pill's padding, and
+   moves the text onto semantic tokens in dark mode. */
+.root {
+  gap: var(--ref-space-3);
+  padding: var(--component-card-padding);
+  max-width: 100%;
+  min-width: 0;
+}
+.header { flex-wrap: wrap; }
+.title {
+  line-height: var(--ref-font-lineHeight-tight);
+  color: var(--semantic-fg-primary);
+  overflow-wrap: anywhere;
+}
+.body {
+  color: var(--semantic-fg-muted);
+  overflow-wrap: anywhere;
+}
+.footer {
+  flex-wrap: wrap;
+  padding-top: var(--ref-space-3);
+  border-top-color: var(--semantic-border-default);
+}
+.pill {
+  padding-block: var(--ref-space-1);
+  padding-inline: var(--ref-space-2);
+}
+.action {
+  height: auto;
+  min-height: var(--ref-space-6);
+  padding-block: var(--ref-space-1);
+  padding-inline: var(--ref-space-3);
+  border-radius: var(--ref-radius-md);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-sm);
+  line-height: var(--ref-font-lineHeight-tight);
+}
+:is([data-mode="dark"] *) .root {
+  border-color: var(--semantic-border-default);
+  color: var(--semantic-fg-primary);
+}
+:is([data-mode="dark"] *) .title { color: var(--semantic-fg-primary); }
+:is([data-mode="dark"] *) .body { color: var(--semantic-fg-muted); }

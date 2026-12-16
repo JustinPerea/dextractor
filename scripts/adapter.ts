@@ -103,8 +103,9 @@ if (cmd === "mount") {
   // folder into app/src/storybook/ and map its stories to grid rows, so
   // `npm run adapter -- mount storybook` mounts them with no adapter module.
   // Without --map, a file named <Row>.stories.tsx exporting Rest maps to that
-  // row. storybook --reset removes the custom folder and returns to the
-  // bundled sample kit.
+  // row. A looks/<Row>.css in the folder becomes the row's look file (a healed
+  // or hand-written look file travels with the stories). storybook --reset
+  // removes the custom folder and returns to the bundled sample kit.
   const SB_DIR = join(root, "app/src/adapters/storybook");
   const CUSTOM_DIR = join(root, "app/src/storybook");
   const CUSTOM_MANIFEST = join(SB_DIR, "adapter.custom.json");
@@ -137,7 +138,12 @@ if (cmd === "mount") {
     for (const [row, cfg] of Object.entries(mapping)) {
       if (!files.includes(cfg.file)) throw new Error(`${row}: story file ${cfg.file} is not in ${repoDir}`);
       const look = join(SB_DIR, row, "look.module.css");
-      if (!existsSync(look)) {
+      const lookSrc = join(CUSTOM_DIR, "looks", `${row}.css`);
+      if (existsSync(lookSrc)) {
+        // A healed (or team-written) look file that travels with the folder.
+        mkdirSync(join(SB_DIR, row), { recursive: true });
+        copyFileSync(lookSrc, look);
+      } else if (!existsSync(look)) {
         mkdirSync(join(SB_DIR, row), { recursive: true });
         writeFileSync(look, `/* ${row} from your own Storybook folder, mounted by the generic Storybook adapter.\n   The heal fills these part classes with reference tokens. */\n.root {\n}\n`);
       }

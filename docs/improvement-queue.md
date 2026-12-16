@@ -390,3 +390,5 @@ Remaining queue: paired streaming comparison (4), policy.json (5), Storybook ada
 ## Round 47 (Dec 16): the rest of the ranked list
 
 - Piece 2: Swap reference on the grid page: POST /swap on the engine (extract another source, swap its tokens onto the healed library, rescore), Swap button in the Run bar (to goodmachines.ai and back to justinperea.com), check:swap in check:judge core and full (85 of 85 carried, 0 new failures, ~28 s each way; log swap-grid/).
+- Piece 3: five-minute tour at the top of JUDGE.md (050abff).
+- Piece 4: bring-your-own Storybook fixture healed end to end: looks/<Row>.css convention, class-based Card story + fixture.css, looks/Switch.css and looks/Card.css submitted through the gate in check:storybook-custom (29 red pass 1 → 2 accepted, 0 refused → rows and settings 0, grid back at shipped 15 red; log storybook-custom.json).

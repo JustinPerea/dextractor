@@ -1,10 +1,13 @@
 // Checks the bring-your-own Storybook folder end to end: map a team's stories
 // folder onto grid rows with `npm run adapter -- storybook <dir>` (here the
-// bundled fixture: a real rc-switch story for the Switch row, and a composed
-// Card row built from three local components in one story file), mount it with
-// `npm run adapter -- mount storybook`, score the grid (both rows turn red on
-// the fixture's literals while the unmounted rows stay as they were), then
-// reset to the bundled kit stories and restore the tree.
+// bundled fixture: a real rc-switch story for the Switch row and a composed
+// Card + Pill + Action story for the Card row), mount it with
+// `npm run adapter -- mount storybook`, score pass 1 (both rows turn red on
+// the fixture's literals while the unmounted rows stay as they were), then heal
+// both rows by submitting the fixture's looks/<Row>.css through the gate
+// (2 accepted, 0 refused; both rows and the settings screen go to 0 and the
+// grid returns to the shipped pass-1 15 red), and finally reset to the bundled
+// kit stories and restore the tree.
 //
 //   npm run check:storybook-custom
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
@@ -14,9 +17,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const RESTORE = ["app/src/generated", "app/public/grid-data.json"];
+const RESTORE = ["app/src/generated", "app/public/grid-data.json", "app/src/adapters/storybook/Switch/look.module.css", "app/src/adapters/storybook/Card/look.module.css"];
 const CUSTOM_DIR = join(root, "app/src/storybook");
 const CUSTOM_MANIFEST = join(root, "app/src/adapters/storybook/adapter.custom.json");
+const FIXTURE = join(root, "spec/fixtures/storybook-custom");
 const children: ChildProcess[] = [];
 const stop = (code = 0): never => {
   for (const c of children) { if (!c.pid) continue; try { process.kill(-c.pid, "SIGTERM"); } catch { try { c.kill("SIGTERM"); } catch {} } }
@@ -59,53 +63,85 @@ async function main(): Promise<void> {
     return j.result;
   };
   type Tile = { id: string; score: number; findings: { rule: string; part?: string; selector?: string; message?: string }[] };
+  const scores = (tiles: Tile[], prefix: string) => Object.fromEntries(tiles.filter((t) => t.id.startsWith(`${prefix}@`)).map((t) => [t.id.split("@")[1], t.score]));
 
-  console.log("dextractor check:storybook-custom · a team's own Storybook folder on the grid\n");
+  console.log("dextractor check:storybook-custom · a team's own Storybook folder on the grid, healed through the gate\n");
   await tool("extract_source", { ref: "https://justinperea.com", sourceId: "justinperea" });
   await tool("build_system", { sources: [{ sourceId: "justinperea" }] });
   await tool("generate_library");
   const mapOut = execFileSync("npx", ["tsx", "scripts/adapter.ts", "storybook", "spec/fixtures/storybook-custom"], { cwd: root, encoding: "utf8" });
   console.log("  " + mapOut.trim().split("\n").join("\n  "));
+  // The folder's looks/<Row>.css travel with the stories; start from the empty
+  // template look files so pass 1 shows the fixture's own defects.
+  const looksCopied = ["Switch", "Card"].every((row) => readFileSync(join(root, "app/src/adapters/storybook", row, "look.module.css"), "utf8") === readFileSync(join(FIXTURE, "looks", `${row}.css`), "utf8"));
+  for (const row of ["Switch", "Card"]) writeFileSync(join(root, "app/src/adapters/storybook", row, "look.module.css"), ".root {\n}\n");
   execFileSync("npx", ["tsx", "scripts/adapter.ts", "mount", "storybook"], { cwd: root, encoding: "utf8" });
   await fetch(`${engineUrl}/reload`, { method: "POST" });
   await new Promise((r) => setTimeout(r, 3000));
 
-  const grid = (await tool("run_grid")) as { tiles: Tile[]; total: number };
-  const byId = new Map(grid.tiles.map((t) => [t.id, t]));
-  const switchTiles = grid.tiles.filter((t) => t.id.startsWith("Switch@"));
-  const cardTiles = grid.tiles.filter((t) => t.id.startsWith("Card@"));
-  const red = grid.tiles.filter((t) => t.score > 0).length;
-  console.log(`  mounted  Switch row from Switch.stories.tsx (rc-switch 4.1.0) and Card row from Card.stories.tsx (composed: Card + Pill + Action)`);
-  console.log(`  Switch   ${switchTiles.map((t) => `${t.id.split("@")[1]}=${t.score}`).join(" ")}`);
-  console.log(`  Card     ${cardTiles.map((t) => `${t.id.split("@")[1]}=${t.score}`).join(" ")}`);
-  console.log(`  grid     ${grid.total} tiles · ${grid.total - red} green · ${red} red\n`);
+  const pass1 = (await tool("run_grid")) as { tiles: Tile[]; total: number };
+  const p1ById = new Map(pass1.tiles.map((t) => [t.id, t]));
+  const p1Red = pass1.tiles.filter((t) => t.score > 0).length;
+  console.log(`  pass 1   Switch ${JSON.stringify(scores(pass1.tiles, "Switch"))}`);
+  console.log(`           Card   ${JSON.stringify(scores(pass1.tiles, "Card"))}`);
+  console.log(`           ${pass1.total} tiles · ${pass1.total - p1Red} green · ${p1Red} red\n`);
 
   const problems: string[] = [];
-  if (switchTiles.length !== 7 || switchTiles.some((t) => t.score <= 0)) problems.push("the Switch row is not red on all seven columns");
-  const restFindings = byId.get("Switch@rest")?.findings ?? [];
+  if (!looksCopied) problems.push("the adapter look files were not copied from the folder's looks/");
+  const p1Switch = scores(pass1.tiles, "Switch");
+  const p1Card = scores(pass1.tiles, "Card");
+  if (Object.keys(p1Switch).length !== 7 || Object.values(p1Switch).some((s) => s <= 0)) problems.push(`pass 1 Switch row is not red on all seven columns: ${JSON.stringify(p1Switch)}`);
+  if (Object.keys(p1Card).length !== 7 || Object.values(p1Card).some((s) => s <= 0)) problems.push(`pass 1 Card row is not red on all seven columns: ${JSON.stringify(p1Card)}`);
+  const restFindings = p1ById.get("Switch@rest")?.findings ?? [];
   const mentionsRc = restFindings.some((f) => /rc-switch/.test(f.part ?? "") || /rc-switch/.test(f.selector ?? ""));
   if (!mentionsRc) problems.push(`Switch@rest findings do not name rc-switch: ${[...new Set(restFindings.map((f) => `${f.rule} ${f.part}`))].join(", ")}`);
-  if (cardTiles.length !== 7 || cardTiles.some((t) => t.score <= 0)) problems.push("the composed Card row is not red on all seven columns");
-  const cardFindings = byId.get("Card@rest")?.findings ?? [];
+  const cardFindings = p1ById.get("Card@rest")?.findings ?? [];
   const cardRules = new Set(cardFindings.map((f) => f.rule));
   if (!cardRules.has("H7") || !cardRules.has("T1")) problems.push(`Card@rest findings lack H7/T1: ${[...cardRules].join(", ")}`);
-  if ((byId.get("Button@rest")?.score ?? -1) !== 0) problems.push("Button@rest (not mounted from the custom folder) is not 0");
+  if ((p1ById.get("Button@rest")?.score ?? -1) !== 0) problems.push("Button@rest (not mounted from the custom folder) is not 0");
+  if (p1Red !== 29) problems.push(`pass 1 is ${p1Red} red, expected 29`);
   const manifest = JSON.parse(readFileSync(CUSTOM_MANIFEST, "utf8")) as { rows: Record<string, string>; stories: Record<string, { file: string; export: string }> };
   if (Object.keys(manifest.rows).sort().join(",") !== "Card,Switch") problems.push(`custom manifest rows are ${Object.keys(manifest.rows).join(",")}, expected Card,Switch`);
   if (manifest.stories.Switch?.file !== "../../storybook/Switch.stories.tsx") problems.push(`custom manifest Switch story path is ${manifest.stories.Switch?.file}`);
   if (manifest.stories.Card?.file !== "../../storybook/Card.stories.tsx") problems.push(`custom manifest Card story path is ${manifest.stories.Card?.file}`);
+
+  // Heal through the gate: submit each row's looks/<Row>.css through submit_patch.
+  const patches: { row: string; accepted: boolean; why?: string; recheckMs?: number }[] = [];
+  for (const row of ["Switch", "Card"]) {
+    const file = join(root, "app/src/generated/library", row, "look.module.css");
+    const before = readFileSync(file, "utf8");
+    const after = readFileSync(join(FIXTURE, "looks", `${row}.css`), "utf8");
+    const out = await tool("submit_patch", { file, hunks: [{ old: before, new: after, reason: `heal for the bring-your-own ${row} story` }] });
+    patches.push({ row, accepted: !!out.accepted, why: out.why, recheckMs: out.recheckMs });
+    console.log(`  ${out.accepted ? "accepted" : "REFUSED "} ${row.padEnd(6)} ${out.accepted ? `recheck ${out.recheckMs} ms` : String(out.why ?? "").slice(0, 140)}`);
+    if (!out.accepted) problems.push(`${row} patch refused: ${String(out.why ?? "").slice(0, 120)}`);
+  }
+  const final = (await tool("run_grid")) as { tiles: Tile[]; total: number };
+  const fById = new Map(final.tiles.map((t) => [t.id, t]));
+  const fRed = final.tiles.filter((t) => t.score > 0).length;
+  const fSwitch = scores(final.tiles, "Switch");
+  const fCard = scores(final.tiles, "Card");
+  const fSettings = scores(final.tiles, "settings");
+  console.log(`  healed   Switch ${JSON.stringify(fSwitch)} · Card ${JSON.stringify(fCard)}`);
+  console.log(`           settings ${JSON.stringify(fSettings)} · ${final.total} tiles · ${final.total - fRed} green · ${fRed} red (shipped pass-1 is 15)\n`);
+  if (Object.values(fSwitch).some((s) => s !== 0)) problems.push(`Switch row not green after the heal: ${JSON.stringify(fSwitch)}`);
+  if (Object.values(fCard).some((s) => s !== 0)) problems.push(`Card row not green after the heal: ${JSON.stringify(fCard)}`);
+  if (Object.values(fSettings).some((s) => s !== 0)) problems.push(`settings screen (embeds Card and Switch) not green after the heal: ${JSON.stringify(fSettings)}`);
+  if ((fById.get("Button@rest")?.score ?? -1) !== 0) problems.push("Button@rest (not mounted) is not 0 after the heal");
+  if (fRed !== 15) problems.push(`final grid is ${fRed} red, expected the shipped pass-1 15 (the unmounted rows)`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
   const logDir = join(root, "docs/runs/2026-12-16");
   mkdirSync(logDir, { recursive: true });
   writeFileSync(join(logDir, "storybook-custom.json"), JSON.stringify({
-    what: "A team's own Storybook folder mapped to the grid rows with npm run adapter -- storybook <dir> and mounted with npm run adapter -- mount storybook (round 45, piece e)",
+    what: "A team's own Storybook folder mapped to the grid rows with npm run adapter -- storybook <dir>, mounted, scored at pass 1, and healed through the gate with the folder's looks/<Row>.css (round 47, piece 4)",
     at: new Date().toISOString(),
-    folder: "spec/fixtures/storybook-custom (Switch.stories.tsx: rc-switch 4.1.0 MIT; Card.stories.tsx: a composed Card + Pill + Action story)",
+    folder: "spec/fixtures/storybook-custom (Switch.stories.tsx: rc-switch 4.1.0 MIT; Card.stories.tsx: a composed Card + Pill + Action story; looks/Switch.css and looks/Card.css)",
     manifest,
-    pass1: { total: grid.total, red, switchRow: Object.fromEntries(switchTiles.map((t) => [t.id, t.score])), cardRow: Object.fromEntries(cardTiles.map((t) => [t.id, t.score])) },
-    switchRestFindings: [...new Set(restFindings.map((f) => `${f.rule} ${f.part}: ${f.message}`))],
-    cardRestFindings: [...new Set(cardFindings.map((f) => `${f.rule} ${f.part}: ${f.message}`))],
+    looksCopiedFromFolder: looksCopied,
+    pass1: { total: pass1.total, red: p1Red, switchRow: p1Switch, cardRow: p1Card, switchRestFindings: [...new Set(restFindings.map((f) => `${f.rule} ${f.part}: ${f.message}`))], cardRestFindings: [...new Set(cardFindings.map((f) => `${f.rule} ${f.part}: ${f.message}`))] },
+    heal: { patches },
+    final: { total: final.total, red: fRed, switchRow: fSwitch, cardRow: fCard, settings: fSettings },
   }, null, 2) + "\n");
 
   // Reset to the bundled kit stories and restore the tree.
@@ -125,7 +161,7 @@ async function main(): Promise<void> {
     console.log("  restored " + RESTORE.join(", ") + " and reset the custom stories");
   } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   const ok = problems.length === 0;
-  console.log(ok ? "\n  PASS: a Storybook folder maps to the grid rows with no adapter module; the real package and the composed story show their defects on their rows and the other rows stay as they were." : "\n  FAIL: the custom Storybook folder did not score as expected.");
+  console.log(ok ? "\n  PASS: a Storybook folder maps to the grid rows with no adapter module, its rows score red at pass 1, and its looks/<Row>.css heal both rows through the gate to green (the unmounted rows stay at the shipped pass-1 15)." : "\n  FAIL: the custom Storybook folder did not score or heal as expected.");
   stop(ok ? 0 : 1);
 }
 
