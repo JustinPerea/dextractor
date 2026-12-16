@@ -34,8 +34,8 @@ export type T1Table = {
 
 export type ProbeOptions = { pageKind: "showcase" | "screen" | "fixture"; t1?: T1Table };
 
-const HARD = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "H7"]);
-const SOFT = new Set(["T1", "T2", "RTL"]);
+const HARD = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "H7", "M2"]);
+const SOFT = new Set(["T1", "T2", "RTL", "M1"]);
 
 /** Runs inside the page. Self-contained. */
 export function collectFindingsInPage(opts: ProbeOptions): Finding[] {
@@ -498,3 +498,125 @@ export function scoreFindings(findings: Finding[]): TileScore {
 }
 
 export { HARD, SOFT };
+
+// ---- motion column (round 53): M1 and M2 -----------------------------------
+// The motion probe runs in the page on the motion column, where the engine does
+// not freeze transitions. M1 (soft) compares every declared transition and
+// animation with the motion tokens and plays each transition (a small inline
+// change on a colour, opacity, transform or shadow, then element.getAnimations())
+// to read the duration and easing the browser actually runs. M2 (hard) runs
+// with prefers-reduced-motion: reduce emulated and reports any transition or
+// animation that still runs.
+//
+// collectMotionFindingsInPage is serialized into the page by Playwright, so it
+// must stay self-contained: no imports and no outer references.
+
+export type MotionOptions = { durations: number[]; easing: string; reduced: boolean };
+
+export function collectMotionFindingsInPage(opts: MotionOptions): Finding[] {
+  type F = Finding;
+  const out: F[] = [];
+  const norm = (s: string) => s.replace(/\s+/g, " ").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").trim().toLowerCase();
+  const NAMED: Record<string, string> = {
+    ease: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    "ease-out": "cubic-bezier(0, 0, 0.58, 1)",
+    "ease-in": "cubic-bezier(0.42, 0, 1, 1)",
+    "ease-in-out": "cubic-bezier(0.42, 0, 0.58, 1)",
+    linear: "linear",
+  };
+  const normEase = (s: string) => { const n = norm(s); return NAMED[n] ?? n; };
+  const target = normEase(opts.easing);
+  const tokenDurs = opts.durations.map((d) => `${Math.round(d)}ms`).join(" / ");
+  const onToken = (ms: number) => opts.durations.some((t) => Math.abs(t - ms) <= 1);
+  const partOf = (el: Element) => el.getAttribute("data-part") || (el.getAttribute("class") || "").split(/\s+/)[0] || el.tagName.toLowerCase();
+  const sel = (el: Element) => {
+    const comp = el.closest("[data-component]");
+    const part = el.getAttribute("data-part");
+    return `${comp ? `[data-component="${comp.getAttribute("data-component")}"] ` : ""}${part ? `[data-part="${part}"]` : el.tagName.toLowerCase()}`;
+  };
+  const emit = (rule: string, el: Element, property: string, message: string, measured: string, expected: string) => {
+    const comp = el.closest("[data-component]");
+    out.push({
+      rule,
+      component: comp ? (comp.getAttribute("data-component") as string) : "page",
+      variant: comp ? (comp.getAttribute("data-variant") as string) || "" : "",
+      state: comp ? ((comp.getAttribute("data-force-state") as string) || (comp.querySelector("[data-force-state]")?.getAttribute("data-force-state") as string) || "rest") : "rest",
+      part: partOf(el),
+      property,
+      message,
+      measured,
+      expected,
+      selector: sel(el),
+    });
+  };
+  const splitList = (s: string) => s.split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Boolean);
+  const PLABLE = ["background-color", "color", "border-color", "opacity", "transform", "box-shadow"];
+
+  for (const comp of [...document.querySelectorAll("[data-component]")]) {
+    for (const el of [comp, ...comp.querySelectorAll("*")]) {
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      const props = splitList(cs.transitionProperty || "all");
+      const durs = splitList(cs.transitionDuration || "0s").map((s) => parseFloat(s) * 1000);
+      const eases = splitList(cs.transitionTimingFunction || "ease");
+      const anims = splitList(cs.animationName || "none");
+      const animDurs = splitList(cs.animationDuration || "0s").map((s) => parseFloat(s) * 1000);
+      const animEases = splitList(cs.animationTimingFunction || "ease");
+      const maxDur = Math.max(0, ...durs.filter((_, i) => (props[Math.min(i, props.length - 1)] ?? "all") !== "none"));
+      const runningAnims = anims.filter((n) => n !== "none");
+
+      if (opts.reduced) {
+        // M2: under prefers-reduced-motion: reduce nothing may still animate.
+        if (maxDur > 1) {
+          const p = props[0] ?? "all";
+          emit("M2", el, "transition", `transition ${p} still runs ${Math.round(maxDur)}ms under prefers-reduced-motion: reduce`, `${Math.round(maxDur)}ms`, "0ms");
+        }
+        if (runningAnims.length && Math.max(0, ...animDurs) > 1) {
+          emit("M2", el, "animation", `animation ${runningAnims[0]} still runs ${Math.round(Math.max(...animDurs))}ms under prefers-reduced-motion: reduce`, `${Math.round(Math.max(...animDurs))}ms`, "0ms");
+        }
+        continue;
+      }
+
+      // M1: declared transition durations and easings must be the motion tokens.
+      for (let i = 0; i < props.length; i++) {
+        const p = props[i];
+        const d = durs[Math.min(i, durs.length - 1)] ?? 0;
+        if (p === "none" || !(d > 0)) continue;
+        if (!onToken(d)) emit("M1", el, "transition-duration", `transition ${p} runs ${Math.round(d)}ms, not a motion token (${tokenDurs})`, `${Math.round(d)}ms`, tokenDurs);
+        const rawEase = eases[Math.min(i, eases.length - 1)] ?? "ease";
+        if (normEase(rawEase) !== target) emit("M1", el, "transition-timing-function", `transition ${p} eases with ${rawEase}, not the standard easing token`, rawEase, opts.easing);
+      }
+      for (let i = 0; i < runningAnims.length; i++) {
+        const name = runningAnims[i];
+        const d = animDurs[Math.min(i, animDurs.length - 1)] ?? 0;
+        if (!(d > 0)) continue;
+        if (!onToken(d)) emit("M1", el, "animation-duration", `animation ${name} runs ${Math.round(d)}ms, not a motion token (${tokenDurs})`, `${Math.round(d)}ms`, tokenDurs);
+        const rawEase = animEases[Math.min(i, animEases.length - 1)] ?? "ease";
+        if (normEase(rawEase) !== target && normEase(rawEase) !== "linear") emit("M1", el, "animation-timing-function", `animation ${name} eases with ${rawEase}, not linear or the standard easing token`, rawEase, "linear or " + opts.easing);
+      }
+
+      // Play the transition: a small inline change on a colour, opacity,
+      // transform or shadow, then read the animation the browser actually runs.
+      const playable = props.find((p) => PLABLE.includes(p));
+      if (playable && maxDur > 0) {
+        const style = (el as HTMLElement).style;
+        const prev = style.getPropertyValue(playable);
+        try {
+          const cur = cs.getPropertyValue(playable);
+          const next = playable === "opacity" ? "0.99" : playable === "transform" ? "translateX(0.01px)" : playable === "box-shadow" ? "inset 0 0 0 0.01px rgb(0, 0, 0)" : cur === "rgb(0, 0, 0)" ? "rgb(1, 1, 1)" : "rgb(0, 0, 0)";
+          style.setProperty(playable, next);
+          const played = (el as HTMLElement).getAnimations().filter((a) => ((a as unknown as { transitionProperty?: string }).transitionProperty ?? "") === playable);
+          for (const a of played) {
+            const t = a.effect ? (a.effect as KeyframeEffect).getTiming() : null;
+            const dur = typeof t?.duration === "number" ? t.duration : 0;
+            const ease = String(t?.easing ?? "");
+            if (dur > 0 && !onToken(dur)) emit("M1", el, "played-duration", `played ${playable} transition ran ${Math.round(dur)}ms, not a motion token (${tokenDurs})`, `${Math.round(dur)}ms`, tokenDurs);
+            if (dur > 0 && normEase(ease) !== target) emit("M1", el, "played-easing", `played ${playable} transition eased with ${ease}, not the standard easing token`, ease, opts.easing);
+          }
+        } catch {}
+        style.setProperty(playable, prev);
+      }
+    }
+  }
+  return out;
+}

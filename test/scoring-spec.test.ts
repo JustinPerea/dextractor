@@ -194,7 +194,7 @@ test("tokens.css: the shared fixture copy is current, and no two tokens map to o
   }
 });
 
-test("the spec's grid adds up: 12 rows x 7 columns + Orders-empty = 85 tiles", () => {
+test("the spec's grid adds up: 12 rows x 8 columns + Orders-empty = 97 tiles", () => {
   const g = scoring.grid;
   const rows = g.rows.components.length + g.rows.screens.length;
   assert.equal(rows * g.columns.length + g.rows.extraTiles.length, g.tileCount);

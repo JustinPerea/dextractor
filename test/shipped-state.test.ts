@@ -15,8 +15,8 @@ test("the shipped library is justinperea.com at pass 1", () => {
   assert.equal(meta.slug, "justinperea");
   const feed = JSON.parse(readFileSync(join(root, "app/public/grid-data.json"), "utf8"));
   assert.equal(feed.source, "justinperea");
-  assert.equal(feed.summary.total, 85);
-  assert.equal(feed.summary.failing, 15, "the shipped feed is pass 1, not a healed state");
+  assert.equal(feed.summary.total, 97);
+  assert.equal(feed.summary.failing, 20, "the shipped feed is pass 1, not a healed state");
   assert.equal(feed.summary.accepted, 0, "the shipped feed records no accepted patches");
   assert.equal(feed.summary.acceptedByPolicy, 0, "no shipped tile is accepted by policy.json");
   assert.equal(feed.policy?.entries?.length, 1, "the shipped feed carries the bundled policy entry");

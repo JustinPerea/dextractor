@@ -86,6 +86,18 @@
         "dir": "ltr",
         "fixture": "en-count-max",
         "note": "Every count slot filled to count.max."
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "mode": "light",
+        "dir": "ltr",
+        "fixture": "en",
+        "note": "Every transition and animation in the tile is compared with the motion tokens (duration fast 150 ms, normal 250 ms, easing standard) and each transition is played (an inline change, then element.getAnimations()) with reduced motion off; then the tile is probed again with prefers-reduced-motion: reduce emulated. M1 = off the motion tokens; M2 = still animating under reduced motion."
       }
     ],
     "rows": {
@@ -112,8 +124,8 @@
         }
       ]
     },
-    "tileCount": 85,
-    "pages": 22,
+    "tileCount": 97,
+    "pages": 25,
     "probe": {
       "reducedMotion": "reduce",
       "probeStylesheet": "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }",
@@ -336,6 +348,41 @@
       ],
       "source": "Plan 3.7; CSS Logical Properties Level 1",
       "finding": "One per declaration: the property and its logical replacement."
+    },
+    {
+      "id": "M1",
+      "name": "Motion off the token",
+      "kind": "soft",
+      "columns": [
+        "motion"
+      ],
+      "measure": "For every element in the tile, the computed transition-duration, transition-timing-function, animation-duration and animation-timing-function, plus the duration and easing of each transition played (an inline change on a colour, opacity, transform or box-shadow, then element.getAnimations()). A transition duration must be within 1 ms of a motion duration token (ref.motion.duration.fast 150 ms or ref.motion.duration.normal 250 ms) and its easing must be the standard easing token (ref.motion.easing.standard); an animation duration must be a motion duration token and its easing linear or the standard easing token.",
+      "threshold": {
+        "durationToleranceMs": 1
+      },
+      "exempt": [
+        "Elements that are not displayed or not visible.",
+        "Animations on elements outside any [data-component] (the page itself)."
+      ],
+      "source": "WCAG 2.3.3 Animation from Interactions; the motion tokens of the source",
+      "finding": "One per element part and property (transition-duration, transition-timing-function, animation-duration, animation-timing-function, played-duration, played-easing): the measured duration or easing against the token."
+    },
+    {
+      "id": "M2",
+      "name": "Reduced motion",
+      "kind": "hard",
+      "columns": [
+        "motion"
+      ],
+      "measure": "The same tile is probed again with prefers-reduced-motion: reduce emulated (Playwright emulateMedia). Every element in the tile must have no running transition (effective duration <= 1 ms, transition-property none excluded) and no running animation (animation-name none excluded, duration <= 1 ms).",
+      "threshold": {
+        "maxDurationMs": 1
+      },
+      "exempt": [
+        "Elements that are not displayed or not visible."
+      ],
+      "source": "WCAG 2.3.3 Animation from Interactions",
+      "finding": "One per element part and kind (transition or animation): the duration that still runs under prefers-reduced-motion: reduce."
     }
   ],
   "score": {

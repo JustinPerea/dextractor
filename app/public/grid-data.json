@@ -21,7 +21,8 @@
     "long",
     "rtl",
     "dark",
-    "maxdata"
+    "maxdata",
+    "motion"
   ],
   "tiles": {
     "Button@rest": {
@@ -562,6 +563,88 @@
       "soft": 0,
       "rules": {}
     },
+    "Button@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "TextField@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "Select@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "Checkbox@motion": {
+      "score": 40,
+      "hard": 4,
+      "soft": 0,
+      "rules": {
+        "H7": 4
+      }
+    },
+    "Switch@motion": {
+      "score": 80,
+      "hard": 8,
+      "soft": 0,
+      "rules": {
+        "M2": 8
+      }
+    },
+    "Tabs@motion": {
+      "score": 30,
+      "hard": 3,
+      "soft": 0,
+      "rules": {
+        "M2": 3
+      }
+    },
+    "Badge@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "Card@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "Table@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "EmptyState@motion": {
+      "score": 0,
+      "hard": 0,
+      "soft": 0,
+      "rules": {}
+    },
+    "orders@motion": {
+      "score": 10,
+      "hard": 1,
+      "soft": 0,
+      "rules": {
+        "M2": 1
+      }
+    },
+    "settings@motion": {
+      "score": 20,
+      "hard": 2,
+      "soft": 0,
+      "rules": {
+        "M2": 2
+      }
+    },
     "orders-empty@rest": {
       "score": 0,
       "hard": 0,
@@ -571,9 +654,9 @@
   },
   "source": "justinperea",
   "summary": {
-    "total": 85,
-    "green": 70,
-    "failing": 15,
+    "total": 97,
+    "green": 77,
+    "failing": 20,
     "acceptedByPolicy": 0,
     "deterministic": true,
     "medianRecheckMs": 0,
@@ -601,7 +684,10 @@
   "events": [],
   "nexus": null,
   "run": null,
+  "replay": null,
+  "swap": null,
+  "adapter": null,
   "engine": {
-    "url": "http://127.0.0.1:4317"
+    "url": "http://127.0.0.1:4399"
   }
 }

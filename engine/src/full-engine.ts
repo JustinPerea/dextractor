@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import postcss from "postcss";
 import { chromium, type Browser, type Page } from "playwright";
 import { differenceCiede2000, rgb as toRgb } from "culori";
-import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } from "./probe.ts";
+import { collectFindingsInPage, collectMotionFindingsInPage, scoreFindings, type Finding, type TileScore } from "./probe.ts";
 import { buildTokenTable, t2Findings, rtlFindings } from "./css-rules.ts";
 import { applyHunks, tileGate, type Hunk, type TileScore as GateTileScore } from "./gate/decide.ts";
 import { checkAntiCheat } from "./anticheat.ts";
@@ -25,6 +25,14 @@ const columns: { id: string; viewport: { width: number; height: number }; mode: 
 const componentRows: string[] = scoring.grid.rows.components;
 const screenRows: string[] = scoring.grid.rows.screens;
 const FIXTURE: Record<string, string> = { en: "en", "de-max": "demax", ar: "ar", "en-count-max": "max" };
+
+/** The motion tokens from tokens.css: durations in ms and the standard easing. */
+export function motionTokensFromCss(css: string): { durations: number[]; easing: string } {
+  const durations: number[] = [];
+  for (const m of css.matchAll(/--ref-motion-duration-[a-z]+:\s*([\d.]+)(ms|s)\s*;/g)) durations.push(parseFloat(m[1]) * (m[2] === "s" ? 1000 : 1));
+  const easing = /--ref-motion-easing-standard:\s*([^;]+);/.exec(css)?.[1]?.trim() ?? "cubic-bezier(0, 0, 0.58, 1)";
+  return { durations, easing };
+}
 // Which rows and screens contain each row, derived from the source for every
 // patch (engine/src/containment.ts); G4 scopes a patch to all of them.
 const containedBy = () => deriveContainedBy(join(GEN, "library"), join(GEN, "..", "screens"));
@@ -39,6 +47,7 @@ export class FullEngine {
   pages = new Map<string, Page>();
   manifests: Record<string, Manifest> = {};
   tokenTable = buildTokenTable(readFileSync(join(GEN, "tokens.css"), "utf8"));
+  motion: { durations: number[]; easing: string } = motionTokensFromCss(readFileSync(join(GEN, "tokens.css"), "utf8"));
   original = new Map<string, string>();
   hashes = new Map<string, string>();
   lastScores: Record<string, TileScore> = {};
@@ -75,6 +84,7 @@ export class FullEngine {
     if (this.browser) await this.close();
     this.pages.clear();
     this.tokenTable = buildTokenTable(readFileSync(join(GEN, "tokens.css"), "utf8"));
+    this.motion = motionTokensFromCss(readFileSync(join(GEN, "tokens.css"), "utf8"));
     this.manifests = JSON.parse(readFileSync(join(GEN, "manifests.json"), "utf8"));
     for (const name of componentRows) {
       const f = this.fileOf(name);
@@ -92,7 +102,10 @@ export class FullEngine {
       page.on("console", (m) => { if (m.type() === "error") this.consoleErrors.push(m.text()); });
       page.on("pageerror", (e) => this.consoleErrors.push(String(e)));
       await page.addInitScript("globalThis.__name = function (f) { return f; };");
-      await page.emulateMedia({ reducedMotion: "reduce" });
+      // The motion column measures motion itself: reduced motion off for the
+      // token comparison and on for the reduced-motion pass, and no freeze
+      // style, or every duration would read as 0.
+      await page.emulateMedia({ reducedMotion: job.column.id === "motion" ? "no-preference" : "reduce" });
       // Vite can be mid-restart right after a library is regenerated, which
       // shows up as ERR_SOCKET_NOT_CONNECTED. One retry covers it.
       try {
@@ -101,7 +114,7 @@ export class FullEngine {
         await new Promise((r) => setTimeout(r, 750));
         await page.goto(this.urlFor(job), { waitUntil: "networkidle" });
       }
-      await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+      if (job.column.id !== "motion") await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
       await page.evaluate(async () => { await document.fonts.ready; });
       this.pages.set(job.key, page);
     }
@@ -133,17 +146,34 @@ export class FullEngine {
   async probe(job: { key: string; kind: string; column?: (typeof columns)[number] }): Promise<Finding[]> {
     const page = this.pages.get(job.key)!;
     const run = async () => (await page.evaluate(collectFindingsInPage as any, { pageKind: job.kind === "showcase" ? "showcase" : "screen", t1: this.tokenTable.t1 })) as Finding[];
+    const isMotion = job.column?.id === "motion";
+    const motion = this.motion ?? motionTokensFromCss(readFileSync(join(GEN, "tokens.css"), "utf8"));
+    const runMotion = async (reduced: boolean) => (await page.evaluate(collectMotionFindingsInPage as any, { ...motion, reduced })) as Finding[];
     try {
-      return await run();
+      if (!isMotion) return await run();
+      const normal = await run();
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      const m1 = await runMotion(false);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const m2 = await runMotion(true);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      return [...normal, ...m1, ...m2];
     } catch (err) {
       // Vite can reload a page right after a library is regenerated, which
       // destroys the evaluation context mid-probe. Reload and probe once more.
       const why = err instanceof Error ? err.message : String(err);
       if (!/context was destroyed|navigation|Target closed|detached/i.test(why)) throw err;
       await page.goto(this.urlFor(job as never), { waitUntil: "networkidle" });
-      await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+      if (!isMotion) await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
       await page.evaluate(async () => { await document.fonts.ready; });
-      return await run();
+      if (!isMotion) return await run();
+      const normal = await run();
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      const m1 = await runMotion(false);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const m2 = await runMotion(true);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      return [...normal, ...m1, ...m2];
     }
   }
 

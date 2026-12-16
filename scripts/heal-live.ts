@@ -42,6 +42,8 @@ const MAX_TOKENS = Number(arg("--max-tokens", "3000"));
 const ROUNDS = Math.max(1, Number(arg("--rounds", "3")));
 const BUDGET = Math.max(1000, Number(arg("--budget-tokens", "60000")));
 const ROWS_ARG = (arg("--rows", "") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const LIBRARY = arg("--library");
+const FIXPACK_DIR = arg("--fixpack-dir");
 const BASE = (process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference").replace(/\/+$/, "");
 const KEY = process.env.FIREWORKS_API_KEY ?? "";
 const COST_NOTE = `one Fireworks request per failing row per round, up to ${ROUNDS} rounds per row, stopped early when the grid is green or ${BUDGET.toLocaleString("en-US")} tokens (input + output, --budget-tokens) are spent; at the DeepSeek V4.1 Flash standard list prices published at build time ($1.20 per 1M input, $4.80 per 1M output) a typical run is a few cents and a full budget is at most about 30 cents; check your account's rates`;
@@ -132,7 +134,7 @@ async function callModel(system: string, user: string): Promise<CallResult> {
   return { served, inputTokens: inp, outputTokens: out, ms: Math.round(performance.now() - t0), firstByteMs: Math.round(firstByte), stop: stopReason, text };
 }
 
-const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. A selector that uses [data-force-state=\"hover\"], [data-force-state=\"pressed\"], [data-force-state=\"focus-visible\"] or [data-force-state=\"disabled\"] must be paired with the real pseudo-class (:hover, :active, :focus-visible, :disabled) in the SAME selector list: the list must contain a selector with that pseudo-class (an attribute like [data-disabled] does not count). For the Checkbox disabled state add `.box:disabled` to the same list as `.box[data-disabled]` and `.root[data-force-state=\"disabled\"] .box`; for a label add `.root:disabled .label`. Do not change the Rest instance's height, colours, radius, font family, size or weight (G5 invariants): use min-height rather than height, and keep the .root element's colours, radius and type as they are. Reply with the JSON array only.";
+const SYSTEM = "You are a Dextractor fixer subagent. You receive a defect packet for one look file (a CSS module) and the file's current text. Reply with a JSON array of hunks: [{\"old\": \"...\", \"new\": \"...\", \"reason\": \"...\"}]. Each hunk's old text must occur exactly once in the file. Keep the reply small: one or two hunks, each replacing only the lines that change (old and new are short excerpts, never the whole file); no prose before or after the JSON array. Use only reference tokens (var(--ref-*), var(--semantic-*), var(--component-*)); no literal values. No doubled selectors, no :global, no @import, no !important. A selector that uses [data-force-state=\"hover\"], [data-force-state=\"pressed\"], [data-force-state=\"focus-visible\"] or [data-force-state=\"disabled\"] must be paired with the real pseudo-class (:hover, :active, :focus-visible, :disabled) in the SAME selector list: the list must contain a selector with that pseudo-class (an attribute like [data-disabled] does not count). For the Checkbox disabled state add `.box:disabled` to the same list as `.box[data-disabled]` and `.root[data-force-state=\"disabled\"] .box`; for a label add `.root:disabled .label`. Motion rules: every transition must be `transition: <property> var(--ref-motion-duration-fast) var(--ref-motion-easing-standard)` or the normal duration token (M1), and under prefers-reduced-motion: reduce every transition and animation must be off: add one block `@media (prefers-reduced-motion: reduce) { .part { transition: none; } }` (and `animation: none;` for an animation) for each part that transitions or animates (M2). Do not change the Rest instance's height, colours, radius, font family, size or weight (G5 invariants): use min-height rather than height, and keep the .root element's colours, radius and type as they are. Reply with the JSON array only.";
 
 type Attempt = { round: number; attempt: number; served: string; inputTokens: number; outputTokens: number; ms: number; hunks: number; accepted: boolean; why?: string; tilesBefore?: number; tilesAfter?: number; recheckMs?: number; feedback?: string; reply?: string };
 
@@ -156,9 +158,16 @@ async function main(): Promise<void> {
     return j.result;
   };
 
-  await tool("extract_source", { ref: REF, sourceId: SLUG });
-  await tool("build_system", { sources: [{ sourceId: SLUG }] });
+  if (LIBRARY) {
+    await tool("extract_source", { ref: REF, sourceId: SLUG });
+    await tool("build_system", { sources: [{ sourceId: SLUG }] });
+  }
   await tool("generate_library");
+  if (LIBRARY) {
+    execFileSync("npx", ["tsx", "scripts/adapter.ts", "mount", LIBRARY], { cwd: root, stdio: "ignore" });
+    await fetch(`${engineUrl}/reload`, { method: "POST" });
+    await new Promise((r) => setTimeout(r, 3000));
+  }
   const pass1 = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
   console.log(`  pass 1     ${pass1.total} tiles · ${pass1.total - red(pass1.tiles)} green · ${red(pass1.tiles)} red`);
@@ -217,6 +226,7 @@ async function main(): Promise<void> {
           rAcc++;
           if (after !== undefined) redNow = after;
           lastOutcome.delete(row);
+          if (FIXPACK_DIR) { mkdirSync(FIXPACK_DIR, { recursive: true }); writeFileSync(join(FIXPACK_DIR, `${row}.css`), readFileSync(file, "utf8")); }
           console.log(`  ${row.padEnd(10)} ${r.served} · ${tok} · ${hunks.length} hunk${hunks.length === 1 ? "" : "s"} (${defects} defects) · gate ACCEPTED · red ${before} → ${after} · recheck ${gate.recheckMs} ms${feedback ? ` · after ${feedback}` : ""}`);
           attempts.push({ round, attempt: attemptNo, served: r.served, inputTokens: r.inputTokens, outputTokens: r.outputTokens, ms: r.ms, hunks: hunks.length, accepted: true, tilesBefore: before, tilesAfter: after, recheckMs: gate.recheckMs, feedback });
         } else {
@@ -271,7 +281,7 @@ async function main(): Promise<void> {
   const until = Date.now() + 5000;
   while (Date.now() < until) { try { const r = await fetch(`${engineUrl}/health`); if (!r.ok) break; } catch { break; } await new Promise((r) => setTimeout(r, 150)); }
   await new Promise((r) => setTimeout(r, 300));
-  try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); console.log("  restored   " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
+  try { if (LIBRARY) execFileSync("npx", ["tsx", "scripts/adapter.ts", "unmount"], { cwd: root, stdio: "ignore" }); execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); console.log("  restored   " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   stop(accepted > 0 ? 0 : 1);
 }
 

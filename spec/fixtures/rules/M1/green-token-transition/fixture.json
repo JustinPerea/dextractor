@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "M1",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A transition on the motion tokens (fast duration, standard easing).",
+  "column": "motion",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css"
+}

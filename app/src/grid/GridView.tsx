@@ -46,7 +46,7 @@ const SOURCES = [
   { label: "goodmachines.ai", ref: "https://goodmachines.ai", id: "goodmachines" },
 ];
 
-const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoom200: "200%", long: "Long", rtl: "RTL", dark: "Dark", maxdata: "Max data" };
+const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoom200: "200%", long: "Long", rtl: "RTL", dark: "Dark", maxdata: "Max data", motion: "Motion" };
 
 // One click starts the whole pipeline on the engine: extract, build, generate,
 // score. The engine owns the run, so a page reload cannot lose it, and the feed

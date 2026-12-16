@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "M1",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "A transition with a literal duration (200ms) and the browser ease curve: off the motion tokens.",
+  "column": "motion",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css",
+  "target": "[data-part=\"root\"]"
+}

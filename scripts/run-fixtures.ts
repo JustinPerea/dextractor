@@ -9,7 +9,8 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { collectFindingsInPage, type Finding } from "../engine/src/probe.ts";
+import { collectFindingsInPage, collectMotionFindingsInPage, type Finding } from "../engine/src/probe.ts";
+import { motionTokensFromCss } from "../engine/src/full-engine.ts";
 import { buildTokenTable, t2Findings, rtlFindings } from "../engine/src/css-rules.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -73,7 +74,15 @@ for (const fx of fixtures) {
         }
       }
       await page.evaluate(async () => { await document.fonts.ready; });
-      findings = await page.evaluate(collectFindingsInPage as any, { pageKind: "fixture", t1: table?.t1 });
+      if (rule === "M1" || rule === "M2") {
+        // The motion rules run the motion probe: M1 with reduced motion off,
+        // M2 with prefers-reduced-motion: reduce emulated.
+        const mt = motionTokensFromCss(tokensPath ? readFileSync(tokensPath, "utf8") : ":root{}");
+        await page.emulateMedia({ reducedMotion: rule === "M2" ? "reduce" : "no-preference" });
+        findings = await page.evaluate(collectMotionFindingsInPage as any, { ...mt, reduced: rule === "M2" });
+      } else {
+        findings = await page.evaluate(collectFindingsInPage as any, { pageKind: "fixture", t1: table?.t1 });
+      }
       await page.close();
     }
   } catch (err) {

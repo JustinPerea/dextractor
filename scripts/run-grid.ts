@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
-import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } from "../engine/src/probe.ts";
+import { collectFindingsInPage, collectMotionFindingsInPage, scoreFindings, type Finding, type TileScore } from "../engine/src/probe.ts";
+import { motionTokensFromCss } from "../engine/src/full-engine.ts";
 import { buildTokenTable, t2Findings, rtlFindings } from "../engine/src/css-rules.ts";
 import { flattenTokens, EXT } from "../generator/contract/tokens.ts";
 import { emptyPolicy, parsePolicy, verdictOf, type Policy } from "../shared/policy.ts";
@@ -28,6 +29,7 @@ const FIXTURE: Record<string, string> = { en: "en", "de-max": "demax", ar: "ar",
 const LIB = join(root, "app/src/generated/library");
 const TOKENS_CSS = readFileSync(join(root, "app/src/generated/tokens.css"), "utf8");
 const tokenTable = buildTokenTable(TOKENS_CSS);
+const motionTokens = motionTokensFromCss(TOKENS_CSS);
 const lookCss = (name: string) => readFileSync(join(LIB, name, "look.module.css"), "utf8");
 
 async function waitForServer(): Promise<void> {
@@ -55,8 +57,17 @@ function urlFor(job: PageJob): string {
   return `${base}/?page=${pageName}&fixture=${fixture}&mode=${job.column.mode}&dir=${job.column.dir}${column}`;
 }
 
-async function probe(page: Page, kind: PageJob["kind"]): Promise<Finding[]> {
-  return (await page.evaluate(collectFindingsInPage as any, { pageKind: kind === "showcase" ? "showcase" : "screen", t1: tokenTable.t1 })) as Finding[];
+async function probe(page: Page, kind: PageJob["kind"], column?: string): Promise<Finding[]> {
+  const normal = (await page.evaluate(collectFindingsInPage as any, { pageKind: kind === "showcase" ? "showcase" : "screen", t1: tokenTable.t1 })) as Finding[];
+  if (column !== "motion") return normal;
+  // The motion column: play transitions with reduced motion off (M1), then
+  // probe again with prefers-reduced-motion: reduce emulated (M2).
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const m1 = (await page.evaluate(collectMotionFindingsInPage as any, { ...motionTokens, reduced: false })) as Finding[];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const m2 = (await page.evaluate(collectMotionFindingsInPage as any, { ...motionTokens, reduced: true })) as Finding[];
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  return [...normal, ...m1, ...m2];
 }
 
 await waitForServer();
@@ -66,9 +77,10 @@ const pages = new Map<string, Page>();
 for (const job of jobs) {
   const page = await browser.newPage({ viewport: job.column.viewport, deviceScaleFactor: 1 });
   await page.addInitScript("globalThis.__name = function (f) { return f; };");
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  const isMotion = job.column.id === "motion";
+  await page.emulateMedia({ reducedMotion: isMotion ? "no-preference" : "reduce" });
   await page.goto(urlFor(job), { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+  if (!isMotion) await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
   await page.evaluate(async () => { await document.fonts.ready; });
   pages.set(job.key, page);
 }
@@ -76,14 +88,14 @@ for (const job of jobs) {
 // Probe every page twice, reloading between, for determinism.
 const findings1 = new Map<string, Finding[]>();
 const findings2 = new Map<string, Finding[]>();
-for (const job of jobs) findings1.set(job.key, await probe(pages.get(job.key)!, job.kind));
+for (const job of jobs) findings1.set(job.key, await probe(pages.get(job.key)!, job.kind, job.column.id));
 for (const job of jobs) {
   const page = pages.get(job.key)!;
   await page.reload({ waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
+  if (job.column.id !== "motion") await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
   await page.evaluate(async () => { await document.fonts.ready; });
 }
-for (const job of jobs) findings2.set(job.key, await probe(pages.get(job.key)!, job.kind));
+for (const job of jobs) findings2.set(job.key, await probe(pages.get(job.key)!, job.kind, job.column.id));
 const deterministic = jobs.every((j) => JSON.stringify(findings1.get(j.key)) === JSON.stringify(findings2.get(j.key)));
 
 // Build the 85 tiles.
@@ -119,7 +131,7 @@ for (let i = 0; i < 20; i++) {
   writeFileSync(file, original + `\n/* recheck ${i} */\n`);
   await new Promise((r) => setTimeout(r, 120));
   for (const col of columns) {
-    const fs = await probe(pages.get(`showcase:${col.id}`)!, "showcase");
+    const fs = await probe(pages.get(`showcase:${col.id}`)!, "showcase", col.id);
     scoreFindings(fs.filter((f) => f.component === name));
   }
   recheckTimes.push(performance.now() - t0);

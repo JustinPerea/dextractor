@@ -145,7 +145,7 @@ async function main(): Promise<void> {
   const gridB = await tool(enginePort, "run_grid");
   const redB = (gridB.tiles ?? []).filter((t: any) => t.score > 0).length;
   log(`  swap to B    ${siteB}`);
-  log(`  score B      ${gridB.total} tiles · ${gridB.total - redB} green · ${redB} red · ${swap.carriedOver?.length ?? 0} of 85 tiles stayed green through the swap`);
+  log(`  score B      ${gridB.total} tiles · ${gridB.total - redB} green · ${redB} red · ${swap.carriedOver?.length ?? 0} of ${gridB.total} tiles stayed green through the swap`);
   log("\nThis is the judge path: no keys, no accounts, no model call. The heal replays the");
   log("patches the fixer subagents submitted for the demo site through the same gate; the");
   log("live heal (fixers writing patches) needs Claude Code under Nexus and is in the video.");

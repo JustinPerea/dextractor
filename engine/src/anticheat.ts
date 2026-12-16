@@ -124,9 +124,15 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
     const value = d.value.toLowerCase().trim();
     const selectors = sel(d);
 
-    // AC12: the probe runs with reduced motion; a fix under that query only
-    // greens the probe, not real users.
-    if (inReducedMotion(d)) add("AC12", d, "a fix that only applies under reduced motion");
+    // AC12: a fix under prefers-reduced-motion: reduce that changes anything
+    // but turning motion off only greens a probe, not real users. The motion
+    // column's M2 rule requires transitions and animations to be off under
+    // that query, so `transition: none` / `animation: none` (or a 0s duration)
+    // there is allowed; every other declaration under it is still AC12.
+    if (inReducedMotion(d)) {
+      const offMotion = /^(transition|animation)(-[a-z]+)?$/.test(prop) && /^(none|0s|0ms)$/.test(value);
+      if (!offMotion) add("AC12", d, "a fix that only applies under reduced motion");
+    }
 
     // AC1 clipping overflow
     if (/^overflow(-(x|y|inline|block))?$/.test(prop) && /(^|\s)(hidden|clip|auto|scroll)(\s|$)/.test(value)) {

@@ -1,0 +1,11 @@
+{
+  "family": "rule",
+  "rule": "M2",
+  "kind": "red",
+  "expect": "fail",
+  "describe": "A token transition that still runs under prefers-reduced-motion: reduce.",
+  "column": "motion",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css",
+  "target": "[data-part=\"root\"]"
+}

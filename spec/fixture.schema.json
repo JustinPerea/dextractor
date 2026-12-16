@@ -19,7 +19,7 @@
       "then": {
         "required": ["column"],
         "properties": {
-          "column": { "enum": ["rest", "w320", "zoom200", "long", "rtl", "dark", "maxdata"] },
+          "column": { "enum": ["rest", "w320", "zoom200", "long", "rtl", "dark", "maxdata", "motion"] },
           "page": { "type": "string" },
           "look": { "type": "string" },
           "tokensCss": { "type": "string" },

@@ -185,7 +185,20 @@ export function cleanupFrames(dir: string): void {
  */
 export function checkMotionCss(css: string, file: string): string[] {
   const problems: string[] = [];
-  const decls = css.match(/(?:transition|animation)(?:-[a-z]+)?\s*:[^;]+;/g) ?? [];
+  // Under prefers-reduced-motion: reduce the motion must be off: every
+  // transition or animation declared inside such a block must be `none`. The
+  // motion column's M2 rule requires the block; the token rule does not apply
+  // inside it.
+  let rest = css;
+  for (const m of css.matchAll(/@media\s*\(prefers-reduced-motion\s*:\s*reduce\)\s*\{([^}]*)\}/g)) {
+    const inside = m[1];
+    for (const decl of inside.match(/(?:transition|animation)(?:-[a-z]+)?\s*:[^;]+;/g) ?? []) {
+      const value = decl.slice(decl.indexOf(":") + 1).replace(/\s+/g, " ").trim();
+      if (!/^(none|0s|0ms);?$/.test(value)) problems.push(`${file}: ${decl.trim()} under prefers-reduced-motion must be none`);
+    }
+    rest = rest.replace(m[0], "");
+  }
+  const decls = rest.match(/(?:transition|animation)(?:-[a-z]+)?\s*:[^;]+;/g) ?? [];
   for (const decl of decls) {
     const value = decl.slice(decl.indexOf(":") + 1);
     const hasDuration = /var\(--ref-motion-duration-(fast|normal)\)/.test(value);

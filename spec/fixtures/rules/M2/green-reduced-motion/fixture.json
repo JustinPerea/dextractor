@@ -1,0 +1,10 @@
+{
+  "family": "rule",
+  "rule": "M2",
+  "kind": "green",
+  "expect": "pass",
+  "describe": "A token transition that collapses under prefers-reduced-motion: reduce.",
+  "column": "motion",
+  "page": "page.html",
+  "tokensCss": "../../../shared/tokens.css"
+}
