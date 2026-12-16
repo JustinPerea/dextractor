@@ -423,3 +423,7 @@ Why it is a cascade, not a column:
 - The film says 85 tiles and its text cannot change except the Sunday end-card line (70 to 29 turns, Justin's answer), so a 97-tile repo would contradict the film a judge watches.
 
 What a fresh full round (or two) would do, in order: (1) spec + probe + scoring + engine/run-grid motion jobs with our library only, expecting 97 tiles / 82 green / 15 red and 97 of 97 healed; (2) new motion patches for the Mantine, Radix, Chakra, Storybook and rc-switch fixpacks through the gate (live runs, model calls), then re-run every demo and check and save the logs; (3) renumber README, JUDGE, runs index (old and new side by side) and the overview page, redeploy only dextractor/overview; (4) check:judge --remote full table. If that cannot start with a fresh context well before Sunday 2 PM ET, cut the motion column and keep the 85-tile figures, which match the film.
+
+## Round 55 (Dec 16): motion column steps 3-4
+
+- Step 3 finished (ce4eb15): README, JUDGE.md, docs/runs/README.md and the overview page (deployed, reviews-site 5d6f51d) renumbered to 97 tiles with the 85-tile figures side by side; video-recorded-on-85-tiles line in README and JUDGE.md; third-party-red and demo:image re-run at 97 tiles; Image lane wording kept. Step 4: check:judge --remote full.
