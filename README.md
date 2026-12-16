@@ -36,6 +36,15 @@ Pass 1 is the generated library scored against the reference's own tokens under 
 - The outside libraries mounted by the adapter are scored against justinperea.com's tokens, so their red tiles mean "does not follow this brand's tokens and the gate's rules". That is what the adapter is for — retuning the library to the reference — not a claim that the library is broken at 320 px or in RTL.
 - What the loop claims is narrow and checkable: the first pass breaks under conditions the reference never faced, the gate decides which patches may fix it, and the healed library keeps its fixes when another brand's tokens are swapped in.
 
+## How Nexus was used, and what a judge can check
+
+The build ran in one Claude Code session under `nexus claude` with Nexus Auto (model option Open + closed). Nexus did the build-time model work; the shipped product and every judge-path command make no model call.
+
+- **The heal's fixer turns** were subagents in that session. Nexus Auto routed all 29 assistant messages of the six film-heal fixers to `deepseek-v4p1-flash-1017-ultrafast` (7 patches accepted, 8 refused by the gate). The join to the 15 gate decisions is [film-heal-A-attribution.json](docs/runs/2026-12-15/film-heal-A-attribution.json); a redacted excerpt of the six fixer transcripts (message ids, model, token counts, tool names and `submit_patch` reasons; no prompts, patches or credentials) is committed at [film-heal-A-fixer-transcript-excerpt.json](docs/runs/2026-12-15/film-heal-A-fixer-transcript-excerpt.json), so the attribution can be checked from the repository.
+- **The router's own hunks** went through the gate too: `npm run fix:nexus` sends the real Button defect packet to the router and submits its reply to the gate (log [fix-nexus.json](docs/runs/2026-12-16/fix-nexus.json): served `glm-5p3`, one hunk, accepted, red tiles 15 → 13).
+- **Measured speed** on the router: `npm run bench:nexus` logs ([bench-nexus.json](docs/runs/2026-12-16/bench-nexus.json), [bench-nexus-paired.json](docs/runs/2026-12-16/bench-nexus-paired.json)) and `docs/runs/speed.md`.
+- **What needs the author's session:** a live heal (fixers writing new patches) and the Nexus-key commands (`bench:nexus`, `fix:nexus`). Everything else — `demo:*`, `check:*`, `npm test` — runs with no keys and no model calls, by design: the judge path must not depend on a model being served.
+
 ## Words this README uses
 
 - **look file**: the CSS module that styles one component's parts (for example `Button/look.module.css`); it is the file a heal patches.

@@ -1,0 +1,457 @@
+{
+  "what": "A redacted excerpt of the six fixer subagent transcripts of the filmed heal (December 15, 2026), committed so the per-patch model attribution can be checked from the repository without the transcripts themselves",
+  "at": "2026-12-16T10:48:40.820Z",
+  "source": "the Claude Code session transcripts under ~/.claude-dextractor/projects/.../subagents (not in the repository: they live in the author's profile)",
+  "note": "Only whitelisted fields are kept: the transcript file name, timestamps, each assistant message's id, model, usage token counts and tool names, and each submit_patch call's component, reason and hunk count. Prompts, replies, patches and tool results are omitted, and no credentials or headers are copied. The join to the 15 gate decisions is docs/runs/2026-12-15/film-heal-A-attribution.json; npm run attribute:patches regenerates it where the transcripts live.",
+  "totals": {
+    "transcripts": 6,
+    "assistantMessages": 29,
+    "outputTokens": 63006,
+    "submitPatchCalls": 15,
+    "models": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ]
+  },
+  "transcripts": [
+    {
+      "component": "Button",
+      "transcript": "agent-aa91ebca688cb6cdd.jsonl",
+      "lines": 25,
+      "firstUserTs": "2026-12-15T05:06:52.583Z",
+      "assistantMessages": 3,
+      "outputTokens": 1296,
+      "turns": [
+        {
+          "at": "2026-12-15T05:06:54.009Z",
+          "id": "msg_01a7c0bcbd1f0d8d8dc02c3f",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 83,
+          "inputTokens": 143,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:06:55.159Z",
+          "id": "msg_32494a712286d823c34a6737",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 1037,
+          "inputTokens": 6018,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:06:57.965Z",
+          "id": "msg_025e7a21ecf5dc7b59a32601",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 176,
+          "inputTokens": 2907,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:06:55.435Z",
+          "component": "Button",
+          "reason": "Fixed height cannot contain the label; min-height lets the root grow to fit wrapped/rounded text instead of the label protruding 5px (H2).",
+          "hunks": 4
+        }
+      ]
+    },
+    {
+      "component": "Select",
+      "transcript": "agent-a23d66eca82719633.jsonl",
+      "lines": 23,
+      "firstUserTs": "2026-12-15T05:06:55.334Z",
+      "assistantMessages": 3,
+      "outputTokens": 591,
+      "turns": [
+        {
+          "at": "2026-12-15T05:06:56.961Z",
+          "id": "msg_9aeae8f78a57e941d7c0bfb5",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 71,
+          "inputTokens": 2061,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:06:57.635Z",
+          "id": "msg_3d3bb7e486f3522559ceccde",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 399,
+          "inputTokens": 5899,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:06:59.781Z",
+          "id": "msg_f3322f379a4e09dda1d6f854",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 121,
+          "inputTokens": 2267,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:06:57.723Z",
+          "component": "Select",
+          "reason": "Replace physical padding-left/padding-right with logical padding-inline-start/end so the trigger mirrors correctly in RTL (Select@rtl defect",
+          "hunks": 1
+        }
+      ]
+    },
+    {
+      "component": "Checkbox",
+      "transcript": "agent-abac35109ea7322eb.jsonl",
+      "lines": 56,
+      "firstUserTs": "2026-12-15T05:06:56.682Z",
+      "assistantMessages": 9,
+      "outputTokens": 25238,
+      "turns": [
+        {
+          "at": "2026-12-15T05:06:58.062Z",
+          "id": "msg_315195e1e2693c9e65a66360",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 87,
+          "inputTokens": 831,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:06:59.276Z",
+          "id": "msg_5b193459dba2c4af5b17a94d",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 886,
+          "inputTokens": 7468,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:03.552Z",
+          "id": "msg_1b371819a31bd3cea739fac5",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 3619,
+          "inputTokens": 1062,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:06.732Z",
+          "id": "msg_7bfa5916d1a455a4f56d9fc8",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 1958,
+          "inputTokens": 14021,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:11.021Z",
+          "id": "msg_84f2bd53f7b7614cf400645b",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 3551,
+          "inputTokens": 14534,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:17.597Z",
+          "id": "msg_d0c4fe28a52e2442fa34cf1e",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 5491,
+          "inputTokens": 18384,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:20.668Z",
+          "id": "msg_a624e0c1b5d1fdccc883b93d",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 2646,
+          "inputTokens": 9144,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:27.124Z",
+          "id": "msg_8568a2d39b7cdb149f502ffa",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 6704,
+          "inputTokens": 2829,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:30.658Z",
+          "id": "msg_e6c6e8bfc51fa0145d5cbd65",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 296,
+          "inputTokens": 8572,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:06:59.602Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 1
+        },
+        {
+          "at": "2026-12-15T05:07:03.902Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:07.027Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:11.262Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:20.881Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:27.707Z",
+          "component": "Checkbox",
+          "reason": "H7: the box rendered 18x18 (16px content + 1px border each side), below the 24x24 minimum hit target. Raising the box to --ref-space-6 (24px",
+          "hunks": 5
+        }
+      ]
+    },
+    {
+      "component": "Tabs",
+      "transcript": "agent-a90fa0dd4bb8fdbb0.jsonl",
+      "lines": 26,
+      "firstUserTs": "2026-12-15T05:06:58.032Z",
+      "assistantMessages": 3,
+      "outputTokens": 2042,
+      "turns": [
+        {
+          "at": "2026-12-15T05:06:59.404Z",
+          "id": "msg_9977320d571a518c19b8a2e7",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 83,
+          "inputTokens": 830,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:01.321Z",
+          "id": "msg_557ddba5d547a6a5de82755f",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 1779,
+          "inputTokens": 6369,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:03.447Z",
+          "id": "msg_f6dedf7b57aacac83409447d",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 180,
+          "inputTokens": 9461,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:07:01.525Z",
+          "component": "Tabs",
+          "reason": "Let the tab row wrap instead of escaping the tile/viewport at zoom 200 (H1).",
+          "hunks": 2
+        }
+      ]
+    },
+    {
+      "component": "Badge",
+      "transcript": "agent-a429ebdfd4507d6a5.jsonl",
+      "lines": 31,
+      "firstUserTs": "2026-12-15T05:06:59.284Z",
+      "assistantMessages": 4,
+      "outputTokens": 4729,
+      "turns": [
+        {
+          "at": "2026-12-15T05:07:00.599Z",
+          "id": "msg_b1b648d2acc0b7207b9e0909",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 82,
+          "inputTokens": 829,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:02.613Z",
+          "id": "msg_7a5d4dc7173adc72dbaf033e",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 1728,
+          "inputTokens": 6122,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:07.310Z",
+          "id": "msg_ccd76c2e7a269fad82f085ae",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 2662,
+          "inputTokens": 9155,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:09.634Z",
+          "id": "msg_a65aef83dfb29a825a98b686",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 257,
+          "inputTokens": 6306,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:07:02.784Z",
+          "component": "Badge",
+          "reason": "Use the theme-aware semantic danger background so the dark-theme danger foreground has sufficient contrast instead of the fixed light badge ",
+          "hunks": 1
+        },
+        {
+          "at": "2026-12-15T05:07:07.584Z",
+          "component": "Badge",
+          "reason": "The fixed light danger fill keeps a light background in dark mode; using the theme-independent danger foreground keeps the text dark and rea",
+          "hunks": 1
+        }
+      ]
+    },
+    {
+      "component": "TextField",
+      "transcript": "agent-a8f8614c6370326ab.jsonl",
+      "lines": 45,
+      "firstUserTs": "2026-12-15T05:06:53.934Z",
+      "assistantMessages": 7,
+      "outputTokens": 29110,
+      "turns": [
+        {
+          "at": "2026-12-15T05:06:55.370Z",
+          "id": "msg_36cb62a660366f1864b75b40",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 83,
+          "inputTokens": 569,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:13.169Z",
+          "id": "msg_5efd15777411bd20208dda21",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 16816,
+          "inputTokens": 7065,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:22.405Z",
+          "id": "msg_efda6824e7417fceb5c9b269",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 6756,
+          "inputTokens": 23533,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:26.862Z",
+          "id": "msg_a07ada1159226f1a4f3a3535",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 1955,
+          "inputTokens": 6977,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:29.713Z",
+          "id": "msg_bbc3dc7ef6f378087f0637b4",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 187,
+          "inputTokens": 3824,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:32.585Z",
+          "id": "msg_74d1d2e0a8c4fc741ba9699c",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 3028,
+          "inputTokens": 5433,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-15T05:07:34.903Z",
+          "id": "msg_d213e833250ea28b9be480ba",
+          "model": "deepseek-v4p1-flash-1017-ultrafast",
+          "outputTokens": 285,
+          "inputTokens": 4896,
+          "toolCalls": []
+        }
+      ],
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-15T05:07:13.490Z",
+          "component": "TextField",
+          "reason": "Let the root shrink below the input's intrinsic width so it fits its tile slot instead of overflowing.",
+          "hunks": 5
+        },
+        {
+          "at": "2026-12-15T05:07:22.610Z",
+          "component": "TextField",
+          "reason": "Pin the replaced input to its container width with border-box sizing so its intrinsic width cannot overflow the cell and overlap neighbours.",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:27.014Z",
+          "component": "TextField",
+          "reason": "Replace the fixed height with min-height so the control can grow with its content at zoom instead of clipping or overlapping.",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-15T05:07:32.844Z",
+          "component": "TextField",
+          "reason": "Let the root shrink to its tile slot instead of being pinned to its content's min-content width at zoom.",
+          "hunks": 3
+        }
+      ]
+    }
+  ]
+}
