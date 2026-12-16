@@ -4,6 +4,13 @@ Measure a design reference, generate a component library from it, stress-test th
 
 Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks Nexus (`nexus claude`). Work started Dec 14, 2026.
 
+## The short version
+
+- **Who and what:** a design-systems team adopting a look from a reference — a rebrand, a client's site, a mood board — gets tokens that match at one width in one language and finds the breakage at 320 px, 200% zoom, RTL, dark mode and long copy later, screen by screen.
+- **What Dextractor does:** measures the reference into DTCG tokens that each say whether they were measured or derived, generates a ten-component library and two screens, scores 85 tiles, and heals the failing rows through a gate that refuses any patch that worsens a tile or a screen. A healed library keeps its fixes when another brand's tokens are swapped in.
+- **What a judge can run in five minutes:** [JUDGE.md](JUDGE.md) opens with the tour; `npm run demo:extract` is the headless judge path (about 75 to 95 s, no keys); `npm run check:judge -- --core` is the 12-step pass/fail table from a fresh clone.
+- **What it does not claim:** see [Where the red tiles come from](#where-the-red-tiles-come-from) and [Limits a judge should know](JUDGE.md#limits-a-judge-should-know).
+
 ## What it does for a team
 
 A design-systems team has a brand and a component library, and a long list of conditions nobody has time to check by hand: 320 px screens, 200% zoom, right-to-left, dark mode, long copy, dense data.
@@ -80,11 +87,11 @@ Every row links to its log in the last column; `docs/runs/README.md` indexes eve
 | Chakra UI 3.38.0 (MIT), an outside library in all ten rows | 85 of 85 | 85 of 85 | [adapter/chakra.json](docs/runs/2026-12-15/adapter/chakra.json) |
 | the Storybook sample kit 1.0.0 (MIT, bundled), all ten stories mounted by the generic Storybook adapter | 85 of 85 | 85 of 85 (10 patches accepted, 0 refused) | [storybook-pass1.json](docs/runs/2026-12-16/storybook-pass1.json), [storybook-heal/run.json](docs/runs/2026-12-16/storybook-heal/run.json) |
 
-To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85. A 7-second clip of one gate refusal, from the filmed take: [docs/assets/refusal-clip.mp4](docs/assets/refusal-clip.mp4) (a Checkbox patch refused with UNPAIRED_FORCE_STATE, the tiles staying red; log [refusal-clip.json](docs/runs/2026-12-15/refusal-clip.json)). Which model wrote each patch: `npm run attribute:patches` joins the filmed heal's 15 gate decisions to the six fixer transcripts; all 15 came from `deepseek-v4p1-flash-1017-ultrafast` ([attribution log](docs/runs/2026-12-15/film-heal-A-attribution.json)). **The film's end card says 70 fixer turns; that counts transcript lines.** By assistant message the six fixers made 29 turns (63,006 output tokens), and the earlier 70-turn figure is corrected in [speed.md](docs/runs/speed.md) with its evidence; the film text is unchanged pending Justin's decision on a re-cut.
+To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85. (The live filmed heal's gate decisions were 7 accepted and 8 refused; the replay submits only the six look files whose final content differs from pass 1, so it shows 6 accepted, 0 refused.) A 7-second clip of one gate refusal, from the filmed take: [docs/assets/refusal-clip.mp4](docs/assets/refusal-clip.mp4) (a Checkbox patch refused with UNPAIRED_FORCE_STATE, the tiles staying red; log [refusal-clip.json](docs/runs/2026-12-15/refusal-clip.json)). Which model wrote each patch: `npm run attribute:patches` joins the filmed heal's 15 gate decisions to the six fixer transcripts; all 15 came from `deepseek-v4p1-flash-1017-ultrafast` ([attribution log](docs/runs/2026-12-15/film-heal-A-attribution.json)). **The film's end card says 70 fixer turns; that counts transcript lines.** By assistant message the six fixers made 29 turns (63,006 output tokens), and the earlier 70-turn figure is corrected in [speed.md](docs/runs/speed.md) with its evidence; the film text is unchanged pending Justin's decision on a re-cut.
 
 How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54), counted in [provenance-shares.json](docs/runs/2026-12-15/provenance-shares.json). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 
-Swapping the reference is the other half. The healed library keeps its fixes, so a new brand's tokens run on it with no new patches: 85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com.
+Swapping the reference is the other half. The healed library keeps its fixes, so a new brand's tokens run on it with no new patches: 85 of 85 carried from github.com to linear.app, 84 of 85 from stripe.com to vercel.com (different pairs differ: the grid page's Swap to goodmachines.ai carries 85 of 85 from justinperea.com).
 
 The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no code; disclosed as prior work in its section 4). The pre-week research notes are in `docs/research-2026-12-10.md`. The kickoff check answers are in `docs/kickoff-checks-2026-12-14.md`.
 
