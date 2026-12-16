@@ -36,8 +36,9 @@ The fixer-shaped streaming benchmark of the Nexus router (`npm run bench:nexus`)
 | Patches accepted | 7 | `2026-12-15/film-heal-A-round-end.json` |
 | Patches refused | 8 | `2026-12-15/film-heal-A-grid.json` (events with `accepted: false`) |
 | Files restored | 3 | `2026-12-15/film-heal-A-round-end.json` (`reverted`) |
-| Fixer turns, by model | 70, all `deepseek-v4p1-flash-1017-ultrafast` | `2026-12-15/film-heal-A-model-mix.json` |
-| Main-session turns during the same window | 32, all `claude-opus-5-5` | `2026-12-15/film-heal-A-main-session.json` |
+| Fixer turns, by model | 29 assistant messages (70 transcript lines), all `deepseek-v4p1-flash-1017-ultrafast` | `2026-12-15/film-heal-A-attribution.json` (`transcriptTotals`), `film-heal-A-model-mix.json` (with its correction) |
+| Main-session turns during the same window | 19 assistant messages (32 transcript lines), all `claude-opus-5-5` | `2026-12-15/film-heal-A-main-session.json` (with its correction) |
+| Each gate decision and the model that wrote it | 15 decisions: 7 accepted, 8 refused, all `deepseek-v4p1-flash-1017-ultrafast` | `2026-12-15/film-heal-A-attribution.json` (`npm run attribute:patches`) |
 | Median recheck | 900 ms | `2026-12-15/film-heal-A-grid.json` (`summary.medianRecheckMs`) |
 
 The 56 seconds from 15 red to 85 green is the span the video states; the round-end log carries the before and after counts.

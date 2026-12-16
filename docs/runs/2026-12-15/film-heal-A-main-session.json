@@ -1,9 +1,21 @@
 {
   "what": "Assistant turns in the main Claude Code session during the filmed heal, by model. Read from the session transcript, read-only.",
   "session": "8c3b8e2c-1d54-4551-9345-9a475318a54d",
-  "window": ["2026-12-15T05:02:45Z", "2026-12-15T05:07:50Z"],
+  "window": [
+    "2026-12-15T05:02:45Z",
+    "2026-12-15T05:07:50Z"
+  ],
   "windowWhy": "the five minutes the filmed heal ran, ending when film-heal-A-round-end.json was written",
   "turns": 32,
-  "byModel": { "claude-opus-5-5": 32 },
-  "fixerSideForTheSameWindow": { "source": "film-heal-A-model-mix.json", "turns": 70, "byModel": { "deepseek-v4p1-flash-1017-ultrafast": 70 } }
+  "byModel": {
+    "claude-opus-5-5": 32
+  },
+  "fixerSideForTheSameWindow": {
+    "source": "film-heal-A-model-mix.json",
+    "turns": 70,
+    "byModel": {
+      "deepseek-v4p1-flash-1017-ultrafast": 70
+    }
+  },
+  "correction": "turns (32) counts assistant transcript lines; by distinct assistant message the window holds 19 messages, all claude-opus-5-5"
 }

@@ -1,0 +1,217 @@
+{
+  "what": "Every gate decision in the filmed heal joined to the fixer turns and the model that wrote the patch: the six fixer subagent transcripts matched to the 15 events in film-heal-A-grid.json by component and by the submit_patch call before each event",
+  "source": {
+    "events": "docs/runs/2026-12-15/film-heal-A-grid.json",
+    "transcripts": [
+      "agent-a23d66eca82719633.jsonl",
+      "agent-a429ebdfd4507d6a5.jsonl",
+      "agent-a8f8614c6370326ab.jsonl",
+      "agent-a90fa0dd4bb8fdbb0.jsonl",
+      "agent-aa91ebca688cb6cdd.jsonl",
+      "agent-abac35109ea7322eb.jsonl"
+    ]
+  },
+  "summary": {
+    "events": 15,
+    "accepted": 7,
+    "refused": 8,
+    "byModel": {
+      "deepseek-v4p1-flash-1017-ultrafast": {
+        "events": 15,
+        "accepted": 7,
+        "refused": 8,
+        "turns": 23,
+        "outputTokens": 61691
+      }
+    }
+  },
+  "transcriptTotals": {
+    "messages": 29,
+    "outputTokens": 63006,
+    "lines": 70,
+    "outputTokensByLine": 169631,
+    "note": "turns and output tokens are counted by distinct assistant message id; the earlier model-mix log counted transcript lines (70) and summed each message usage once per line (169,631)"
+  },
+  "events": [
+    {
+      "at": "2026-12-15T05:06:57.245Z",
+      "component": "Button",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:06:55.159Z",
+      "gateMs": 2086,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 1120,
+      "turnLatencyMs": 1150
+    },
+    {
+      "at": "2026-12-15T05:06:59.139Z",
+      "component": "Select",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:06:57.635Z",
+      "gateMs": 1504,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 470,
+      "turnLatencyMs": 674
+    },
+    {
+      "at": "2026-12-15T05:06:59.608Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "submitAt": "2026-12-15T05:06:59.276Z",
+      "gateMs": 332,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 973,
+      "turnLatencyMs": 1214
+    },
+    {
+      "at": "2026-12-15T05:07:02.904Z",
+      "component": "Tabs",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:07:01.321Z",
+      "gateMs": 1583,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 1862,
+      "turnLatencyMs": 1917
+    },
+    {
+      "at": "2026-12-15T05:07:04.388Z",
+      "component": "Badge",
+      "accepted": false,
+      "why": "FIDELITY_PIXELS: instance 3: background-color ΔE2000 10.32",
+      "submitAt": "2026-12-15T05:07:02.613Z",
+      "gateMs": 1775,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 1810,
+      "turnLatencyMs": 2014
+    },
+    {
+      "at": "2026-12-15T05:07:04.389Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-disabled] .label, .root[data-force-state=\"disabled\"] .label",
+      "submitAt": "2026-12-15T05:07:03.552Z",
+      "gateMs": 837,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 3619,
+      "turnLatencyMs": 4276
+    },
+    {
+      "at": "2026-12-15T05:07:07.032Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled] ~ .text .label, .root[data-force-state=\"disabled\"] .label",
+      "submitAt": "2026-12-15T05:07:06.732Z",
+      "gateMs": 300,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 1958,
+      "turnLatencyMs": 3180
+    },
+    {
+      "at": "2026-12-15T05:07:08.973Z",
+      "component": "Badge",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:07:07.310Z",
+      "gateMs": 1663,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 2662,
+      "turnLatencyMs": 4697
+    },
+    {
+      "at": "2026-12-15T05:07:11.266Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .label[data-disabled], .root[data-force-state=\"disabled\"] .label",
+      "submitAt": "2026-12-15T05:07:11.021Z",
+      "gateMs": 245,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 3551,
+      "turnLatencyMs": 4289
+    },
+    {
+      "at": "2026-12-15T05:07:14.932Z",
+      "component": "TextField",
+      "accepted": false,
+      "why": "FIDELITY_PIXELS: instance 0: height grew 18px; instance 1: height grew 18px; instance 2: height grew 18px; instance 3: height grew 18px; instance 4: height grew 18px; instance 5: height grew 18px",
+      "submitAt": "2026-12-15T05:07:13.169Z",
+      "gateMs": 1763,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 16899,
+      "turnLatencyMs": 17799
+    },
+    {
+      "at": "2026-12-15T05:07:20.884Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .box[data-disabled], .root[data-force-state=\"disabled\"] .box",
+      "submitAt": "2026-12-15T05:07:20.668Z",
+      "gateMs": 216,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 8137,
+      "turnLatencyMs": 9647
+    },
+    {
+      "at": "2026-12-15T05:07:24.181Z",
+      "component": "TextField",
+      "accepted": false,
+      "why": "FIDELITY_PIXELS: instance 0: height grew 18px; instance 1: height grew 18px; instance 2: height grew 18px; instance 3: height grew 18px; instance 4: height grew 18px; instance 5: height grew 18px",
+      "submitAt": "2026-12-15T05:07:22.405Z",
+      "gateMs": 1776,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 6756,
+      "turnLatencyMs": 9236
+    },
+    {
+      "at": "2026-12-15T05:07:28.554Z",
+      "component": "TextField",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:07:26.862Z",
+      "gateMs": 1692,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 1955,
+      "turnLatencyMs": 4457
+    },
+    {
+      "at": "2026-12-15T05:07:29.987Z",
+      "component": "Checkbox",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:07:27.124Z",
+      "gateMs": 2863,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 1,
+      "outputTokens": 6704,
+      "turnLatencyMs": 6456
+    },
+    {
+      "at": "2026-12-15T05:07:34.237Z",
+      "component": "TextField",
+      "accepted": true,
+      "why": null,
+      "submitAt": "2026-12-15T05:07:32.585Z",
+      "gateMs": 1652,
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "turns": 2,
+      "outputTokens": 3215,
+      "turnLatencyMs": 5723
+    }
+  ]
+}
