@@ -33,7 +33,10 @@ function run(step: string, cmd: string, args: string[], env: NodeJS.ProcessEnv =
   const ms = Date.now() - started;
   const out = `${res.stdout ?? ""}${res.stderr ?? ""}`;
   const ok = res.status === 0;
-  const note = ok ? "" : out.trim().split("\n").slice(-3).join(" / ").slice(0, 220);
+  // Name the failing tests when the TAP output has them; the last lines of a
+  // node:test run are only the counts.
+  const failedTests = out.split("\n").filter((l) => /^not ok /.test(l.trim())).map((l) => l.trim().replace(/^not ok \d+ - /, ""));
+  const note = ok ? "" : (failedTests.length ? `failed: ${failedTests.slice(0, 4).join(" / ")}` : out.trim().split("\n").slice(-3).join(" / ")).slice(0, 220);
   rows.push({ step, ok, ms, note });
   console.log(`${ok ? "ok  " : "FAIL"} ${step} (${(ms / 1000).toFixed(1)} s)${note ? `\n     ${note}` : ""}`);
 }

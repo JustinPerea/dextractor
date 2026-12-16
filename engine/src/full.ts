@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, copyFil
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ENGINE_HOST, enginePort, engineUrl, ENGINE_VERSION, TOOL_NAMES, type ToolName } from "../../shared/protocol.ts";
+import { emptyPolicy, parsePolicy, verdictOf, type Policy } from "../../shared/policy.ts";
 import { FullEngine } from "./full-engine.ts";
 
 const exec = promisify(execFile);
@@ -125,17 +126,36 @@ async function runSource(ref: string, sourceId: string) {
   await writeGridFeed();
 }
 
+// policy.json: intentional deviations the team accepts. Re-read on every feed
+// write so an edit shows up in the grid without a restart; a malformed file
+// waives nothing and its error is carried to the page.
+function readPolicy(): { policy: Policy; file: string; error?: string } {
+  const file = process.env.DEXTRACTOR_POLICY ?? "policy.json";
+  const path = process.env.DEXTRACTOR_POLICY ?? join(root, "policy.json");
+  if (!existsSync(path)) return { policy: emptyPolicy(), file };
+  try { return { policy: parsePolicy(readFileSync(path, "utf8")), file }; } catch (e) { return { policy: emptyPolicy(), file, error: e instanceof Error ? e.message : String(e) }; }
+}
+
 async function writeGridFeed() {
   const scores = engine.lastScores;
   const rows = [...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.components, ...JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.rows.screens, "orders-empty"];
   const cols = JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8")).grid.columns.map((c: any) => c.id);
+  const { policy, file: policyFile, error: policyError } = readPolicy();
   const tiles: Record<string, unknown> = {};
-  for (const [id, t] of Object.entries(scores)) tiles[id] = { score: t.score, hard: t.hard, soft: t.soft, rules: t.rules };
+  let acceptedByPolicy = 0;
+  for (const [id, t] of Object.entries(scores)) {
+    const verdict = t.score > 0 ? verdictOf(policy, t.findings) : null;
+    if (verdict?.accepted) {
+      acceptedByPolicy++;
+      tiles[id] = { score: t.score, hard: t.hard, soft: t.soft, rules: t.rules, accepted: true, acceptedReason: verdict.reason, acceptedBy: verdict.entries.map((e) => ({ component: e.component, rules: e.rules, ...(e.properties ? { properties: e.properties } : {}) })) };
+    } else tiles[id] = { score: t.score, hard: t.hard, soft: t.soft, rules: t.rules };
+  }
   const total = Object.keys(tiles).length;
   const green = Object.values(scores).filter((t) => t.score === 0).length;
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, events: engine.events.slice(-40), nexus, run: engineRun, engine: { url: engineUrl() } };
+  const policyFeed = { file: policyFile, entries: policy.accepted, ...(policyError ? { error: policyError } : {}) };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, engine: { url: engineUrl() } };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 

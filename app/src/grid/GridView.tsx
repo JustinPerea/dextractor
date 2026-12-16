@@ -7,7 +7,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./grid.module.css";
 
-type Tile = { score: number; hard: number; soft: number; rules: Record<string, number> };
+type Tile = { score: number; hard: number; soft: number; rules: Record<string, number>; accepted?: boolean; acceptedReason?: string };
+type PolicyEntry = { component: string; rules: string[]; properties?: string[]; reason: string; decidedBy?: string; decidedOn?: string };
 type Hunk = { old: string; new: string; reason: string };
 type GateEvent = { at: string; component: string; accepted: boolean; why?: string; hunks: Hunk[]; tilesFixed?: string[]; recheckMs?: number };
 type Nexus = { byModel: Record<string, { requests: number; output: number; fireworks: boolean }>; currentTurnModel: string | null; requests: number; fixerRequests: number } | null;
@@ -16,7 +17,8 @@ type GridData = {
   columns: string[];
   tiles: Record<string, Tile>;
   source?: string;
-  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; accepted?: number; reverted?: number; derivedFills?: string[] };
+  summary?: { total: number; green: number; failing: number; medianRecheckMs?: number; deterministic?: boolean; accepted?: number; reverted?: number; derivedFills?: string[]; acceptedByPolicy?: number };
+  policy?: { file: string; entries: PolicyEntry[]; error?: string };
   events?: GateEvent[];
   nexus?: Nexus;
   engine?: { url: string };
@@ -102,7 +104,7 @@ function Intro() {
   return (
     <section className={styles.intro} aria-label="What you are looking at">
       <div className={styles.introText}>
-        <strong>What you are looking at.</strong> The matrix is 85 tiles: ten components and two screens under seven conditions. Red carries the rule that failed. The pane on the right previews the component a fixer last touched, and the gate log lists every patch with the reason it was accepted or refused.
+        <strong>What you are looking at.</strong> The matrix is 85 tiles: ten components and two screens under seven conditions. Red carries the rule that failed; amber marks a finding policy.json accepts as an intentional deviation. The pane on the right previews the component a fixer last touched, and the gate log lists every patch with the reason it was accepted or refused.
       </div>
       <button type="button" className={styles.introBtn} onClick={dismiss}>Got it</button>
     </section>
@@ -197,6 +199,9 @@ export function GridView() {
   if (!data) return <main className={styles.page}><h1 className={styles.title}>Stress grid</h1><p className={styles.muted}>Loading…</p></main>;
 
   const s = data.summary;
+  // The policy panel and legend note appear only when the policy is doing
+  // something: a tile accepted, or a file that could not be read.
+  const policyActive = (s?.acceptedByPolicy ?? 0) > 0 || !!data.policy?.error;
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -207,6 +212,7 @@ export function GridView() {
         <dl className={styles.counters}>
           <div><dt>Green</dt><dd className={styles.num}>{s?.green ?? 0}<span className={styles.of}>/{s?.total ?? 85}</span></dd></div>
           <div><dt>Accepted</dt><dd className={styles.num}>{s?.accepted ?? 0}</dd></div>
+          {s?.acceptedByPolicy ? <div><dt>Accepted by policy</dt><dd className={styles.num}>{s.acceptedByPolicy}</dd></div> : null}
           <div><dt>Refused</dt><dd className={styles.num}>{events.filter((e) => !e.accepted).length}</dd></div>
           {s?.medianRecheckMs ? <div><dt>Recheck</dt><dd className={styles.num}>{Math.round(s.medianRecheckMs)}<span className={styles.of}> ms</span></dd></div> : null}
         </dl>
@@ -227,10 +233,11 @@ export function GridView() {
                   <th className={styles.rowHead} scope="row">{row}</th>
                   {data.columns.map((col) => {
                     const t = data.tiles[`${row}@${col}`];
-                    const state = !t ? "missing" : t.score === 0 ? "green" : "failing";
+                    const state = !t ? "missing" : t.accepted ? "accepted" : t.score === 0 ? "green" : "failing";
                     const rules = t ? Object.keys(t.rules).join(" ") : "";
+                    const title = !t ? "not scored" : t.accepted ? `${row} at ${COLUMN_LABEL[col]}: accepted by policy — ${t.acceptedReason ?? ""}` : `${row} at ${COLUMN_LABEL[col]}: ${t.score === 0 ? "passes" : `score ${t.score} (${rules})`}`;
                     return (
-                      <td key={col} className={`${styles.cell} ${styles[state]}`} title={t ? `${row} at ${COLUMN_LABEL[col]}: ${t.score === 0 ? "passes" : `score ${t.score} (${rules})`}` : "not scored"}>
+                      <td key={col} className={`${styles.cell} ${styles[state]}`} title={title} data-state={state}>
                         <span className={styles.cellInner}>{t ? (t.score === 0 ? "" : rules.split(" ")[0]) : ""}</span>
                       </td>
                     );
@@ -242,7 +249,25 @@ export function GridView() {
 
           <p className={styles.legend}>
             <strong>Rule badges</strong> H1 reflow · H2 text cut off · H3 overlap · H4 text contrast · H5 non-text contrast · H6 focus visible · H7 target size · H8 accessible name · H9 main landmark · T1 off the scale · T2 raw value · RTL physical
+            {policyActive ? <> · <strong>Amber</strong> accepted by policy (reason below)</> : null}
           </p>
+
+          {policyActive && data.policy ? (
+            <section className={styles.policy} aria-label="Accepted by policy">
+              <h2 className={styles.h2}>Accepted by policy <span className={styles.policyFile}>{data.policy.file}</span></h2>
+              {data.policy.error ? <p className={styles.refusal}><strong>Policy not read.</strong> {data.policy.error}</p> : null}
+              {data.policy.entries.length ? (
+                <ul className={styles.policyList}>
+                  {data.policy.entries.map((e, i) => (
+                    <li key={i}>
+                      <span className={styles.policyTag}>Accepted</span>
+                      <span><strong>{e.component}</strong> · {e.rules.join(", ")}{e.properties?.length ? ` · ${e.properties.join(", ")}` : ""} — {e.reason}{e.decidedBy ? ` (${e.decidedBy}${e.decidedOn ? `, ${e.decidedOn}` : ""})` : ""}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ) : null}
 
           <section className={styles.nexus} aria-label="Nexus">
             <h2 className={styles.h2}>Nexus routing</h2>

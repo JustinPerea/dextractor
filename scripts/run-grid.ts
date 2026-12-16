@@ -12,6 +12,7 @@ import { chromium, type Page } from "playwright";
 import { collectFindingsInPage, scoreFindings, type Finding, type TileScore } from "../engine/src/probe.ts";
 import { buildTokenTable, t2Findings, rtlFindings } from "../engine/src/css-rules.ts";
 import { flattenTokens, EXT } from "../generator/contract/tokens.ts";
+import { emptyPolicy, parsePolicy, verdictOf, type Policy } from "../shared/policy.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const scoring = JSON.parse(readFileSync(join(root, "spec/scoring.json"), "utf8"));
@@ -131,6 +132,21 @@ const medianRecheckMs = Math.round(recheckTimes[Math.floor(recheckTimes.length /
 const total = Object.keys(tiles).length;
 const green = Object.values(tiles).filter((t) => t.score === 0).length;
 const failing = total - green;
+// policy.json: intentional deviations the team accepts. A tile whose findings
+// are all covered is shown as accepted, with the reason, and is never counted
+// green; the gate score is unchanged.
+let policy: Policy = emptyPolicy();
+let policyError = "";
+try { policy = parsePolicy(readFileSync(join(root, "policy.json"), "utf8")); } catch (e) { policyError = e instanceof Error ? e.message : String(e); }
+const feedTiles: Record<string, unknown> = {};
+let acceptedByPolicy = 0;
+for (const [id, t] of Object.entries(tiles)) {
+  const v = t.score > 0 ? verdictOf(policy, t.findings) : null;
+  if (v?.accepted) {
+    acceptedByPolicy++;
+    feedTiles[id] = { ...t, accepted: true, acceptedReason: v.reason, acceptedBy: v.entries.map((e) => ({ component: e.component, rules: e.rules, ...(e.properties ? { properties: e.properties } : {}) })) };
+  } else feedTiles[id] = t;
+}
 // Derived (not measured) fills, so the grid and the viewer can label them.
 let derivedFills: string[] = [];
 try {
@@ -140,8 +156,8 @@ try {
     .filter(([p, t]) => (p === "component.button.fill.primary" || p === "component.button.text.primary") && (t.$extensions as any)[EXT]?.reason_kind === "derived")
     .map(([p, t]) => `${p} (${(t.$value as any).hex ?? ""})`);
 } catch {}
-const summary = { total, green, failing, deterministic, medianRecheckMs, derivedFills };
-const grid = { rows: [...componentRows, ...screenRows, "orders-empty"], columns: cols, tiles, summary };
+const summary = { total, green, failing, acceptedByPolicy, deterministic, medianRecheckMs, derivedFills };
+const grid = { rows: [...componentRows, ...screenRows, "orders-empty"], columns: cols, tiles: feedTiles, summary, policy: { file: "policy.json", entries: policy.accepted, ...(policyError ? { error: policyError } : {}) } };
 
 mkdirSync(join(root, "app/public"), { recursive: true });
 writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
@@ -149,10 +165,11 @@ mkdirSync(join(root, "docs/assets"), { recursive: true });
 writeFileSync(join(root, "docs/assets/grid-data.json"), JSON.stringify(grid, null, 2));
 
 // Standalone grid page for the screenshot.
-const cell = (t?: TileScore) => {
-  const state = !t ? "missing" : t.score === 0 ? "green" : "failing";
+const cell = (id: string, t?: TileScore) => {
+  const accepted = !!(t && t.score > 0 && (feedTiles[id] as { accepted?: boolean })?.accepted);
+  const state = !t ? "missing" : accepted ? "accepted" : t.score === 0 ? "green" : "failing";
   const label = t ? (t.score === 0 ? "✓" : String(t.score)) : "–";
-  const title = t ? `${t.score} · ${Object.entries(t.rules).map(([k, v]) => `${k}×${v}`).join(", ") || "clean"}` : "not scored";
+  const title = t ? (accepted ? `${t.score} · accepted by policy: ${(feedTiles[id] as { acceptedReason?: string }).acceptedReason ?? ""}` : `${t.score} · ${Object.entries(t.rules).map(([k, v]) => `${k}×${v}`).join(", ") || "clean"}`) : "not scored";
   return `<td class="${state}" title="${title}">${label}</td>`;
 };
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dextractor stress grid</title>
@@ -164,12 +181,13 @@ th{font-size:11px;color:#a4a6ac;font-weight:500;text-align:left;padding:2px}
 td{width:34px;height:30px;text-align:center;border-radius:5px;font-size:12px;font-weight:600}
 .green{background:#0d2814;color:#83d494;border:1px solid #346c42}
 .failing{background:#3a1412;color:#fb9890;border:1px solid #843c38}
+.accepted{background:#2c2410;color:#f0c674;border:1px solid #7a6230}
 .missing{background:#1e1f22;color:#a4a6ac;border:1px solid #3b3d41}
 </style></head><body>
 <h1>Dextractor stress grid</h1>
-<p>${green} of ${total} tiles green · ${failing} failing · deterministic: ${deterministic ? "yes" : "no"} · median recheck ${medianRecheckMs} ms</p>\n${derivedFills.length ? `<p>Derived fills (not measured on the site): ${derivedFills.join(", ")} — see npm run explain</p>` : ""}
+<p>${green} of ${total} tiles green · ${failing} failing${acceptedByPolicy ? ` (${acceptedByPolicy} accepted by policy.json)` : ""} · deterministic: ${deterministic ? "yes" : "no"} · median recheck ${medianRecheckMs} ms</p>\n${derivedFills.length ? `<p>Derived fills (not measured on the site): ${derivedFills.join(", ")} — see npm run explain</p>` : ""}${policy.accepted.length ? `<p>Accepted by policy: ${policy.accepted.map((e) => `${e.component} ${e.rules.join(",")}${e.properties?.length ? ` (${e.properties.join(", ")})` : ""} — ${e.reason}`).join(" · ")}</p>` : ""}
 <table><thead><tr><th>Component</th>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
-<tbody>${grid.rows.map((row) => `<tr><th>${row}</th>${cols.map((c) => cell(tiles[`${row}@${c}`])).join("")}</tr>`).join("")}</tbody></table>
+<tbody>${grid.rows.map((row) => `<tr><th>${row}</th>${cols.map((c) => cell(`${row}@${c}`, tiles[`${row}@${c}`])).join("")}</tr>`).join("")}</tbody></table>
 </body></html>`;
 writeFileSync(join(root, "docs/assets/grid.html"), html);
 

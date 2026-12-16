@@ -18,6 +18,9 @@ test("the shipped library is justinperea.com at pass 1", () => {
   assert.equal(feed.summary.total, 85);
   assert.equal(feed.summary.failing, 15, "the shipped feed is pass 1, not a healed state");
   assert.equal(feed.summary.accepted, 0, "the shipped feed records no accepted patches");
+  assert.equal(feed.summary.acceptedByPolicy, 0, "no shipped tile is accepted by policy.json");
+  assert.equal(feed.policy?.entries?.length, 1, "the shipped feed carries the bundled policy entry");
+  assert.equal(Object.values(feed.tiles as Record<string, { accepted?: boolean }>).filter((t) => t.accepted).length, 0, "no shipped tile is marked accepted");
   assert.equal(feed.events.length, 0, "the shipped feed carries no patch events (a heal or the gate suite ran in the tree)");
 });
 

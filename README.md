@@ -125,7 +125,7 @@ Three widely used MIT component libraries are mounted in the grid rows under one
 
 | Library | Rows | Red at pass 1 | After one heal round |
 | --- | --- | --- | --- |
-| Mantine 9.9.1 (MIT) | 10 of 10 | 85 of 85 | 71 of 85: nine rows green; Badge stays red because its 11 px, 700-weight type is Mantine's design and the gate freezes a component's type on the rest column (G5) |
+| Mantine 9.9.1 (MIT) | 10 of 10 | 85 of 85 | 71 of 85: nine rows green; Badge's 11 px, 700-weight type is Mantine's design and the gate freezes a component's type on the rest column (G5). `policy.json` accepts that deviation, so the grid shows those 14 tiles as accepted, not red |
 | Radix Themes 3.3.0 (MIT) | 9 of 10 | 79 of 85 | 85 of 85, including our own Select's rtl patch |
 | Chakra UI 3.38.0 (MIT) | 10 of 10 | 85 of 85 | 85 of 85 (20 patches accepted, 17 refused along the way) |
 
@@ -134,7 +134,7 @@ Three widely used MIT component libraries are mounted in the grid rows under one
 - **Why Radix's Select is not mounted:** Radix positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid. A look file cannot override inline positioning within the anti-cheat rules, so our own Base UI Select keeps that row.
 - **Chakra UI** (`npm run adapter -- mount chakra`): all ten rows, Chakra's own EmptyState included. Chakra styles through Emotion at runtime, wrapped in cascade layers by default, so an unlayered rule in a look file still wins with a single local class; its preflight is scoped to the adapter's wrapper and its variables are emitted on each mounted root. One round through the gate took it from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted and 17 refused along the way (a tone repaint frozen by the fidelity rule, an anti-cheat refusal on `-webkit-line-clamp: none`, no-improvement and tile-worse refusals). The healed look files pass the same hygiene checks (no doubled selectors, no Chakra generated class names, no position-based selectors, no `line-height: normal`; only layout resets such as `min-width: 0`). Logs: `docs/runs/2026-12-15/adapter/chakra.json` and `chakra-piece1.json`; healed files in `docs/runs/2026-12-15/adapter/chakra-healed/` and `spec/fixtures/fixpack-chakra/`, the adapter in `app/src/adapters/chakra/`. `npm run demo:chakra` replays it with no model: 10 accepted, 0 refused, 85 of 85 green.
 
-`npm run adapter -- unmount` puts our rows back. `npm run demo:mantine` (10 accepted, 0 refused, 71 of 85 green), `npm run demo:radix` (10 accepted, 0 refused, 85 of 85) and `npm run demo:chakra` (10 accepted, 0 refused, 85 of 85) replay the healed libraries through the gate with no model.
+`npm run adapter -- unmount` puts our rows back. `npm run demo:mantine` (10 accepted, 0 refused, 71 of 85 green, 14 accepted by `policy.json`), `npm run demo:radix` (10 accepted, 0 refused, 85 of 85) and `npm run demo:chakra` (10 accepted, 0 refused, 85 of 85) replay the healed libraries through the gate with no model.
 
 How a row is mounted: the reference's tokens reach the library through an `--adapter-*` bridge in each look file (each a single `var()` of one of our tokens, the only custom-property shape the gate's AC11 allows), mapped onto the library's variables. Mantine's `classNames` and `attributes` props, and Radix's `className`, carry our part names onto the library's inner elements. Every healed look file is a single local class with reference tokens only: no doubled selectors, no library-generated class names, no position-based selectors. The healed Mantine library is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on a private demo repository: a judge cannot open it, and CI does not run there (GitHub refuses Actions jobs on this account for billing reasons). The same files are public under `docs/runs/2026-12-15/adapter/mantine-healed/`.
 
@@ -178,13 +178,25 @@ npm test
 
 A value the extractor did not measure is labelled `derived`, never `measured`. `npm run explain -- component.button.fill.primary` shows the reason_kind and provenance of any token, and the grid marks derived fills. A contrast failure on a derived fill belongs to the derivation, not to the reference site. Where dembrandt gives no button background (as on all four soak sites), the fill is the measured accent and the label is derived from that fill, so the pair is never reported as a defect of the site.
 
+**Intentional deviations: `policy.json`.** A team can mark a known design choice as accepted instead of red. The file at the repo root names a component, the rules and properties accepted, and a written reason:
+
+```json
+{ "version": 1, "accepted": [
+  { "component": "Badge", "rules": ["T1"], "properties": ["font-size", "font-weight"],
+    "reason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it.",
+    "decidedBy": "design systems", "decidedOn": "2026-12-16" }
+] }
+```
+
+A waiver never hides a finding. The gate's score for the tile is unchanged; a tile is shown as **accepted** (amber, with the rule badge) only when every finding on it is covered, it is never counted green, and a tile with even one uncovered finding stays red. The grid lists each accepted entry with its reason under the matrix, adds an "Accepted by policy" counter when any tile is accepted, and re-reads the file on every feed write; a malformed file waives nothing and its error is shown on the grid. The bundled entry is Mantine's Badge: `npm run demo:mantine` reports 14 tiles accepted by `policy.json` (Badge and the orders screen that renders it, 2 T1 findings each) and exits nonzero if the policy stops covering them ([log](docs/runs/2026-12-16/policy-mantine/run.json), [grid screenshot](docs/runs/2026-12-16/policy-mantine/grid.png)). The shipped justinperea.com library has no tile matching the entry (its Badge fails H4 in dark mode, not T1 type), so it is unaffected: 15 red, 0 accepted by policy.
+
 ## Layout
 
 | Folder | What it holds |
 |---|---|
 | `engine/` | The engine daemon: Playwright pages, probes, scores, the gate, the grid feed |
 | `mcp/` | The stdio MCP adapter each Claude Code process spawns |
-| `shared/` | The engine and adapter contract |
+| `shared/` | The engine and adapter contract, and the `policy.json` matcher |
 | `generator/` | Normalizer, website route (robots gate), recipes and the component generator |
 | `app/` | Vite + React app: showcase, two screens, the grid UI |
 | `app/src/adapters/` | The adapter for outside libraries (Mantine, Radix Themes, Chakra UI): the contract, the token bridge and one folder per row |

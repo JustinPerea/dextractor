@@ -1,0 +1,14 @@
+{
+  "$comment": "Intentional deviations this team accepts. A tile whose findings are all covered here is shown as accepted, with the reason, instead of red; it is never counted green, and a tile with any uncovered finding stays red. Read by the engine when it writes the grid feed, and by demo:heal.",
+  "version": 1,
+  "accepted": [
+    {
+      "component": "Badge",
+      "rules": ["T1"],
+      "properties": ["font-size", "font-weight"],
+      "reason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it.",
+      "decidedBy": "design systems",
+      "decidedOn": "2026-12-16"
+    }
+  ]
+}

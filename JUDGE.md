@@ -12,11 +12,11 @@ The README lists the same three commands in the same order: `npm run demo`, `npm
 
 If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers: extract 137 tokens, score 85 tiles at 14 red, replay the accepted heal patches through the gate (6 accepted, 85 of 85 green), swap the tokens to a second brand and score 85 of 85 again. It takes about 90 to 100 seconds and leaves the clone as it found it.
 
-To see the heal itself without a Claude Code session, `npm run demo:heal` extracts justinperea.com, scores pass 1 (15 red of 85), then replays the patches the fixer subagents submitted in the filmed run through the same gate: 6 accepted, 85 of 85 green, no model called. The patches are the diff between pass 1 and the healed look files in `spec/fixtures/fixpack/`. `npm run demo:mantine` does the same for the outside library: it mounts Mantine (MIT) in all ten rows, scores pass 1 (85 red), and replays the 10 accepted patches through the gate to 71 of 85 green; Badge stays red by design, and the replay fails if any patch is refused.
+To see the heal itself without a Claude Code session, `npm run demo:heal` extracts justinperea.com, scores pass 1 (15 red of 85), then replays the patches the fixer subagents submitted in the filmed run through the same gate: 6 accepted, 85 of 85 green, no model called. The patches are the diff between pass 1 and the healed look files in `spec/fixtures/fixpack/`. `npm run demo:mantine` does the same for the outside library: it mounts Mantine (MIT) in all ten rows, scores pass 1 (85 red), and replays the 10 accepted patches through the gate to 71 of 85 green; Badge's 11 px, 700-weight type is Mantine's design and the gate freezes Rest type, so `policy.json` accepts those 14 tiles (Badge and the orders screen) as an intentional deviation: the grid shows them amber, with the reason, and never green. The replay fails if any patch is refused or the policy stops covering them.
 
 ## What to look at
 
-1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; the legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused.
+1. **The grid.** Ten components and two screens across seven conditions: rest, 320 px, 200% zoom, long copy, RTL, dark, maximum data. Red tiles carry the rule that failed; amber marks a finding `policy.json` accepts as an intentional deviation, and the accepted entries with their reasons are listed under the matrix. The legend under the matrix names all twelve rules. The page says how many tiles are green and how many patches the gate accepted or refused.
 2. **A tile.** Hover one to see its score and rules; the preview pane on the right follows the last component a fixer touched.
 3. **The heal.** With a Claude Code session attached through `.mcp.json`, the fixer subagents patch the failing look files and every patch goes through the gate. The gate log shows each decision, and the Diff button shows the accepted hunks line by line. Without a session, the grid still extracts and scores.
 
@@ -45,7 +45,7 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 - `npm run adapter -- score <dir>` scores a team's own look file on the grid; `npm run adapter -- pr <owner/repo>` opens a pull request with the healed file.
 - `npm run adapter -- mount mantine` puts Mantine (MIT) in all ten rows and the grid scores it against the same tokens; `npm run adapter -- unmount` puts our rows back.
 - `npm run adapter -- mount radix` puts Radix Themes (MIT) in nine rows (our Select keeps the tenth: Radix positions its open list outside its tile); `npm run demo:radix` replays its healed patches through the gate with no model, 85 of 85 green.
-- `npm run adapter -- mount chakra` puts Chakra UI (MIT) in all ten rows; `npm run demo:chakra` replays its healed patches through the gate with no model, 85 of 85 green (from 85 of 85 red). A heal through the gate took Mantine from 85 red to 71 of 85 green; Badge stays red because its 11 px, 700-weight type is Mantine's design and the gate will not change a component's type (`docs/runs/2026-12-15/adapter/mantine-cleanup.json`). The healed library is pull request #3 on the private demo repository.
+- `npm run adapter -- mount chakra` puts Chakra UI (MIT) in all ten rows; `npm run demo:chakra` replays its healed patches through the gate with no model, 85 of 85 green (from 85 of 85 red). A heal through the gate took Mantine from 85 red to 71 of 85 green; Badge's 11 px, 700-weight type is Mantine's design and the gate will not change a component's type (`docs/runs/2026-12-15/adapter/mantine-cleanup.json`), so `policy.json` marks those 14 tiles accepted instead of red ([grid screenshot](docs/runs/2026-12-16/policy-mantine/grid.png)). The healed library is pull request #3 on the private demo repository.
 
 ## What is measured, and where the numbers come from
 
@@ -56,8 +56,9 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 ## The checks
 
 ```sh
-npm test                    # 192 tests
+npm test                    # 203 tests
 npm run check:judge         # the judge path in a scratch clone, as a pass/fail table (--remote clones GitHub)
+npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
 npm run check:motion        # every transition names the motion tokens, not a literal
 npm run check:fixtures      # every red rule fixture fails and every green one passes

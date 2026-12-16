@@ -181,12 +181,13 @@
       }
     },
     "TextField@zoom200": {
-      "score": 100,
-      "hard": 10,
+      "score": 140,
+      "hard": 14,
       "soft": 0,
       "rules": {
         "H1": 4,
-        "H2": 6
+        "H2": 6,
+        "H3": 4
       }
     },
     "Select@zoom200": {
@@ -573,10 +574,29 @@
     "total": 85,
     "green": 70,
     "failing": 15,
+    "acceptedByPolicy": 0,
     "deterministic": true,
     "medianRecheckMs": 0,
     "accepted": 0,
     "reverted": 0
+  },
+  "policy": {
+    "file": "policy.json",
+    "entries": [
+      {
+        "component": "Badge",
+        "rules": [
+          "T1"
+        ],
+        "properties": [
+          "font-size",
+          "font-weight"
+        ],
+        "reason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it.",
+        "decidedBy": "design systems",
+        "decidedOn": "2026-12-16"
+      }
+    ]
   },
   "events": [],
   "nexus": null,

@@ -33,9 +33,10 @@
 
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { emptyPolicy, parsePolicy, verdictOf, type Policy } from "../shared/policy.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated", "app/public/grid-data.json"];
@@ -159,12 +160,37 @@ async function main(): Promise<void> {
   const end = await tool("run_grid");
   console.log(`\n  ${accepted} accepted, ${refused} refused`);
   console.log(`  final    ${end.total} tiles · ${end.total - red(end.tiles)} green · ${red(end.tiles)} red`);
-  const stillRed = [...new Set(end.tiles.filter((t: { score: number }) => t.score > 0).map((t: { id: string }) => t.id.split("@")[0]))] as string[];
+  // policy.json: findings the team accepts as intentional deviations. The gate
+  // still reports them (the score is unchanged); the grid and this replay show
+  // them as accepted, with the reason, and never count them green.
+  let policy: Policy = emptyPolicy();
+  let policyNote = "";
+  try { policy = parsePolicy(readFileSync(join(root, "policy.json"), "utf8")); } catch (e) { policyNote = e instanceof Error ? e.message : String(e); }
+  const acceptedByPolicy: string[] = [];
+  const uncoveredRed: string[] = [];
+  for (const t of end.tiles as { id: string; score: number; findings?: { rule: string; component?: string; property?: string }[] }[]) {
+    if (t.score === 0) continue;
+    const v = verdictOf(policy, t.findings ?? []);
+    if (v.accepted) acceptedByPolicy.push(t.id);
+    else uncoveredRed.push(t.id);
+  }
+  const stillRed = [...new Set(uncoveredRed.map((id) => id.split("@")[0]))];
   if (stillRed.length) console.log(`  still red: ${stillRed.join(", ")}`);
+  if (policyNote) console.log(`  policy   not read: ${policyNote}`);
+  else if (acceptedByPolicy.length) {
+    const rows = [...new Set(acceptedByPolicy.map((id) => id.split("@")[0]))];
+    console.log(`  policy   ${acceptedByPolicy.length} tile(s) accepted by policy.json: ${rows.join(", ")} — shown as accepted, not counted green`);
+    for (const e of policy.accepted) console.log(`           ${e.component} · ${e.rules.join(", ")}${e.properties?.length ? ` (${e.properties.join(", ")})` : ""}: ${e.reason}`);
+  }
+  // The Mantine replay is the policy's worked example: the 14 remaining tiles
+  // (Badge and the orders screen that renders it) are all accepted by policy.json.
+  const policyCheckFailed = LIBRARY === "mantine" && acceptedByPolicy.length !== 14;
+  if (policyCheckFailed) console.error(`\ndemo:${LIBRARY}: expected policy.json to accept the 14 Badge and orders tiles, got ${acceptedByPolicy.length}`);
   if (LIBRARY === "mantine") {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
-    console.log(`gate with no model. Badge stays red by design: Mantine's 11 px, 700-weight Badge type is`);
-    console.log(`off the reference's scale, and the gate freezes a component's type on the rest column.`);
+    console.log(`gate with no model. Badge's 11 px, 700-weight type is Mantine's design: the gate reports it`);
+    console.log(`(the Rest type is frozen), and policy.json accepts it as an intentional deviation, so the`);
+    console.log(`grid shows those tiles as accepted, not red.`);
   } else if (LIBRARY === "radix") {
     console.log(`\nRadix Themes' own components in nine rows, with the patches its heal accepted, replayed`);
     console.log(`through the same gate with no model. Select is our own Base UI Select: Radix positions its`);
@@ -177,6 +203,41 @@ async function main(): Promise<void> {
     console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
     console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
     console.log(`Claude Code session; the grid page shows it when one is attached.`);
+  }
+  // Optional evidence capture: --snapshot <dir> waits for the grid feed to carry
+  // the policy verdicts, screenshots the grid page and writes the feed's policy
+  // summary next to it.
+  const snapArg = process.argv.includes("--snapshot") ? process.argv[process.argv.indexOf("--snapshot") + 1] : "";
+  if (snapArg) {
+    const feedPath = join(root, "app/public/grid-data.json");
+    const until = Date.now() + 8000;
+    while (Date.now() < until) {
+      try { const f = JSON.parse(readFileSync(feedPath, "utf8")); if ((f.summary?.acceptedByPolicy ?? 0) === acceptedByPolicy.length && f.source) break; } catch {}
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    mkdirSync(join(root, snapArg), { recursive: true });
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 1 });
+    await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" }).catch(() => {});
+    await page.waitForTimeout(2500);
+    await page.screenshot({ path: join(root, snapArg, "grid.png"), fullPage: true });
+    await browser.close();
+    const feed = JSON.parse(readFileSync(feedPath, "utf8"));
+    const acceptedTiles = Object.entries(feed.tiles as Record<string, { accepted?: boolean; score?: number; rules?: Record<string, number>; acceptedReason?: string }>)
+      .filter(([, t]) => t.accepted)
+      .map(([id, t]) => ({ id, score: t.score, rules: t.rules, acceptedReason: t.acceptedReason }));
+    writeFileSync(join(root, snapArg, "run.json"), JSON.stringify({
+      what: `policy.json in the grid after demo:${LIBRARY || "heal"} (round 41, piece 2)`,
+      at: new Date().toISOString(),
+      policyFile: feed.policy?.file,
+      policyEntries: feed.policy?.entries,
+      summary: feed.summary,
+      acceptedTiles,
+      stillRed: uncoveredRed,
+      note: "The gate score of an accepted tile is unchanged; the grid shows it as accepted with the reason and never counts it green.",
+    }, null, 2) + "\n");
+    console.log(`  snapshot ${snapArg}/grid.png and ${snapArg}/run.json`);
   }
   // Put the working tree back the way the clone found it.
   // Stop the engine before restoring: it rewrites the feed every 1.5 s and would
@@ -193,8 +254,9 @@ async function main(): Promise<void> {
     console.log("  note: the tree had local changes before the run, so nothing was restored");
   }
   // A refused replay means the gate or the fixpack changed: fail, so check:judge
-  // catches it instead of passing on any outcome.
-  stop(refused > 0 ? 1 : 0);
+  // catches it instead of passing on any outcome. The Mantine replay also fails
+  // if policy.json no longer accepts its 14 remaining tiles.
+  stop(refused > 0 || policyCheckFailed ? 1 : 0);
 }
 
 main().catch((err) => { console.error(err instanceof Error ? err.message : String(err)); stop(1); });

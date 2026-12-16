@@ -6,6 +6,7 @@
   --bg: #0e0f12; --panel: #16181c; --line: #262930; --fg: #ececee; --muted: #9a9ca4;
   --ok-bg: #0f2a1a; --ok-fg: #7fd99a; --ok-line: #2f6a44;
   --no-bg: #3a1513; --no-fg: #ff9c93; --no-line: #8a3a35;
+  --waived-bg: #2c2410; --waived-fg: #f0c674; --waived-line: #7a6230;
   --fw: #7aa7ff; --claude: #d4a373;
   --spring: cubic-bezier(0.28, 0.52, 0.06, 1.04);
   min-height: 100vh;
@@ -65,6 +66,7 @@
 .cellInner { display: inline-block; }
 .green { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-line); }
 .failing { background: var(--no-bg); color: var(--no-fg); border: 1px solid var(--no-line); transform: scale(1); }
+.accepted { background: var(--waived-bg); color: var(--waived-fg); border: 1px solid var(--waived-line); transform: scale(1); }
 .green { transform: scale(1); animation: settle 474ms var(--spring); }
 @keyframes settle { from { transform: scale(0.86); } to { transform: scale(1); } }
 .missing { background: transparent; border: 1px dashed var(--line); }
@@ -120,3 +122,9 @@
 
 .legend { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .legend strong { color: var(--fg); font-weight: 600; }
+
+.policy { margin: 14px 0 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.policyFile { margin-inline-start: 8px; color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; font-weight: 400; }
+.policyList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 1.5; }
+.policyList li { display: flex; align-items: flex-start; gap: 8px; }
+.policyTag { flex: none; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--waived-bg); color: var(--waived-fg); border: 1px solid var(--waived-line); }

@@ -1,0 +1,146 @@
+{
+  "what": "policy.json in the grid after demo:mantine (round 41, piece 2)",
+  "at": "2026-12-16T05:53:46.593Z",
+  "policyFile": "policy.json",
+  "policyEntries": [
+    {
+      "component": "Badge",
+      "rules": [
+        "T1"
+      ],
+      "properties": [
+        "font-size",
+        "font-weight"
+      ],
+      "reason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it.",
+      "decidedBy": "design systems",
+      "decidedOn": "2026-12-16"
+    }
+  ],
+  "summary": {
+    "total": 85,
+    "green": 71,
+    "failing": 14,
+    "acceptedByPolicy": 14,
+    "deterministic": true,
+    "medianRecheckMs": 2053,
+    "accepted": 10,
+    "reverted": 0
+  },
+  "acceptedTiles": [
+    {
+      "id": "Badge@rest",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@rest",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@w320",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@w320",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@zoom200",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@zoom200",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@long",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@long",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@rtl",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@rtl",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@dark",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@dark",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "Badge@maxdata",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    },
+    {
+      "id": "orders@maxdata",
+      "score": 2,
+      "rules": {
+        "T1": 2
+      },
+      "acceptedReason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it."
+    }
+  ],
+  "stillRed": [],
+  "note": "The gate score of an accepted tile is unchanged; the grid shows it as accepted with the reason and never counts it green."
+}
