@@ -13,6 +13,7 @@
     "engine": "tsx engine/src/index.ts",
     "mcp": "tsx mcp/adapter.ts",
     "demo:extract": "tsx scripts/demo-extract.ts",
+    "demo:image": "tsx scripts/demo-image.ts",
     "extract:site": "tsx scripts/extract-site.ts",
     "contact-sheet": "tsx scripts/contact-sheet.ts",
     "generate:library": "tsx scripts/generate-library.ts",

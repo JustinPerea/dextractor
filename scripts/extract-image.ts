@@ -34,13 +34,12 @@ async function main() {
   const file = process.argv[2];
   const slug = process.argv[3];
   if (!file || !slug) {
-    console.error("usage: tsx scripts/extract-image.ts <image> <slug> [--label Name] [--motion file.json]");
+    console.error("usage: tsx scripts/extract-image.ts <image> <slug> [--label Name] [--scale n] [--motion file.json] [--vision file.json] [--vision-model auto]");
     process.exit(2);
   }
   const label = arg("--label") ?? slug.replace(/[-_]/g, " ").replace(/\bw/g, (c) => c.toUpperCase());
   const started = Date.now();
   const dir = join(OUT, slug);
-  mkdirSync(dir, { recursive: true });
 
   const scale = Number(arg("--scale") ?? "1") || 1;
   const result = extractImage(file, { scale });
@@ -64,7 +63,6 @@ async function main() {
     console.log(`  vision    ${vr.served} · ${vr.inputTokens} in / ${vr.outputTokens} out tokens · ${vr.ms} ms · ${names.length} claim${names.length === 1 ? "" : "s"} pixel-checked, ${vr.checked.dropped.length} dropped`);
     for (const d of vr.checked.dropped) console.log(`            dropped ${d.claim}: ${d.why}`);
     visionLog = { at: new Date().toISOString(), model: visionModel, served: vr.served, inputTokens: vr.inputTokens, outputTokens: vr.outputTokens, ms: vr.ms, read: vr.checked.read, dropped: vr.checked.dropped, note: "Every claim was checked against the pixels (bbox inside the image and occupied by non-background pixels; numeric reads plausible). Claims that survived are marked inferred, never measured." };
-    writeFileSync(join(dir, "vision-read.json"), JSON.stringify(visionLog, null, 2) + "\n");
     vision = {
       typeSizes: Object.fromEntries(Object.entries(vr.checked.read.typeScalePx).map(([k, v]) => [k, Math.round((v / scale) * 10) / 10])),
       radius: Object.fromEntries(Object.entries(vr.checked.read.radiusPx).map(([k, v]) => [k, Math.round((v / scale) * 10) / 10])),
@@ -76,6 +74,11 @@ async function main() {
   const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}), ...(vision ? { vision } : {}), method: "pixel-cluster" };
   const { tokens, stats } = normalize(signal);
 
+  // Nothing is written until every input (the image, --motion, and the key a
+  // --vision-model call needs) has been accepted, so a refused run leaves no
+  // half-written extraction behind.
+  mkdirSync(dir, { recursive: true });
+  if (visionLog) writeFileSync(join(dir, "vision-read.json"), JSON.stringify(visionLog, null, 2) + "\n");
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
   writeFileSync(join(dir, "tokens.css"), tokensToCss(tokens));
   writeFileSync(join(dir, "DESIGN.md"), mapTokensToDesignMd(tokens, { name: label, sourceLabel: `${label} (${basename(file)})` }));
