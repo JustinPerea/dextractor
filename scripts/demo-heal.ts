@@ -243,6 +243,14 @@ async function main(): Promise<void> {
   // Stop the engine before restoring: it rewrites the feed every 1.5 s and would
   // otherwise write over the checkout.
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }
+  // Wait until the engine stops answering before restoring: its feed timer
+  // keeps writing while it shuts down.
+  const engineUntil = Date.now() + 5000;
+  while (Date.now() < engineUntil) {
+    try { const r = await fetch(`${engineUrl}/health`); if (!r.ok) break; } catch { break; }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  await new Promise((r) => setTimeout(r, 300));
   if (cleanBefore) {
     try {
       execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root });
