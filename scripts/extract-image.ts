@@ -15,6 +15,7 @@ import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { extractImage, readImage, type Region } from "../generator/image.ts";
+import { visionRead } from "../generator/vision.ts";
 import { flattenTokens as flat2 } from "../generator/contract/tokens.ts";
 import { normalize, oklchOf, type Signal } from "../generator/normalize.ts";
 import { tokensToCss } from "../generator/tokens-css.ts";
@@ -46,7 +47,32 @@ async function main() {
   const motionPath = arg("--motion");
   const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
   const visionPath = arg("--vision");
-  const vision = visionPath ? JSON.parse(readFileSync(visionPath, "utf8")) : undefined;
+  let vision = visionPath ? JSON.parse(readFileSync(visionPath, "utf8")) : undefined;
+  // A Fireworks vision model through Nexus names what pixels cannot (the type
+  // family, what each region is); every claim is checked against the pixels.
+  const visionModel = arg("--vision-model");
+  let visionLog: Record<string, unknown> | undefined;
+  if (visionModel) {
+    const key = process.env.FIREWORKS_API_KEY ?? "";
+    if (!key) {
+      console.error(`extract:image: --vision-model needs YOUR OWN Fireworks API key, set as FIREWORKS_API_KEY (it calls ${visionModel} through Nexus to name the type family and the components; a few cents). The pixel-only route runs without a key: drop --vision-model.`);
+      process.exit(2);
+    }
+    const base = (process.env.FIREWORKS_BASE_URL ?? "https://api.fireworks.ai/inference").replace(/\/+$/, "");
+    const vr = await visionRead({ base, key, model: visionModel, png: readImage(file), scale });
+    const names = vr.checked.read.components.map((c) => `${c.kind}${c.label ? ` "${c.label}"` : ""} at [${c.bbox.join(",")}]${c.state && c.state !== "default" ? ` (${c.state})` : ""}`);
+    console.log(`  vision    ${vr.served} · ${vr.inputTokens} in / ${vr.outputTokens} out tokens · ${vr.ms} ms · ${names.length} claim${names.length === 1 ? "" : "s"} pixel-checked, ${vr.checked.dropped.length} dropped`);
+    for (const d of vr.checked.dropped) console.log(`            dropped ${d.claim}: ${d.why}`);
+    visionLog = { at: new Date().toISOString(), model: visionModel, served: vr.served, inputTokens: vr.inputTokens, outputTokens: vr.outputTokens, ms: vr.ms, read: vr.checked.read, dropped: vr.checked.dropped, note: "Every claim was checked against the pixels (bbox inside the image and occupied by non-background pixels; numeric reads plausible). Claims that survived are marked inferred, never measured." };
+    writeFileSync(join(dir, "vision-read.json"), JSON.stringify(visionLog, null, 2) + "\n");
+    vision = {
+      typeSizes: Object.fromEntries(Object.entries(vr.checked.read.typeScalePx).map(([k, v]) => [k, Math.round((v / scale) * 10) / 10])),
+      radius: Object.fromEntries(Object.entries(vr.checked.read.radiusPx).map(([k, v]) => [k, Math.round((v / scale) * 10) / 10])),
+      spacing: Object.fromEntries(Object.entries(vr.checked.read.spacingPx).map(([k, v]) => [k, Math.round((v / scale) * 10) / 10])),
+      confidence: vr.checked.read.confidence,
+      note: `vision read by ${vr.served} through Nexus; ${names.length} component claims pixel-checked, ${vr.checked.dropped.length} dropped`,
+    };
+  }
   const signal: Signal = { sourceId: slug, sourceLabel: label, url: `file://${file}`, result: result as unknown as Signal["result"], ...(motion ? { motion } : {}), ...(vision ? { vision } : {}), method: "pixel-cluster" };
   const { tokens, stats } = normalize(signal);
 
@@ -85,9 +111,23 @@ async function main() {
       const prov = (ext.provenance ?? []).map((p: { source?: string; evidence?: string }) => `${p.source ?? ""}: ${p.evidence ?? ""}`).join(" · ");
       rows.push(`<tr><td><code>${path}</code></td><td><code>${value.replace(/</g, "&lt;")}</code></td><td>${ext.reason_kind ?? "?"}</td><td>${String(prov).replace(/</g, "&lt;")}</td></tr>`);
     }
+    const visionNames: { label: string; claim: string }[] = visionLog ? ((visionLog.read as { components?: { kind: string; label: string | null; bbox: number[]; state?: string }[] }).components ?? []).map((c) => ({ label: `${c.kind}${c.label ? ` "${c.label}"` : ""}${c.state && c.state !== "default" ? ` (${c.state})` : ""}`, claim: `[${c.bbox.join(", ")}]` })) : [];
+    const nameFor = (i: number) => {
+      const r = (result.regions ?? [])[i];
+      if (!r) return "";
+      const hit = visionNames.find((n) => {
+        const m = /\[(\d+), (\d+), (\d+), (\d+)\]/.exec(n.claim);
+        if (!m) return false;
+        const [x, y, w, h] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+        const ox = Math.max(0, Math.min(r.x + r.w, x + w) - Math.max(r.x, x));
+        const oy = Math.max(0, Math.min(r.y + r.h, y + h) - Math.max(r.y, y));
+        return ox * oy > 0.5 * r.w * r.h;
+      });
+      return hit ? `<span class="kind">named ${hit.label}</span>` : "";
+    };
     const regionRows = (result.regions ?? []).map((r: Region, i: number) => {
       const crop = cropFiles.find((c) => c.region === i);
-      return `<tr><td>#${i} ${r.kind}</td><td><code>${r.color}</code></td><td>${r.x},${r.y} ${r.w}x${r.h}</td><td>${r.radiusPx ?? "—"}</td><td>${r.textBands.length} text band(s)</td><td>${r.shadowPx ? `shadow ${r.shadowPx}px` : "—"}</td><td>${crop ? `<img src="${crop.file}" width="160">` : ""}</td></tr>`;
+      return `<tr><td>#${i} ${r.kind}${nameFor(i)}</td><td><code>${r.color}</code></td><td>${r.x},${r.y} ${r.w}x${r.h}</td><td>${r.radiusPx ?? "—"}</td><td>${r.textBands.length} text band(s)</td><td>${r.shadowPx ? `shadow ${r.shadowPx}px` : "—"}</td><td>${crop ? `<img src="${crop.file}" width="160">` : ""}</td></tr>`;
     });
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${label} — extracted tokens</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:22px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:6px 8px 6px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.kind{text-transform:uppercase;font:600 10px/1 ui-monospace,monospace;letter-spacing:.05em;color:rgba(23,24,28,.55)}img{border-radius:6px;border:1px solid rgba(23,24,28,.12)}</style></head><body>
@@ -95,6 +135,8 @@ async function main() {
 <p>Source image <code>${basename(file)}</code> (${result.meta.width}x${result.meta.height}, scale ${scale}). Measured from pixels: ${result.meta.clusters} colour clusters, ${result.meta.regions ?? 0} regions, ${result.meta.gaps ?? 0} gap values, ${result.meta.shadows ?? 0} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands. Abstained (needs a vision pass): ${result.meta.abstained.join(", ")}.</p>
 <h2>Regions and their crops</h2>
 <table><thead><tr><th>Region</th><th>Colour</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow</th><th>Crop</th></tr></thead><tbody>${regionRows.join("")}</tbody></table>
+${visionLog ? `<h2>Vision read (inferred; checked against the pixels)</h2>
+<p>Type family guess: <code>${String((visionLog.read as { fontFamilyGuess?: string }).fontFamilyGuess ?? "—")}</code>; type scale (CSS px): <code>${JSON.stringify((visionLog.read as { typeScalePx?: unknown }).typeScalePx ?? {})}</code>; radii: <code>${JSON.stringify((visionLog.read as { radiusPx?: unknown }).radiusPx ?? {})}</code>; spacing: <code>${JSON.stringify((visionLog.read as { spacingPx?: unknown }).spacingPx ?? {})}</code>; confidence ${(visionLog.read as { confidence?: number }).confidence}. Model ${(visionLog.served as string) ?? "?"}, ${(visionLog.inputTokens as number) ?? 0} in / ${(visionLog.outputTokens as number) ?? 0} out tokens. Dropped claims: ${((visionLog.dropped as { claim: string; why: string }[]) ?? []).map((d) => `${d.claim} (${d.why})`).join("; ") || "none"}.</p>` : ""}
 <h2>Tokens (${rows.length})</h2>
 <table><thead><tr><th>Token</th><th>Value</th><th>Kind</th><th>Provenance</th></tr></thead><tbody>${rows.join("")}</tbody></table>
 </body></html>`;

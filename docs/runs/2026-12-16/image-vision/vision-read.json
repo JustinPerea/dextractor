@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-16T11:58:13.018Z",
+  "model": "auto",
+  "served": "deepseek-v4p1-flash-1214-ultrafast",
+  "inputTokens": 129,
+  "outputTokens": 2698,
+  "ms": 4659,
+  "read": {
+    "fontFamilyGuess": null,
+    "typeScalePx": {
+      "xs": 12,
+      "sm": 14,
+      "md": 16,
+      "lg": 20,
+      "xl": 24,
+      "2xl": 32
+    },
+    "radiusPx": {
+      "sm": 8,
+      "md": 12,
+      "lg": 16
+    },
+    "spacingPx": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40
+    },
+    "components": [
+      {
+        "kind": "card",
+        "bbox": [
+          40,
+          38,
+          320,
+          194
+        ],
+        "label": null,
+        "state": "default"
+      },
+      {
+        "kind": "badge",
+        "bbox": [
+          40,
+          278,
+          118,
+          34
+        ],
+        "label": null,
+        "state": "default"
+      },
+      {
+        "kind": "button",
+        "bbox": [
+          40,
+          340,
+          200,
+          54
+        ],
+        "label": null,
+        "state": "default"
+      }
+    ],
+    "confidence": 0.78,
+    "notes": "Skeleton-style mockup with placeholder bars and no legible text, so font family is null; tokens inferred from a 4px spacing grid and rounded card/badge/button geometry."
+  },
+  "dropped": [],
+  "note": "Every claim was checked against the pixels (bbox inside the image and occupied by non-background pixels; numeric reads plausible). Claims that survived are marked inferred, never measured."
+}

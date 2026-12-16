@@ -45,7 +45,7 @@ npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-s
 npm run merge:tokens   -- merged mood-board token-source   # after those two extractions above
 ```
 
-- **A picture** is read from its pixels: colours clustered in OKLab and weighted by area, plus corner radii, the gaps between regions, soft shadows and text-line bands measured from the pixels; the type family and weight and the component names abstain unless a Fireworks vision pass names them, checked against the pixels and marked inferred (`npm run extract:image -- <image> <slug> --vision-model auto`).
+- **A picture** is read from its pixels: colours clustered in OKLab and weighted by area, plus corner radii, the gaps between regions, soft shadows and text-line bands measured from the pixels; the type family and weight and the component names abstain unless a Fireworks vision pass names them, checked against the pixels and marked inferred (`npm run extract:image -- <image> <slug> --vision-model auto`; recorded run and crops: `docs/runs/2026-12-16/image-vision/`, `docs/runs/2026-12-16/image-mockup/`).
 - **A vision pass** fills what a picture abstains on: type scale, radii and spacing rhythm become `inferred` tokens at 0.45 confidence. The file it reads is written by a Claude Code turn looking at the picture.
 - **A clip** gives colours from six keyframes and its transition duration and easing from the clip itself.
 - **A brand-guide PDF** is measured with pdf.js; **a DTCG token JSON export** (Figma variables, Style Dictionary) is read into the same shape.
