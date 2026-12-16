@@ -64,6 +64,10 @@ Recorded: owned mockup rebuild 0.978 / settings 0.64 (`2026-12-16/image-fidelity
 - Owned dark glass (`2026-12-16/closeness-loop/glass/`): rebuild 0.850 → 0.921, settings 0.596 → 0.635; 4 accepted (`semantic.dark.bg.surface #0e1615 → #2e4645`, `semantic.dark.bg.canvas #040b0a → #14202d`, `semantic.dark.bg.subtle #192121 → #303943`, `semantic.dark.border.default #5a6464 → #1e353c`), 8 refused over 3 rounds; 36,527 tokens; stop no improvement.
 - Locally on Justin's sleep-app image (gitignored, not published): rebuild 0.587 → 0.684, settings 0.277 → 0.367; 4 accepted (`ref.radius.lg 12 → 55 px`, `semantic.dark.bg.canvas`, `semantic.dark.bg.surface`, `semantic.dark.fg.muted`), 4 refused over 2 rounds; 24,847 tokens.
 
+## Healing the image's library
+
+`heal:live` heals a picture's generated library the same way it heals a website's: `npm run extract:image -- spec/fixtures/design-mockup/mockup.png image-mockup`, `npm run generate:library -- image-mockup`, then `npm run heal:live -- --transport messages --model auto --rounds 4 --budget-tokens 150000 --fixpack-dir <dir>` with a Fireworks key. The recorded run (2026-12-16) went 19 red to 2 red on 97 tiles: 7 accepted, 5 refused, 12 calls, 67,009 tokens. The Switch row stayed red: every Switch patch was refused for an unpaired forced-disabled selector, so its motion tile and the Settings motion tile still fail M2. `npm run replay:image` replays the recorded replies through the gate with no key (`scripts/replay-nexus.ts --image`).
+
 ## Recorded runs
 
 - `2026-12-16/image-grid/` — `demo:image` pixels → tokens → library → grid (owned mockup).

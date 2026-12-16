@@ -13,7 +13,7 @@
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -49,7 +49,17 @@ async function main(): Promise<void> {
   const transcript = JSON.parse(readFileSync(transcriptPath, "utf8")) as Transcript;
   const rel = relative(root, transcriptPath).replace(/\\/g, "/");
   const runDate = rel.split("/")[2] ?? new Date().toISOString().slice(0, 10);
-  const recorded = (() => { try { return JSON.parse(readFileSync(join(root, "docs/runs", runDate, "heal-live.json"), "utf8")) as { summary?: { accepted?: number; refused?: number; redBefore?: number; redAfter?: number; calls?: number; stopReason?: string; tokensSpent?: number } }; } catch { return null; } })();
+  const recorded = (() => {
+    // the recorded summary sits beside the transcript (image runs) or in the date folder (the website run)
+    for (const p of [join(dirname(transcriptPath), "heal-live.json"), join(root, "docs/runs", runDate, "heal-live.json")]) {
+      try { return JSON.parse(readFileSync(p, "utf8")) as { summary?: { accepted?: number; refused?: number; redBefore?: number; redAfter?: number; calls?: number; stopReason?: string; tokensSpent?: number } }; } catch {}
+    }
+    return null;
+  })();
+  // An image source: extract the picture and build its library instead of the website.
+  const imageArg = arg("--image");
+  const imageSlug = arg("--slug", "image-mockup")!;
+  const imagePath = imageArg ? (isAbsolute(imageArg) ? imageArg : resolve(root, imageArg)) : null;
 
   console.log("dextractor replay:nexus · a REPLAY of recorded model output through the gate · no model call, no key\n");
   console.log(`  source     ${rel} (recorded ${transcript.at}; model ${transcript.model}, transport ${transcript.transport})`);
@@ -71,8 +81,14 @@ async function main(): Promise<void> {
     return j.result;
   };
 
-  await tool("extract_source", { ref: "https://justinperea.com", sourceId: "justinperea" });
-  await tool("build_system", { sources: [{ sourceId: "justinperea" }] });
+  if (imagePath) {
+    if (!existsSync(imagePath)) throw new Error(`image not found: ${imageArg}`);
+    execFileSync("node", ["--import", "tsx", "scripts/extract-image.ts", imagePath, imageSlug, "--label", imageSlug], { cwd: root, stdio: "ignore" });
+    await tool("build_system", { sources: [{ sourceId: imageSlug }] });
+  } else {
+    await tool("extract_source", { ref: "https://justinperea.com", sourceId: "justinperea" });
+    await tool("build_system", { sources: [{ sourceId: "justinperea" }] });
+  }
   await tool("generate_library");
   const pass1 = (await tool("run_grid")) as { tiles: { id: string; score: number }[]; total: number };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
@@ -112,18 +128,20 @@ async function main(): Promise<void> {
   if (recorded?.summary) console.log(`  recorded   ${recorded.summary.accepted} accepted, ${recorded.summary.refused} refused · red ${recorded.summary.redAfter} → ${matches ? "the replay matches the recorded run" : "the replay differs from the recorded run"}`);
 
   const now = new Date();
-  const outDir = join(root, "docs/runs", now.toISOString().slice(0, 10));
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "replay-nexus.json"), JSON.stringify({
+  const outArg = arg("--out");
+  const outFile = outArg ? (isAbsolute(outArg) ? outArg : join(root, outArg)) : join(root, "docs/runs", now.toISOString().slice(0, 10), "replay-nexus.json");
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, JSON.stringify({
     what: "replay:nexus — a REPLAY of recorded model output: the replies the Fireworks model returned through Nexus in the recorded heal:live run, submitted to the same gate in order, with no model call and no key",
     at: now.toISOString(),
     transcript: rel,
+    ...(imagePath ? { source: { kind: "image", image: relative(root, imagePath), slug: imageSlug } } : {}),
     transcriptNote: "Each reply links to its redacted transcript entry: the model served, token counts, latency, and the hunks it returned. No key or header is recorded.",
     recorded: recorded?.summary ?? null,
     attempts: log,
     summary: { replies: transcript.attempts.length, accepted, refused, skipped, redBefore: red(pass1.tiles), redAfter, matchesRecorded: matches },
   }, null, 2) + "\n");
-  console.log(`  log        docs/runs/${now.toISOString().slice(0, 10)}/replay-nexus.json · transcript ${rel}`);
+  console.log(`  log        ${relative(root, outFile)} · transcript ${rel}`);
 
   // Stop the engine and the app before restoring: the engine rewrites the feed.
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }

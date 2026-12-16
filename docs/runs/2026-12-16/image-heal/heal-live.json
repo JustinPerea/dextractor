@@ -1,0 +1,362 @@
+{
+  "what": "heal:live — a Fireworks model wrote fresh fixer rounds from the real defect packets, feeding each gate refusal and empty answer back to the model, and every patch went through the engine's gate",
+  "at": "2026-12-16T14:35:39.832Z",
+  "transport": "messages",
+  "model": "auto",
+  "base": "https://api.fireworks.ai/inference",
+  "limits": {
+    "roundsPerRow": 4,
+    "budgetTokens": 150000,
+    "maxTokensPerCall": 4000
+  },
+  "pass1": {
+    "total": 97,
+    "red": 19
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "calls": 7,
+      "inputTokens": 32011,
+      "outputTokens": 2476,
+      "accepted": 5,
+      "refused": 2,
+      "withoutHunks": 0,
+      "red": 11,
+      "green": 86
+    },
+    {
+      "round": 2,
+      "calls": 3,
+      "inputTokens": 15356,
+      "outputTokens": 6347,
+      "accepted": 2,
+      "refused": 1,
+      "withoutHunks": 0,
+      "red": 2,
+      "green": 95
+    },
+    {
+      "round": 3,
+      "calls": 1,
+      "inputTokens": 4957,
+      "outputTokens": 767,
+      "accepted": 0,
+      "refused": 1,
+      "withoutHunks": 0,
+      "red": 2,
+      "green": 95
+    },
+    {
+      "round": 4,
+      "calls": 1,
+      "inputTokens": 4791,
+      "outputTokens": 304,
+      "accepted": 0,
+      "refused": 1,
+      "withoutHunks": 0,
+      "red": 2,
+      "green": 95
+    }
+  ],
+  "attempts": [
+    {
+      "row": "Checkbox",
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 5215,
+      "outputTokens": 411,
+      "ms": 5355,
+      "hunks": 2,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
+          "new": "  width: var(--ref-space-6);\n  height: var(--ref-space-6);",
+          "reason": "H7: box hit target must be at least 24x24; use the 24px space token."
+        },
+        {
+          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box {",
+          "new": ".box[data-disabled], .box:disabled, .root[data-force-state=\"disabled\"] .box {",
+          "reason": "Pair the forced disabled state with the real :disabled pseudo-class in the same selector list."
+        }
+      ],
+      "reply": "[{\"old\": \"  width: var(--ref-space-4);\\n  height: var(--ref-space-4);\", \"new\": \"  width: var(--ref-space-6);\\n  height: var(--ref-space-6);\", \"reason\": \"H7: box hit target must be at least 24x24; use the 24px space token.\"}, {\"old\": \".box[data-disabled], .root[data-force-state=\\\"disabled\\\"] .box {\", \"new\": \".box[data-disabled], .box:disabled, .root[data-force-state=\\\"disabled\\\"] .box {\", \"reason\": \"Pair the forced disabled state with the real :disabled pseudo-class in the same selector list.\"}]"
+    },
+    {
+      "row": "TextField",
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4815,
+      "outputTokens": 441,
+      "ms": 10722,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 19,
+      "tilesAfter": 18,
+      "recheckMs": 1320,
+      "patch": [
+        {
+          "old": "  height: var(--component-input-height);\n  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
+          "new": "  min-height: var(--component-input-height);\n  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
+          "reason": "Replace fixed height with min-height so wrapped/zoomed content is not clipped or overlapping (H1/H3), and swap physical padding-left/right for logical padding-inline-start/end so RTL mirrors correctly (RTL)."
+        }
+      ],
+      "reply": "[{\"old\":\"  height: var(--component-input-height);\\n  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\",\"new\":\"  min-height: var(--component-input-height);\\n  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\",\"reason\":\"Replace fixed height with min-height so wrapped/zoomed content is not clipped or overlapping (H1/H3), and swap physical padding-left/right for logical padding-inline-start/end so RTL mirrors correctly (RTL).\"}]"
+    },
+    {
+      "row": "Tabs",
+      "round": 1,
+      "attempt": 1,
+      "served": "glm-5p3",
+      "inputTokens": 4372,
+      "outputTokens": 339,
+      "ms": 4130,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 18,
+      "tilesAfter": 15,
+      "recheckMs": 1999,
+      "patch": [
+        {
+          "old": ".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
+          "new": ".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }",
+          "reason": "Tabs overflow the tile and overlap each other because the flex list cannot wrap; allowing wrap keeps the list inside the tile and stops tab protrusion/overlap (H1, H2, H3)."
+        },
+        {
+          "old": "  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}",
+          "new": "  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}\n@media (prefers-reduced-motion: reduce) {\n  .indicator { transition: none; }\n}",
+          "reason": "M2: the indicator's transition must be off under prefers-reduced-motion: reduce."
+        }
+      ],
+      "reply": "[{\"old\": \".list { position: relative; display: flex; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }\",\"new\": \".list { position: relative; display: flex; flex-wrap: wrap; gap: var(--ref-space-1); border-bottom: var(--ref-border-width-thin) solid var(--semantic-border-default); }\",\"reason\":\"Tabs overflow the tile and overlap each other because the flex list cannot wrap; allowing wrap keeps the list inside the tile and stops tab protrusion/overlap (H1, H2, H3).\"},{\"old\": \"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\",\"new\": \"  transition: left var(--ref-motion-duration-fast) var(--ref-motion-easing-standard), width var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\\n@media (prefers-reduced-motion: reduce) {\\n  .indicator { transition: none; }\\n}\",\"reason\":\"M2: the indicator's transition must be off under prefers-reduced-motion: reduce.\"}]"
+    },
+    {
+      "row": "Button",
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4716,
+      "outputTokens": 352,
+      "ms": 10339,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 15,
+      "tilesAfter": 14,
+      "recheckMs": 2113,
+      "patch": [
+        {
+          "old": "  padding-left: var(--component-button-padding-inline-md);\n  padding-right: var(--component-button-padding-inline-md);",
+          "new": "  padding-inline-start: var(--component-button-padding-inline-md);\n  padding-inline-end: var(--component-button-padding-inline-md);",
+          "reason": "RTL: replace physical padding-left/padding-right with logical padding-inline-start/padding-inline-end using the same tokens"
+        }
+      ],
+      "reply": "[{\"old\":\"  padding-left: var(--component-button-padding-inline-md);\\n  padding-right: var(--component-button-padding-inline-md);\",\"new\":\"  padding-inline-start: var(--component-button-padding-inline-md);\\n  padding-inline-end: var(--component-button-padding-inline-md);\",\"reason\":\"RTL: replace physical padding-left/padding-right with logical padding-inline-start/padding-inline-end using the same tokens\"}]"
+    },
+    {
+      "row": "Select",
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4596,
+      "outputTokens": 107,
+      "ms": 1004,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 14,
+      "tilesAfter": 13,
+      "recheckMs": 2165,
+      "patch": [
+        {
+          "old": "  padding-left: var(--component-input-padding-inline);\n  padding-right: var(--component-input-padding-inline);",
+          "new": "  padding-inline-start: var(--component-input-padding-inline);\n  padding-inline-end: var(--component-input-padding-inline);",
+          "reason": "RTL: replace physical padding-left/padding-right with logical padding-inline-start/padding-inline-end, same token."
+        }
+      ],
+      "reply": "[{\"old\":\"  padding-left: var(--component-input-padding-inline);\\n  padding-right: var(--component-input-padding-inline);\",\"new\":\"  padding-inline-start: var(--component-input-padding-inline);\\n  padding-inline-end: var(--component-input-padding-inline);\",\"reason\":\"RTL: replace physical padding-left/padding-right with logical padding-inline-start/padding-inline-end, same token.\"}]"
+    },
+    {
+      "row": "Badge",
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 3779,
+      "outputTokens": 504,
+      "ms": 4209,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 13,
+      "tilesAfter": 11,
+      "recheckMs": 1884,
+      "patch": [
+        {
+          "old": ".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }",
+          "new": ".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }",
+          "reason": "H4: dark-theme danger text used --semantic-status-danger-fg (#ff9189) on the fixed light fill #e6efff (1.88:1); use the fixed ref token of the same role (--ref-color-danger-fg, #a20519), which is what the Rest/light theme already resolves to, so Rest invariants and pixels are unchanged."
+        }
+      ],
+      "reply": "[{\"old\": \".danger { background-color: var(--component-badge-fill-danger); color: var(--semantic-status-danger-fg); border-color: var(--semantic-status-danger-border); }\", \"new\": \".danger { background-color: var(--component-badge-fill-danger); color: var(--ref-color-danger-fg); border-color: var(--semantic-status-danger-border); }\", \"reason\": \"H4: dark-theme danger text used --semantic-status-danger-fg (#ff9189) on the fixed light fill #e6efff (1.88:1); use the fixed ref token of the same role (--ref-color-danger-fg, #a20519), which is what the Rest/light theme already resolves to, so Rest invariants and pixels are unchanged.\"}]"
+    },
+    {
+      "row": "Switch",
+      "round": 1,
+      "attempt": 1,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4518,
+      "outputTokens": 322,
+      "ms": 9794,
+      "hunks": 1,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } }\n@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }",
+          "reason": "M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce"
+        }
+      ],
+      "reply": "[{\"old\":\".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"new\":\".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } }\\n@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }\",\"reason\":\"M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce\"}]"
+    },
+    {
+      "row": "Checkbox",
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5889,
+      "outputTokens": 3093,
+      "ms": 22759,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 11,
+      "tilesAfter": 3,
+      "recheckMs": 2032,
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": "  width: var(--ref-space-4);\n  height: var(--ref-space-4);",
+          "new": "  width: var(--ref-space-4);\n  min-width: var(--ref-space-6);\n  height: var(--ref-space-4);\n  min-height: var(--ref-space-6);",
+          "reason": "H7: box hit target must be at least 24x24; raise the box to the 24px space token via min-width/min-height (no fixed height change)."
+        },
+        {
+          "old": ".box[data-disabled], .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".box[data-disabled], .box:disabled, .root[data-force-state=\"disabled\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\n.root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "reason": "Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for both the box (.box:disabled) and the label (.root:disabled .label), fixing UNPAIRED_FORCE_STATE."
+        }
+      ],
+      "reply": "[{\"old\":\"  width: var(--ref-space-4);\\n  height: var(--ref-space-4);\",\"new\":\"  width: var(--ref-space-4);\\n  min-width: var(--ref-space-6);\\n  height: var(--ref-space-4);\\n  min-height: var(--ref-space-6);\",\"reason\":\"H7: box hit target must be at least 24x24; raise the box to the 24px space token via min-width/min-height (no fixed height change).\"},{\"old\":\".box[data-disabled], .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"new\":\".box[data-disabled], .box:disabled, .root[data-force-state=\\\"disabled\\\"] .box { background-color: var(--semantic-disabled-bg); border-color: var(--semantic-disabled-border); }\\n.indicator { line-height: var(--ref-font-lineHeight-tight); }\\n.text { display: flex; flex-direction: column; gap: var(--ref-space-1); }\\n.visuallyHidden { position: absolute; width: var(--ref-border-width-thin); height: var(--ref-border-width-thin); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }\\n.label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n.description { font-size: var(--ref-font-size-xs); color: var(--semantic-fg-muted); }\\n.root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\",\"reason\":\"Pair the forced disabled state with the real :disabled pseudo-class in the same selector list for both the box (.box:disabled) and the label (.root:disabled .label), fixing UNPAIRED_FORCE_STATE.\"}]"
+    },
+    {
+      "row": "TextField",
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4703,
+      "outputTokens": 2855,
+      "ms": 9761,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 3,
+      "tilesAfter": 2,
+      "recheckMs": 1683,
+      "patch": [
+        {
+          "old": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }",
+          "new": ".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; overflow-wrap: break-word; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }",
+          "reason": "The root's automatic min-width let it grow to max-content inside the tile, so label/help text protruded past the tile and the controls rendered wider than their cell and overlapped neighbours. min-width: 0 lets the root shrink to its container, and the inherited overflow-wrap: break-word lets long words wrap instead of escaping, without clipping or hiding any content."
+        }
+      ],
+      "reply": "[{\"old\":\".root { display: flex; flex-direction: column; gap: var(--ref-space-1); font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\",\"new\":\".root { display: flex; flex-direction: column; gap: var(--ref-space-1); min-width: 0; overflow-wrap: break-word; font-family: var(--ref-font-family-sans); font-weight: var(--ref-font-weight-regular); }\",\"reason\":\"The root's automatic min-width let it grow to max-content inside the tile, so label/help text protruded past the tile and the controls rendered wider than their cell and overlapped neighbours. min-width: 0 lets the root shrink to its container, and the inherited overflow-wrap: break-word lets long words wrap instead of escaping, without clipping or hiding any content.\"}]"
+    },
+    {
+      "row": "Switch",
+      "round": 2,
+      "attempt": 2,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4764,
+      "outputTokens": 399,
+      "ms": 2000,
+      "hunks": 1,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }",
+          "new": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } .thumb { transition: none; } }",
+          "reason": "M2: disable the track background-color and thumb inset-inline-start transitions under prefers-reduced-motion: reduce; anchored on the neutral .label rule so the disabled-state label selector is not part of the hunk"
+        }
+      ],
+      "reply": "[{\"old\":\".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\",\"new\":\".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } .thumb { transition: none; } }\",\"reason\":\"M2: disable the track background-color and thumb inset-inline-start transitions under prefers-reduced-motion: reduce; anchored on the neutral .label rule so the disabled-state label selector is not part of the hunk\"}]"
+    },
+    {
+      "row": "Switch",
+      "round": 3,
+      "attempt": 3,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4957,
+      "outputTokens": 767,
+      "ms": 21166,
+      "hunks": 2,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": "  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}",
+          "new": "  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } }",
+          "reason": "M2: turn off the track background-color transition under prefers-reduced-motion: reduce; anchored on the track transition line so no force-state selector appears in the hunk"
+        },
+        {
+          "old": "  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}",
+          "new": "  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\n}\n@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }",
+          "reason": "M2: turn off the thumb inset-inline-start transition under prefers-reduced-motion: reduce"
+        }
+      ],
+      "reply": "[{\"old\":\"  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\",\"new\":\"  transition: background-color var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } }\",\"reason\":\"M2: turn off the track background-color transition under prefers-reduced-motion: reduce; anchored on the track transition line so no force-state selector appears in the hunk\"},{\"old\":\"  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\",\"new\":\"  transition: inset-inline-start var(--ref-motion-duration-fast) var(--ref-motion-easing-standard);\\n}\\n@media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }\",\"reason\":\"M2: turn off the thumb inset-inline-start transition under prefers-reduced-motion: reduce\"}]"
+    },
+    {
+      "row": "Switch",
+      "round": 4,
+      "attempt": 4,
+      "served": "glm-5p3",
+      "inputTokens": 4791,
+      "outputTokens": 304,
+      "ms": 3837,
+      "hunks": 2,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .track[data-disabled], .root[data-force-state=\"disabled\"] .track",
+      "feedback": "refusal: UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "patch": [
+        {
+          "old": ".root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "new": ".root:disabled .label, .root[data-force-state=\"disabled\"] .label { color: var(--semantic-disabled-fg); }",
+          "reason": "Pair the forced disabled label selector with the real :disabled state on the same subject (.root:disabled .label) so no force-state selector stands alone"
+        },
+        {
+          "old": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }",
+          "new": ".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } .thumb { transition: none; } }",
+          "reason": "M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce, anchored on the neutral .label rule"
+        }
+      ],
+      "reply": "[\n  {\"old\": \".root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\", \"new\": \".root:disabled .label, .root[data-force-state=\\\"disabled\\\"] .label { color: var(--semantic-disabled-fg); }\", \"reason\": \"Pair the forced disabled label selector with the real :disabled state on the same subject (.root:disabled .label) so no force-state selector stands alone\"},\n  {\"old\": \".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\", \"new\": \".label { font-size: var(--ref-font-size-sm); color: var(--semantic-fg-primary); }\\n@media (prefers-reduced-motion: reduce) { .track { transition: none; } .thumb { transition: none; } }\", \"reason\": \"M2: turn off the track and thumb transitions under prefers-reduced-motion: reduce, anchored on the neutral .label rule\"}\n]"
+    }
+  ],
+  "summary": {
+    "accepted": 7,
+    "refused": 5,
+    "withoutHunks": 0,
+    "calls": 12,
+    "rounds": 4,
+    "stopReason": "rounds per row used",
+    "redBefore": 19,
+    "redAfter": 2,
+    "inputTokens": 57115,
+    "outputTokens": 9894,
+    "tokensSpent": 67009,
+    "estimatedCostUsdAtListPrice": 0.116
+  },
+  "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers. Input token counts are as the endpoint reports them; a cached prefix can show as 1 input token."
+}
