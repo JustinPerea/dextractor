@@ -7,8 +7,8 @@
 // --remote clones the public repository instead of the local tree, so the check
 // tests what a judge actually fetches.
 //
-// --core is the fast judge path (about five minutes): clone, npm ci, vite
-// build, demo:extract, replay:nexus, check:motion, extract:tokens, npm test,
+// --core is the fast judge path (about six minutes): clone, npm ci, vite
+// build, demo:extract, replay:nexus, replay:image, check:motion, extract:tokens, npm test,
 // policy check, check:storybook, check:replay, check:swap and npm run demo. The full table adds the heal replays for justinperea.com,
 // Mantine, Radix Themes, Chakra UI and the Storybook kit, the rc-switch
 // walkthrough and the token-regression pairs.
@@ -60,6 +60,7 @@ try {
     run("vite build", "npx", ["--no-install", "vite", "build", "--config", "app/vite.config.ts"]);
     run("demo:extract (no keys)", "npm", ["run", "demo:extract"], noKeys);
     run("replay:nexus (recorded Nexus replies through the gate, no model)", "npm", ["run", "replay:nexus"], noKeys);
+    run("replay:image (recorded Nexus replies for the image library through the gate, no model)", "npm", ["run", "replay:image"], noKeys);
     run("check:motion", "npm", ["run", "check:motion"]);
     run("extract:tokens", "npx", ["--no-install", "tsx", "scripts/extract-tokens.ts", "spec/fixtures/tokens-source/design-tokens.json", "token-source"]);
     run("npm test", "npm", ["test"]);

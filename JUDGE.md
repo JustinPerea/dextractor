@@ -10,9 +10,9 @@ Node 22, `npm install` and `npx playwright install chromium` first (if `npx` is 
 4. **`npm run demo:extract`** (about 75 s, no keys): the headless judge path — 19 red of 97, seven patches accepted to 97 of 97, swap to a second brand at 97 of 97, restores the tree.
 5. **`npm run replay:nexus`** (about a minute, no keys): **a replay of recorded model output**, labelled as such — the replies the Fireworks model returned through Nexus in the recorded `heal:live` run go to the same gate in the order they were received (7 accepted, 3 refused, 3 replies without hunks, 97 of 97 green, the same result the recorded run reached). Each reply prints the served model, its input and output tokens, its latency and the gate decision, and links to its entry in the redacted transcript (`docs/runs/2026-12-16/heal-live-transcript.json`). No model is called; the live path with your own key is `heal:live` above.
 6. **`npm run demo:image`** (about 45 s, no keys): a picture takes the same path a website does — see [Reading an image](#reading-an-image).
-7. **`npm run check:judge -- --core`** (about 5 minutes plus npm install): the 13-step pass/fail table from a fresh clone — clone, npm ci, vite build, demo:extract, replay:nexus, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap and npm run demo.
+7. **`npm run check:judge -- --core`** (about 6 minutes plus npm install): the 14-step pass/fail table from a fresh clone — clone, npm ci, vite build, demo:extract, replay:nexus, replay:image, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap and npm run demo.
 
-That is the five minutes. With more time: `npm run demo:mantine`, `demo:radix`, `demo:chakra`, `demo:storybook` (about 1 to 2.5 minutes each), `npm run check:storybook-custom` (a team's own stories folder), `npm run check:walkthrough`, and `npm run check:judge -- --remote` (the full 21-step table, about 17 minutes).
+That is the five minutes. With more time: `npm run demo:mantine`, `demo:radix`, `demo:chakra`, `demo:storybook` (about 1 to 2.5 minutes each), `npm run check:storybook-custom` (a team's own stories folder), `npm run check:walkthrough`, and `npm run check:judge -- --remote` (the full 22-step table, about 18 minutes).
 
 ## Run it
 
@@ -85,8 +85,8 @@ Two live paths run on your own key and exit 2 without one: `FIREWORKS_API_KEY=<k
 
 ```sh
 npm test                    # 260 tests
-npm run check:judge -- --core  # the judge path in a scratch clone in about five minutes plus npm install, as a pass/fail table (13 steps: clone, npm ci, vite build, demo:extract, replay:nexus, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap, npm run demo)
-npm run check:judge -- --remote # the full 21-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 17 minutes)
+npm run check:judge -- --core  # the judge path in a scratch clone in about six minutes plus npm install, as a pass/fail table (14 steps: clone, npm ci, vite build, demo:extract, replay:nexus, replay:image, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap, npm run demo)
+npm run check:judge -- --remote # the full 22-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 18 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
 npm run check:motion        # every transition names the motion tokens, not a literal

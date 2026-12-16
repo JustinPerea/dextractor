@@ -8,7 +8,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 - **Who and what:** a design-systems team adopting a look from a reference — a rebrand, a client's site, a mood board — gets tokens that match at one width in one language and finds the breakage at 320 px, 200% zoom, RTL, dark mode and long copy later, screen by screen.
 - **What Dextractor does:** measures the reference into DTCG tokens that each say whether they were measured or derived, generates a ten-component library and two screens, scores 97 tiles, and heals the failing rows through a gate that refuses any patch that worsens a tile or a screen. A healed library keeps its fixes when another brand's tokens are swapped in.
-- **What a judge can run in five minutes:** [JUDGE.md](JUDGE.md) opens with the tour; `npm run demo:extract` is the headless judge path (about 75 to 95 s, no keys); `npm run demo:image` takes a picture through the same path (about 40 s, no keys); `npm run replay:nexus` replays the recorded Nexus replies through the gate (no keys); `npm run check:judge -- --core` is the 13-step pass/fail table from a fresh clone.
+- **What a judge can run in five minutes:** [JUDGE.md](JUDGE.md) opens with the tour; `npm run demo:extract` is the headless judge path (about 75 to 95 s, no keys); `npm run demo:image` takes a picture through the same path (about 40 s, no keys); `npm run replay:nexus` replays the recorded Nexus replies through the gate (no keys); `npm run replay:image` does the same for the image route's heal; `npm run check:judge -- --core` is the 14-step pass/fail table from a fresh clone.
 - **What it does not claim:** see [Where the red tiles come from](#where-the-red-tiles-come-from) and [Limits a judge should know](JUDGE.md#limits-a-judge-should-know).
 
 ## What it does for a team
@@ -188,7 +188,7 @@ npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
 npm run check:judge -- --core  # the fast judge path from a fresh clone in a scratch folder: install, build,
-                        # demo:extract, replay:nexus, tests, check:storybook, npm run demo (13 steps, about five minutes plus npm install)
+                        # demo:extract, replay:nexus, replay:image, tests, check:storybook, npm run demo (14 steps, about six minutes plus npm install)
 ```
 
 On the grid page, **Run** scores any public URL, and **Replay heal** replays the accepted patches for the library picked in the Library menu through the gate, in the browser, with no CLI and no Claude session: our library turns 20 red tiles to 97 of 97 green in about 15 s (7 accepted, 0 refused; a second press replays the same seven); Mantine mounts and ends at 80 of 97 with its 16 policy-accepted Badge and orders tiles amber, Button@motion red, and the policy reason listed under the matrix (10 accepted, 0 refused, about 50 s); Radix Themes, Chakra UI and the Storybook sample kit are in the same menu; **Restore** puts our pass-1 grid back. **Swap to goodmachines.ai** extracts goodmachines.ai and swaps its tokens onto the current library, which keeps its healed look files: the grid stays 97 of 97 green with 97 of 97 carried and 0 new failures in about 30 s, and the button then reads Swap to justinperea.com to swap back the same way. Every patch goes through `submit_patch` — the gate is the only path a patch takes.
@@ -250,8 +250,8 @@ npm run grid            # score all 97 tiles, check determinism and recheck, wri
 npm run check:fixtures  # every red rule fixture fails and every green one passes
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
-npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 21 steps
-npm run check:judge -- --core  # the fast path: the 13 steps above that fit in about five minutes plus npm install (add --remote to clone GitHub)
+npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 22 steps
+npm run check:judge -- --core  # the fast path: the 14 steps above that fit in about six minutes plus npm install (add --remote to clone GitHub)
 npm run check:determinism # extract the same site twice and compare tokens and tiles (needs npm run engine:full and npm run dev running)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
