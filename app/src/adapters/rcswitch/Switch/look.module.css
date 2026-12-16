@@ -1,0 +1,17 @@
+/* rc-switch (MIT), mounted by the adapter as the bring-your-own-repo
+   walkthrough sample. The part classes are attached to rc-switch's elements
+   through className; the heal fills them with reference tokens. rc-switch's
+   own stylesheet paints with literals (#ccc, #fff, 22px, 44px), which is what
+   the grid's findings will be about. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ref-space-2);
+  font-family: var(--ref-font-family-sans);
+}
+
+.track {
+}
+
+.label {
+}

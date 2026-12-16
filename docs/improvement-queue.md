@@ -342,3 +342,8 @@ Top remaining piece needing nothing from Justin: healed the bundled demo site (t
 ## Round 36 (Dec 15): a fresh judge's five proposals and the fixer-turn benchmark
 
 Proposals: (1) benchmark the real fixer workload on Fireworks streaming (1 piece); (2) fold demo:heal into the judge path (0.5); (3) public PRs for the healed libraries (out: demo repo stays private); (4) bring-your-own-repo walkthrough (1); (5) a 15-20 s gate-refusal clip (0.5). Ranked by impact and risk, built (1): `npm run bench:nexus` measured a fixer-shaped streaming request — auto served deepseek-v4p1-flash-1214-ultrafast on 4 of 6 at a median 790 tok/s whole-request against glm-5p3's 90 tok/s (8.8x; model plus Ultra-fast, not isolated), firerouter served glm-5p3 on all six; log `2026-12-16/bench-nexus.json`, section in `speed.md`. Also restored the README's commands block that round 32 had swallowed.
+
+## Round 37 (Dec 15): the heal in the judge path, the walkthrough
+
+1. `npm run demo:extract` now heals the bundled demo site before the swap (6 accepted, 85 of 85 green, then 85 of 85 after the swap); fixpack in `spec/fixtures/fixpack-demo/`.
+2. `docs/adapter-walkthrough.md` + a worked example on rc-switch 4.1.0 (MIT) in the Switch row (42 at rest to 0, 2 accepted, 4 refused); `npm run check:walkthrough` replays it and is in `check:judge` (13 steps). Log `adapter/rcswitch-walkthrough.json`.

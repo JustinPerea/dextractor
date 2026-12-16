@@ -1,0 +1,10 @@
+{
+  "library": "rc-switch",
+  "package": "rc-switch",
+  "version": "4.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/react-component/switch",
+  "rows": {
+    "Switch": "Switch"
+  }
+}

@@ -114,8 +114,8 @@
     "healed": {
       "greenAfter": 85,
       "accepted": 6,
-      "reverted": 1,
-      "note": "one heal round with six fixers on the bundled demo site tokens, December 15, 2026 (round 35); npm run demo:extract still stops at pass 1 by design"
+      "reverted": 0,
+      "note": "one heal round with six fixers on the bundled demo site tokens, December 15, 2026; the accepted patches are spec/fixtures/fixpack-demo/ and npm run demo:extract replays them through the gate, then swaps to the second brand at 85 of 85"
     }
   }
 }

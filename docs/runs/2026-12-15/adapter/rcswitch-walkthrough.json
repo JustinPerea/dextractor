@@ -1,0 +1,47 @@
+{
+  "what": "The bring-your-own-repo walkthrough sample: rc-switch 4.1.0 (MIT) mounted in the Switch row under the adapter contract, scored against justinperea.com and healed through the gate, December 15, 2026 (round 37)",
+  "sample": {
+    "name": "rc-switch",
+    "package": "rc-switch",
+    "version": "4.1.0",
+    "license": "MIT",
+    "homepage": "https://github.com/react-component/switch",
+    "why": "a small public MIT React 19 switch component with plain CSS classes, used as the walkthrough's worked example"
+  },
+  "adapter": "app/src/adapters/rcswitch/ (adapter.json, shared.tsx, Switch/function.tsx, Switch/look.module.css): about 60 lines",
+  "before": {
+    "switchTiles": {
+      "Switch@rest": 42,
+      "Switch@w320": 42,
+      "Switch@zoom200": 12,
+      "Switch@long": 42,
+      "Switch@rtl": 42,
+      "Switch@dark": 42,
+      "Switch@maxdata": 42
+    },
+    "red": 7,
+    "totalGridRed": 29,
+    "note": "the grid's other 15 red tiles are the shipped pass-1 library rows"
+  },
+  "heal": {
+    "accepted": 2,
+    "refused": 4,
+    "greenAfter": {
+      "Switch@rest": 0,
+      "Switch@w320": 0,
+      "Switch@zoom200": 0,
+      "Switch@long": 0,
+      "Switch@rtl": 0,
+      "Switch@dark": 0,
+      "Switch@maxdata": 0
+    },
+    "note": "one fixer: min-width/min-height on .track to --ref-space-6, the reference font/size/line-height, and a focus ring on the button's real and forced focus states; outline longhand because rc-switch's own rule resets the shorthand"
+  },
+  "healedFile": "spec/fixtures/fixpack-rcswitch/Switch.css",
+  "check": {
+    "command": "npm run check:walkthrough",
+    "result": "mounted Switch row: 7 of 7 tiles red, rest 42; heal accepted; Switch row 0 of 7 tiles red; restored",
+    "note": "run from a fresh clone of the public repository"
+  },
+  "doc": "docs/adapter-walkthrough.md"
+}

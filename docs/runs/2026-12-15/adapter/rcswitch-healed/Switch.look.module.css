@@ -1,0 +1,39 @@
+/* rc-switch (MIT), mounted by the adapter as the bring-your-own-repo
+   walkthrough sample. The part classes are attached to rc-switch's elements
+   through className; the heal fills them with reference tokens. rc-switch's
+   own stylesheet paints with literals (#ccc, #fff, 22px, 44px), which is what
+   the grid's findings will be about. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ref-space-2);
+  font-family: var(--ref-font-family-sans);
+}
+
+.track {
+  min-width: var(--ref-space-6);
+  min-height: var(--ref-space-6);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-sm);
+  line-height: var(--ref-font-lineHeight-normal);
+}
+
+.track:focus-visible,
+.track:focus,
+.root:focus-within .track,
+.root:focus-visible .track,
+.root[data-force-state="focus"] .track,
+.root[data-force-state="focus-visible"] .track,
+.root[data-force-state="focus-within"] .track,
+.track[data-force-state="focus"],
+.track[data-force-state="focus-visible"],
+.track[data-focus],
+.track[data-focus-visible] {
+  outline-width: var(--ref-border-width-thick);
+  outline-style: solid;
+  outline-color: var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thin);
+}
+
+.label {
+}

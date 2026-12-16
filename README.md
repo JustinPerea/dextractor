@@ -35,7 +35,7 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site is the one `npm run demo:extract` scores; that judge path stops at pass 1 by design, and the demo site row's heal was run separately. The justinperea.com row is the website. The last three rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site is the one `npm run demo:extract` scores, heals (the accepted patches replayed through the gate) and swaps; the justinperea.com row is the website. The last three rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
 
 Every row links to its log in the last column; `docs/runs/README.md` indexes every other figure. The wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
@@ -55,7 +55,7 @@ Every row links to its log in the last column; `docs/runs/README.md` indexes eve
 | the stripe screenshot with a vision pass | 16 of 85 | 85 of 85 (8 patches accepted, 0 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | a mood board clip, as a video | 15 of 85 | 85 of 85 (7 patches accepted, 1 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
-| the bundled demo site, from `npm run demo:extract` | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored; `demo:extract` itself still stops at pass 1) | [other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
+| the bundled demo site, from `npm run demo:extract` | 14 of 85 | 85 of 85 (6 patches accepted, 0 restored; replayed by `demo:extract`, and 85 of 85 again after the swap to the second brand) | [other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | Mantine 9.9.1 (MIT), an outside library in all ten rows | 85 of 85 | 71 of 85 (Badge not healed: its type is Mantine's and G5 freezes type) | [adapter/gate-screens.json](docs/runs/2026-12-15/adapter/gate-screens.json), [adapter/mantine-cleanup.json](docs/runs/2026-12-15/adapter/mantine-cleanup.json) |
 | Radix Themes 3.3.0 (MIT), an outside library in nine rows (our Select keeps the tenth) | 79 of 85 | 85 of 85 | [adapter/radix.json](docs/runs/2026-12-15/adapter/radix.json) |
 | Chakra UI 3.38.0 (MIT), an outside library in all ten rows | 85 of 85 | 85 of 85 | [adapter/chakra.json](docs/runs/2026-12-15/adapter/chakra.json) |
@@ -99,8 +99,9 @@ npm run demo:radix      # a second outside library: Radix Themes (MIT) mounted i
 npm run demo:chakra     # a third outside library: Chakra UI (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
-                        # system, generates the library, scores 85 tiles, swaps the tokens to
-                        # reference B and scores again. Restores the files it wrote.
+                        # system, generates the library, scores 85 tiles (14 red), replays the
+                        # accepted heal patches through the gate (85 green), swaps the tokens to
+                        # reference B and scores again (85 green). Restores the files it wrote.
 npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change):
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
@@ -135,7 +136,7 @@ Three widely used MIT component libraries are mounted in the grid rows under one
 
 How a row is mounted: the reference's tokens reach the library through an `--adapter-*` bridge in each look file (each a single `var()` of one of our tokens, the only custom-property shape the gate's AC11 allows), mapped onto the library's variables. Mantine's `classNames` and `attributes` props, and Radix's `className`, carry our part names onto the library's inner elements. Every healed look file is a single local class with reference tokens only: no doubled selectors, no library-generated class names, no position-based selectors. The healed Mantine library is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on a private demo repository: a judge cannot open it, and CI does not run there (GitHub refuses Actions jobs on this account for billing reasons). The same files are public under `docs/runs/2026-12-15/adapter/mantine-healed/`.
 
-A further library needs its own adapter module written against the same contract (`adapter.json`, one `function.tsx` and `look.module.css` per row, a shared module with the provider and variable mapping; described in `implementation-notes.md`, rounds 25 to 34). Three libraries are written: Mantine, Radix Themes and Chakra UI.
+A further library needs its own adapter module written against the same contract (`adapter.json`, one `function.tsx` and `look.module.css` per row, a shared module with the provider and variable mapping). Three libraries are written: Mantine, Radix Themes and Chakra UI. The step-by-step guide is [docs/adapter-walkthrough.md](docs/adapter-walkthrough.md), worked through on a small public sample (rc-switch, MIT, in the Switch row): `npm run check:walkthrough` mounts it, scores the row at 42, submits the healed look file through the gate and checks the row at 0 from a fresh clone (log: [adapter/rcswitch-walkthrough.json](docs/runs/2026-12-15/adapter/rcswitch-walkthrough.json)).
 
 `npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes; the whole-library path is above.
 
@@ -163,6 +164,7 @@ npm run check:judge     # the judge path end to end in a scratch clone, as a pas
 npm run check:determinism # extract the same site twice and compare tokens and tiles
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
+npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter against auto, by served model
 npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check
 npm test
@@ -182,7 +184,7 @@ A value the extractor did not measure is labelled `derived`, never `measured`. `
 | `generator/` | Normalizer, website route (robots gate), recipes and the component generator |
 | `app/` | Vite + React app: showcase, two screens, the grid UI |
 | `app/src/adapters/` | The adapter for outside libraries (Mantine, Radix Themes, Chakra UI): the contract, the token bridge and one folder per row |
-| `scripts/` | `demo:extract`, `demo:heal`, `demo:mantine`, `demo:radix`, `demo:chakra`, `extract:site`, `adapter`, `contact-sheet` and repo checks |
+| `scripts/` | `demo:extract` (the judge path: extract, score, heal, swap), `demo:heal`, `demo:mantine`, `demo:radix`, `demo:chakra`, `extract:site`, `adapter`, `contact-sheet`, `bench:nexus` and repo checks |
 | `extractions/` | Per-site extraction output from the website route (gitignored) |
 | `workspace/` | Generated tokens and component files, written only by the engine (not committed) |
 

@@ -6,8 +6,9 @@
 // It serves the bundled demo site under spec/fixtures/demo-site (two brands,
 // A and B), starts the full engine and the app, then runs the same tools the
 // video shows: extract A, build the system, generate the library, score the
-// 85-tile grid, swap the tokens to B and score again. Every step is the real
-// code path; nothing is faked and no model is called.
+// 85-tile grid, replay the accepted heal patches for the demo site through
+// the gate, swap the tokens to B and score again. Every step is the real code
+// path; nothing is faked and no model is called.
 //
 // Files it writes (extractions/, workspace/, app/public/grid-data.json,
 // app/src/generated/, docs/assets/) are restored at the end when they were
@@ -114,6 +115,33 @@ async function main(): Promise<void> {
   const redA = (gridA.tiles ?? []).filter((t: any) => t.score > 0).length;
   log(`  score A      ${gridA.total} tiles · ${gridA.total - redA} green · ${redA} red`);
 
+  // 4b. Heal: replay the patches the fixer subagents submitted for the demo
+  // site's tokens through the same gate (no model). The healed look files are
+  // spec/fixtures/fixpack-demo/.
+  const FIXPACK = join(root, "spec/fixtures/fixpack-demo");
+  const failingRows = [...new Set((gridA.tiles ?? []).filter((t: any) => t.score > 0).map((t: any) => t.id.split("@")[0]))] as string[];
+  let accepted = 0;
+  let refused = 0;
+  for (const name of failingRows) {
+    const healedPath = join(FIXPACK, `${name}.css`);
+    if (!existsSync(healedPath)) continue;
+    const file = join(root, "app/src/generated/library", name, "look.module.css");
+    const before = readFileSync(file, "utf8");
+    const after = readFileSync(healedPath, "utf8");
+    if (before === after) continue;
+    const out = await tool(enginePort, "submit_patch", { file, hunks: [{ old: before, new: after, reason: `replay of the accepted fix for ${name}` }] });
+    if (out.accepted) {
+      accepted++;
+      log(`  accepted     ${name.padEnd(11)} recheck ${out.recheckMs} ms`);
+    } else {
+      refused++;
+      log(`  refused      ${name.padEnd(11)} ${String(out.why ?? "").slice(0, 80)}`);
+    }
+  }
+  const gridHealed = await tool(enginePort, "run_grid");
+  const redHealed = (gridHealed.tiles ?? []).filter((t: any) => t.score > 0).length;
+  log(`  heal         ${accepted} accepted, ${refused} refused · ${gridHealed.total} tiles · ${gridHealed.total - redHealed} green · ${redHealed} red`);
+
   // 5. Extract reference B, then swap the tokens to it and score again. The
   // library stays A's; only tokens.css and meta.json change.
   const b = await tool(enginePort, "extract_source", { ref: siteB, sourceId: "demo-b" });
@@ -123,8 +151,9 @@ async function main(): Promise<void> {
   const redB = (gridB.tiles ?? []).filter((t: any) => t.score > 0).length;
   log(`  swap to B    ${siteB}`);
   log(`  score B      ${gridB.total} tiles · ${gridB.total - redB} green · ${redB} red · ${swap.carriedOver?.length ?? 0} of 85 tiles stayed green through the swap`);
-  log("\nThis is pass 1 of a real site: no keys, no accounts, no model call. The heal loop");
-  log("(six fixers through the gate) needs Claude Code under Nexus; it is in the video.");
+  log("\nThis is the judge path: no keys, no accounts, no model call. The heal replays the");
+  log("patches the fixer subagents submitted for the demo site through the same gate; the");
+  log("live heal (fixers writing patches) needs Claude Code under Nexus and is in the video.");
 
   if (wasClean) restore();
   else log("  note         the tree had local changes before the run, so nothing was restored");

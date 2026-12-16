@@ -20,7 +20,7 @@ Each figure in the README and the overview page traces to a file here or is prin
 | excalidraw.com | 15 | `2026-12-15/known-sites/robustness.json` |
 | supabase.com | 16 after the weight fix (79 before) | `2026-12-15/known-sites/robustness.json` |
 
-The bundled demo site that `npm run demo:extract` scores shows 14 red of 85; it is a different site from any row above and its output is printed by the command itself, not logged here.
+The bundled demo site that `npm run demo:extract` scores shows 14 red of 85 at pass 1 and 85 of 85 after the heal it replays (6 patches accepted) and again after the swap; it is a different site from any row above, its output is printed by the command itself, and its heal is recorded in `2026-12-15/known-sites/other-sources.json` (`demoSite`).
 
 The other sources (picture, vision read, merge, clip, token file, brand-guide PDF) are scored in `2026-12-15/known-sites/other-sources.json`, the bounded crawl of vercel.com in `2026-12-15/known-sites/crawl-vercel.json` (with its score in `other-sources.json`), and the swap pairs are in `2026-12-15/known-sites/swap-pairs.json`.
 
@@ -56,6 +56,7 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 | Mantine healed (round 27) | 85 red to 71 of 85 green, total 28; 20 accepted, 11 refused (an earlier run, superseded by rounds 28 and 29); Badge not healed (Mantine's type, G5) | `2026-12-15/adapter/mantine-piece3.json` |
 | Radix Themes (MIT) mounted in nine rows and healed (round 31) | 79 of 85 red to 85 of 85 green; Select not mounted (Radix positions its list outside its tile); `demo:radix` replays it | `2026-12-15/adapter/radix.json`, `adapter/radix-healed/` |
 | Chakra UI (MIT) mounted in all ten rows (round 33, piece 1) | 85 of 85 red unhealed, total 1,296; Emotion styles are layered, so a single local class overrides them | `2026-12-15/adapter/chakra-piece1.json` |
+| The bring-your-own-repo walkthrough on rc-switch (MIT), Switch row (round 37) | mounted: 7 of 7 tiles red, rest 42; heal accepted (2 accepted, 4 refused); row 0 of 7 tiles red; `npm run check:walkthrough` replays it from a fresh clone | `2026-12-15/adapter/rcswitch-walkthrough.json` |
 | Chakra UI healed through the gate (round 34) | 85 of 85 red to 85 of 85 green (total 0); 20 accepted, 17 refused; hygiene clean; `demo:chakra` replays it | `2026-12-15/adapter/chakra.json`, `adapter/chakra-healed/` |
 | G4 scopes the screens; Mantine re-healed under it (round 29, the run behind the README's Mantine row) | 13 accepted, 3 refused (orders@w320), 71 of 85 green; the replay submits the 10 changed look files; our heal 6 of 6 | `2026-12-15/adapter/gate-screens.json` |
 | Mantine re-healed with clean patches (round 28) | 85 red to 71 of 85 green, total 28; 12 accepted patches in the final files, 0 refused; no doubled selectors, literals or generated class names; PR #3 on the demo repo | `2026-12-15/adapter/mantine-cleanup.json`, `adapter/mantine-healed/` |
