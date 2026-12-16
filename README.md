@@ -83,7 +83,7 @@ Six source kinds run the same loop. A website is measured with dembrandt behind 
 
 ## Run it
 
-Requires Node 22 or later, and a Chromium build for Playwright (the extractor, the probes and the screenshots all run in a real browser):
+Requires Node 22 or later, and a Chromium build for Playwright (the extractor, the probes and the screenshots all run in a real browser). [JUDGE.md](JUDGE.md) opens with a five-minute tour: what to click, in what order, and what you should see.
 
 ```sh
 npm install

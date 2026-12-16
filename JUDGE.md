@@ -1,5 +1,17 @@
 # Dextractor in 60 seconds
 
+## The five-minute tour
+
+Node 22, `npm install` and `npx playwright install chromium` first. Then, in this order, with the times measured from a fresh clone on December 16, 2026:
+
+1. **`npm run demo:open`** (or `npm run demo` and open the printed grid URL; 15 to 30 s to start). The grid shows the shipped pass-1 library: **Green 70/85, 15 red**. Press **Replay heal**: in about 12 s the Gate log fills with six Accepted rows and the matrix turns **85 of 85 green** (6 accepted, 0 refused). The six patches go through the gate one by one from the browser, no CLI and no session.
+2. **Pick `Mantine 9.9.1` in the Library menu and press Replay heal** (about 36 s): the adapter mounts, ten patches go through the gate, and the grid ends at **71 of 85** with the 14 Badge and orders tiles **amber** — accepted by `policy.json`, the reason listed under the matrix. Press **Restore** and our pass-1 grid is back (70 of 85).
+3. **Heal our library again (Replay heal), then press `Swap to goodmachines.ai`** (about 28 s): the reference line reads goodmachines, the grid is still **85 of 85 green**, and the status says **85 of 85 carried, 0 new failures** — the healed look files stay, the tokens changed. `Swap to justinperea.com` swaps back the same way. Ctrl-C in the terminal restores the generated library.
+4. **`npm run demo:extract`** (about 75 s, no keys): the headless judge path — 14 red, six patches accepted to 85 of 85, swap to a second brand at 85 of 85, restores the tree.
+5. **`npm run check:judge -- --core`** (about 4 minutes plus npm install): the 12-step pass/fail table from a fresh clone — clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap and npm run demo.
+
+That is the five minutes. With more time: `npm run demo:mantine`, `demo:radix`, `demo:chakra`, `demo:storybook` (about 1 to 2.5 minutes each), `npm run check:storybook-custom` (a team's own stories folder), `npm run check:walkthrough`, and `npm run check:judge -- --remote` (the full 20-step table, about 16 minutes).
+
 ## Run it
 
 ```sh
