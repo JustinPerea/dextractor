@@ -336,3 +336,5 @@ Short trial of `demo:chakra`: ran clean and matched the logs; fixed stale two-li
 ## Round 35 (Dec 15): the tenth trial, a skeptical overclaim audit
 
 A fresh skeptical judge found 10 claims it could not trace or that logs contradicted; all fixed or logged: overview numbers reconciled (137 tokens, 71 of 85 demo site, seven known sites, github restored 0, three libraries), JUDGE test count 192, measured shares and crawl and PDF scores logged (`provenance-shares.json`, `crawl-vercel.json`, `other-sources.json`), speed.md extraction times aligned to stage-timings.json, second-round.json explained. Overview redeployed.
+
+Top remaining piece needing nothing from Justin: healed the bundled demo site (the last "not healed" row): 14 red to 85 of 85 in one round, 6 accepted, 1 refused, logged in `other-sources.json`. Every Results row now shows 85 of 85 after one heal round (Mantine 71 of 85 by design).

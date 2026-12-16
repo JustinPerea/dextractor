@@ -35,7 +35,7 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website. The last three rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site is the one `npm run demo:extract` scores; that judge path stops at pass 1 by design, and the demo site row's heal was run separately. The justinperea.com row is the website. The last three rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
 
 Every row links to its log in the last column; `docs/runs/README.md` indexes every other figure. The wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
@@ -55,7 +55,7 @@ Every row links to its log in the last column; `docs/runs/README.md` indexes eve
 | the stripe screenshot with a vision pass | 16 of 85 | 85 of 85 (8 patches accepted, 0 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | a mood board clip, as a video | 15 of 85 | 85 of 85 (7 patches accepted, 1 restored) | [known-sites/other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
-| the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 | printed by the command ([index](docs/runs/README.md)) |
+| the bundled demo site, from `npm run demo:extract` | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored; `demo:extract` itself still stops at pass 1) | [other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json) |
 | Mantine 9.9.1 (MIT), an outside library in all ten rows | 85 of 85 | 71 of 85 (Badge not healed: its type is Mantine's and G5 freezes type) | [adapter/gate-screens.json](docs/runs/2026-12-15/adapter/gate-screens.json), [adapter/mantine-cleanup.json](docs/runs/2026-12-15/adapter/mantine-cleanup.json) |
 | Radix Themes 3.3.0 (MIT), an outside library in nine rows (our Select keeps the tenth) | 79 of 85 | 85 of 85 | [adapter/radix.json](docs/runs/2026-12-15/adapter/radix.json) |
 | Chakra UI 3.38.0 (MIT), an outside library in all ten rows | 85 of 85 | 85 of 85 | [adapter/chakra.json](docs/runs/2026-12-15/adapter/chakra.json) |

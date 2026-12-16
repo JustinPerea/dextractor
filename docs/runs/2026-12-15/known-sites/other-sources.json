@@ -105,5 +105,17 @@
       "orders": 1
     },
     "note": "four pages read in 44.3 s of page time (10.6 + 9.8 + 9.9 + 14.0); colours and type merged by weight; crawl.json beside this file"
+  },
+  "demoSite": {
+    "source": "the bundled demo site (spec/fixtures/demo-site), demo-a tokens",
+    "tokens": 137,
+    "redAtPass1": 14,
+    "total": 85,
+    "healed": {
+      "greenAfter": 85,
+      "accepted": 6,
+      "reverted": 1,
+      "note": "one heal round with six fixers on the bundled demo site tokens, December 15, 2026 (round 35); npm run demo:extract still stops at pass 1 by design"
+    }
   }
 }
