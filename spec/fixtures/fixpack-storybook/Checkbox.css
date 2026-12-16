@@ -1,0 +1,18 @@
+/* Checkbox from the Storybook sample kit (MIT), mounted by the generic
+   Storybook adapter and healed through the gate. */
+.root { gap: var(--ref-space-2); }
+.box {
+  flex: none;
+  width: var(--ref-space-6);
+  height: var(--ref-space-6);
+  margin: 0;
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-xs);
+  accent-color: var(--semantic-accent-primary);
+}
+.label { line-height: var(--ref-font-lineHeight-tight); color: var(--semantic-fg-primary); }
+.description { color: var(--semantic-fg-muted); }
+.root[data-force-state="focus-visible"] .box, .root .box:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thin);
+}

@@ -1,0 +1,21 @@
+/* Button from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. StoryRow passes .root as className and
+   the other classes as classNames; the kit paints with literals and this file
+   reaches them with the reference's tokens. */
+.root {
+  gap: var(--ref-space-2);
+  padding-block: var(--ref-space-2);
+  padding-inline: var(--ref-space-4);
+  line-height: var(--ref-font-lineHeight-tight);
+}
+.root[data-size="sm"] {
+  min-height: var(--ref-space-6);
+  padding-block: var(--ref-space-1);
+  padding-inline: var(--ref-space-2);
+}
+.root[data-tone="ghost"] .label { color: var(--semantic-accent-primary); }
+.root[data-force-state="focus-visible"], .root:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thick);
+}
+.root[data-force-state="disabled"] .label, .root:disabled .label { color: var(--ref-color-neutral-700); }

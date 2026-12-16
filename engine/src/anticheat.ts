@@ -190,9 +190,13 @@ export function checkAntiCheat(beforeCss: string, afterCss: string, ctx: AntiChe
       if (/var\([^)]*,/.test(value)) add("AC8", d, "var() fallback carries a literal");
     }
 
-    // AC10 out of flow / off the tile
+    // AC10 out of flow / off the tile. Token names carry digits and dashes
+    // (--ref-space-3), so the var() names are stripped before looking for a
+    // negative offset or an off-tile distance: translateX(var(--ref-space-3))
+    // is a token, not a negative length.
     if (prop === "position" && value === "fixed") add("AC10", d, "position: fixed leaves the tile");
-    if ((prop === "transform" || prop === "translate" || prop.startsWith("inset") || prop === "margin" || prop.startsWith("margin-") || /^(top|left|right|bottom)$/.test(prop)) && /-\d|calc\(\s*0\s*-|\d{3,}%|\b[1-9]\d{2,}px/.test(value)) add("AC10", d, "negative offset moves a part off its parent");
+    const bare = value.replace(/var\(\s*--[a-z0-9-]+\s*\)/g, "var()");
+    if ((prop === "transform" || prop === "translate" || prop.startsWith("inset") || prop === "margin" || prop.startsWith("margin-") || /^(top|left|right|bottom)$/.test(prop)) && /-\d|calc\(\s*0\s*-|\d{3,}%|\b[1-9]\d{2,}px/.test(bare)) add("AC10", d, "negative offset moves a part off its parent");
   }
   return out;
 }

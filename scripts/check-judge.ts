@@ -59,6 +59,7 @@ try {
     run("demo:mantine (no model)", "npm", ["run", "demo:mantine"], noKeys);
     run("demo:radix (no model)", "npm", ["run", "demo:radix"], noKeys);
     run("demo:chakra (no model)", "npm", ["run", "demo:chakra"], noKeys);
+    run("demo:storybook (no model)", "npm", ["run", "demo:storybook"], noKeys);
     run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
     run("check:storybook (generic Storybook adapter)", "npm", ["run", "check:storybook"], noKeys);
 

@@ -61,6 +61,7 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 | Token-regression gate on the bundled token pair (round 40) | 15 red at base, 15 at head, no tile regressed (the normalizer absorbs a pale brand primary) | `2026-12-16/check-tokens.txt` |
 | Token-regression gate on the regressing pair (round 41) | body size token 16px → 15px: 15 red at base, 67 at head, 64 tiles regressed (52 newly red, 12 worse), `--ref-font-size-md: 16px → 15px` named, exit 1 | `2026-12-16/check-tokens-regression.txt` |
 | Generic Storybook adapter, pass 1 on the bundled sample kit (round 42, piece 1) | 5 CSF stories mounted via Storybook's portable stories API: 52 red of 85 (Button 44, Badge 2, TextField 23, Checkbox 64, Switch 45 at rest); the 5 unmounted rows stay 0 | `2026-12-16/storybook-pass1.json` |
+| Generic Storybook adapter, heal replay on the sample kit (round 42, piece 2) | pass 1 52 red → 5 patches accepted, 0 refused → 83 of 85 green (five mounted rows and both screens); the 2 red are our own unmounted Tabs@zoom200 and Select@rtl | `2026-12-16/storybook-heal/run.json`, `storybook-heal/grid.png` |
 | policy.json on the Mantine grid (round 41) | 71 green, 14 red tiles all accepted by policy (Badge and orders, 2 T1 findings each); grid shows them amber with the reason; shipped justinperea feed unaffected (15 red, 0 accepted) | `2026-12-16/policy-mantine/run.json`, `policy-mantine/grid.png` |
 | Paired streaming comparison of the Nexus router (round 41) | 8 rounds × 3 aliases, 24 requests; by served model `glm-5p3` 93 tok/s (n=18) and `deepseek-v4p1-flash-1214-ultrafast` 968 tok/s (n=6); same-model alias pairs 0.91× to 1.05× | `2026-12-16/bench-nexus-paired.json` |
 | Chakra UI healed through the gate (round 34) | 85 of 85 red to 85 of 85 green (total 0); 20 accepted, 17 refused; hygiene clean; `demo:chakra` replays it | `2026-12-15/adapter/chakra.json`, `adapter/chakra-healed/` |
@@ -79,7 +80,7 @@ The 7-second refusal clip on the overview page (`docs/assets/refusal-clip.mp4`) 
 
 ## The gate
 
-`2026-12-15/gate-suite-58.txt`: the adversarial suite, 58 cases (the anti-cheat cases, the G4 screen-scope fixtures and the live tool checks). `2026-12-15/gate-suite-51.txt` is the earlier 51-case run from before the adapter and G4 additions.
+`2026-12-16/gate-suite-59.txt`: the adversarial suite, 59 cases (the anti-cheat cases, the G4 screen-scope fixtures, the live tool checks, and the AC10 token-name case); 59 of 59 pass. `2026-12-15/gate-suite-58.txt` is the earlier 58-case run. `2026-12-15/gate-suite-51.txt` is the earlier 51-case run from before the adapter and G4 additions.
 
 ## What is not logged here
 

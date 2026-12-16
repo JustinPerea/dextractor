@@ -1,0 +1,8 @@
+/* Badge from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. The kit's pill colours are frozen on
+   Rest by G5, so the heal fixes what it can: the padding step and the gap. */
+.root {
+  padding-block: var(--ref-space-1);
+  padding-inline: var(--ref-space-2);
+  gap: var(--ref-space-1);
+}

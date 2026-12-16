@@ -1,0 +1,152 @@
+{
+  "what": "the grid after demo:storybook: final tile scores, accepted patches and policy verdicts",
+  "at": "2026-12-16T06:56:20.709Z",
+  "library": "storybook",
+  "accepted": 5,
+  "refused": 0,
+  "policyFile": "policy.json",
+  "policyEntries": [
+    {
+      "component": "Badge",
+      "rules": [
+        "T1"
+      ],
+      "properties": [
+        "font-size",
+        "font-weight"
+      ],
+      "reason": "Mantine's Badge is 11px at weight 700 by design; the reference scale has neither, and the gate freezes Rest type, so a fixer cannot change it.",
+      "decidedBy": "design systems",
+      "decidedOn": "2026-12-16"
+    }
+  ],
+  "summary": {
+    "total": 85,
+    "green": 83,
+    "failing": 2,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 1436,
+    "accepted": 5,
+    "reverted": 0
+  },
+  "acceptedTiles": [],
+  "stillRed": [
+    "Tabs@zoom200",
+    "Select@rtl"
+  ],
+  "finalScores": {
+    "Button": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "TextField": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Select": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 2,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Checkbox": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Switch": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Tabs": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 80,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Badge": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Card": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "Table": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "EmptyState": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "settings": {
+      "rest": 0,
+      "w320": 0,
+      "zoom200": 0,
+      "long": 0,
+      "rtl": 0,
+      "dark": 0,
+      "maxdata": 0
+    },
+    "orders-empty": {
+      "rest": 0
+    }
+  },
+  "note": "The gate score of an accepted tile is unchanged; the grid shows it as accepted with the reason and never counts it green."
+}

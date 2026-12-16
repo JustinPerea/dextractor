@@ -17,6 +17,7 @@
 //   npm run demo:mantine     (demo-heal.ts --library mantine)
 //   npm run demo:radix       (demo-heal.ts --library radix)
 //   npm run demo:chakra      (demo-heal.ts --library chakra)
+//   npm run demo:storybook   (demo-heal.ts --library storybook)
 //
 // The same replay for an outside library: the library is mounted by the
 // adapter, pass 1 is scored, and the patches its heal accepted
@@ -51,11 +52,13 @@ const ORDER: Record<string, string[]> = {
   radix: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
   // Chakra UI mounts all ten rows.
   chakra: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
+  // The Storybook adapter mounts five stories of the bundled sample kit.
+  storybook: ["Button", "Badge", "TextField", "Checkbox", "Switch"],
 };
 if (LIBRARY && !ORDER[LIBRARY]) { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
 const FIXPACK = LIBRARY ? `spec/fixtures/fixpack-${LIBRARY}` : "spec/fixtures/fixpack";
-const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)", chakra: "Chakra UI 3.38.0 (MIT)" };
-const ROW_COUNT: Record<string, string> = { mantine: "all ten", radix: "nine", chakra: "all ten" };
+const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)", chakra: "Chakra UI 3.38.0 (MIT)", storybook: "the Storybook sample kit 1.0.0 (MIT, bundled)" };
+const ROW_COUNT: Record<string, string> = { mantine: "all ten", radix: "nine", chakra: "all ten", storybook: "five" };
 const ADAPTER_MARKER = join(root, "app/src/generated/library/.adapter.json");
 
 function freePort(): number {
@@ -186,6 +189,12 @@ async function main(): Promise<void> {
   // (Badge and the orders screen that renders it) are all accepted by policy.json.
   const policyCheckFailed = LIBRARY === "mantine" && acceptedByPolicy.length !== 14;
   if (policyCheckFailed) console.error(`\ndemo:${LIBRARY}: expected policy.json to accept the 14 Badge and orders tiles, got ${acceptedByPolicy.length}`);
+  // The Storybook replay is the generic adapter's worked example: the five
+  // mounted rows and the screens that embed them must all be green at the end.
+  const storybookRows = LIBRARY === "storybook" ? new Set([...ORDER.storybook, "orders", "settings", "orders-empty"]) : null;
+  const storybookRed = storybookRows ? (end.tiles as { id: string; score: number }[]).filter((t) => t.score > 0 && storybookRows.has(t.id.split("@")[0])).map((t) => `${t.id}=${t.score}`) : [];
+  const storybookFailed = storybookRed.length > 0;
+  if (storybookFailed) console.error(`\ndemo:${LIBRARY}: expected the five storybook rows and the screens to be green, still red: ${storybookRed.join(", ")}`);
   if (LIBRARY === "mantine") {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
     console.log(`gate with no model. Badge's 11 px, 700-weight type is Mantine's design: the gate reports it`);
@@ -199,6 +208,10 @@ async function main(): Promise<void> {
   } else if (LIBRARY === "chakra") {
     console.log(`\nChakra UI's own components in all ten rows (its EmptyState included), with the patches its`);
     console.log(`heal accepted, replayed through the same gate with no model.`);
+  } else if (LIBRARY === "storybook") {
+    console.log(`\nFive stories of the bundled sample kit, mounted by the generic Storybook adapter (Storybook's`);
+    console.log(`portable stories API), with the patches their heal accepted replayed through the same gate`);
+    console.log(`with no model. The five unmounted rows are our own pass-1 rows and stay as they were.`);
   } else {
     console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
     console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
@@ -220,21 +233,40 @@ async function main(): Promise<void> {
     const browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 1 });
     await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" }).catch(() => {});
-    await page.waitForTimeout(2500);
+    // The page polls /grid-data.json every 700 ms; wait for the matrix, and
+    // reload once if Vite was mid-restart when the page first loaded.
+    const matrix = 'table[aria-label="Tile status"]';
+    const ready = await page.waitForSelector(matrix, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!ready) {
+      await page.reload({ waitUntil: "load" }).catch(() => {});
+      await page.waitForSelector(matrix, { timeout: 12000 }).catch(() => {});
+    }
+    await page.waitForTimeout(1200);
     await page.screenshot({ path: join(root, snapArg, "grid.png"), fullPage: true });
     await browser.close();
     const feed = JSON.parse(readFileSync(feedPath, "utf8"));
     const acceptedTiles = Object.entries(feed.tiles as Record<string, { accepted?: boolean; score?: number; rules?: Record<string, number>; acceptedReason?: string }>)
       .filter(([, t]) => t.accepted)
       .map(([id, t]) => ({ id, score: t.score, rules: t.rules, acceptedReason: t.acceptedReason }));
+    const finalScores: Record<string, Record<string, number>> = {};
+    for (const t of end.tiles as { id: string; score: number }[]) {
+      const [row, col] = t.id.split("@");
+      (finalScores[row] ??= {})[col] = t.score;
+    }
     writeFileSync(join(root, snapArg, "run.json"), JSON.stringify({
-      what: `policy.json in the grid after demo:${LIBRARY || "heal"} (round 41, piece 2)`,
+      what: acceptedByPolicy.length
+        ? `policy.json in the grid after demo:${LIBRARY || "heal"} (round 41, piece 2)`
+        : `the grid after demo:${LIBRARY || "heal"}: final tile scores, accepted patches and policy verdicts`,
       at: new Date().toISOString(),
+      library: LIBRARY || "justinperea",
+      accepted,
+      refused,
       policyFile: feed.policy?.file,
       policyEntries: feed.policy?.entries,
       summary: feed.summary,
       acceptedTiles,
       stillRed: uncoveredRed,
+      finalScores,
       note: "The gate score of an accepted tile is unchanged; the grid shows it as accepted with the reason and never counts it green.",
     }, null, 2) + "\n");
     console.log(`  snapshot ${snapArg}/grid.png and ${snapArg}/run.json`);
@@ -264,7 +296,7 @@ async function main(): Promise<void> {
   // A refused replay means the gate or the fixpack changed: fail, so check:judge
   // catches it instead of passing on any outcome. The Mantine replay also fails
   // if policy.json no longer accepts its 14 remaining tiles.
-  stop(refused > 0 || policyCheckFailed ? 1 : 0);
+  stop(refused > 0 || policyCheckFailed || storybookFailed ? 1 : 0);
 }
 
 main().catch((err) => { console.error(err instanceof Error ? err.message : String(err)); stop(1); });

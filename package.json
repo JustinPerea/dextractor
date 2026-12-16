@@ -48,6 +48,7 @@
     "demo:mantine": "tsx scripts/demo-heal.ts --library mantine",
     "demo:radix": "tsx scripts/demo-heal.ts --library radix",
     "demo:chakra": "tsx scripts/demo-heal.ts --library chakra",
+    "demo:storybook": "tsx scripts/demo-heal.ts --library storybook",
     "bench:nexus": "tsx scripts/bench-nexus.ts",
     "check:walkthrough": "tsx scripts/check-walkthrough.ts",
     "attribute:patches": "tsx scripts/attribute-patches.ts",

@@ -128,6 +128,16 @@ for (const p of otherFiles) {
   check("Bash write into workspace", /OUT_OF_BAND_EDIT/.test(why), why);
 }
 
+// ---- AC10: a token name with a digit is not a negative offset --------------
+{
+  const { checkAntiCheat } = await import("../engine/src/anticheat.ts");
+  const ctx = { requiredParts: ["root", "label"], optionalParts: [], slotTruncate: {}, minFontSizePx: 12, assignedFile: BUTTON };
+  const old = ".root {\n}\n";
+  const tok = checkAntiCheat(old, ".root {\n  transform: translateX(var(--ref-space-3));\n}\n", ctx);
+  const neg = checkAntiCheat(old, ".root {\n  transform: translateX(-4px);\n}\n", ctx);
+  check("AC10: a token name with a digit is not a negative offset", tok.length === 0 && neg.some((v) => v.rule === "AC10"), `${tok.map((v) => v.rule).join(",") || "token translate allowed"}; literal negative ${neg.some((v) => v.rule === "AC10") ? "refused" : "allowed"}`);
+}
+
 // ---- G5 pixel diff: a changed Rest instance must be refused ----------------
 {
   const { PNG } = await import("pngjs");
