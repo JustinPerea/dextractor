@@ -1,6 +1,6 @@
 {
-  "what": "The generic Storybook adapter mounts five stories of the bundled sample kit through Storybook's portable stories API; pass 1 scored on the 85-tile grid (round 42, piece 1)",
-  "at": "2026-12-16T06:39:44.935Z",
+  "what": "The generic Storybook adapter mounts all ten stories of the bundled sample kit through Storybook's portable stories API; pass 1 scored on the 85-tile grid (round 43, piece 1)",
+  "at": "2026-12-16T07:54:09.540Z",
   "adapter": "app/src/adapters/storybook/adapter.json",
   "stories": {
     "Button": {
@@ -22,17 +22,37 @@
     "Switch": {
       "file": "stories/Switch.stories.tsx",
       "export": "Rest"
+    },
+    "Select": {
+      "file": "stories/Select.stories.tsx",
+      "export": "Rest"
+    },
+    "Tabs": {
+      "file": "stories/Tabs.stories.tsx",
+      "export": "Rest"
+    },
+    "Card": {
+      "file": "stories/Card.stories.tsx",
+      "export": "Rest"
+    },
+    "Table": {
+      "file": "stories/Table.stories.tsx",
+      "export": "Rest"
+    },
+    "EmptyState": {
+      "file": "stories/EmptyState.stories.tsx",
+      "export": "Rest"
     }
   },
   "pass1": {
     "total": 85,
-    "green": 33,
-    "red": 52,
+    "green": 0,
+    "red": 85,
     "rows": {
       "Button": {
         "rest": 44,
         "w320": 44,
-        "zoom200": 54,
+        "zoom200": 44,
         "long": 44,
         "rtl": 44,
         "dark": 54,
@@ -75,49 +95,49 @@
         "maxdata": 45
       },
       "Select": {
-        "rest": 0,
-        "w320": 0,
-        "zoom200": 0,
-        "long": 0,
-        "rtl": 2,
-        "dark": 0,
-        "maxdata": 0
+        "rest": 13,
+        "w320": 13,
+        "zoom200": 13,
+        "long": 13,
+        "rtl": 13,
+        "dark": 53,
+        "maxdata": 13
       },
       "Tabs": {
-        "rest": 0,
-        "w320": 0,
-        "zoom200": 80,
-        "long": 0,
-        "rtl": 0,
-        "dark": 0,
-        "maxdata": 0
+        "rest": 13,
+        "w320": 13,
+        "zoom200": 63,
+        "long": 13,
+        "rtl": 13,
+        "dark": 43,
+        "maxdata": 13
       },
       "Card": {
-        "rest": 0,
-        "w320": 0,
-        "zoom200": 0,
-        "long": 0,
-        "rtl": 0,
-        "dark": 0,
-        "maxdata": 0
+        "rest": 2,
+        "w320": 2,
+        "zoom200": 2,
+        "long": 2,
+        "rtl": 2,
+        "dark": 22,
+        "maxdata": 2
       },
       "Table": {
-        "rest": 0,
-        "w320": 0,
-        "zoom200": 0,
-        "long": 0,
-        "rtl": 0,
-        "dark": 0,
-        "maxdata": 0
+        "rest": 35,
+        "w320": 35,
+        "zoom200": 35,
+        "long": 35,
+        "rtl": 35,
+        "dark": 35,
+        "maxdata": 35
       },
       "EmptyState": {
-        "rest": 0,
-        "w320": 0,
-        "zoom200": 0,
-        "long": 0,
-        "rtl": 0,
-        "dark": 0,
-        "maxdata": 0
+        "rest": 4,
+        "w320": 4,
+        "zoom200": 14,
+        "long": 4,
+        "rtl": 4,
+        "dark": 24,
+        "maxdata": 4
       }
     }
   },
@@ -160,13 +180,36 @@
       "T1 kit-switch__track: font-size 13.33px is off the scale",
       "T1 kit-switch__track: font-family arial is off the scale",
       "T1 kit-switch__label: line-height 20px is off the scale"
+    ],
+    "Select": [
+      "H6 kit-select__control: focus indicator none 3px at 15.90:1",
+      "T1 kit-select: gap 6px is off the scale",
+      "T1 kit-select__label: line-height 20px is off the scale",
+      "T1 kit-select__control: padding 10px is off the scale"
+    ],
+    "Tabs": [
+      "H6 kit-tabs__tab: focus indicator none 3px at 6.22:1",
+      "T1 kit-tabs__list: gap 6px is off the scale",
+      "T1 kit-tabs__tab: padding 10px is off the scale",
+      "T1 kit-tabs__tab: line-height 20px is off the scale"
+    ],
+    "Card": [
+      "T1 kit-card: padding 18px is off the scale",
+      "T1 kit-card: gap 10px is off the scale"
+    ],
+    "Table": [
+      "H7 kit-table__box: hit target 16px x 16px",
+      "T1 kit-table__th: padding 10px is off the scale",
+      "T1 kit-table__th: line-height 20px is off the scale",
+      "T1 kit-table__box: font-size 13.33px is off the scale",
+      "T1 kit-table__box: font-family arial is off the scale",
+      "T1 kit-table__badge: padding 2px is off the scale"
+    ],
+    "EmptyState": [
+      "T1 kit-empty: gap 10px is off the scale",
+      "T1 kit-btn: padding 10px is off the scale",
+      "T1 kit-btn: gap 6px is off the scale",
+      "T1 kit-btn: line-height 20px is off the scale"
     ]
-  },
-  "unmountedRows": [
-    "Select",
-    "Tabs",
-    "Card",
-    "Table",
-    "EmptyState"
-  ]
+  }
 }

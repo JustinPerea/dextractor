@@ -52,13 +52,13 @@ const ORDER: Record<string, string[]> = {
   radix: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
   // Chakra UI mounts all ten rows.
   chakra: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
-  // The Storybook adapter mounts five stories of the bundled sample kit.
-  storybook: ["Button", "Badge", "TextField", "Checkbox", "Switch"],
+  // The Storybook adapter mounts all ten stories of the bundled sample kit.
+  storybook: ["Button", "Badge", "TextField", "Checkbox", "Switch", "Select", "Tabs", "Card", "Table", "EmptyState"],
 };
 if (LIBRARY && !ORDER[LIBRARY]) { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
 const FIXPACK = LIBRARY ? `spec/fixtures/fixpack-${LIBRARY}` : "spec/fixtures/fixpack";
 const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)", chakra: "Chakra UI 3.38.0 (MIT)", storybook: "the Storybook sample kit 1.0.0 (MIT, bundled)" };
-const ROW_COUNT: Record<string, string> = { mantine: "all ten", radix: "nine", chakra: "all ten", storybook: "five" };
+const ROW_COUNT: Record<string, string> = { mantine: "all ten", radix: "nine", chakra: "all ten", storybook: "all ten" };
 const ADAPTER_MARKER = join(root, "app/src/generated/library/.adapter.json");
 
 function freePort(): number {
@@ -189,12 +189,12 @@ async function main(): Promise<void> {
   // (Badge and the orders screen that renders it) are all accepted by policy.json.
   const policyCheckFailed = LIBRARY === "mantine" && acceptedByPolicy.length !== 14;
   if (policyCheckFailed) console.error(`\ndemo:${LIBRARY}: expected policy.json to accept the 14 Badge and orders tiles, got ${acceptedByPolicy.length}`);
-  // The Storybook replay is the generic adapter's worked example: the five
-  // mounted rows and the screens that embed them must all be green at the end.
+  // The Storybook replay is the generic adapter's worked example: all ten
+  // mounted rows and both screens must be green at the end (85 of 85).
   const storybookRows = LIBRARY === "storybook" ? new Set([...ORDER.storybook, "orders", "settings", "orders-empty"]) : null;
   const storybookRed = storybookRows ? (end.tiles as { id: string; score: number }[]).filter((t) => t.score > 0 && storybookRows.has(t.id.split("@")[0])).map((t) => `${t.id}=${t.score}`) : [];
   const storybookFailed = storybookRed.length > 0;
-  if (storybookFailed) console.error(`\ndemo:${LIBRARY}: expected the five storybook rows and the screens to be green, still red: ${storybookRed.join(", ")}`);
+  if (storybookFailed) console.error(`\ndemo:${LIBRARY}: expected all ten storybook rows and both screens to be green, still red: ${storybookRed.join(", ")}`);
   if (LIBRARY === "mantine") {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
     console.log(`gate with no model. Badge's 11 px, 700-weight type is Mantine's design: the gate reports it`);
@@ -209,9 +209,9 @@ async function main(): Promise<void> {
     console.log(`\nChakra UI's own components in all ten rows (its EmptyState included), with the patches its`);
     console.log(`heal accepted, replayed through the same gate with no model.`);
   } else if (LIBRARY === "storybook") {
-    console.log(`\nFive stories of the bundled sample kit, mounted by the generic Storybook adapter (Storybook's`);
+    console.log(`\nAll ten stories of the bundled sample kit, mounted by the generic Storybook adapter (Storybook's`);
     console.log(`portable stories API), with the patches their heal accepted replayed through the same gate`);
-    console.log(`with no model. The five unmounted rows are our own pass-1 rows and stay as they were.`);
+    console.log(`with no model.`);
   } else {
     console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
     console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);

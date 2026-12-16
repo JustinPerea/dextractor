@@ -1,8 +1,8 @@
 {
   "what": "the grid after demo:storybook: final tile scores, accepted patches and policy verdicts",
-  "at": "2026-12-16T06:56:20.709Z",
+  "at": "2026-12-16T07:55:44.225Z",
   "library": "storybook",
-  "accepted": 5,
+  "accepted": 10,
   "refused": 0,
   "policyFile": "policy.json",
   "policyEntries": [
@@ -22,19 +22,16 @@
   ],
   "summary": {
     "total": 85,
-    "green": 83,
-    "failing": 2,
+    "green": 85,
+    "failing": 0,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 1436,
-    "accepted": 5,
+    "medianRecheckMs": 1732,
+    "accepted": 10,
     "reverted": 0
   },
   "acceptedTiles": [],
-  "stillRed": [
-    "Tabs@zoom200",
-    "Select@rtl"
-  ],
+  "stillRed": [],
   "finalScores": {
     "Button": {
       "rest": 0,
@@ -59,7 +56,7 @@
       "w320": 0,
       "zoom200": 0,
       "long": 0,
-      "rtl": 2,
+      "rtl": 0,
       "dark": 0,
       "maxdata": 0
     },
@@ -84,7 +81,7 @@
     "Tabs": {
       "rest": 0,
       "w320": 0,
-      "zoom200": 80,
+      "zoom200": 0,
       "long": 0,
       "rtl": 0,
       "dark": 0,

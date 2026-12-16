@@ -1,0 +1,27 @@
+/* Table from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. The kit's white table surface is frozen
+   on Rest by G5, so its text stays the kit's dark literals; the heal fixes the
+   padding and line-height steps, the checkbox hit target and its UA font, and
+   the badge's padding. */
+.caption { padding-bottom: var(--ref-space-2); }
+.th {
+  padding-inline: var(--ref-space-3);
+  padding-block: var(--ref-space-2);
+  line-height: var(--ref-font-lineHeight-normal);
+}
+.td {
+  padding-inline: var(--ref-space-3);
+  padding-block: var(--ref-space-2);
+  line-height: var(--ref-font-lineHeight-normal);
+}
+.box {
+  width: var(--ref-space-6);
+  height: var(--ref-space-6);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-xs);
+  accent-color: var(--semantic-accent-primary);
+}
+.badge {
+  padding-block: var(--ref-space-1);
+  padding-inline: var(--ref-space-2);
+}

@@ -1,0 +1,15 @@
+/* EmptyState from the Storybook sample kit (MIT), mounted by the generic
+   Storybook adapter and healed through the gate. */
+.root { gap: var(--ref-space-2); }
+.title { color: var(--semantic-fg-primary); }
+.body { color: var(--semantic-fg-muted); }
+.action {
+  padding-block: var(--ref-space-2);
+  padding-inline: var(--ref-space-4);
+  gap: var(--ref-space-2);
+  line-height: var(--ref-font-lineHeight-tight);
+}
+.action[data-force-state="focus-visible"], .action:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thick);
+}

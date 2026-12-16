@@ -10,16 +10,29 @@
     "Badge": "Badge",
     "TextField": "TextField",
     "Checkbox": "Checkbox",
-    "Switch": "Switch"
+    "Switch": "Switch",
+    "Select": "Select",
+    "Tabs": "Tabs",
+    "Card": "Card",
+    "Table": "Table",
+    "EmptyState": "EmptyState"
   },
   "stories": {
     "Button": { "file": "stories/Button.stories.tsx", "export": "Rest" },
     "Badge": { "file": "stories/Badge.stories.tsx", "export": "Rest" },
     "TextField": { "file": "stories/TextField.stories.tsx", "export": "Rest" },
     "Checkbox": { "file": "stories/Checkbox.stories.tsx", "export": "Rest" },
-    "Switch": { "file": "stories/Switch.stories.tsx", "export": "Rest" }
+    "Switch": { "file": "stories/Switch.stories.tsx", "export": "Rest" },
+    "Select": { "file": "stories/Select.stories.tsx", "export": "Rest" },
+    "Tabs": { "file": "stories/Tabs.stories.tsx", "export": "Rest" },
+    "Card": { "file": "stories/Card.stories.tsx", "export": "Rest" },
+    "Table": { "file": "stories/Table.stories.tsx", "export": "Rest" },
+    "EmptyState": { "file": "stories/EmptyState.stories.tsx", "export": "Rest" }
   },
   "rowTypes": {
-    "Badge": ["export type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\";"]
+    "Badge": ["export type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\";"],
+    "Select": ["export type SelectOption = { value: string; label: string };"],
+    "Tabs": ["export type TabItem = { value: string; label: string };"],
+    "Table": ["export type TableRow = { id: string; customer: string; status: string; tone: \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"; amount: string; selected?: boolean };"]
   }
 }

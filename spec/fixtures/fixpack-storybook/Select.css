@@ -1,0 +1,25 @@
+/* Select from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. */
+.root { gap: var(--ref-space-1); }
+.label { line-height: var(--ref-font-lineHeight-tight); color: var(--semantic-fg-primary); }
+.control {
+  padding-block: var(--ref-space-2);
+  padding-inline: var(--ref-space-3);
+  line-height: var(--ref-font-lineHeight-normal);
+  color: var(--semantic-fg-primary);
+  background-color: var(--semantic-bg-canvas);
+  border-color: var(--semantic-border-default);
+  border-radius: var(--component-input-radius);
+  font-family: var(--ref-font-family-sans);
+  font-size: var(--ref-font-size-md);
+}
+.root[data-force-state="focus-visible"] .control, .root .control:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: var(--ref-border-width-thin);
+  border-color: var(--semantic-accent-primary);
+}
+.root[data-force-state="disabled"] .control, .root .control:disabled {
+  background-color: var(--semantic-disabled-bg);
+  color: var(--semantic-disabled-fg);
+  border-color: var(--semantic-disabled-border);
+}

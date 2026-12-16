@@ -1,0 +1,16 @@
+/* Tabs from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. */
+.list { flex-wrap: wrap; gap: var(--ref-space-1); border-bottom-color: var(--semantic-border-default); }
+.tab {
+  padding-inline: var(--ref-space-3);
+  padding-block: var(--ref-space-2);
+  line-height: var(--ref-font-lineHeight-tight);
+  font-family: var(--ref-font-family-sans);
+  color: var(--semantic-fg-muted);
+  border-bottom-color: transparent;
+}
+.tab[data-selected] { color: var(--semantic-fg-primary); border-bottom-color: var(--semantic-accent-primary); }
+.root[data-force-state="focus-visible"] .tab:first-of-type, .tab:focus-visible {
+  outline: var(--ref-border-width-thick) solid var(--semantic-focus-ring);
+  outline-offset: calc(-1 * var(--ref-border-width-thick));
+}

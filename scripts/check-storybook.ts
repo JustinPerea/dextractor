@@ -1,8 +1,7 @@
 // Checks the generic Storybook adapter end to end on the bundled sample kit:
-// mounts the five stories through `npm run adapter -- mount storybook`, scores
+// mounts all ten stories through `npm run adapter -- mount storybook`, scores
 // the 85 tiles at pass 1 (the stories must render: findings name the kit's
-// classes), checks the unmounted rows are untouched, writes a log, and restores
-// the tree. Run it from a fresh clone.
+// classes), writes a log, and restores the tree. Run it from a fresh clone.
 //
 //   npm run check:storybook
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
@@ -39,7 +38,6 @@ async function waitFor(url: string, what: string, ms = 180000): Promise<void> {
 
 const MANIFEST = JSON.parse(readFileSync(join(root, "app/src/adapters/storybook/adapter.json"), "utf8")) as { rows: Record<string, string>; stories: Record<string, { file: string; export: string }> };
 const MAPPED = Object.keys(MANIFEST.rows);
-const UNMAPPED = ["Select", "Tabs", "Card", "Table", "EmptyState"];
 const COLUMNS = ["rest", "w320", "zoom200", "long", "rtl", "dark", "maxdata"];
 
 async function main(): Promise<void> {
@@ -72,7 +70,7 @@ async function main(): Promise<void> {
   const grid = (await tool("run_grid")) as { tiles: Tile[]; total: number };
   const byId = new Map(grid.tiles.map((t) => [t.id, t]));
   const rows: Record<string, Record<string, number>> = {};
-  for (const row of [...MAPPED, ...UNMAPPED]) rows[row] = Object.fromEntries(COLUMNS.map((c) => [c, byId.get(`${row}@${c}`)?.score ?? -1]));
+  for (const row of MAPPED) rows[row] = Object.fromEntries(COLUMNS.map((c) => [c, byId.get(`${row}@${c}`)?.score ?? -1]));
   const red = grid.tiles.filter((t) => t.score > 0).length;
   console.log(`  mounted   ${MAPPED.length} stories: ${MAPPED.join(", ")}`);
   for (const row of MAPPED) console.log(`  ${row.padEnd(9)} ${COLUMNS.map((c) => `${c}=${rows[row][c]}`).join(" ")}`);
@@ -85,20 +83,21 @@ async function main(): Promise<void> {
     if (!rest?.findings.some((f) => /^kit-/.test(f.part ?? ""))) problems.push(`${row}@rest has no finding on the kit's own classes: the story did not render`);
     for (const c of COLUMNS) if ((rows[row][c] ?? 0) <= 0) problems.push(`${row}@${c} is not red at pass 1`);
   }
-  for (const row of UNMAPPED) if (rows[row].rest !== 0) problems.push(`${row}@rest (our own row, not mounted) is ${rows[row].rest}, expected 0`);
-  if (red !== 52) problems.push(`expected 52 red tiles at pass 1, got ${red}`);
+  for (const row of ["orders", "settings", "orders-empty"]) {
+    for (const c of row === "orders-empty" ? ["rest"] : COLUMNS) if ((byId.get(`${row}@${c}`)?.score ?? 0) <= 0) problems.push(`${row}@${c} is not red at pass 1`);
+  }
+  if (red !== 85) problems.push(`expected 85 red tiles at pass 1, got ${red}`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
   const logDir = join(root, "docs/runs/2026-12-16");
   mkdirSync(logDir, { recursive: true });
   writeFileSync(join(logDir, "storybook-pass1.json"), JSON.stringify({
-    what: "The generic Storybook adapter mounts five stories of the bundled sample kit through Storybook's portable stories API; pass 1 scored on the 85-tile grid (round 42, piece 1)",
+    what: "The generic Storybook adapter mounts all ten stories of the bundled sample kit through Storybook's portable stories API; pass 1 scored on the 85-tile grid (round 43, piece 1)",
     at: new Date().toISOString(),
     adapter: "app/src/adapters/storybook/adapter.json",
     stories: MANIFEST.stories,
     pass1: { total: grid.total, green: grid.total - red, red, rows },
     restFindings: Object.fromEntries(MAPPED.map((row) => [row, [...new Set((byId.get(`${row}@rest`)?.findings ?? []).map((f) => `${f.rule} ${f.part}: ${f.message}`))]])),
-    unmountedRows: UNMAPPED,
   }, null, 2) + "\n");
 
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }
@@ -118,7 +117,7 @@ async function main(): Promise<void> {
     } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   } else console.log("  note: the tree had local changes before the run, so nothing was restored");
   const ok = problems.length === 0;
-  console.log(ok ? "\n  PASS: the Storybook adapter mounts the stories, the kit's defects show on the grid, and the unmounted rows are untouched." : "\n  FAIL: the Storybook mount did not score as expected.");
+  console.log(ok ? "\n  PASS: the Storybook adapter mounts all ten stories and the kit's defects show on the grid." : "\n  FAIL: the Storybook mount did not score as expected.");
   stop(ok ? 0 : 1);
 }
 

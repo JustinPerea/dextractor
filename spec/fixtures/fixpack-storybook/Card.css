@@ -1,0 +1,14 @@
+/* Card from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter and healed through the gate. The kit's outline card is transparent
+   on the page's own surface; its colours, radius and type are frozen on Rest
+   by G5, so the heal fixes the padding step and the gap, and in dark mode
+   moves the title and body onto semantic tokens (the Rest page is light, so
+   G5's invariants are untouched). */
+.root {
+  gap: var(--ref-space-3);
+  padding: var(--component-card-padding);
+}
+:is([data-mode="dark"] *) .root { border-color: var(--semantic-border-default); }
+:is([data-mode="dark"] *) .title { color: var(--semantic-fg-primary); }
+:is([data-mode="dark"] *) .body { color: var(--semantic-fg-muted); }
+:is([data-mode="dark"] *) .footer { border-top-color: var(--semantic-border-default); }

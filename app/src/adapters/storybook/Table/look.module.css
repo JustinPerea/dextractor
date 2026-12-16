@@ -1,0 +1,19 @@
+/* Table from the Storybook sample kit (MIT), mounted by the generic Storybook
+   adapter from stories/Table.stories.tsx#Rest. The heal fills these part
+   classes with reference tokens. */
+.root {
+}
+.table {
+}
+.caption {
+}
+.th {
+}
+.td {
+}
+.row {
+}
+.box {
+}
+.badge {
+}
