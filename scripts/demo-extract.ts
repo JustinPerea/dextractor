@@ -38,7 +38,7 @@ function freePort(): number {
   return port;
 }
 
-async function waitFor(url: string, what: string, ms = 60000): Promise<void> {
+async function waitFor(url: string, what: string, ms = 180000): Promise<void> {
   const until = Date.now() + ms;
   while (Date.now() < until) {
     try { const r = await fetch(url); if (r.ok) return; } catch {}

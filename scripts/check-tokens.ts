@@ -34,7 +34,7 @@ const stop = (code = 0): never => {
   process.exit(code);
 };
 function freePort(): number { const srv = createServer(); srv.listen(0); const p = (srv.address() as { port: number }).port; srv.close(); return p; }
-async function waitFor(url: string, what: string, ms = 60000): Promise<void> {
+async function waitFor(url: string, what: string, ms = 180000): Promise<void> {
   const until = Date.now() + ms;
   while (Date.now() < until) { try { const r = await fetch(url); if (r.ok) return; } catch {} await new Promise((r) => setTimeout(r, 250)); }
   throw new Error(`${what} did not answer at ${url} within ${ms / 1000} s`);
