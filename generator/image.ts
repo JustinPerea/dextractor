@@ -137,21 +137,45 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
   const png = readImage(path);
   const background = measureBackground(png);
   const bg = background.dominant;
-  const raw = findRegions(png, { bgStops: [background.stops.top, background.stops.bottom] });
-  // Drop thin bands and regions contained in a bigger one: those are the text
-  // and content of the region that holds them, not components of their own.
+  const rawFlat = findRegions(png, { bgStops: [background.stops.top, background.stops.bottom] });
+  // Glass cards over a gradient or blurred background have no flat fill; find
+  // them by their edge (highlight border or step and rounded corners).
+  const glass = findGlassCards(png, { existing: rawFlat });
+  const raw: (typeof rawFlat[number] & { glass?: GlassSurface })[] = [
+    ...rawFlat,
+    ...glass.map((g) => ({ x: g.x, y: g.y, w: g.w, h: g.h, area: Math.round(g.w * g.h * 0.6), color: g.fill, glass: g })),
+  ];
   // Drop thin bands and small children contained in a bigger region: those
   // are the text and content of the region that holds them. A child that fills
-  // at least 10% of its container's box is a component of its own (an input or
-  // button inside a card), so it stays.
+  // at least 2% of its container's box is a component of its own (an input,
+  // button or badge inside a card), so it stays.
   const kept = raw.filter((r) => {
     if (r.h <= 8) return false;
     const container = raw.find((o) => o !== r && o.area > r.area && o.x <= r.x && o.y <= r.y && o.x + o.w >= r.x + r.w && o.y + o.h >= r.y + r.h);
     if (!container) return true;
-    return (r.w * r.h) >= 0.1 * (container.w * container.h);
+    return (r.w * r.h) >= 0.02 * (container.w * container.h);
   });
-  const regions: Region[] = kept.map((r) => {
-    const radiusPx = cornerRadius(png, r, bg);
+  // Inside a glass card, keep the children that are components of their own —
+  // a pill, a button, or a panel filling at least 10% of the card's box — and
+  // drop the flat quantized fragments of the glass blend itself.
+  const glassKept = kept.filter((r) => r.glass);
+  const accentish = (hex: string) => { const n = parseInt(hex.slice(1), 16); const mx = Math.max((n >> 16) & 255, (n >> 8) & 255, n & 255), mn = Math.min((n >> 16) & 255, (n >> 8) & 255, n & 255); return mx - mn > 60; };
+  const keptClean = kept.filter((r) => {
+    if (r.glass) return true;
+    for (const g of glassKept) {
+      const ox = Math.max(0, Math.min(r.x + r.w, g.x + g.w) - Math.max(r.x, g.x));
+      const oy = Math.max(0, Math.min(r.y + r.h, g.y + g.h) - Math.max(r.y, g.y));
+      if (ox * oy < 0.6 * r.w * r.h) continue;
+      const rad = cornerRadius(png, r, bg);
+      const pillLike = rad !== null && rad >= r.h / 2 - 1;
+      const buttonLike = accentish(r.color) && r.h >= 20 && r.h <= 80 && r.w >= 60;
+      const bigPanel = (r.w * r.h) >= 0.10 * (g.w * g.h);
+      if (!pillLike && !buttonLike && !bigPanel) return false;
+    }
+    return true;
+  });
+  const regions: Region[] = keptClean.map((r) => {
+    const radiusPx = r.glass ? r.glass.radiusPx : cornerRadius(png, r, bg);
     const bands = textBands(png, { ...r, radiusPx });
     const first = bands[0];
     const padInline = first ? first.x0 - r.x : null;
@@ -165,10 +189,10 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
     // A card whose fill sits close to a gradient or blurred background is a
     // translucent glass surface: the colour measured is the blend, not an
     // opaque fill.
-    const translucent = kind === "card" && background.kind !== "flat" &&
+    const translucent = r.glass ? true : kind === "card" && background.kind !== "flat" &&
       Math.min(deltaE(toLab(r.color), toLab(background.stops.top)), deltaE(toLab(r.color), toLab(background.stops.bottom))) <= 14;
     const glow = shadowPx || container ? null : measureGlow(png, r);
-    return { x: r.x, y: r.y, w: r.w, h: r.h, area: r.area, color: r.color, radiusPx, kind, labelInk, textBands: bands, padInline, padBlock, shadowPx, container, translucent, glow };
+    return { x: r.x, y: r.y, w: r.w, h: r.h, area: r.area, color: r.color, radiusPx, kind, labelInk, textBands: bands, padInline, padBlock, shadowPx, container, translucent, glass: !!r.glass, glow };
   });
   const css = (n: number) => Math.round((n / scale) * 10) / 10;
   // Gaps: horizontally or vertically aligned non-overlapping region pairs.
@@ -271,6 +295,8 @@ export type Region = {
   container?: boolean;
   /** True when the fill blends with a gradient or blurred background: a translucent glass surface. */
   translucent?: boolean;
+  /** True when the card was found by its edge (highlight border or step and rounded corners) rather than a flat fill. */
+  glass?: boolean;
   /** Soft halo measured around the region, brighter or darker than the far background. */
   glow?: { radiusPx: number; deltaLuma: number; color: string; alpha: number } | null;
 };
@@ -353,7 +379,25 @@ export function findRegions(png: PNG, opts: { minArea?: number; maxRegions?: num
         // and matches the top or bottom background stop is page backdrop, not a
         // component (the dark sky band beside a glass window, the page margins).
         const touchesBorder = minX === 0 || minY === 0 || maxX === w - 1 || maxY === h - 1;
-        if (touchesBorder && area >= w * h * 0.01 && bgLabs.some((lab) => deltaE(toLab(hex), lab) <= 10)) continue;
+        if (touchesBorder && area >= w * h * 0.005 && bgLabs.some((lab) => deltaE(toLab(hex), lab) <= 10)) {
+          // A soft backdrop band (page margin, sky behind a window) blends into
+          // the pixels just outside its box; a crisp design block that happens
+          // to match a background stop does not, so it stays.
+          const regLab = toLab(hex);
+          const outside: string[] = [];
+          const sample = (x: number, y: number) => {
+            if (x < 0 || y < 0 || x >= w || y >= h) return;
+            const i = (w * y + x) << 2;
+            outside.push(`#${[png.data[i], png.data[i + 1], png.data[i + 2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`);
+          };
+          const xa = minX + Math.round(bw * 0.2), xb = minX + Math.round(bw * 0.8);
+          const ya = minY + Math.round(bh * 0.2), yb = minY + Math.round(bh * 0.8);
+          for (let x = xa; x <= xb; x += Math.max(1, Math.round(bw / 12))) { sample(x, minY - 2); sample(x, maxY + 2); }
+          for (let y = ya; y <= yb; y += Math.max(1, Math.round(bh / 12))) { sample(minX - 2, y); sample(maxX + 2, y); }
+          const dists = outside.map((hx) => deltaE(regLab, toLab(hx))).sort((a, b) => a - b);
+          const contrast = dists.length ? dists[Math.floor(dists.length / 2)] : 0;
+          if (contrast <= 12) continue;
+        }
         out.push({ x: minX, y: minY, w: bw, h: bh, area, color: hex, sums: { r, g, b, n: area } });
       }
     }
@@ -716,4 +760,160 @@ export function measurePixelType(png: PNG, regions: Region[]): PixelType {
     weights: [...new Set(sizes.map((s) => s.weight).filter((w): w is number => w !== null))].sort((a, b) => a - b),
     method: "text bands measured from pixels: ink height and line spacing measured; font size inferred at a 0.72 cap-height ratio; weight inferred from median stroke width where it separates",
   };
+}
+
+// ---- glass cards by their edge (round 55) -----------------------------------
+//
+// A translucent glass card over a gradient or a blurred photo has no single
+// flat fill, so the colour flood fill cannot see it. Its edge can still be
+// read: a highlight border or a step in brightness runs along four sides of a
+// rounded rectangle. This detector finds long straight steps (top and bottom
+// horizontal, left and right vertical), pairs them into a rectangle, measures
+// the corner radius from where the straight runs end, and keeps the surface
+// only when all four sides are present, the interior is not photo texture,
+// and it is not a flat region already found. When the edge is not clear it
+// returns nothing and the card abstains.
+
+export type GlassSurface = { x: number; y: number; w: number; h: number; radiusPx: number; fill: string; fillStd: number; edgeStep: number };
+
+export function findGlassCards(png: PNG, opts: { step?: number; maxSurfaces?: number; existing?: { x: number; y: number; w: number; h: number }[] } = {}): GlassSurface[] {
+  const S = opts.step ?? 4;
+  const maxSurfaces = opts.maxSurfaces ?? 4;
+  const W = png.width, H = png.height;
+  const L = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (W * y + x) << 2; L[y * W + x] = 0.2126 * png.data[i] + 0.7152 * png.data[i + 1] + 0.0722 * png.data[i + 2]; }
+  const at = (x: number, y: number) => L[Math.max(0, Math.min(H - 1, y)) * W + Math.max(0, Math.min(W - 1, x))];
+  const hStep = new Float32Array(W * H);
+  for (let y = 2; y < H - 2; y++) for (let x = 0; x < W; x++) hStep[y * W + x] = (at(x, y + 1) + at(x, y + 2) - at(x, y - 1) - at(x, y - 2)) / 2;
+  const vStep = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 2; x < W - 2; x++) vStep[y * W + x] = (at(x + 1, y) + at(x + 2, y) - at(x - 1, y) - at(x - 2, y)) / 2;
+
+  type HS = { y: number; x0: number; x1: number; step: number };
+  const hsegs: HS[] = [];
+  const hMin = Math.max(24, Math.round(W * 0.10));
+  for (let y = 2; y < H - 2; y++) {
+    let start = -1, gap = 0, sum = 0, n = 0;
+    const flush = (end: number) => {
+      if (start >= 0 && end - start + 1 >= hMin) {
+        const seg = { y, x0: start, x1: end, step: sum / Math.max(1, n) };
+        const hit = hsegs.find((s) => Math.abs(s.y - y) <= 3 && Math.abs(s.x0 - start) <= 10 && Math.abs(s.x1 - end) <= 10);
+        if (hit) { if (seg.step > hit.step) { hit.y = y; hit.step = seg.step; } hit.x0 = Math.min(hit.x0, start); hit.x1 = Math.max(hit.x1, end); }
+        else hsegs.push(seg);
+      }
+      start = -1; gap = 0; sum = 0; n = 0;
+    };
+    for (let x = 0; x <= W; x++) {
+      const s = x < W ? Math.abs(hStep[y * W + x]) : 0;
+      if (s >= S) { if (start < 0) start = x; sum += s; n++; gap = 0; }
+      else if (start >= 0 && gap < 3) gap++;
+      else flush(x - 1 - gap);
+    }
+  }
+  type VS = { x: number; y0: number; y1: number; step: number };
+  const vsegs: VS[] = [];
+  const vMin = Math.max(24, Math.round(H * 0.10));
+  for (let x = 2; x < W - 2; x++) {
+    let start = -1, gap = 0, sum = 0, n = 0;
+    const flush = (end: number) => {
+      if (start >= 0 && end - start + 1 >= vMin) {
+        const seg = { x, y0: start, y1: end, step: sum / Math.max(1, n) };
+        const hit = vsegs.find((s) => Math.abs(s.x - x) <= 3 && Math.abs(s.y0 - start) <= 10 && Math.abs(s.y1 - end) <= 10);
+        if (hit) { if (seg.step > hit.step) { hit.x = x; hit.step = seg.step; } hit.y0 = Math.min(hit.y0, start); hit.y1 = Math.max(hit.y1, end); }
+        else vsegs.push(seg);
+      }
+      start = -1; gap = 0; sum = 0; n = 0;
+    };
+    for (let y = 0; y <= H; y++) {
+      const s = y < H ? Math.abs(vStep[y * W + x]) : 0;
+      if (s >= S) { if (start < 0) start = y; sum += s; n++; gap = 0; }
+      else if (start >= 0 && gap < 3) gap++;
+      else flush(y - 1 - gap);
+    }
+  }
+  const overlap = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) => {
+    const ox = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+    const oy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    return ox * oy;
+  };
+  const cands: GlassSurface[] = [];
+  for (const top of hsegs) for (const bot of hsegs) {
+    if (bot.y - top.y < 36) continue;
+    const x0 = Math.max(top.x0, bot.x0), x1 = Math.min(top.x1, bot.x1);
+    const overlapLen = x1 - x0 + 1;
+    if (overlapLen < 50) continue;
+    if (overlapLen / Math.max(top.x1 - top.x0 + 1, bot.x1 - bot.x0 + 1) < 0.6) continue;
+    const y0 = top.y, y1 = bot.y;
+    const vCovers = (v: VS) => Math.min(v.y1, y1) - Math.max(v.y0, y0) + 1;
+    const need = Math.round((y1 - y0) * 0.75);
+    const left = vsegs.filter((v) => v.x >= x0 - 44 && v.x <= x0 + 8 && vCovers(v) >= need).sort((a, b) => Math.abs(a.x - x0) - Math.abs(b.x - x0))[0];
+    const right = vsegs.filter((v) => v.x >= x1 - 8 && v.x <= x1 + 44 && vCovers(v) >= need).sort((a, b) => Math.abs(a.x - x1) - Math.abs(b.x - x1))[0];
+    if (!left || !right) continue;
+    const bx0 = left.x, bx1 = right.x;
+    if (bx1 - bx0 < 50) continue;
+    const hCover = (s: HS) => Math.min(s.x1, bx1) - Math.max(s.x0, bx0) + 1;
+    if (hCover(top) < (bx1 - bx0) * 0.75 || hCover(bot) < (bx1 - bx0) * 0.75) continue;
+    const bw = bx1 - bx0 + 1, bh = y1 - y0 + 1;
+    if (bw * bh < W * H * 0.02 || bw < 40 || bh < 40) continue;
+    const rs = [top.x0 - bx0, bx1 - top.x1, left.y0 - y0, y1 - left.y1, bot.x0 - bx0, bx1 - bot.x1, right.y0 - y0, y1 - right.y1].filter((n) => n >= 0 && n <= 160).sort((a, b) => a - b);
+    const radiusPx = rs.length ? Math.round(rs[Math.floor(rs.length / 2)]) : 0;
+    if (radiusPx < 4) continue; // a rounded card, not a bare rectangle (those are flat regions' job)
+    const edgeStep = Math.round(((top.step + bot.step + left.step + right.step) / 4) * 10) / 10;
+    if (edgeStep < S) continue;
+    // interior: mean colour, variation, and texture (high-frequency luma gradient)
+    let ir = 0, ig = 0, ib = 0, in_ = 0, il = 0, il2 = 0, tex = 0, tn = 0;
+    for (let y = y0 + 12; y < y1 - 12; y += 3) for (let x = bx0 + 12; x < bx1 - 12; x += 3) {
+      const i = (W * y + x) << 2;
+      ir += png.data[i]; ig += png.data[i + 1]; ib += png.data[i + 2]; in_++;
+      const l = L[y * W + x]; il += l; il2 += l * l;
+      tex += Math.abs(L[y * W + x + 1] - l) + Math.abs(L[(y + 1) * W + x] - l); tn++;
+    }
+    if (!in_ || !tn) continue;
+    const inM = il / in_, inStd = Math.sqrt(Math.max(0, il2 / in_ - inM * inM));
+    const texture = tex / tn;
+    if (texture > 12) continue; // photograph texture is not a glass surface
+    const fill = `#${[ir / in_, ig / in_, ib / in_].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+    const rect = { x: bx0, y: y0, w: bw, h: bh, radiusPx, fill, fillStd: Math.round(inStd * 10) / 10, edgeStep };
+    // skip if a flat region of comparable size already covers it (a card found
+    // by its flat fill, a phone screen), not when a small fragment of the
+    // glass fill happens to lie inside it
+    if ((opts.existing ?? []).some((e) => overlap(e, rect) > 0.35 * Math.min(e.w * e.h, bw * bh) && e.w * e.h >= 0.3 * bw * bh)) continue;
+    if (bw >= W * 0.95 && bh >= H * 0.95) continue;
+    cands.push(rect);
+  }
+  cands.sort((a, b) => b.edgeStep * Math.sqrt(b.w * b.h) - a.edgeStep * Math.sqrt(a.w * a.h));
+  const kept: GlassSurface[] = [];
+  for (const c of cands) {
+    if (kept.some((k) => {
+      const a = k.w * k.h, b = c.w * c.h;
+      const ov = overlap(k, c);
+      if (ov <= 0.35 * Math.min(a, b)) return false;
+      // a slice sharing one full span with a larger surface is part of it
+      const sameX = Math.abs(k.x - c.x) <= 8 && Math.abs(k.x + k.w - (c.x + c.w)) <= 8;
+      const sameY = Math.abs(k.y - c.y) <= 8 && Math.abs(k.y + k.h - (c.y + c.h)) <= 8;
+      if (sameX || sameY) return true;
+      // a comparable surface covering the same area is the same surface
+      return Math.max(a, b) / Math.min(a, b) < 2.5;
+    })) continue;
+    kept.push(c);
+    if (kept.length >= maxSurfaces) break;
+  }
+  // Merge stacked surfaces that share their x-span and touch or overlap (a
+  // card split by an inner edge into two pieces): one card, not two.
+  const out = kept.slice();
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let i = 0; i < out.length && !changed; i++) for (let j = i + 1; j < out.length; j++) {
+      const a = out[i], b = out[j];
+      if (Math.abs(a.x - b.x) > 4 || Math.abs(a.w - b.w) > 4) continue;
+      const top = Math.min(a.y, b.y), bottom = Math.max(a.y + a.h, b.y + b.h);
+      if (top + (bottom - top) > Math.max(a.y + a.h, b.y + b.h)) continue;
+      if (Math.max(a.y, b.y) > Math.min(a.y + a.h, b.y + b.h) + 3) continue;
+      const h = bottom - top;
+      out[i] = { ...(a.edgeStep >= b.edgeStep ? a : b), x: Math.min(a.x, b.x), y: top, w: Math.max(a.w, b.w), h, radiusPx: Math.max(a.radiusPx, b.radiusPx) };
+      out.splice(j, 1);
+      changed = true;
+      break;
+    }
+  }
+  return out;
 }

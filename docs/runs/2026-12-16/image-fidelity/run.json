@@ -1,6 +1,6 @@
 {
   "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
-  "at": "2026-12-16T13:16:55.481Z",
+  "at": "2026-12-16T13:26:57.812Z",
   "command": "npm run demo:image -- --record docs/runs/2026-12-16/image-fidelity",
   "image": "spec/fixtures/design-mockup/mockup.png",
   "license": "owned: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT)",
@@ -46,6 +46,7 @@
     "lineHeight": null,
     "weights": []
   },
+  "designSheet": "design-sheet.html",
   "fidelity": {
     "rendered": [
       "Button",
@@ -70,15 +71,15 @@
   "steps": [
     {
       "label": "extract:image",
-      "ms": 1802
+      "ms": 1990
     },
     {
       "label": "generate:library",
-      "ms": 202
+      "ms": 216
     },
     {
       "label": "run-grid",
-      "ms": 40381
+      "ms": 46158
     }
   ],
   "grid": {
@@ -87,7 +88,7 @@
     "failing": 19,
     "acceptedByPolicy": 0,
     "deterministic": true,
-    "medianRecheckMs": 557,
+    "medianRecheckMs": 818,
     "findingsByRule": {
       "H7": 32,
       "H1": 7,
@@ -237,6 +238,6 @@
       }
     ]
   },
-  "elapsedMs": 44292,
+  "elapsedMs": 50207,
   "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
 }

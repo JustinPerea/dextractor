@@ -17,9 +17,7 @@ const mockup = fileURLToPath(new URL("../spec/fixtures/design-mockup/mockup.png"
 const wikidata = fileURLToPath(new URL("../spec/fixtures/real-designs/wikidata-ui-mockup/mockup.png", import.meta.url));
 const appDesign = fileURLToPath(new URL("../spec/fixtures/real-designs/app-design/app-design.jpg", import.meta.url));
 const businessCard = fileURLToPath(new URL("../spec/fixtures/real-designs/business-card/business-card.jpg", import.meta.url));
-const uniswap = fileURLToPath(new URL("../spec/fixtures/dark-designs/uniswap-dark/swap.png", import.meta.url));
-const visionosApp = fileURLToPath(new URL("../spec/fixtures/dark-designs/visionos-app/app.png", import.meta.url));
-const visionosStore = fileURLToPath(new URL("../spec/fixtures/dark-designs/visionos-store/store.png", import.meta.url));
+const glass = fileURLToPath(new URL("../spec/fixtures/dark-designs/owned-glass/glass.png", import.meta.url));
 
 test("the mood board's navy and orange are both in the measured palette", () => {
   const r = extractImage(board);
@@ -43,7 +41,10 @@ test("the largest area wins, and it is the navy block", () => {
 test("the mood board abstains on what pixels cannot say", () => {
   const r = extractImage(board);
   assert.deepEqual(r.typography.styles, []);
-  assert.deepEqual(r.meta.abstained, ["typeFamily", "fontWeight", "componentNames"]);
+  // Type family and component names abstain; weights are inferred from the
+  // measured text bands where stroke thickness separates them.
+  assert.deepEqual(r.meta.abstained, ["typeFamily", "componentNames"]);
+  assert.ok((r.typography.pixel?.weights.length ?? 0) >= 1);
 });
 
 test("the mockup's corner radii are measured from the pixels", () => {
@@ -151,26 +152,32 @@ test("a flat background stays flat; a gradient and a blurred background are meas
   const flat = measureBackground(readImage(mockup));
   assert.equal(flat.kind, "flat");
   assert.equal(flat.stops.top, flat.stops.bottom);
-  const grad = measureBackground(readImage(uniswap));
+  const grad = measureBackground(readImage(glass));
   assert.equal(grad.gradient, true);
   assert.equal(grad.blurred, false);
   assert.notEqual(grad.stops.top, grad.stops.bottom);
-  const blurred = measureBackground(readImage(visionosApp));
+  const board2 = measureBackground(readImage(board));
+  assert.equal(board2.gradient, true);
+  const blurred = measureBackground(readImage(appDesign));
   assert.equal(blurred.blurred, true);
   assert.equal(blurred.kind, "blurred");
-  const store = measureBackground(readImage(visionosStore));
-  assert.equal(store.kind, "blurred");
 });
 
-test("a dark card over a gradient background is found, marked a container and translucent", () => {
-  const r = extractImage(uniswap);
-  const card = (r.regions ?? []).find((g) => g.kind === "card");
-  assert.ok(card, "the swap card is measured");
-  assert.equal(card!.container, true, "its inputs and button sit inside it");
-  assert.equal(card!.translucent, true, "its fill sits close to the gradient background");
-  assert.ok((card!.radiusPx ?? 0) >= 8, `rounded card, got radius ${card!.radiusPx}`);
-  assert.ok((r.regions ?? []).length >= 6, "the inputs, button and tabs inside it are kept too");
+test("a glass card with a blurred gradient fill is found by its edge, with its children and the glow", () => {
+  const r = extractImage(glass);
+  const card = (r.regions ?? []).find((g) => g.glass && g.kind === "card");
+  assert.ok(card, "the glass card is found by its edge, not a flat fill");
+  assert.equal(card!.translucent, true);
+  assert.ok((card!.radiusPx ?? 0) >= 4, `rounded glass card, got radius ${card!.radiusPx}`);
+  assert.ok(card!.w >= 380 && card!.h >= 260, `card box ${card!.w}x${card!.h}`);
+  assert.ok((r.regions ?? []).some((g) => g.kind === "button"), "the button inside the card is kept");
+  assert.ok((r.regions ?? []).some((g) => g.kind === "pill"), "the pill inside the card is kept");
+  const btn = (r.regions ?? []).find((g) => g.kind === "button")!;
+  assert.ok(btn.glow && btn.glow.radiusPx >= 8 && btn.glow.deltaLuma > 2, `button glow: ${JSON.stringify(btn.glow)}`);
   assert.equal(r.background?.kind, "gradient");
+  // A photograph with no clear glass edge still abstains.
+  const card2 = extractImage(businessCard);
+  assert.equal((card2.regions ?? []).length, 0);
 });
 
 test("a soft glow is measured around a region and a hard edge is not", () => {

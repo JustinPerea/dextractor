@@ -109,6 +109,78 @@ async function main() {
 
   const backgroundForReport = result.background;
   const polarityForReport = result.meta.dominant ? (oklchOf(result.meta.dominant).l < 0.5 ? "dark" : "light") : "light";
+  // Design sheet: everything measured or inferred from this one image on one
+  // page — palette, type scale, radii, spacing, shadows/glows and components —
+  // each value tagged measured or inferred, with links to its crops.
+  {
+    const tagM = `<span class="tag m">measured</span>`;
+    const tagI = `<span class="tag i">inferred</span>`;
+    const esc = (x: unknown) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const cropLink = (region: number) => {
+      const c = cropFiles.find((f) => f.region === region);
+      return c ? `<a href="${c.file}"><img src="${c.file}" width="120" alt="crop of region #${region}"></a><br><a href="${c.file}">${c.file}</a>` : "—";
+    };
+    const totalPal = result.colors.palette.reduce((a, c) => a + c.count, 0) || 1;
+    const paletteRows = result.colors.palette.map((c) => `<div class="sw"><span class="chip" style="background:${esc(c.normalized)}"></span><code>${esc(c.normalized)}</code> <small>${Math.round((c.count / totalPal) * 100)}% of samples</small> ${tagM}</div>`).join("");
+    const pt = result.typography.pixel;
+    const typeRows = pt && pt.sizes.length
+      ? `<table><thead><tr><th>Ink band height</th><th>Font size</th><th>Weight</th><th>Line spacing</th><th>Line height</th><th>Bands</th></tr></thead><tbody>${pt.sizes.map((sz) => `<tr><td>${sz.bandHeightPx}px ${tagM}</td><td>${sz.fontSizePx}px ${tagI}</td><td>${sz.weight === null ? `abstained ${tagI}` : `${sz.weight} ${tagI}`}</td><td>${sz.lineHeightPx ? `${sz.lineHeightPx}px ${tagM}` : "—"}</td><td>${sz.lineHeightRatio ? `${sz.lineHeightRatio}× ${tagI}` : "—"}</td><td>${sz.count}</td></tr>`).join("")}</tbody></table>${pt.lineHeight ? `<p>Line height <strong>${pt.lineHeight.normal}×</strong> ${tagI} from measured spacing ${pt.lineHeight.spacingPx}px ${tagM} over inferred size ${pt.lineHeight.sizePx}px ${tagI}.</p>` : ""}`
+      : `<p>Type abstains: no glyph-like text bands were measured (solid bars or no text inside the regions); the normalizer's defaults apply.</p>`;
+    const radiiList = (result.borderRadius?.values ?? []).length
+      ? (result.borderRadius?.values ?? []).map((v) => `<code>${esc(v.value)}</code> <small>×${v.count}</small> ${tagM}`).join(" · ")
+      : `<span class="muted">none measured (the normalizer's defaults apply)</span>`;
+    const gapsList = (result.gaps ?? []).length
+      ? (result.gaps ?? []).map((g) => `<code>${g.px}px</code> <small>×${g.count}</small> ${tagM}`).join(" · ")
+      : `<span class="muted">none measured (the normalizer's defaults apply)</span>`;
+    const shadowList = (result.shadows ?? []).length
+      ? (result.shadows ?? []).map((sh) => `<code>${esc(sh.shadow)}</code> ${tagM}`).join(" · ")
+      : `<span class="muted">none measured (the normalizer's default shadow applies)</span>`;
+    const glowList = (result.glows ?? []).length
+      ? (result.glows ?? []).map((g) => `<code>${esc(g.glow)}</code> around region #${g.region} ${tagM}`).join(" · ")
+      : `<span class="muted">none measured above threshold</span>`;
+    const buttons = ((result.components as { buttons?: { box: { height: number }; states: { default: { backgroundColor: string; color: string | null; padding: string; borderRadius: number } }; crop?: { x: number; y: number; w: number; h: number } }[] }).buttons ?? []);
+    const badges = ((result.components as { badges?: { padding: string; borderRadius: number; backgroundColor: string; crop?: { x: number; y: number; w: number; h: number } }[] }).badges ?? []);
+    const regionIndexAt = (crop?: { x: number; y: number; w: number; h: number }) => (result.regions ?? []).findIndex((r: Region) => crop && r.x === crop.x && r.y === crop.y && r.w === crop.w && r.h === crop.h);
+    const compRows: string[] = [];
+    buttons.forEach((b) => {
+      const i = regionIndexAt(b.crop);
+      compRows.push(`<tr><td><strong>Button</strong></td><td>fill <code>${esc(b.states.default.backgroundColor)}</code>, label <code>${esc(b.states.default.color ?? "—")}</code>, padding ${esc(b.states.default.padding)}, radius ${b.states.default.borderRadius}px, height ${b.box.height}px ${tagM}</td><td>${i >= 0 ? cropLink(i) : "—"}</td></tr>`);
+    });
+    badges.forEach((b) => {
+      const i = regionIndexAt(b.crop);
+      compRows.push(`<tr><td><strong>Badge / pill</strong></td><td>fill <code>${esc(b.backgroundColor)}</code>, padding ${esc(b.padding)}, radius ${b.borderRadius}px ${tagM}</td><td>${i >= 0 ? cropLink(i) : "—"}</td></tr>`);
+    });
+    (result.regions ?? []).forEach((r: Region, i: number) => {
+      if (r.kind !== "card" && !r.glass) return;
+      const notes = [r.glass ? "found by its edge (highlight border or step and rounded corners)" : "flat fill", r.translucent ? "translucent" : "opaque", r.container ? "container with children inside" : ""].filter(Boolean).join("; ");
+      compRows.push(`<tr><td><strong>Card</strong> #${i}</td><td>fill <code>${esc(r.color)}</code>, radius ${r.radiusPx ?? "—"}px, ${r.w}x${r.h}px — ${notes} ${tagM}</td><td>${cropLink(i)}</td></tr>`);
+    });
+    if (!compRows.length) compRows.push(`<tr><td colspan="3" class="muted">No button, badge or card regions were measured on this image.</td></tr>`);
+    const bg = result.background;
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(label)} — design sheet</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:8px 10px 8px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.muted{color:rgba(23,24,28,.55)}.tag{display:inline-block;font:600 9px/1 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 6px;vertical-align:middle}.tag.m{background:rgba(31,107,58,.12);color:#1f6b3a}.tag.i{background:rgba(47,107,255,.12);color:#2f6bff}.sw{display:inline-flex;align-items:center;gap:6px;margin:0 16px 8px 0}.chip{width:22px;height:22px;border-radius:6px;border:1px solid rgba(23,24,28,.15);display:inline-block}img{border-radius:6px;border:1px solid rgba(23,24,28,.12);background:#fff}.lead{color:rgba(23,24,28,.65);margin:0 0 4px}</style></head><body>
+<h1>${esc(label)} — design sheet</h1>
+<p class="lead">Everything extracted from <code>${esc(basename(file))}</code> (${result.meta.width}x${result.meta.height}) on one page. Each value is marked ${tagM} or ${tagI}; crops open in <code>crops/</code>. Full token provenance is in <a href="report.html">report.html</a>.</p>
+<h2>Background</h2>
+<p>${bg ? `${bg.kind === "flat" ? "flat" : [bg.gradient ? "gradient" : "", bg.blurred ? "blurred or photographic" : ""].filter(Boolean).join(" + ")}; stops top <code>${esc(bg.stops.top)}</code>, bottom <code>${esc(bg.stops.bottom)}</code>, left <code>${esc(bg.stops.left)}</code>, right <code>${esc(bg.stops.right)}</code>; mean luma ${bg.luma} -> ${polarityForReport} ${tagM}` : "not measured"}</p>
+<h2>Palette</h2>
+<div>${paletteRows}</div>
+<h2>Type scale</h2>
+${typeRows}
+<h2>Radii</h2>
+<p>${radiiList}</p>
+<h2>Spacing (gaps between measured regions)</h2>
+<p>${gapsList}</p>
+<h2>Shadows and soft glows</h2>
+<p><strong>Shadows:</strong> ${shadowList}</p>
+<p><strong>Soft glows:</strong> ${glowList}</p>
+<h2>Components</h2>
+<table><thead><tr><th>Component</th><th>Measured properties</th><th>Crop</th></tr></thead><tbody>${compRows.join("")}</tbody></table>
+<p class="muted" style="margin-top:24px">Also see: <a href="report.html">report.html</a> (every token and its provenance)${existsSync(join(dir, "fidelity.html")) ? ` · <a href="fidelity.html">fidelity.html</a> (the generated library beside its crops)` : ""}.</p>
+</body></html>`;
+    writeFileSync(join(dir, "design-sheet.html"), html);
+  }
+
   // Report: every token next to the crop it came from, the measured
   // background, glows and type, and (after demo:image) the fidelity view.
   {
@@ -162,6 +234,7 @@ ${pt.lineHeight ? `<p>Line height: measured line spacing <code>${pt.lineHeight.s
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${label} — extracted tokens</title>
 <style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:22px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:6px 8px 6px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.kind{text-transform:uppercase;font:600 10px/1 ui-monospace,monospace;letter-spacing:.05em;color:rgba(23,24,28,.55)}img{border-radius:6px;border:1px solid rgba(23,24,28,.12)}</style></head><body>
 <h1>${label} — extracted tokens</h1>
+<p><a href="design-sheet.html">Design sheet</a>: palette, type scale, radii, spacing, shadows/glows and components on one page.</p>
 <p>Source image <code>${basename(file)}</code> (${result.meta.width}x${result.meta.height}, scale ${scale}). Measured from pixels: ${result.meta.clusters} colour clusters, ${result.meta.regions ?? 0} regions, ${result.meta.gaps ?? 0} gap values, ${result.meta.shadows ?? 0} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.meta.glows ?? 0)} soft glow${(result.meta.glows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands. Abstained (needs a vision pass): ${result.meta.abstained.join(", ")}.</p>
 ${fidelityHtml}
 ${bgHtml}

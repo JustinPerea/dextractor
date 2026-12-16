@@ -252,6 +252,8 @@ async function main(): Promise<void> {
       // crops travel with the record so the view works from the record folder.
       const reportSrc = join(root, "extractions", slug, "report.html");
       if (existsSync(reportSrc)) copyFileSync(reportSrc, join(outDir, "report.html"));
+      const sheetSrc = join(root, "extractions", slug, "design-sheet.html");
+      if (existsSync(sheetSrc)) copyFileSync(sheetSrc, join(outDir, "design-sheet.html"));
       if (fidelity) {
         cpSync(join(root, "extractions", slug, "fidelity"), join(outDir, "fidelity"), { recursive: true });
         copyFileSync(join(root, "extractions", slug, "fidelity", "fidelity.html"), join(outDir, "fidelity.html"));
@@ -294,6 +296,7 @@ async function main(): Promise<void> {
         ...(meta.glows !== undefined ? { glows: meta.glows } : {}),
         ...(meta.translucentRegions ? { translucentRegions: meta.translucentRegions } : {}),
         ...(meta.type ? { type: meta.type } : {}),
+        ...(existsSync(join(root, "extractions", slug, "design-sheet.html")) ? { designSheet: "design-sheet.html" } : {}),
         ...(fidelity ? { fidelity: { rendered: fidelity.rendered, matchedCrops: fidelity.matched, view: "fidelity.html", report: "report.html" } } : {}),
         ...(visionRead ? {
           vision: {
@@ -327,7 +330,7 @@ async function main(): Promise<void> {
         note: `Every step is the real code path: extract:image reads the pixels${visionRead ? `, and a Fireworks vision pass through Nexus (served ${visionRead.served}) named the type scale, radii, spacing and components, each claim checked against the pixels and marked inferred` : " (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred)"}, generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from.`,
       };
       writeFileSync(join(outDir, "run.json"), JSON.stringify(record, null, 2) + "\n");
-      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html, report.html${visionRead ? ", vision-read.json" : ""}${fidelity ? ", fidelity.html, fidelity/" : ""}`);
+      log(`  record       ${relative(root, outDir)}/run.json, grid.png, grid.html, report.html, design-sheet.html${visionRead ? ", vision-read.json" : ""}${fidelity ? ", fidelity.html, fidelity/" : ""}`);
     }
     restore();
     log(`\n${slug}: ${meta.tokenCounts?.total ?? "?"} tokens -> 10 components -> ${s.total} tiles scored: ${s.green} green, ${s.failing} red, deterministic ${s.deterministic ? "yes" : "no"} (${((Date.now() - started) / 1000).toFixed(1)} s).`);

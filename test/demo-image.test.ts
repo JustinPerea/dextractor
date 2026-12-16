@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const mockup = join(root, "spec/fixtures/design-mockup/mockup.png");
+const glass = join(root, "spec/fixtures/dark-designs/owned-glass/glass.png");
 
 function extract(args: string[], env: NodeJS.ProcessEnv) {
   return spawnSync("node", ["--import", "tsx", "scripts/extract-image.ts", ...args], { cwd: root, encoding: "utf8", env });
@@ -96,5 +97,27 @@ test("demo:image --record refuses an image outside the repository before running
     assert.equal(existsSync(join(root, "extractions", "outside-shot")), false);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("extract:image writes a one-page design sheet with measured and inferred values and crop links", () => {
+  const slug = `test-sheet-${process.pid}`;
+  const dir = join(root, "extractions", slug);
+  rmSync(dir, { recursive: true, force: true });
+  try {
+    const res = extract([glass, slug, "--label", "Dark glass"], process.env);
+    assert.equal(res.status, 0, res.stderr);
+    const sheet = readFileSync(join(dir, "design-sheet.html"), "utf8");
+    for (const section of ["Background", "Palette", "Type scale", "Radii", "Spacing", "Shadows and soft glows", "Components"]) {
+      assert.ok(sheet.includes(`<h2>${section}`), `missing section ${section}`);
+    }
+    assert.match(sheet, /tag m">measured</);
+    assert.match(sheet, /tag i">inferred</);
+    assert.match(sheet, /crops\/\d\d-button\.png/);
+    assert.match(sheet, /crops\/\d\d-card\.png/);
+    assert.match(sheet, /found by its edge/);
+    assert.match(readFileSync(join(dir, "report.html"), "utf8"), /href="design-sheet\.html"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

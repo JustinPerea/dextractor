@@ -1,0 +1,350 @@
+{
+  "what": "demo:image — an image through the whole pipeline: image -> tokens -> generated library -> scored on the grid (97 tiles)",
+  "at": "2026-12-16T13:25:28.302Z",
+  "command": "npm run demo:image -- spec/fixtures/dark-designs/owned-glass/glass.png dark-glass --label Dark glass --record docs/runs/2026-12-16/image-dark-designs/owned-glass",
+  "image": "spec/fixtures/dark-designs/owned-glass/glass.png",
+  "license": "third-party: MIT (same as the repository) (spec/fixtures/dark-designs/owned-glass/SOURCE.md)",
+  "source": {
+    "file": "spec/fixtures/dark-designs/owned-glass/SOURCE.md",
+    "creator": "this repository (`spec/fixtures/dark-designs/owned-glass/make-glass.mjs`)",
+    "sourcePage": null,
+    "fileUrl": null,
+    "license": "MIT (same as the repository)"
+  },
+  "slug": "dark-glass",
+  "tokens": {
+    "total": 137,
+    "measured": 14,
+    "derived": 77,
+    "default": 46,
+    "colors": 81,
+    "clusters": 8,
+    "regions": 4,
+    "gaps": 3,
+    "shadows": 0,
+    "polarity": "dark",
+    "abstained": [
+      "typeFamily",
+      "fontWeight",
+      "componentNames"
+    ]
+  },
+  "background": {
+    "kind": "gradient",
+    "gradient": true,
+    "blurred": false,
+    "stops": {
+      "top": "#0e1620",
+      "bottom": "#1b2b3b",
+      "left": "#131d2a",
+      "right": "#131d2a"
+    },
+    "luma": 31.4,
+    "stripStd": {
+      "top": 0,
+      "bottom": 2.6
+    }
+  },
+  "glows": 1,
+  "translucentRegions": 1,
+  "type": {
+    "method": "text bands measured from pixels: ink height and line spacing measured; font size inferred at a 0.72 cap-height ratio; weight inferred from median stroke width where it separates",
+    "bands": 0,
+    "sizes": [],
+    "lineHeight": null,
+    "weights": []
+  },
+  "designSheet": "design-sheet.html",
+  "fidelity": {
+    "rendered": [
+      "Button",
+      "TextField",
+      "Select",
+      "Checkbox",
+      "Switch",
+      "Tabs",
+      "Badge",
+      "Card",
+      "Table",
+      "EmptyState"
+    ],
+    "matchedCrops": {
+      "Button": "crops/01-button.png",
+      "Badge": "crops/02-pill.png",
+      "Card": "crops/03-card.png"
+    },
+    "view": "fidelity.html",
+    "report": "report.html"
+  },
+  "steps": [
+    {
+      "label": "extract:image",
+      "ms": 4140
+    },
+    {
+      "label": "generate:library",
+      "ms": 353
+    },
+    {
+      "label": "run-grid",
+      "ms": 44039
+    }
+  ],
+  "grid": {
+    "total": 97,
+    "green": 64,
+    "failing": 33,
+    "acceptedByPolicy": 0,
+    "deterministic": true,
+    "medianRecheckMs": 673,
+    "findingsByRule": {
+      "H7": 32,
+      "H4": 14,
+      "H2": 15,
+      "H1": 7,
+      "H3": 6,
+      "RTL": 6,
+      "M2": 14
+    },
+    "red": [
+      {
+        "tile": "Checkbox@rest",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@rest",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@rest",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@w320",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@w320",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@w320",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Button@zoom200",
+        "score": 20,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "TextField@zoom200",
+        "score": 140,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Checkbox@zoom200",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Tabs@zoom200",
+        "score": 80,
+        "rules": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      {
+        "tile": "Badge@zoom200",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Card@zoom200",
+        "score": 20,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "EmptyState@zoom200",
+        "score": 20,
+        "rules": [
+          "H2"
+        ]
+      },
+      {
+        "tile": "orders@zoom200",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@long",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@long",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@long",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Button@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "TextField@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Select@rtl",
+        "score": 2,
+        "rules": [
+          "RTL"
+        ]
+      },
+      {
+        "tile": "Checkbox@rtl",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@rtl",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@rtl",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@dark",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Checkbox@maxdata",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Badge@maxdata",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@maxdata",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "Checkbox@motion",
+        "score": 40,
+        "rules": [
+          "H7"
+        ]
+      },
+      {
+        "tile": "Switch@motion",
+        "score": 80,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Tabs@motion",
+        "score": 30,
+        "rules": [
+          "M2"
+        ]
+      },
+      {
+        "tile": "Badge@motion",
+        "score": 10,
+        "rules": [
+          "H4"
+        ]
+      },
+      {
+        "tile": "orders@motion",
+        "score": 20,
+        "rules": [
+          "H4",
+          "M2"
+        ]
+      },
+      {
+        "tile": "settings@motion",
+        "score": 20,
+        "rules": [
+          "M2"
+        ]
+      }
+    ]
+  },
+  "elapsedMs": 50667,
+  "note": "Every step is the real code path: extract:image reads the pixels (no model call; type sizes and weights are inferred from measured text bands where they separate, and marked inferred), generate:library writes the ten components and two screens, run-grid scores all tiles in Chromium with the determinism check and the 20-sample recheck, and the fidelity view renders the generated components beside the crops they came from."
+}
