@@ -51,6 +51,7 @@ The build ran in one Claude Code session under `nexus claude` with Nexus Auto (m
 - **The router's own hunks** went through the gate too: `npm run fix:nexus` sends the real Button defect packet to the router and submits its reply to the gate (log [fix-nexus.json](docs/runs/2026-12-16/fix-nexus.json): served `glm-5p3`, one hunk, accepted, red tiles 15 → 13).
 - **Measured speed** on the router: `npm run bench:nexus` logs ([bench-nexus.json](docs/runs/2026-12-16/bench-nexus.json), [bench-nexus-paired.json](docs/runs/2026-12-16/bench-nexus-paired.json)) and `docs/runs/speed.md`.
 - **What needs the author's session:** a live heal (fixers writing new patches) and the Nexus-key commands (`bench:nexus`, `fix:nexus`). Everything else — `demo:*`, `check:*`, `npm test` — runs with no keys and no model calls, by design: the judge path must not depend on a model being served.
+- **Private to the submission:** the redacted Nexus dashboard screenshot (models, usage and spend, estimated savings) goes to the organizers through the submission's private channel, not into the public repo; the rules ask for it private.
 
 ## Words this README uses
 
@@ -103,7 +104,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 - the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools;
 - the heal loop, one fixer subagent per failing file, and the token swap between references;
 - the grid UI, and the adapter that mounts an outside library in the grid;
-- the demo video (109 s, with a 60 s cut), uploaded with the submission; the repo carries the storyboard, the takes it was cut from, and the loop GIF above.
+- the demo video (109 s, with a 60 s cut), uploaded with the submission; the repo carries the storyboard (`docs/plan.md`, section 8), the loop GIF above and a 7-second refusal clip cut from the filmed take (`docs/assets/refusal-clip.mp4`). The video and its full takes are on HackerSquad with the submission.
 
 Six source kinds run the same loop. A website is measured with dembrandt behind a robots.txt gate. A screenshot or mood board is read from its pixels: colours clustered in OKLab and weighted by area, with an optional vision pass filling the type scale, radii and spacing rhythm at lower confidence, marked inferred. A screen recording gives colours from its keyframes and its transition from the clip itself. A brand-guide PDF is measured with pdf.js. A DTCG token JSON export is read into the same shape. Several of them merge into one system, with every token recording the source it came from. Figma variables are not shipped: they need a personal access token, so a judge could not run them.
 
@@ -114,6 +115,7 @@ Requires Node 22 or later, and a Chromium build for Playwright (the extractor, t
 ```sh
 npm install
 npx playwright install chromium   # once per machine; npm install does not fetch it
+# if npx is restricted (it fetches from the registry), use the local binary: ./node_modules/.bin/playwright install chromium
 ```
 
 Then:
@@ -254,7 +256,7 @@ See `ARCHITECTURE.md` for how the pieces fit.
 
 Dextractor was started on December 14, 2026, in a new repository, and every line of its code was written during the buildathon with Claude Code under `nexus claude` (Nexus Auto, open and closed models). Nothing before that date contains code, schemas or fixtures. The build plan in `docs/plan.md` was written before Dec 14 as planning only.
 
-Two agents outside Nexus helped as read-only planning and review agents: Prime, my planning agent, wrote the build plan and read results during the week, and Neon, an outside review agent, reviewed the plan, the scoring spec, the gate and the submission (`docs/reviews/`). Neither wrote any code in the repository. Any Claude review subagents that read code during the week ran inside the Nexus-connected profile.
+Two agents outside Nexus helped as read-only planning and review agents: Prime, my planning agent, wrote the build plan and read results during the week, and Neon, an outside review agent, reviewed the plan, the scoring spec, the gate and the submission (`docs/reviews/`). Neither wrote any code in the repository; the code, fixtures, run logs and video were all produced during the buildathon under `nexus claude`. Any Claude review subagents that read code during the week ran inside the Nexus-connected profile.
 
 It borrows ideas, not code, from my own earlier project design-agent (private, Nov-Dec 2026), a brand and design layer for agents. The ideas are: the model of a component as a function plus a look made of visible pieces; slots with machine-checkable limits that the product sets itself; reasons stored in DTCG `$description` and `$extensions`; color roles that name the roles they sit on, for contrast pairs; spring tokens and how their settle time is measured; and a set of UI lint rules whose thresholds come from WCAG 2.2. The default motion springs are the ones on design.justinperea.com. The image route follows the measure-or-abstain rule from my earlier screenshot-token prototype, ui-lab. Plan section 4 has the full statement and the concept-by-concept table.
 

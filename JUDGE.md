@@ -2,7 +2,7 @@
 
 ## The five-minute tour
 
-Node 22, `npm install` and `npx playwright install chromium` first. Then, in this order, with the times measured from a fresh clone on December 16, 2026:
+Node 22, `npm install` and `npx playwright install chromium` first (if `npx` is restricted, `./node_modules/.bin/playwright install chromium` works). Then, in this order, with the times measured from a fresh clone on December 16, 2026:
 
 1. **`npm run demo:open`** (or `npm run demo` and open the printed grid URL; 15 to 30 s to start). The grid shows the shipped pass-1 library: **Green 70/85, 15 red**. Press **Replay heal**: in about 12 s the Gate log fills with six Accepted rows and the matrix turns **85 of 85 green** (6 accepted, 0 refused). The six patches go through the gate one by one from the browser, no CLI and no session.
 2. **Pick `Mantine 9.9.1` in the Library menu and press Replay heal** (about 36 s): the adapter mounts, ten patches go through the gate, and the grid ends at **71 of 85** with the 14 Badge and orders tiles **amber** — accepted by `policy.json`, the reason listed under the matrix. Press **Restore** and our pass-1 grid is back (70 of 85).
