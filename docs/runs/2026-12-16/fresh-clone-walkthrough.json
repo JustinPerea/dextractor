@@ -1,0 +1,36 @@
+{
+  "what": "A judge's walkthrough of the README top to bottom in a fresh clone of the public repository, December 16, 2026 (round 44, piece 2)",
+  "clone": "git clone --depth 1 https://github.com/JustinPerea/dextractor into a scratch folder outside the repo (deleted after the walkthrough)",
+  "machine": "the build Mac; npm cache and the Playwright Chromium build were already present, so install steps are faster here than on a cold machine",
+  "steps": [
+    { "step": "npm install", "elapsedS": 3.65, "exit": 0, "note": "warm npm cache; 306 entries in node_modules" },
+    { "step": "npx playwright install chromium", "elapsedS": 0.4, "exit": 0, "note": "Chromium already installed on this machine" },
+    { "step": "npm run demo (to the grid URL printed)", "elapsedS": 15, "exit": 0, "note": "prints app, engine, grid and showcase URLs; Ctrl-C stops both and restores the generated library" },
+    { "step": "grid page: type https://justinperea.com, press Run", "elapsedS": 27.7, "exit": 0, "note": "extract 12.2 s, build 0.5 s, generate 13.6 s, score 0.4 s; 70 of 85 green, 15 red" },
+    { "step": "npm run demo:heal", "elapsedS": 53, "exit": 0, "note": "pass 1 15 red; 6 accepted, 0 refused; 85 of 85 green" },
+    { "step": "npm run demo:mantine", "elapsedS": 83, "exit": 0, "note": "10 accepted, 0 refused; 71 of 85 green; 14 accepted by policy.json" },
+    { "step": "npm run demo:radix", "elapsedS": 81, "exit": 0, "note": "10 accepted, 0 refused; 85 of 85" },
+    { "step": "npm run demo:chakra", "elapsedS": 149, "exit": 0, "note": "10 accepted, 0 refused; 85 of 85; slower: Emotion styles at runtime" },
+    { "step": "npm run demo:storybook", "elapsedS": 76, "exit": 0, "note": "10 accepted, 0 refused; 85 of 85" },
+    { "step": "npm run demo:extract", "elapsedS": 71, "exit": 0, "note": "14 red, 6 accepted to 85 of 85, swap to B 85 of 85" },
+    { "step": "npm run extract:site -- https://justinperea.com justinperea", "elapsedS": 13, "exit": 0, "note": "137 tokens, 9.96 s extraction" },
+    { "step": "npm run extract:tokens -- spec/fixtures/tokens-source/design-tokens.json token-source", "elapsedS": 2, "exit": 0, "note": "137 tokens from 26 source tokens" },
+    { "step": "npm run explain -- component.button.fill.primary", "elapsedS": 1, "exit": 0, "note": "prints value, reason_kind and provenance" },
+    { "step": "npm test", "elapsedS": 9, "exit": 0, "note": "215 tests pass" },
+    { "step": "npm run check:motion", "elapsedS": 0, "exit": 0 },
+    { "step": "npm run check:fixtures", "elapsedS": 3, "exit": 0 },
+    { "step": "npm run check:screens", "elapsedS": 0, "exit": 0 },
+    { "step": "npm run check:roundtrip", "elapsedS": 1, "exit": 0, "note": "starts the engine and calls the MCP hello tool" },
+    { "step": "npm run check:thin-slice", "elapsedS": 2, "exit": 0 },
+    { "step": "npm run grid (with npm run dev running on 5173)", "elapsedS": 37, "exit": 0, "note": "85 tiles, 70 green, 15 failing; deterministic; median recheck 560 ms" },
+    { "step": "npm run check:tokens (passing pair)", "elapsedS": 48, "exit": 0 },
+    { "step": "npm run check:tokens (regressing pair)", "elapsedS": 49, "exit": 1, "note": "exit 1 is the expected catch: 64 tiles regressed, --ref-font-size-md named" },
+    { "step": "npm run adapter -- mount storybook; npm run adapter -- unmount", "elapsedS": 1, "exit": 0, "note": "no engine running; unmount regenerated from extractions/justinperea/tokens.json, and the no-extraction fallback restored the committed library" }
+  ],
+  "stallsFoundAndFixed": [
+    "npm run adapter -- unmount crashed with a fetch error when no engine was running at 127.0.0.1:4317; it now regenerates the library from the extraction, or restores the committed library when there is no extraction, and reloads a running engine only if it answers.",
+    "After a URL was run from the grid page, the clone was left modified; later demo runs printed 'nothing was restored' and left their mounted adapter in the library, so npm test failed on the shipped-state test. npm run demo now restores app/src/generated and app/public/grid-data.json on Ctrl-C when the tree was clean at start; demo:heal and demo:extract always restore those two paths; the dirty-tree note now prints the git checkout command that resets them.",
+    "README: the Bring your own components table now lists the Storybook sample kit beside the three hand-written libraries; the gate suite count is 59 of 59; timing notes match the measurements above (demo:chakra about two and a half minutes, demo:storybook about a minute and a half, demo:extract about 75 s, demo 15 to 30 s to start); npm run grid and check:determinism say which servers they need; unmount is noted as needing no engine. JUDGE.md: check:storybook mounts all ten stories."
+  ],
+  "links": "every relative link in README.md (39) and JUDGE.md (1) resolves in the clone"
+}
