@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   const s0 = switchScores(before.tiles);
   const redBefore = Object.values(s0).filter((s) => s > 0).length;
   console.log(`  mounted   Switch row: ${redBefore} of ${Object.keys(s0).length} tiles red · rest ${s0["Switch@rest"]}`);
-  if (redBefore !== 7 || s0["Switch@rest"] !== 42) { throw new Error(`expected the unhealed rc-switch row at 42 on all seven tiles, got ${JSON.stringify(s0)}`); }
+  if (redBefore !== 8 || s0["Switch@rest"] !== 42) { throw new Error(`expected the unhealed rc-switch row at 42 at rest and red on all eight columns, got ${JSON.stringify(s0)}`); }
 
   const file = join(root, "app/src/generated/library/Switch/look.module.css");
   const beforeCss = readFileSync(file, "utf8");
@@ -83,8 +83,10 @@ async function main(): Promise<void> {
   if (cleanBefore) {
     try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); console.log("  restored  " + RESTORE.join(", ")); } catch {}
   }
-  const ok = redAfter === 0;
-  console.log(ok ? "\n  PASS: the walkthrough mounts rc-switch, scores it, and the gate accepts the healed file." : "\n  FAIL: the row did not go green.");
+  // Seven of the eight tiles go green. The motion tile stays red: rc-switch's inner spans
+  // transition `left` for 0.3s and are rc-switch's own elements, with no hook for a look class.
+  const ok = redAfter === 1 && (s1["Switch@motion"] ?? 0) > 0 && Object.entries(s1).every(([k, v]) => k === "Switch@motion" || v === 0);
+  console.log(ok ? "\n  PASS: the walkthrough mounts rc-switch, scores it, the gate accepts the healed file, and seven of the eight tiles go green (motion stays red: rc-switch's inner spans)." : "\n  FAIL: the row did not go green.");
   stop(ok ? 0 : 1);
 }
 

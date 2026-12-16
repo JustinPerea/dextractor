@@ -124,7 +124,7 @@ function RunBar({ run, replay, swap, adapter, source, engine }: { run?: Run | nu
     : replayBusy && replay
     ? `Replaying ${libLabel(replay.library)} through the gate · ${replay.accepted + replay.refused} of ${replay.total}`
     : mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}`
-    : swap && swap.done ? (swap.error ? `Swap stopped: ${swap.error.slice(0, 80)}` : `Swapped to ${swap.ref}: ${swap.carried ?? 0} of 85 carried, ${swap.newlyFailing ?? 0} new failures`)
+    : swap && swap.done ? (swap.error ? `Swap stopped: ${swap.error.slice(0, 80)}` : `Swapped to ${swap.ref}: ${swap.carried ?? 0} of 97 carried, ${swap.newlyFailing ?? 0} new failures`)
     : replay && replay.done ? (replay.error ? `Replay stopped: ${replay.error.slice(0, 80)}` : `Replayed${replay.library && replay.library !== "justinperea" ? ` ${libLabel(replay.library)}` : ""}: ${replay.accepted} accepted, ${replay.refused} refused`)
     : adapter ? `Adapter mounted: ${adapter.library} ${adapter.version}` : "Type a URL and press Run.");
   return (
@@ -143,7 +143,7 @@ function RunBar({ run, replay, swap, adapter, source, engine }: { run?: Run | nu
       </div>
       {!mine && !error ? (
         <p className={styles.hint}>
-          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 85 tiles from scratch, or pick a library and press <strong>Replay heal</strong> to watch its accepted patches go through the gate (our library turns 15 red tiles green; Mantine ends at 71 of 85 with the 14 policy-accepted tiles amber) — or type any public site&rsquo;s URL.
+          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 97 tiles from scratch, or pick a library and press <strong>Replay heal</strong> to watch its accepted patches go through the gate (our library turns 15 red tiles green; Mantine ends at 71 of 85 with the 14 policy-accepted tiles amber) — or type any public site&rsquo;s URL.
         </p>
       ) : null}
       {mine?.error ? (
@@ -172,7 +172,7 @@ function Intro() {
   return (
     <section className={styles.intro} aria-label="What you are looking at">
       <div className={styles.introText}>
-        <strong>What you are looking at.</strong> The matrix is 85 tiles: ten components and two screens under seven conditions. Red carries the rule that failed; amber marks a finding policy.json accepts as an intentional deviation. The pane on the right previews the component a fixer last touched, and the gate log lists every patch with the reason it was accepted or refused.
+        <strong>What you are looking at.</strong> The matrix is 97 tiles: ten components and two screens under eight conditions. Red carries the rule that failed; amber marks a finding policy.json accepts as an intentional deviation. The pane on the right previews the component a fixer last touched, and the gate log lists every patch with the reason it was accepted or refused.
       </div>
       <button type="button" className={styles.introBtn} onClick={dismiss}>Got it</button>
     </section>
@@ -275,10 +275,10 @@ export function GridView() {
       <header className={styles.header}>
         <div>
           <h1 className={styles.title}>Stress grid</h1>
-          <p className={styles.muted}>Reference {data.source ?? "—"}{data.adapter ? ` · adapter: ${data.adapter.library} ${data.adapter.version}` : ""} · 10 components and 2 screens under 7 conditions</p>
+          <p className={styles.muted}>Reference {data.source ?? "—"}{data.adapter ? ` · adapter: ${data.adapter.library} ${data.adapter.version}` : ""} · 10 components and 2 screens under {data.columns.length} conditions</p>
         </div>
         <dl className={styles.counters}>
-          <div><dt>Green</dt><dd className={styles.num}>{s?.green ?? 0}<span className={styles.of}>/{s?.total ?? 85}</span></dd></div>
+          <div><dt>Green</dt><dd className={styles.num}>{s?.green ?? 0}<span className={styles.of}>/{s?.total ?? 97}</span></dd></div>
           <div><dt>Accepted</dt><dd className={styles.num}>{s?.accepted ?? 0}</dd></div>
           {s?.acceptedByPolicy ? <div><dt>Accepted by policy</dt><dd className={styles.num}>{s.acceptedByPolicy}</dd></div> : null}
           <div><dt>Refused</dt><dd className={styles.num}>{events.filter((e) => !e.accepted).length}</dd></div>

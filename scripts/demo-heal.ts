@@ -182,12 +182,12 @@ async function main(): Promise<void> {
     console.log(`  policy   ${acceptedByPolicy.length} tile(s) accepted by policy.json: ${rows.join(", ")} — shown as accepted, not counted green`);
     for (const e of policy.accepted) console.log(`           ${e.component} · ${e.rules.join(", ")}${e.properties?.length ? ` (${e.properties.join(", ")})` : ""}: ${e.reason}`);
   }
-  // The Mantine replay is the policy's worked example: the 14 remaining tiles
-  // (Badge and the orders screen that renders it) are all accepted by policy.json.
-  const policyCheckFailed = LIBRARY === "mantine" && acceptedByPolicy.length !== 14;
-  if (policyCheckFailed) console.error(`\ndemo:${LIBRARY}: expected policy.json to accept the 14 Badge and orders tiles, got ${acceptedByPolicy.length}`);
+  // The Mantine replay is the policy's worked example: the 16 Badge and orders
+  // tiles (including their motion tiles) are all accepted by policy.json.
+  const policyCheckFailed = LIBRARY === "mantine" && acceptedByPolicy.length !== 16;
+  if (policyCheckFailed) console.error(`\ndemo:${LIBRARY}: expected policy.json to accept the 16 Badge and orders tiles, got ${acceptedByPolicy.length}`);
   // The Storybook replay is the generic adapter's worked example: all ten
-  // mounted rows and both screens must be green at the end (85 of 85).
+  // mounted rows and both screens must be green at the end (97 of 97).
   const storybookRows = LIBRARY === "storybook" ? new Set([...ORDER.storybook, "orders", "settings", "orders-empty"]) : null;
   const storybookRed = storybookRows ? (end.tiles as { id: string; score: number }[]).filter((t) => t.score > 0 && storybookRows.has(t.id.split("@")[0])).map((t) => `${t.id}=${t.score}`) : [];
   const storybookFailed = storybookRed.length > 0;
@@ -196,15 +196,20 @@ async function main(): Promise<void> {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
     console.log(`gate with no model. Badge's 11 px, 700-weight type is Mantine's design: the gate reports it`);
     console.log(`(the Rest type is frozen), and policy.json accepts it as an intentional deviation, so the`);
-    console.log(`grid shows those tiles as accepted, not red.`);
+    console.log(`grid shows those tiles as accepted, not red. The motion column keeps Button@motion red:`);
+    console.log(`Mantine's Button loader span transitions inline in Mantine's own JS, which a look file cannot`);
+    console.log(`override without !important (the gate forbids it), so it is reported, not waived.`);
   } else if (LIBRARY === "radix") {
     console.log(`\nRadix Themes' own components in nine rows, with the patches its heal accepted, replayed`);
     console.log(`through the same gate with no model. Select is our own Base UI Select: Radix positions its`);
     console.log(`open list outside its tile, so that row is not mounted from Radix; its one rtl patch is`);
-    console.log(`replayed with the rest.`);
+    console.log(`replayed with the rest. The motion column keeps three tiles red (Button@motion: Radix's`);
+    console.log(`spinner leaves; Switch@motion and settings@motion: the Radix Switch thumb), all Radix-internal`);
+    console.log(`elements with no hook for a look class; they are reported, not waived.`);
   } else if (LIBRARY === "chakra") {
     console.log(`\nChakra UI's own components in all ten rows (its EmptyState included), with the patches its`);
-    console.log(`heal accepted, replayed through the same gate with no model.`);
+    console.log(`heal accepted, replayed through the same gate with no model. The motion column keeps`);
+    console.log(`Button@motion red (Chakra's internal loading spinner animates for 500ms); reported, not waived.`);
   } else if (LIBRARY === "storybook") {
     console.log(`\nAll ten stories of the bundled sample kit, mounted by the generic Storybook adapter (Storybook's`);
     console.log(`portable stories API), with the patches their heal accepted replayed through the same gate`);

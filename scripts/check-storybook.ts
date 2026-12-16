@@ -1,6 +1,6 @@
 // Checks the generic Storybook adapter end to end on the bundled sample kit:
 // mounts all ten stories through `npm run adapter -- mount storybook`, scores
-// the 85 tiles at pass 1 (the stories must render: findings name the kit's
+// the 97 tiles at pass 1 (the stories must render: findings name the kit's
 // classes), writes a log, and restores the tree. Run it from a fresh clone.
 //
 //   npm run check:storybook
@@ -86,7 +86,7 @@ async function main(): Promise<void> {
   for (const row of ["orders", "settings", "orders-empty"]) {
     for (const c of row === "orders-empty" ? ["rest"] : COLUMNS) if ((byId.get(`${row}@${c}`)?.score ?? 0) <= 0) problems.push(`${row}@${c} is not red at pass 1`);
   }
-  if (red !== 85) problems.push(`expected 85 red tiles at pass 1, got ${red}`);
+  if (red !== 97) problems.push(`expected 97 red tiles at pass 1, got ${red}`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
   const logDir = join(root, "docs/runs/2026-12-16");

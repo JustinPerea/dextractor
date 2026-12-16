@@ -145,7 +145,7 @@ function readPolicy(): { policy: Policy; file: string; error?: string } {
 type ReplayState = { startedAt: number; done: boolean; total: number; accepted: number; refused: number; library: string; error?: string };
 let engineReplay: ReplayState | null = null;
 const REPLAY_LIBRARIES: Record<string, { rows: string[]; fixpack: string }> = {
-  justinperea: { rows: ["Checkbox", "Button", "TextField", "Tabs", "Select", "Badge"], fixpack: "fixpack" },
+  justinperea: { rows: ["Checkbox", "Button", "TextField", "Tabs", "Select", "Badge", "Switch"], fixpack: "fixpack" },
   mantine: { rows: ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"], fixpack: "fixpack-mantine" },
   radix: { rows: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"], fixpack: "fixpack-radix" },
   chakra: { rows: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"], fixpack: "fixpack-chakra" },

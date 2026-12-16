@@ -1,8 +1,8 @@
 // Checks Swap reference on the grid page end to end: start the app and the full
 // engine on ports of their own, open the grid page in a browser, press Replay
-// heal (our library to 85 of 85 green), then press Swap to goodmachines.ai: the
+// heal (our library to 97 of 97 green), then press Swap to goodmachines.ai: the
 // engine extracts goodmachines.ai, swaps its tokens onto the healed library and
-// rescores; the grid must stay 85 of 85 green with 85 carried and 0 new
+// rescores; the grid must stay 97 of 97 green with 85 carried and 0 new
 // failures. Then swap back to justinperea.com the same way. Restores the tree.
 //
 //   npm run check:swap
@@ -49,7 +49,7 @@ async function main(): Promise<void> {
   children.push(spawn("npx", ["tsx", "engine/src/full.ts"], { cwd: root, env: { ...process.env, DEXTRACTOR_ENGINE_PORT: String(enginePort), DEXTRACTOR_APP_URL: appUrl }, stdio: "ignore", detached: true }));
   await waitFor(`${engineUrl}/health`, "the engine");
 
-  console.log("dextractor check:swap · Swap reference on the grid page: 85 of 85 carried to goodmachines.ai\n");
+  console.log("dextractor check:swap · Swap reference on the grid page: 97 of 97 carried to goodmachines.ai\n");
   let browser = await chromium.launch();
   let page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
@@ -128,19 +128,19 @@ async function main(): Promise<void> {
   await browser.close();
 
   const problems: string[] = [];
-  if (cur.green !== "85/85") problems.push(`after Replay heal green is ${cur.green}, expected 85/85`);
-  if (swap1.green !== "85/85" || swap1.red !== 0) problems.push(`after swapping to goodmachines.ai green/red is ${swap1.green}/${swap1.red}, expected 85/85 and 0`);
-  if (!/^Swapped to https:\/\/goodmachines\.ai: 85 of 85 carried, 0 new failures$/.test(swap1.status)) problems.push(`swap A status is "${swap1.status}"`);
+  if (cur.green !== "97/97") problems.push(`after Replay heal green is ${cur.green}, expected 97/97`);
+  if (swap1.green !== "97/97" || swap1.red !== 0) problems.push(`after swapping to goodmachines.ai green/red is ${swap1.green}/${swap1.red}, expected 97/97 and 0`);
+  if (!/^Swapped to https:\/\/goodmachines\.ai: 97 of 97 carried, 0 new failures$/.test(swap1.status)) problems.push(`swap A status is "${swap1.status}"`);
   if (!/Reference goodmachines/.test(swap1.subtitle)) problems.push(`swap A subtitle is "${swap1.subtitle}"`);
-  if (swap2.green !== "85/85" || swap2.red !== 0) problems.push(`after swapping back green/red is ${swap2.green}/${swap2.red}, expected 85/85 and 0`);
-  if (!/^Swapped to https:\/\/justinperea\.com: 85 of 85 carried, 0 new failures$/.test(swap2.status)) problems.push(`swap B status is "${swap2.status}"`);
+  if (swap2.green !== "97/97" || swap2.red !== 0) problems.push(`after swapping back green/red is ${swap2.green}/${swap2.red}, expected 97/97 and 0`);
+  if (!/^Swapped to https:\/\/justinperea\.com: 97 of 97 carried, 0 new failures$/.test(swap2.status)) problems.push(`swap B status is "${swap2.status}"`);
   if (!/Reference justinperea/.test(swap2.subtitle)) problems.push(`swap B subtitle is "${swap2.subtitle}"`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
   const logDir = join(root, "docs/runs/2026-12-16/swap-grid");
   mkdirSync(logDir, { recursive: true });
   writeFileSync(join(logDir, "run.json"), JSON.stringify({
-    what: "Swap reference on the grid page: after Replay heal (85 of 85), swapping tokens to goodmachines.ai and back to justinperea.com keeps the healed look files and carries 85 of 85 green (round 47, piece 2)",
+    what: "Swap reference on the grid page: after Replay heal (97 of 97), swapping tokens to goodmachines.ai and back to justinperea.com keeps the healed look files and carries 97 of 97 green (round 47, piece 2)",
     at: new Date().toISOString(),
     healed: cur,
     swapToGoodmachines: { ...swap1, ms: swap1Ms },
@@ -156,7 +156,7 @@ async function main(): Promise<void> {
   await new Promise((r) => setTimeout(r, 300));
   try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); console.log("  restored " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   const ok = problems.length === 0;
-  console.log(ok ? "\n  PASS: Swap reference keeps the healed library and carries 85 of 85 green to goodmachines.ai and back, in the browser." : "\n  FAIL: Swap reference did not carry 85 of 85 as expected.");
+  console.log(ok ? "\n  PASS: Swap reference keeps the healed library and carries 97 of 97 green to goodmachines.ai and back, in the browser." : "\n  FAIL: Swap reference did not carry 97 of 97 as expected.");
   stop(ok ? 0 : 1);
 }
 

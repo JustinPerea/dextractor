@@ -1,10 +1,10 @@
 // Checks the Replay heal controls on the grid page end to end: start the app
 // and the full engine on ports of their own, open the grid page in a browser,
-// press Replay heal for our library (85 of 85 green, 6 accepted, 0 refused;
+// press Replay heal for our library (97 of 97 green, 7 accepted, 0 refused;
 // a second press replays the same six), then pick Mantine and press Replay heal (the
-// adapter mounts and its ten patches go through the gate: 71 of 85 green,
-// 14 tiles accepted by policy.json), then press Restore (our pass-1 grid is
-// back: 70 of 85 green, 15 red). Restores the tree it touched.
+// adapter mounts and its ten patches go through the gate: 80 of 97 green,
+// 16 tiles accepted by policy.json, Button@motion red), then press Restore
+// (our pass-1 grid is back: 77 of 97 green, 20 red). Restores the tree it touched.
 //
 //   npm run check:replay
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
@@ -99,8 +99,8 @@ async function main(): Promise<void> {
   let before = await read();
   while (Date.now() < untilStart && before.green === "") { await page.waitForTimeout(300); before = await read(); }
   console.log(`  before   green ${before.green} · red ${before.red} · accepted events ${before.acceptedEvents}`);
-  if (before.red !== 15 || before.acceptedEvents !== 0) {
-    console.log(`\n  FAIL: expected the shipped pass-1 grid (15 red, no events), got ${JSON.stringify(before)}`);
+  if (before.red !== 20 || before.acceptedEvents !== 0) {
+    console.log(`\n  FAIL: expected the shipped pass-1 grid (20 red, no events), got ${JSON.stringify(before)}`);
     await browser.close();
     try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); } catch {}
     stop(1);
@@ -151,27 +151,27 @@ async function main(): Promise<void> {
   await clickButton("Restore");
   let restored = await read();
   const until4 = Date.now() + 60000;
-  while (Date.now() < until4 && (restored.green !== "70/85" || /adapter:/.test(restored.subtitle))) { await page.waitForTimeout(300); restored = await read(); }
+  while (Date.now() < until4 && (restored.green !== "77/97" || /adapter:/.test(restored.subtitle))) { await page.waitForTimeout(300); restored = await read(); }
   await page.waitForTimeout(800);
   restored = await read();
   console.log(`  restore  ${Date.now() - t3} ms · green ${restored.green} · red ${restored.red} · subtitle "${restored.subtitle}"`);
 
   const problems: string[] = [];
-  if (after.green !== "85/85") problems.push(`green is ${after.green}, expected 85/85`);
+  if (after.green !== "97/97") problems.push(`green is ${after.green}, expected 97/97`);
   if (after.red !== 0) problems.push(`${after.red} red tiles remain`);
-  if (after.accepted !== "6") problems.push(`accepted counter is ${after.accepted}, expected 6`);
+  if (after.accepted !== "7") problems.push(`accepted counter is ${after.accepted}, expected 7`);
   if (after.refused !== "0") problems.push(`refused counter is ${after.refused}, expected 0`);
-  if (after.acceptedEvents !== 6) problems.push(`${after.acceptedEvents} accepted events, expected 6`);
-  if (!/^Replayed: 6 accepted, 0 refused$/.test(after.status)) problems.push(`status is "${after.status}"`);
-  if (second.green !== "85/85" || second.accepted !== "6" || second.acceptedEvents !== 6) problems.push(`second press did not replay the same six patches: ${JSON.stringify(second)}`);
-  if (!/^Replayed: 6 accepted, 0 refused$/.test(second.status)) problems.push(`second status is "${second.status}"`);
-  if (mantine.green !== "71/85") problems.push(`Mantine green is ${mantine.green}, expected 71/85`);
-  if (mantine.red !== 0 || mantine.amber !== 14) problems.push(`Mantine failing/accepted-by-policy is ${mantine.red}/${mantine.amber}, expected 0/14 (all 14 remaining tiles accepted by policy.json)`);
+  if (after.acceptedEvents !== 7) problems.push(`${after.acceptedEvents} accepted events, expected 7`);
+  if (!/^Replayed: 7 accepted, 0 refused$/.test(after.status)) problems.push(`status is "${after.status}"`);
+  if (second.green !== "97/97" || second.accepted !== "7" || second.acceptedEvents !== 7) problems.push(`second press did not replay the same seven patches: ${JSON.stringify(second)}`);
+  if (!/^Replayed: 7 accepted, 0 refused$/.test(second.status)) problems.push(`second status is "${second.status}"`);
+  if (mantine.green !== "80/97") problems.push(`Mantine green is ${mantine.green}, expected 80/97`);
+  if (mantine.red !== 1 || mantine.amber !== 16) problems.push(`Mantine failing/accepted-by-policy is ${mantine.red}/${mantine.amber}, expected 1/16 (16 tiles accepted by policy.json, Button@motion red: its loader span transitions inline in Mantine's JS)`);
   if (mantine.accepted !== "10" || mantine.refused !== "0") problems.push(`Mantine accepted/refused is ${mantine.accepted}/${mantine.refused}, expected 10/0`);
-  if (mantine.policyAccepted !== "14") problems.push(`Mantine policy-accepted counter is ${mantine.policyAccepted}, expected 14`);
+  if (mantine.policyAccepted !== "16") problems.push(`Mantine policy-accepted counter is ${mantine.policyAccepted}, expected 16`);
   if (!/Badge · T1/.test(mantine.policyPanel)) problems.push("the policy panel does not list the Badge entry");
   if (!/adapter: Mantine/.test(mantine.subtitle)) problems.push(`subtitle does not name the adapter: "${mantine.subtitle}"`);
-  if (restored.green !== "70/85" || restored.red !== 15) problems.push(`after Restore green/red is ${restored.green}/${restored.red}, expected 70/85 and 15`);
+  if (restored.green !== "77/97" || restored.red !== 20) problems.push(`after Restore green/red is ${restored.green}/${restored.red}, expected 77/97 and 20`);
   if (/adapter:/.test(restored.subtitle)) problems.push(`adapter still mounted after Restore: "${restored.subtitle}"`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
@@ -199,7 +199,7 @@ async function main(): Promise<void> {
   await new Promise((r) => setTimeout(r, 300));
   try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   const ok = problems.length === 0;
-  console.log(ok ? "\n  PASS: Replay heal takes our six accepted patches through the gate (85 of 85 green, a second press replays the same six), then Mantine's ten through the same gate (71 of 85 green, 14 accepted by policy.json, amber), and Restore puts our pass-1 grid back." : "\n  FAIL: the Replay heal controls did not behave as expected.");
+  console.log(ok ? "\n  PASS: Replay heal takes our seven accepted patches through the gate (97 of 97 green, a second press replays the same seven), then Mantine's ten through the same gate (80 of 97 green, 16 accepted by policy.json, amber; Button@motion stays red), and Restore puts our pass-1 grid back (77 of 97)." : "\n  FAIL: the Replay heal controls did not behave as expected.");
   stop(ok ? 0 : 1);
 }
 
