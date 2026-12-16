@@ -58,6 +58,24 @@ try {
     run("demo:chakra (no model)", "npm", ["run", "demo:chakra"], noKeys);
     run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
 
+    // The token gate: the bundled passing pair must exit 0, and the bundled
+    // regressed pair (body size 16px -> 15px) must exit 1 naming the tiles and
+    // the token that moved.
+    {
+      const started = Date.now();
+      const pass = spawnSync("npm", ["run", "check:tokens", "--", "--base", "spec/fixtures/tokens-source/design-tokens.json", "--head", "spec/fixtures/tokens-source/design-tokens-v2.json"], { cwd: repo, encoding: "utf8", env: noKeys });
+      const reg = spawnSync("npm", ["run", "check:tokens", "--", "--base", "spec/fixtures/tokens-source/design-tokens.json", "--head", "spec/fixtures/tokens-source/design-tokens-regressed.json"], { cwd: repo, encoding: "utf8", env: noKeys });
+      const passOut = `${pass.stdout ?? ""}${pass.stderr ?? ""}`;
+      const regOut = `${reg.stdout ?? ""}${reg.stderr ?? ""}`;
+      const ok = pass.status === 0 && /PASS: no tile regressed/.test(passOut)
+        && reg.status === 1 && /FAIL: \d+ tile\(s\) regressed/.test(regOut)
+        && /REGRESSION Switch@rest\s+0 → 1/.test(regOut)
+        && /--ref-font-size-md: 16px → 15px/.test(regOut);
+      const note = ok ? "" : `pass exit ${pass.status}, regressed exit ${reg.status}: ${(pass.status === 0 ? regOut : passOut).trim().split("\n").slice(-3).join(" / ").slice(0, 200)}`;
+      rows.push({ step: "check:tokens (pass and regression pairs)", ok, ms: Date.now() - started, note });
+      console.log(`${ok ? "ok  " : "FAIL"} check:tokens (pass and regression pairs) (${((Date.now() - started) / 1000).toFixed(1)} s)${note ? `\n     ${note}` : ""}`);
+    }
+
     // The README's quick start, not only the headless path: start the app and the
     // engine the way a judge does, and check both answer.
     const started = Date.now();

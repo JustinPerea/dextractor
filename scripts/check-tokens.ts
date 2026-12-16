@@ -4,10 +4,14 @@
 // failed rules and the changed tokens behind them). Exit code 1 on regression.
 //
 //   npm run check:tokens -- --base tokens.v1.json --head tokens.v2.json [--rows Button,Table]
+//
+// Two bundled pairs live under spec/fixtures/tokens-source/: design-tokens.json
+// to design-tokens-v2.json (one colour changed) passes; design-tokens.json to
+// design-tokens-regressed.json (the body size token nudged 16px to 15px) fails.
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
 import { closeSync, existsSync, openSync, readFileSync, rmSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { flattenTokens } from "../generator/contract/tokens.ts";
 import { cssVarName } from "../generator/tokens-css.ts";
@@ -42,8 +46,8 @@ function tokenMap(slug: string): Map<string, Info> {
   const out = new Map<string, Info>();
   for (const [path, t] of flattenTokens(doc)) {
     const ext = (t as { $extensions?: Record<string, { reason_kind?: string; provenance?: { source?: string }[] }> }).$extensions?.["com.justinperea.dextractor"];
-    const raw = (t as { $value?: unknown }).$value;
-    const value = typeof raw === "string" ? raw : JSON.stringify(raw);
+    const raw = (t as { $value?: unknown }).$value as { value?: unknown; unit?: unknown } | string | undefined;
+    const value = typeof raw === "string" ? raw : raw && typeof raw === "object" && "value" in raw && "unit" in raw ? `${raw.value}${raw.unit}` : JSON.stringify(raw);
     out.set(cssVarName(path), { value, kind: ext?.reason_kind ?? "?", sources: [...new Set((ext?.provenance ?? []).map((p) => p.source).filter(Boolean) as string[])] });
   }
   return out;
@@ -75,7 +79,7 @@ async function main(): Promise<void> {
   type Tile = { id: string; score: number; findings: { rule: string; part?: string; message?: string; measured?: string; expected?: string }[] };
   const score = async (file: string, slug: string): Promise<{ tiles: Tile[]; tokens: Map<string, Info> }> => {
     rmSync(join(root, "extractions", slug), { recursive: true, force: true });
-    execFileSync("npx", ["tsx", "scripts/extract-tokens.ts", resolve(file), slug], { cwd: root, stdio: "ignore" });
+    execFileSync("npx", ["tsx", "scripts/extract-tokens.ts", resolve(file), slug, "--label", basename(file)], { cwd: root, stdio: "ignore" });
     await tool("build_system", { sources: [{ sourceId: slug }] });
     await tool("generate_library");
     const g = await tool("run_grid");
@@ -95,29 +99,39 @@ async function main(): Promise<void> {
   const regressions = head.tiles.filter((t) => inScope(t.id) && ((baseBy.get(t.id)?.score ?? 0) === 0 && t.score > 0 || t.score > (baseBy.get(t.id)?.score ?? 0)));
   const fixed = head.tiles.filter((t) => inScope(t.id) && (baseBy.get(t.id)?.score ?? 0) > 0 && t.score === 0);
 
-  const changedTokens = (row: string): string[] => {
+  const allChanged = [...head.tokens.keys()].filter((v) => base.tokens.get(v)?.value !== head.tokens.get(v)?.value);
+  const changedTokens = (row: string): { vars: string[]; scope: "row" | "system" } => {
     const file = join(root, "app/src/generated/library", row, "look.module.css");
-    if (!existsSync(file)) return [];
-    const vars = [...new Set([...readFileSync(file, "utf8").matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]))];
-    return vars.filter((v) => base.tokens.get(v)?.value !== head.tokens.get(v)?.value);
+    const vars = existsSync(file) ? [...new Set([...readFileSync(file, "utf8").matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]))] : [];
+    const mine = vars.filter((v) => base.tokens.get(v)?.value !== head.tokens.get(v)?.value);
+    // A tile can fail on a token its look file never names (an inherited 16px
+    // default is off the scale once the body token moves to 15px), so fall back
+    // to every token that changed between the two files.
+    return mine.length ? { vars: mine, scope: "row" } : { vars: allChanged, scope: "system" };
+  };
+  const printTokens = (row: string) => {
+    const { vars, scope } = changedTokens(row);
+    if (!vars.length) return;
+    console.log(`    changed tokens ${scope === "row" ? `referenced by ${row}/look.module.css` : `between the two files (${row}/look.module.css names none of them)`}:`);
+    for (const v of vars.slice(0, 8)) {
+      const b = base.tokens.get(v); const h = head.tokens.get(v);
+      console.log(`      ${v}: ${b?.value} → ${h?.value} · ${h?.kind ?? "?"} · from ${h?.sources?.join(", ") || "?"}`);
+    }
   };
 
+  const shownRows = new Set<string>();
   for (const t of regressions) {
     const row = t.id.split("@")[0];
     const before = baseBy.get(t.id)?.score ?? 0;
-    console.log(`\n  REGRESSION ${t.id}  ${before} → ${t.score}`);
-    for (const f of t.findings.slice(0, 6)) console.log(`    ${f.rule} ${f.part ?? ""}: ${f.message ?? ""}${f.measured ? ` (measured ${f.measured}, expected ${f.expected ?? ""})` : ""}`);
-    const changed = changedTokens(row);
-    if (changed.length) {
-      console.log(`    changed tokens referenced by ${row}/look.module.css:`);
-      for (const v of changed.slice(0, 8)) {
-        const b = base.tokens.get(v); const h = head.tokens.get(v);
-        console.log(`      ${v}: ${b?.value} → ${h?.value} · ${h?.kind ?? "?"} · from ${h?.sources?.join(", ") || "?"}`);
-      }
-    }
+    console.log(`\n  REGRESSION ${t.id}  ${before} → ${t.score}${before === 0 ? " (newly red)" : " (worse)"}`);
+    for (const f of t.findings.slice(0, 4)) console.log(`    ${f.rule} ${f.part ?? ""}: ${f.message ?? ""}${f.measured ? ` (measured ${f.measured}, expected ${f.expected ?? ""})` : ""}`);
+    if (!shownRows.has(row)) { shownRows.add(row); printTokens(row); }
   }
   if (fixed.length) console.log(`\n  fixed: ${fixed.map((t) => t.id).join(", ")}`);
-  console.log(regressions.length ? `\n  FAIL: ${regressions.length} tile(s) regressed against the base tokens.` : "\n  PASS: no tile regressed against the base tokens.");
+  if (regressions.length) {
+    const newlyRed = regressions.filter((t) => (baseBy.get(t.id)?.score ?? 0) === 0).length;
+    console.log(`\n  FAIL: ${regressions.length} tile(s) regressed against the base tokens (${newlyRed} newly red, ${regressions.length - newlyRed} worse).`);
+  } else console.log("\n  PASS: no tile regressed against the base tokens.");
 
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }
   rmSync(join(root, "extractions", "check-tokens-base"), { recursive: true, force: true });

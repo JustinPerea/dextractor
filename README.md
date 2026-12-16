@@ -117,7 +117,7 @@ What it does not do yet: there is no way to supply login cookies, auth headers o
 
 `npm run crawl:site -- <url> <slug> --pages 4` reads the start page plus a few same-origin links that robots.txt allows, merges colours and type across pages by weight and writes `crawl.json` with each page it read. On vercel.com four pages took 46 s in all (44 s of page time) against 10 s for one, gave 47 measured tokens against 42, and scored the same 15 red of 85 ([crawl-vercel.json](docs/runs/2026-12-15/known-sites/crawl-vercel.json), [other-sources.json](docs/runs/2026-12-15/known-sites/other-sources.json)).
 
-`npm run check:tokens -- --base tokens.v1.json --head tokens.v2.json [--rows Button,Table]` is the token-regression gate for a team's token pipeline: it loads both DTCG files as the reference through the token-file route, builds and scores the 85 tiles under each, prints every tile that turned red with its failed rules and the changed tokens behind it, and exits nonzero on a regression. On the bundled pair (`spec/fixtures/tokens-source/design-tokens.json` to `design-tokens-v2.json`, a pale brand primary) it passes: the normalizer derives a readable label for the pale fill and only anchors measured neutrals within 0.04 OKLCH of a ramp step, so no tile regressed ([sample run](docs/runs/2026-12-16/check-tokens.txt)).
+`npm run check:tokens -- --base tokens.v1.json --head tokens.v2.json [--rows Button,Table]` is the token-regression gate for a team's token pipeline: it loads both DTCG files as the reference through the token-file route (colours, type sizes, spacing and corner-radius tokens), builds and scores the 85 tiles under each, prints every tile that regressed with its failed rules and the changed tokens behind it (the ones the row's look file references, or every token that changed when the tile fails on one its look file never names), and exits 1 on a regression. Two pairs ship under `spec/fixtures/tokens-source/`. The passing pair (`design-tokens.json` to `design-tokens-v2.json`, a pale brand primary) shows what the normalizer absorbs: it derives a readable label for the pale fill and only anchors measured neutrals within 0.04 OKLCH of a ramp step, so 15 red at both and exit 0 ([sample run](docs/runs/2026-12-16/check-tokens.txt)). The regressing pair (`design-tokens.json` to `design-tokens-regressed.json`, the body size token nudged from 16px to 15px) is a change a team could ship by accident: the normalizer anchors the md step to 15px, 16px leaves the scale, and every element inheriting the browser default 16px is flagged T1 off the scale — 64 tiles regress (52 newly red, 12 worse), `--ref-font-size-md: 16px → 15px` is named, and the gate exits 1 ([regression run](docs/runs/2026-12-16/check-tokens-regression.txt)).
 
 ## Bring your own components
 
@@ -162,12 +162,12 @@ npm run grid            # score all 85 tiles, check determinism and recheck, wri
 npm run check:fixtures  # every red rule fixture fails and every green one passes
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
-npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 12 steps
+npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 14 steps
 npm run check:determinism # extract the same site twice and compare tokens and tiles
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
-npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit nonzero on a newly-red tile
+npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit 1 on a regression (bundled passing and regressing pairs under spec/fixtures/tokens-source/)
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter against auto, by served model
 npm run fix:nexus      # the Nexus router heals one look file from its real defect packet; the model's own hunks go through the gate (needs the Nexus profile key)
 npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check

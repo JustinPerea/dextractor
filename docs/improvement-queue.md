@@ -361,3 +361,7 @@ Fireworks engineer: fix:nexus (router hunks through the gate), per-patch model a
 1. `npm run fix:nexus`: the Nexus router heals the Button look file from its real defect packet and the model's own hunks go through the gate — served glm-5p3, one hunk, accepted, red tiles 15 to 13 (log 2026-12-16/fix-nexus.json).
 2. `npm run check:tokens -- --base v1.json --head v2.json`: scores 85 tiles under two DTCG token files, prints newly-red tiles with rules and changed tokens, exits nonzero on regression. The bundled pair (pale brand primary) passes: the token route's normalizer absorbs colour and size edits. Log 2026-12-16/check-tokens.txt.
 Remaining queue: paired streaming comparison (4), policy.json (5), Storybook adapter (6); out of scope: motion column, signed-in extraction, demo repo CI and public PRs.
+
+## Round 41 (Dec 16): a regressing check:tokens pair; policy.json; paired comparison
+
+1. `check:tokens` now has a regressing bundled pair: `design-tokens.json` → `design-tokens-regressed.json` (body size token 16px → 15px). The token route reads spacing and radius dimension tokens as well as colours and type sizes; the normalizer anchors md to 15px, 16px leaves the scale, and 64 tiles regress (52 newly red T1 off the scale, 12 worse), naming `--ref-font-size-md: 16px → 15px`, exit 1 (log 2026-12-16/check-tokens-regression.txt). The passing pair (pale brand primary) still passes. `check:judge` now runs both pairs as its 14th step.

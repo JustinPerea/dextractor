@@ -3,8 +3,10 @@
 // export, a Style Dictionary build, or a hand-written DTCG file.
 //
 // The file carries no usage frequency and no computed styles, so colours enter
-// the palette with equal weight and type comes from the font-size tokens. That
-// is stated rather than guessed: the normalizer marks what it derives.
+// the palette with equal weight, type comes from the font-size tokens, and the
+// spacing and corner-radius scales come from the dimension tokens whose paths
+// name them (space/spacing/gap/padding, radius/corner). That is stated rather
+// than guessed: the normalizer marks what it derives.
 
 import { readFileSync } from "node:fs";
 import { formatHex, parse } from "culori";
@@ -15,7 +17,7 @@ export type TokenJsonExtraction = {
   spacing: { commonValues: { px: number; count: number }[] };
   borderRadius: { values: { value: string; count: number }[] };
   components: Record<string, unknown>;
-  meta: { tokens: number; colors: number; sizes: number; dominant: string | null };
+  meta: { tokens: number; colors: number; sizes: number; spaces: number; radii: number; dominant: string | null };
 };
 
 type Node = Record<string, unknown>;
@@ -64,6 +66,8 @@ export function extractTokenJson(path: string): TokenJsonExtraction {
 
   const colors: string[] = [];
   const sizes: number[] = [];
+  const spaces: number[] = [];
+  const radii: number[] = [];
   let primary: string | undefined;
   for (const t of tokens) {
     const type = t.$type ?? (t.$value && typeof t.$value === "object" && "colorSpace" in (t.$value as Node) ? "color" : undefined);
@@ -76,12 +80,22 @@ export function extractTokenJson(path: string): TokenJsonExtraction {
     } else if (type === "dimension" && /(font|type).?(size|scale)/i.test(t.path)) {
       const px = pxOf(t.$value);
       if (px && px > 0) sizes.push(px);
+    } else if (type === "dimension" && /(space|spacing|gap|padding)/i.test(t.path)) {
+      const px = pxOf(t.$value);
+      if (px && px > 0) spaces.push(px);
+    } else if (type === "dimension" && /(radius|corner)/i.test(t.path)) {
+      const px = pxOf(t.$value);
+      if (px !== null && px >= 0) radii.push(px);
     }
   }
 
   const counts = new Map<string, number>();
   for (const hex of colors) counts.set(hex, (counts.get(hex) ?? 0) + 1);
   const palette = [...counts.entries()].map(([hex, count]) => ({ normalized: hex, count }));
+  const spaceCounts = new Map<number, number>();
+  for (const px of spaces) spaceCounts.set(px, (spaceCounts.get(px) ?? 0) + 1);
+  const radiusCounts = new Map<number, number>();
+  for (const px of radii) radiusCounts.set(px, (radiusCounts.get(px) ?? 0) + 1);
 
   return {
     colors: {
@@ -92,9 +106,9 @@ export function extractTokenJson(path: string): TokenJsonExtraction {
     typography: {
       styles: sizes.map((px) => ({ size: `${px}px`, family: "sans-serif", count: 1 })),
     },
-    spacing: { commonValues: [] },
-    borderRadius: { values: [] },
+    spacing: { commonValues: [...spaceCounts.entries()].sort((a, b) => a[0] - b[0]).map(([px, count]) => ({ px, count })) },
+    borderRadius: { values: [...radiusCounts.entries()].sort((a, b) => a[0] - b[0]).map(([px, count]) => ({ value: `${px}px`, count })) },
     components: {},
-    meta: { tokens: tokens.length, colors: colors.length, sizes: sizes.length, dominant: palette[0]?.normalized ?? null },
+    meta: { tokens: tokens.length, colors: colors.length, sizes: sizes.length, spaces: spaces.length, radii: radii.length, dominant: palette[0]?.normalized ?? null },
   };
 }

@@ -9,3 +9,5 @@ dextractor check:tokens · a token change scored against the previous tokens
   tiles base: 15 of 85 red · head: 15 of 85 red
 
   PASS: no tile regressed against the base tokens.
+  restored app/src/generated, app/public/grid-data.json
+EXIT=0

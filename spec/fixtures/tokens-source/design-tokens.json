@@ -1,33 +1,154 @@
 {
-  "$description": "A small DTCG export in the shape a Figma variables plugin or Style Dictionary build produces. Used by the token-file route and its tests.",
+  "$description": "A small DTCG export in the shape a Figma variables plugin or Style Dictionary build produces: colour, type size, spacing and corner-radius tokens. Used by the token-file route and its tests.",
   "color": {
     "$type": "color",
     "brand": {
-      "primary": { "$value": "#5b3df5" },
-      "primary-hover": { "$value": "#4526e0" }
+      "primary": {
+        "$value": "#5b3df5"
+      },
+      "primary-hover": {
+        "$value": "#4526e0"
+      }
     },
     "ink": {
-      "900": { "$value": "#111318" },
-      "600": { "$value": "#5c6270" },
-      "100": { "$value": "#e8eaef" }
+      "100": {
+        "$value": "#e8eaef"
+      },
+      "600": {
+        "$value": "#5c6270"
+      },
+      "900": {
+        "$value": "#111318"
+      }
     },
     "surface": {
-      "canvas": { "$value": "#ffffff" },
-      "muted": { "$value": "#f4f5f8" }
+      "canvas": {
+        "$value": "#ffffff"
+      },
+      "muted": {
+        "$value": "#f4f5f8"
+      }
     },
     "status": {
-      "danger": { "$value": "#b3261e" },
-      "success": { "$value": "#1f7a3d" }
+      "danger": {
+        "$value": "#b3261e"
+      },
+      "success": {
+        "$value": "#1f7a3d"
+      }
     }
   },
   "type": {
     "size": {
       "$type": "dimension",
-      "display": { "$value": { "value": 40, "unit": "px" } },
-      "title": { "$value": { "value": 24, "unit": "px" } },
-      "body": { "$value": { "value": 16, "unit": "px" } },
-      "small": { "$value": { "value": 14, "unit": "px" } },
-      "caption": { "$value": { "value": 12, "unit": "px" } }
+      "display": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "title": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "caption": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "space": {
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension"
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
     }
   }
 }

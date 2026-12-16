@@ -1,0 +1,257 @@
+
+> dextractor@0.0.1 check:tokens
+> tsx scripts/check-tokens.ts --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json
+
+dextractor check:tokens · a token change scored against the previous tokens
+
+  base  spec/fixtures/tokens-source/design-tokens.json
+  head  spec/fixtures/tokens-source/design-tokens-regressed.json
+  tiles base: 15 of 85 red · head: 67 of 85 red
+
+  REGRESSION TextField@rest  0 → 1 (newly red)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (TextField/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Select@rest  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (Select/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Checkbox@rest  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    changed tokens between the two files (Checkbox/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Switch@rest  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (Switch/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Tabs@rest  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (Tabs/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Card@rest  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (Card/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION Table@rest  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (Table/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION EmptyState@rest  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (EmptyState/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION orders@rest  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (orders/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  REGRESSION TextField@w320  0 → 1 (newly red)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Select@w320  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Checkbox@w320  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@w320  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@w320  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Card@w320  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@w320  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@w320  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@w320  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION TextField@zoom200  100 → 101 (worse)
+    H1 _tile_k474w_21: label escapes the viewport (measured 24px..184px, expected inside)
+    H1 _tile_k474w_21: label escapes the viewport (measured 200px..360px, expected inside)
+    H1 _tile_k474w_21: label escapes the viewport (measured 376px..536px, expected inside)
+    H1 _tile_k474w_21: label escapes the viewport (measured 24px..184px, expected inside)
+
+  REGRESSION Select@zoom200  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Checkbox@zoom200  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@zoom200  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@zoom200  80 → 81 (worse)
+    H1 _tile_k474w_21: list escapes the viewport (measured 24px..184px, expected inside)
+    H1 _tile_k474w_21: list escapes the viewport (measured 200px..360px, expected inside)
+    H1 _tile_k474w_21: list escapes the viewport (measured 376px..536px, expected inside)
+    H2 tab: text protrudes 31px beyond _tile_k474w_21 (measured 31px, expected < 3px)
+
+  REGRESSION Card@zoom200  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@zoom200  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@zoom200  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@zoom200  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION TextField@long  0 → 1 (newly red)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Select@long  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Checkbox@long  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@long  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@long  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Card@long  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@long  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@long  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@long  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION TextField@rtl  2 → 3 (worse)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    RTL : padding-left is physical; use padding-inline-start (measured padding-left: var(--component-input-padding-inline), expected padding-inline-start)
+    RTL : padding-right is physical; use padding-inline-end (measured padding-right: var(--component-input-padding-inline), expected padding-inline-end)
+
+  REGRESSION Select@rtl  2 → 3 (worse)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+    RTL : padding-left is physical; use padding-inline-start (measured padding-left: var(--component-input-padding-inline), expected padding-inline-start)
+    RTL : padding-right is physical; use padding-inline-end (measured padding-right: var(--component-input-padding-inline), expected padding-inline-end)
+
+  REGRESSION Checkbox@rtl  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@rtl  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@rtl  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Card@rtl  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@rtl  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@rtl  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@rtl  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION TextField@dark  0 → 1 (newly red)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Select@dark  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Checkbox@dark  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@dark  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@dark  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Card@dark  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@dark  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@dark  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@dark  10 → 11 (worse)
+    H4 root: text contrast 1.43:1 (measured 1.43:1, expected 4.5:1)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION TextField@maxdata  0 → 1 (newly red)
+    T1 _root_hwz40_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Select@maxdata  0 → 1 (newly red)
+    T1 _root_1bwl9_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Checkbox@maxdata  40 → 41 (worse)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+    H7 box: hit target 18px x 18px (measured 18px x 18px, expected >= 24 x 24)
+
+  REGRESSION Switch@maxdata  0 → 1 (newly red)
+    T1 _root_1cvem_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Tabs@maxdata  0 → 1 (newly red)
+    T1 _root_4fbur_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Card@maxdata  0 → 1 (newly red)
+    T1 _root_u5x8s_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION Table@maxdata  0 → 1 (newly red)
+    T1 _scroller_1uh1g_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION EmptyState@maxdata  0 → 1 (newly red)
+    T1 _root_ub3t0_2: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders@maxdata  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+
+  REGRESSION orders-empty@rest  0 → 1 (newly red)
+    T1 list: font-size 16px is off the scale (measured 16px, expected on scale)
+    changed tokens between the two files (orders-empty/look.module.css names none of them):
+      --ref-font-size-md: 16px → 15px · measured · from check-tokens-head
+
+  FAIL: 64 tile(s) regressed against the base tokens (52 newly red, 12 worse).
+  restored app/src/generated, app/public/grid-data.json
+EXIT=1
