@@ -35,7 +35,7 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
 
 ## Results
 
-Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website.
+Each row runs the same pipeline: extract, build the system, generate the library, score 85 tiles. Every row that shows 85 of 85 then got one heal round with fixer subagents. The bundled demo site row stops at pass 1 by design. The bundled demo site is the one `npm run demo:extract` scores; the justinperea.com row is the website. The last two rows are outside component libraries mounted by the adapter against justinperea.com's tokens (see Bring your own components).
 
 Every figure links to its log in `docs/runs/README.md`. The wall-clock per stage and per fixer turn on Fireworks is in `docs/runs/speed.md`, including the Ultra-fast boost window the speed measurement ran in (it ends 23:59:59 UTC on Dec 15; the judge-path commands make no model calls, so they are unaffected).
 
@@ -56,6 +56,8 @@ Every figure links to its log in `docs/runs/README.md`. The wall-clock per stage
 | stripe.com merged with the mood board | 14 of 85 | 85 of 85 (6 patches accepted, 1 restored) |
 | a mood board clip, as a video | 15 of 85 | 85 of 85 (7 patches accepted, 1 restored) |
 | the bundled demo site, from `npm run demo:extract` | 14 of 85 | not healed: the judge path stops at pass 1 |
+| Mantine 9.9.1 (MIT), an outside library in all ten rows | 85 of 85 | 71 of 85 (Badge not healed: its type is Mantine's and G5 freezes type) |
+| Radix Themes 3.3.0 (MIT), an outside library in nine rows (our Select keeps the tenth) | 79 of 85 | 85 of 85 |
 
 To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
 
@@ -92,6 +94,7 @@ Then:
 npm run demo            # the app and the full engine on ports of their own; prints the grid URL (about 30 s to start)
 npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about a minute)
 npm run demo:mantine    # an outside library: Mantine (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 71 of 85 (about a minute)
+npm run demo:radix      # a second outside library: Radix Themes (MIT) mounted in nine rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles, swaps the tokens to
@@ -127,7 +130,11 @@ Mounted against justinperea.com, Mantine scores 85 of 85 red (total 1,069; our l
 
 **The pull request** with the healed library, the adapter contract and the bridge is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on a private demo repository. A judge cannot open it, and CI does not run there (GitHub refuses Actions jobs on this account for billing reasons). The same files are in this repository: the healed look files in `docs/runs/2026-12-15/adapter/mantine-healed/` and `spec/fixtures/fixpack-mantine/`, the adapter in `app/src/adapters/mantine/`.
 
-**What a second library needs.** The adapter is written per library. A new library needs an `adapter.json` naming the rows it maps, one `function.tsx` per row with our props and part names on the library's inner elements, and a `look.module.css` bridge. Only Mantine is written; the contract is described in `implementation-notes.md` (rounds 25 to 28). `npm run demo:mantine` replays the healed Mantine library's patches through the gate with no model: 10 accepted, 0 refused, 71 of 85 green.
+**Radix Themes (MIT, 3.3.0), a second outside library.** `npm run adapter -- mount radix` mounts Radix Themes in nine rows: Button, TextField, Checkbox, Switch, Badge, Tabs, Card, Table, and an EmptyState composed from Radix's Flex, Heading and Text. Radix styles differently from Mantine: one theme wrapper (`.radix-themes`) and CSS variables (`--accent-*`, `--gray-*`, `--radius-*`, `--font-size-*`), with every rule scoped to the wrapper or an `.rt-*` class, and its variants sit in `:where()`, so a look file's single local class overrides them. Its stylesheets load as is and reach only the mounted rows. Mounted against justinperea.com, Radix scores 79 of 85 red (total 1,678; our Select keeps the tenth row and fails rtl at pass 1). One heal round through the gate took it to 85 of 85 green (total 0), including that Select patch. The healed look files hold no doubled selectors, no Radix `rt-` class names, no position-based selectors and no `line-height: normal`; the only literal values are layout zeroes and `100%` (`padding: 0`, `max-width: 100%`, `min-width: 0`, `flex: 1 1 auto`). Logs are in `docs/runs/2026-12-15/adapter/radix.json`, the healed files in `docs/runs/2026-12-15/adapter/radix-healed/` and `spec/fixtures/fixpack-radix/`, the adapter in `app/src/adapters/radix/`. `npm run demo:radix` replays it with no model: 10 accepted, 0 refused, 85 of 85 green. Two adapter details came out of measuring: Radix's theme wrapper sets the system font and a light-scheme text colour outside the bridge (each look root names the reference's font, and its text colour in a `:where(.root)` rule so Radix's own colour rules still win), and Radix's Table has no scroll container of its own (the adapter's wrapper scrolls, as Mantine's Table.ScrollContainer does).
+
+**One row Radix does not mount: Select.** Radix's Select positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid; its item-aligned mode is worse. A look file cannot override inline positioning within the anti-cheat rules, so our own Base UI Select keeps that row rather than forcing it.
+
+**What a third library needs.** The adapter is written per library: an `adapter.json` naming the rows it maps, one `function.tsx` per row with our props and part names on the library's inner elements, a `look.module.css` bridge, and a shared module with the provider and the variable mapping. Mantine and Radix Themes are written; the contract is described in `implementation-notes.md` (rounds 25 to 31). Chakra UI was the other candidate; it injects Emotion styles at runtime after the look files, which would force doubled selectors to beat them.
 
 **The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it, our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 58 of 58.
 

@@ -54,6 +54,7 @@ try {
     run("npm test", "npm", ["test"]);
     run("demo:heal (no model)", "npm", ["run", "demo:heal"], noKeys);
     run("demo:mantine (no model)", "npm", ["run", "demo:mantine"], noKeys);
+    run("demo:radix (no model)", "npm", ["run", "demo:radix"], noKeys);
 
     // The README's quick start, not only the headless path: start the app and the
     // engine the way a judge does, and check both answer.

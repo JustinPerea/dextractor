@@ -1,0 +1,21 @@
+{
+  "library": "Radix Themes",
+  "package": "@radix-ui/themes",
+  "version": "3.3.0",
+  "license": "MIT",
+  "homepage": "https://www.radix-ui.com/themes",
+  "rows": {
+    "Button": "Button",
+    "TextField": "TextField.Root",
+    "Checkbox": "Checkbox",
+    "Switch": "Switch",
+    "Badge": "Badge",
+    "Tabs": "Tabs.Root / List / Trigger",
+    "Card": "Card",
+    "Table": "Table.Root / Header / Row / Cell",
+    "EmptyState": "composed: Flex, Heading, Text and the Button row"
+  },
+  "notMounted": {
+    "Select": "Radix Select positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid; a look file cannot override inline positioning within the anti-cheat rules. Our Base UI Select keeps the row."
+  }
+}

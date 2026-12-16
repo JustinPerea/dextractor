@@ -312,3 +312,7 @@ Left, ranked, not started: (1) a fresh-clone trial by a judge who runs `demo:man
 2. **README rewritten**: leads with what Dextractor does for a team and the loop in one picture (GIF plus diagram), numbers traceable to docs/runs, stale round-28 figures corrected (13 accepted / 3 refused; gate suite 58 of 58), declauding pass done (three long sentences split, audit phrasing replaced, no filler words or em-dashes).
 
 Skipped as instructed: the 98-tile motion column, authenticated extraction, the demo repo CI.
+
+## Round 31 (Dec 15): a second outside library, Radix Themes (MIT)
+
+Radix Themes 3.3.0 mounted in nine rows (Button, TextField, Checkbox, Switch, Badge, Tabs, Card, Table, composed EmptyState); Select is not mounted because Radix positions its open list with viewport coordinates outside its tile, and the README says so. Scored against justinperea.com: 79 of 85 red, healed through the gate to 85 of 85 green (total 0), including our own Select's rtl patch. Patch hygiene clean (no doubled selectors, rt- classes, position selectors or line-height: normal; only layout zeroes and 100%). `npm run demo:radix` replays it with no model; `check:judge` runs 11 steps. Log `adapter/radix.json`.

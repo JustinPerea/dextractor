@@ -15,13 +15,18 @@
 // the accepted result.
 //
 //   npm run demo:mantine     (demo-heal.ts --library mantine)
+//   npm run demo:radix       (demo-heal.ts --library radix)
 //
-// The same replay for an outside library: Mantine (MIT) is mounted in all ten
-// rows by the adapter, pass 1 is scored, and the patches its heal accepted
-// (spec/fixtures/fixpack-mantine/) go through the same gate in an order the
-// gate allows: Table before Checkbox, because Checkbox's 24 px box widens the
-// orders screen until Table's padding is narrowed, and G4 refuses a patch that
-// worsens a screen embedding its row.
+// The same replay for an outside library: the library is mounted by the
+// adapter, pass 1 is scored, and the patches its heal accepted
+// (spec/fixtures/fixpack-<library>/) go through the same gate in an order the
+// gate allows.
+// - Mantine (MIT) mounts in all ten rows; Table before Checkbox, because
+//   Checkbox's 24 px box widens the orders screen until Table's padding is
+//   narrowed, and G4 refuses a patch that worsens a screen embedding its row.
+// - Radix Themes (MIT) mounts in nine rows; Select stays our own Base UI row
+//   because Radix positions its open list outside its tile (see the README),
+//   and that row's patch is replayed too.
 
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
@@ -34,10 +39,16 @@ const RESTORE = ["app/src/generated", "app/public/grid-data.json"];
 const REF = "https://justinperea.com";
 const SLUG = "justinperea";
 const LIBRARY = process.argv.includes("--library") ? process.argv[process.argv.indexOf("--library") + 1] : "";
-if (LIBRARY && LIBRARY !== "mantine") { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
+/** Per library: the order its patches go through the gate. */
+const ORDER: Record<string, string[]> = {
+  // Table before Checkbox: Checkbox's 24 px box widens the orders screen until Table's padding is narrowed.
+  mantine: ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"],
+  // Radix Themes mounts nine rows; Select is our own Base UI row and its patch is replayed too.
+  radix: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"],
+};
+if (LIBRARY && !ORDER[LIBRARY]) { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
 const FIXPACK = LIBRARY ? `spec/fixtures/fixpack-${LIBRARY}` : "spec/fixtures/fixpack";
-/** The order Mantine's patches were accepted in under the stricter gate: Table before Checkbox. */
-const MANTINE_ORDER = ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"];
+const LIBRARY_NAME: Record<string, string> = { mantine: "Mantine 9.9.1 (MIT)", radix: "Radix Themes 3.3.0 (MIT)" };
 const ADAPTER_MARKER = join(root, "app/src/generated/library/.adapter.json");
 
 function freePort(): number {
@@ -70,49 +81,14 @@ process.on("SIGTERM", () => stop(143));
 
 type Hunk = { old: string; new: string; reason: string };
 
-/** Line diff (LCS) between two look files, grouped into hunks with one line of context. */
+/**
+ * The replay patch: the whole look file replaced by its healed text, as one
+ * hunk. The gate applies it like any patch (the old text is the file as it
+ * stands, which occurs once) and judges every changed declaration against it.
+ */
 export function diffHunks(before: string, after: string, reason: string): Hunk[] {
-  const a = before.split("\n");
-  const b = after.split("\n");
-  const n = a.length;
-  const m = b.length;
-  const lcs: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
-    }
-  }
-  // Walk the alignment, collecting changed runs as [aStart, aEnd, bStart, bEnd).
-  const runs: { a0: number; a1: number; b0: number; b1: number }[] = [];
-  let i = 0;
-  let j = 0;
-  let cur: { a0: number; a1: number; b0: number; b1: number } | null = null;
-  while (i < n || j < m) {
-    if (i < n && j < m && a[i] === b[j]) {
-      if (cur) { runs.push(cur); cur = null; }
-      i++; j++;
-    } else if (j < m && (i === n || lcs[i][j + 1] >= lcs[i + 1][j])) {
-      cur ??= { a0: i, a1: i, b0: j, b1: j };
-      j++; cur.b1 = j;
-    } else {
-      cur ??= { a0: i, a1: i, b0: j, b1: j };
-      i++; cur.a1 = i;
-    }
-  }
-  if (cur) runs.push(cur);
-
-  return runs.map((r) => {
-    const ctxBefore = Math.max(0, r.a0 - 1);
-    const ctxAfter = Math.min(n, r.a1 + 1);
-    const oldLines = a.slice(ctxBefore, ctxAfter);
-    // The new text is the same context with the changed run swapped in.
-    const newLines = [
-      ...a.slice(ctxBefore, r.a0),
-      ...b.slice(r.b0, r.b1),
-      ...a.slice(r.a1, ctxAfter),
-    ];
-    return { old: oldLines.join("\n"), new: newLines.join("\n"), reason };
-  });
+  if (before === after) return [];
+  return [{ old: before, new: after, reason }];
 }
 
 async function main(): Promise<void> {
@@ -137,7 +113,7 @@ async function main(): Promise<void> {
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
 
   console.log(LIBRARY
-    ? "dextractor demo:mantine · an outside library mounted, its accepted patches replayed through the gate, no model\n"
+    ? `dextractor demo:${LIBRARY} · an outside library mounted, its accepted patches replayed through the gate, no model\n`
     : "dextractor demo:heal · the accepted patches replayed through the gate, no model\n");
   console.log(`  app      ${appUrl}`);
   console.log(`  engine   ${engineUrl}`);
@@ -149,7 +125,7 @@ async function main(): Promise<void> {
     execFileSync("npx", ["tsx", "scripts/adapter.ts", "mount", LIBRARY], { cwd: root, stdio: "ignore" });
     await fetch(`${engineUrl}/reload`, { method: "POST" });
     await new Promise((r) => setTimeout(r, 3000));
-    console.log(`  mount    Mantine 9.9.1 (MIT) in all ten rows`);
+    console.log(`  mount    ${LIBRARY_NAME[LIBRARY]} in ${LIBRARY === "mantine" ? "all ten" : "nine"} rows`);
   }
   const pass1 = await tool("run_grid");
   console.log(`  pass 1   ${pass1.total} tiles · ${pass1.total - red(pass1.tiles)} green · ${red(pass1.tiles)} red\n`);
@@ -157,7 +133,7 @@ async function main(): Promise<void> {
   // Component rows have a look file; screen rows (orders, settings) do not.
   const failing = ([...new Set(pass1.tiles.filter((t: { score: number }) => t.score > 0).map((t: { id: string }) => t.id.split("@")[0]))] as string[])
     .filter((name) => existsSync(join(root, "app/src/generated/library", name, "look.module.css")));
-  const components = LIBRARY ? MANTINE_ORDER.filter((n) => failing.includes(n)) : failing;
+  const components = LIBRARY ? ORDER[LIBRARY].filter((n) => failing.includes(n)) : failing;
   let accepted = 0;
   let refused = 0;
   for (const name of components) {
@@ -179,10 +155,15 @@ async function main(): Promise<void> {
   const end = await tool("run_grid");
   console.log(`\n  ${accepted} accepted, ${refused} refused`);
   console.log(`  final    ${end.total} tiles · ${end.total - red(end.tiles)} green · ${red(end.tiles)} red`);
-  if (LIBRARY) {
+  if (LIBRARY === "mantine") {
     console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
     console.log(`gate with no model. Badge stays red by design: Mantine's 11 px, 700-weight Badge type is`);
     console.log(`off the reference's scale, and the gate freezes a component's type on the rest column.`);
+  } else if (LIBRARY === "radix") {
+    console.log(`\nRadix Themes' own components in nine rows, with the patches its heal accepted, replayed`);
+    console.log(`through the same gate with no model. Select is our own Base UI Select: Radix positions its`);
+    console.log(`open list outside its tile, so that row is not mounted from Radix; its one rtl patch is`);
+    console.log(`replayed with the rest.`);
   } else {
     console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
     console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);

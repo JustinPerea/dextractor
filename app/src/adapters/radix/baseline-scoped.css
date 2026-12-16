@@ -1,0 +1,9 @@
+/* Adapter-level structure for Radix Themes, scoped to the mounted subtree.
+   Radix's Table has no scroll container of its own; the adapter's wrapper
+   (data-scroll-container) scrolls a wide table inside its tile, as our
+   generated Table's scroller and Mantine's Table.ScrollContainer do. */
+[data-adapter="radix"] [data-scroll-container] {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+}

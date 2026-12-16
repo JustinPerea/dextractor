@@ -1,0 +1,71 @@
+{
+  "what": "Radix Themes 3.3.0 (MIT) mounted in nine of the ten grid rows by the adapter, scored against justinperea.com and healed through the gate, December 15, 2026 (round 31)",
+  "library": {
+    "name": "Radix Themes",
+    "package": "@radix-ui/themes",
+    "version": "3.3.0",
+    "license": "MIT",
+    "homepage": "https://www.radix-ui.com/themes"
+  },
+  "whyThisLibrary": "A different styling model from Mantine: one theme wrapper (.radix-themes) and CSS variables (--accent-*, --gray-*, --radius-*, --font-size-*), with variants and sizes in :where() and every rule scoped to the wrapper or an .rt-* class; no body or html rule, so its stylesheets load as is. Chakra UI (MIT) was the other candidate: it injects Emotion styles at runtime after the look files, which would force doubled selectors to beat them.",
+  "rows": {
+    "mounted": [
+      "Button",
+      "TextField",
+      "Checkbox",
+      "Switch",
+      "Badge",
+      "Tabs",
+      "Card",
+      "Table",
+      "EmptyState"
+    ],
+    "notMounted": {
+      "Select": "Radix Select positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid; item-aligned is worse. A look file cannot override inline positioning within the anti-cheat rules. Our own Base UI Select keeps the row, and its one rtl patch is replayed with the rest."
+    }
+  },
+  "scores": {
+    "tenRowsWithRadixSelectUnhealed": {
+      "red": 85,
+      "total": 2027
+    },
+    "nineRowsUnhealed": {
+      "red": 79,
+      "total": 1678
+    },
+    "nineRowsHealed": {
+      "red": 0,
+      "total": 0
+    },
+    "total": 85
+  },
+  "heal": {
+    "note": "Ten fixers through the gate, one per row (our own Select's rtl patch in a second small round). Every accepted patch is in docs/runs/2026-12-15/adapter/radix-healed/ and spec/fixtures/fixpack-radix/. Refusals along the way were mostly Table's zoom200 attempts (NO_IMPROVEMENT, TILE_WORSE, GREEN_LOCK) and Badge's tone repaint (FIDELITY_INVARIANT: the Rest instances' text colour is frozen).",
+    "adapterFixesFoundByMeasuring": [
+      "Radix's theme wrapper sets the system font and a light-scheme text colour outside the bridge; each look root now names the reference's font family, and its text colour in a :where(.root) rule so Radix's own colour rules (a solid Button's label) still win",
+      "Radix's Table has no scroll container of its own; the adapter's wrapper (data-scroll-container) scrolls in the adapter's scoped stylesheet, as Mantine's Table.ScrollContainer does, which took Table@zoom200 from 123 to 0",
+      "Radix Select's list was portalled to the body on first render because a ref is null then; a state-set container put it inside the tile, which then showed its viewport-coordinate positioning"
+    ],
+    "patchNotes": [
+      "Button's .label uses display: contents so the label wraps like the root's content",
+      "TextField and Select use padding: 0 / padding-block: 0 on Radix's inner wrappers (zeroes, not lengths)",
+      "Checkbox, Badge and Tabs use layout resets (max-width: 100%, min-width: 0, flex: 1 1 auto, white-space: normal)",
+      "Tabs' focus ring is a box-shadow because Radix sets inline outline: none on the tab list"
+    ]
+  },
+  "hygiene": {
+    "check": "all ten healed look files: no doubled selectors, no rt- class names, no generated class names, no position-based selectors, no line-height: normal; the only literal values are zeroes and 100% layout resets (padding: 0, max-width: 100%, min-width: 0, flex: 1 1 auto, flex-shrink: 0), not design values"
+  },
+  "replay": {
+    "command": "npm run demo:radix",
+    "accepted": 10,
+    "refused": 0,
+    "final": "85 of 85",
+    "note": "mounts nine Radix rows, scores pass 1 at 79 red, replays the ten healed look files (including our Select) through the gate, restores the tree"
+  },
+  "screenshots": [
+    "docs/runs/2026-12-15/adapter/radix-healed-rest.png",
+    "docs/runs/2026-12-15/adapter/radix-healed-dark.png"
+  ],
+  "healedLookFiles": "docs/runs/2026-12-15/adapter/radix-healed/"
+}
