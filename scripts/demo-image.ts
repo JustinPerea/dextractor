@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { extractImage, readImage } from "../generator/image.ts";
-import { imageSimilarity, tokenCloseness } from "../generator/closeness.ts";
+import { closenessHtml, scoreRebuild, scoreSettings, writeSourceThumb } from "./closeness-run.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated", "app/public/grid-data.json", "docs/assets"];
@@ -146,48 +146,29 @@ async function buildFidelity(appUrl: string, slug: string, imagePath: string, la
   return { rendered, matched, dir: fdir, rows };
 }
 
-/** Render a demo screen (the generated Settings screen) in the extracted style at the source image's size and score its closeness to the source. */
-async function buildCloseness(appUrl: string, slug: string, imagePath: string, meta: any): Promise<{ overall: number; similarity: ReturnType<typeof imageSimilarity>; tokens: ReturnType<typeof tokenCloseness>; screen: string; width: number; height: number }> {
+/** Score closeness against a rebuild of the source's own layout (primary) and the old Settings screen (second number). */
+async function buildCloseness(appUrl: string, slug: string, imagePath: string, meta: any): Promise<{ rebuild: { overall: number }; settings: { overall: number }; width: number; height: number }> {
   const dir = join(root, "extractions", slug);
   const cdir = join(dir, "closeness");
   mkdirSync(cdir, { recursive: true });
   const sourcePng = readImage(imagePath);
   const width = sourcePng.width, height = sourcePng.height;
-  const screenPath = join(cdir, "screen.png");
+  const mode = meta.polarity === "dark" ? "dark" : "light";
+  const source = extractImage(imagePath);
+  const tokens = JSON.parse(readFileSync(join(dir, "tokens.json"), "utf8"));
   const browser = await chromium.launch();
+  let rebuild: Awaited<ReturnType<typeof scoreRebuild>>;
+  let settings: Awaited<ReturnType<typeof scoreSettings>>;
   try {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    const mode = meta.polarity === "dark" ? "dark" : "light";
-    await page.goto(`${appUrl}/?page=settings&fixture=en&mode=${mode}&dir=ltr`, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
-    await page.evaluate(async () => { await (document as any).fonts.ready; });
-    await page.waitForTimeout(120);
-    await page.screenshot({ path: screenPath });
+    rebuild = await scoreRebuild(page, slug, source, tokens, mode, sourcePng, source, meta);
+    settings = await scoreSettings(page, appUrl, width, height, mode, join(cdir, "screen.png"), sourcePng, source, tokens, meta);
   } finally {
     await browser.close();
   }
-  const renderedPng = readImage(screenPath);
-  const source = extractImage(imagePath);
-  const rendered = extractImage(screenPath);
-  const similarity = imageSimilarity(sourcePng, renderedPng);
-  const tokenSizes = (() => {
-    try {
-      const doc = JSON.parse(readFileSync(join(dir, "tokens.json"), "utf8"));
-      return Object.values(doc?.ref?.font?.size ?? {}).map((t: any) => Number(t?.$value?.value)).filter((n) => Number.isFinite(n));
-    } catch { return []; }
-  })();
-  const tokens = tokenCloseness(source, rendered, { sourceTypeTokens: tokenSizes });
-  const fmt = (v: number | null, unit = "") => (v === null ? "—" : `${v}${unit}`);
-  const list = (a: number[], unit = "") => (a.length ? a.join(", ") + unit : "—");
-  const row = (name: string, value: string, detail: string) => `<tr><td><strong>${name}</strong></td><td>${value}</td><td>${detail}</td></tr>`;
-  const section = `<p><strong>Overall image similarity: ${similarity.overall}</strong> (1 = identical; ${similarity.grid} grid: colour similarity ${similarity.colourSimilarity} from mean ΔE ${similarity.meanDeltaE}, structure similarity ${similarity.structureSimilarity}).</p>
-<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered screen</th></tr></thead><tbody>
-${row("Colour (ΔE2000)", `mean ${fmt(tokens.colour.meanDeltaE)}, dominant ${fmt(tokens.colour.dominantDeltaE)}`, tokens.colour.matched.map((m) => `${m.source} → ${m.rendered} (ΔE ${m.deltaE})`).join("; ") || "—")}
-${row("Corner radius", `${fmt(tokens.radius.meanDiffPx, " px")}`, `source ${list(tokens.radius.source, " px")} · rendered ${list(tokens.radius.rendered, " px")}`)}
-${row("Spacing gaps", `${fmt(tokens.spacing.meanDiffPx, " px")}`, `source ${list(tokens.spacing.source, " px")} · rendered ${list(tokens.spacing.rendered, " px")}`)}
-${row("Type size", `${fmt(tokens.typeSize.meanDiffPx, " px")}`, `source ${list(tokens.typeSize.source, " px")} (${tokens.typeSize.basis}) · rendered ${list(tokens.typeSize.rendered, " px")}`)}
-</tbody></table>
-<p>The demo screen (the generated Settings screen) rendered at ${width}x${height} in the extracted style: <a href="closeness/screen.png"><img src="closeness/screen.png" width="320" alt="the generated Settings screen rendered at the source image's size"></a> <a href="closeness/screen.png">closeness/screen.png</a></p>`;
+  const sourceRel = writeSourceThumb(slug, sourcePng);
+  const pair = { rebuild, settings, source: sourceRel };
+  const section = closenessHtml(pair);
   for (const file of ["design-sheet.html", "report.html"]) {
     const path = join(dir, file);
     if (!existsSync(path)) continue;
@@ -195,7 +176,7 @@ ${row("Type size", `${fmt(tokens.typeSize.meanDiffPx, " px")}`, `source ${list(t
     const re = /<p[^>]*id="closeness"[^>]*>[\s\S]*?<\/p>/;
     if (re.test(html)) writeFileSync(path, html.replace(re, section));
   }
-  return { overall: similarity.overall, similarity, tokens, screen: "closeness/screen.png", width, height };
+  return { rebuild: { overall: rebuild.overall }, settings: { overall: settings.overall }, width, height };
 }
 
 async function main(): Promise<void> {
@@ -299,8 +280,7 @@ async function main(): Promise<void> {
     let closeness: Awaited<ReturnType<typeof buildCloseness>> | null = null;
     try {
       closeness = await buildCloseness(appUrl, slug, imagePath, meta);
-      const c = closeness.tokens;
-      log(`  closeness    overall similarity ${closeness.overall} · colour ΔE ${c.colour.meanDeltaE ?? "—"} · radius Δ${c.radius.meanDiffPx ?? "—"}px · spacing Δ${c.spacing.meanDiffPx ?? "—"}px · type Δ${c.typeSize.meanDiffPx ?? "—"}px (extractions/${slug}/design-sheet.html)`);
+      log(`  closeness    rebuild ${closeness.rebuild.overall} (primary; source layout rebuilt from tokens.json) · settings screen ${closeness.settings.overall} (second number; old score) (extractions/${slug}/design-sheet.html)`);
     } catch (err) {
       log(`  closeness    could not render the demo screen: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -362,7 +342,7 @@ async function main(): Promise<void> {
         ...(meta.translucentRegions ? { translucentRegions: meta.translucentRegions } : {}),
         ...(meta.type ? { type: meta.type } : {}),
         ...(existsSync(join(root, "extractions", slug, "design-sheet.html")) ? { designSheet: "design-sheet.html" } : {}),
-        ...(closeness ? { closeness: { overallImageSimilarity: closeness.overall, similarity: closeness.similarity, perToken: closeness.tokens, screen: closeness.screen, screenSize: `${closeness.width}x${closeness.height}`, demoScreen: "settings", note: "The generated Settings screen rendered at the source image's size in the extracted style, compared with the source image: per-token differences between the source's measurements and the rendered screen's own measurements, and one overall image-similarity number (mean of colour similarity 1 - mean deltaE/100 and structure similarity from the luma correlation on a 32x32 grid)." } } : {}),
+        ...(closeness ? { closeness: { primary: "rebuild", rebuildOverallSimilarity: closeness.rebuild.overall, settingsOverallSimilarity: closeness.settings.overall, screenSize: `${closeness.width}x${closeness.height}`, images: { source: "closeness/source.png", rebuild: "closeness/rebuild.png", heatmap: "closeness/heatmap.png", settings: "closeness/screen.png" }, note: "Primary: the source's own layout rebuilt from tokens.json (measured regions at their positions and sizes, styled from tokens.json), rendered at the source's size and scored against the source. Second number: the generated Settings screen rendered at the same size (the old score), kept for comparison. Both use per-token differences between the source's measurements and the rendered image's own measurements, and one overall image-similarity number (mean of colour similarity 1 - mean deltaE/100 and structure similarity from the luma correlation on a 32x32 grid)." } } : {}),
         ...(fidelity ? { fidelity: { rendered: fidelity.rendered, matchedCrops: fidelity.matched, view: "fidelity.html", report: "report.html" } } : {}),
         ...(visionRead ? {
           vision: {

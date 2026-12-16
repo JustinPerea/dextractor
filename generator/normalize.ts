@@ -735,7 +735,9 @@ function defaultShadow(blur: number, y: number, alpha: number) {
 function parseShadow(css: string): ReturnType<typeof defaultShadow> | null {
   const s = css.trim();
   const colorMatch = /(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\))/.exec(s);
-  const nums = s.replace(colorMatch?.[0] ?? "", "").match(/-?\d+(?:\.\d+)?px/g)?.map(pxOf) ?? [];
+  // CSS allows a unitless 0 (a measured shadow "0 3px 5px ..."): read numbers
+  // with or without px so the offsets and blur land in the right fields.
+  const nums = (s.replace(colorMatch?.[0] ?? "", "").match(/-?\d+(?:\.\d+)?(?:px)?/g) ?? []).map((t) => parseFloat(t)).filter((n) => Number.isFinite(n));
   if (nums.length < 2) return null;
   const [x, y, blur = 0, spread = 0] = nums as number[];
   let hex = "#111114";

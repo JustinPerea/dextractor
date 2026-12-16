@@ -1,12 +1,13 @@
 {
-  "what": "closeness loop — a Fireworks model through Nexus proposes token changes after the generated Settings screen is scored against the source image; a change is accepted only if the re-rendered closeness goes up and every measured value stays within its pixel tolerance",
-  "at": "2026-12-16T13:45:42.776Z",
+  "what": "closeness loop — primary score: rebuild of the source layout styled from tokens.json; second number: the old Settings-screen score; a Fireworks model through Nexus proposes token changes; a change is accepted only if the re-rendered rebuild closeness goes up and every measured value stays within its pixel tolerance",
+  "at": "2026-12-16T14:04:35.865Z",
   "command": "tsx scripts/closeness-loop.ts spec/fixtures/dark-designs/owned-glass/glass.png closeness-glass --label Owned dark glass --record docs/runs/2026-12-16/closeness-loop/glass",
   "image": "spec/fixtures/dark-designs/owned-glass/glass.png",
   "slug": "closeness-glass",
   "label": "Owned dark glass",
   "imageSize": "900x600",
-  "demoScreen": "the generated Settings screen rendered at the source image's size in the extracted style",
+  "primary": "rebuild",
+  "demoScreen": "the generated Settings screen rendered at the source image's size (second number, the old score)",
   "tolerances": {
     "colourDeltaE": 2,
     "dimensionPx": 1,
@@ -14,38 +15,251 @@
     "ratio": 0.05
   },
   "before": {
-    "overall": 0.708,
+    "rebuild": 0.923,
+    "settings": 0.708,
     "similarity": {
-      "meanDeltaE": 12.63,
-      "colourSimilarity": 0.874,
-      "structureSimilarity": 0.542,
-      "overall": 0.708,
+      "meanDeltaE": 7.97,
+      "colourSimilarity": 0.92,
+      "structureSimilarity": 0.925,
+      "overall": 0.923,
       "grid": "32x32"
     },
     "perToken": {
       "colour": {
-        "meanDeltaE": 7.3,
-        "dominantDeltaE": 9.6,
+        "meanDeltaE": 8.1,
+        "dominantDeltaE": 7.3,
         "matched": [
           {
             "source": "#14202d",
-            "rendered": "#0a1110",
-            "deltaE": 9.6
+            "rendered": "#121d29",
+            "deltaE": 1
           },
           {
             "source": "#2e4645",
-            "rendered": "#384140",
-            "deltaE": 5.9
+            "rendered": "#0e2f1d",
+            "deltaE": 12.4
           },
           {
             "source": "#1e353c",
-            "rendered": "#252d2c",
-            "deltaE": 6.5
+            "rendered": "#121d29",
+            "deltaE": 10
           },
           {
             "source": "#303943",
-            "rendered": "#384140",
+            "rendered": "#121d29",
+            "deltaE": 9
+          }
+        ]
+      },
+      "radius": {
+        "meanDiffPx": 1.33,
+        "source": [
+          8,
+          10,
+          14
+        ],
+        "rendered": [
+          1,
+          6,
+          8,
+          10
+        ],
+        "pairs": [
+          {
+            "source": 8,
+            "rendered": 8,
+            "diff": 0
+          },
+          {
+            "source": 10,
+            "rendered": 10,
+            "diff": 0
+          },
+          {
+            "source": 14,
+            "rendered": 10,
+            "diff": 4
+          }
+        ]
+      },
+      "spacing": {
+        "meanDiffPx": 1.33,
+        "source": [
+          30,
+          14,
+          110
+        ],
+        "rendered": [
+          27,
+          31,
+          200,
+          14,
+          107,
+          289,
+          3,
+          1
+        ],
+        "pairs": [
+          {
+            "source": 30,
+            "rendered": 31,
+            "diff": 1
+          },
+          {
+            "source": 14,
+            "rendered": 14,
+            "diff": 0
+          },
+          {
+            "source": 110,
+            "rendered": 107,
+            "diff": 3
+          }
+        ]
+      },
+      "typeSize": {
+        "meanDiffPx": null,
+        "source": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          24
+        ],
+        "rendered": [],
+        "pairs": [],
+        "basis": "type-scale tokens (the source image's text bands abstain)"
+      }
+    },
+    "regions": [
+      {
+        "region": 3,
+        "kind": "card",
+        "source": {
+          "color": "#2e4645",
+          "radiusPx": 8,
+          "w": 419,
+          "h": 303
+        },
+        "rendered": {
+          "kind": "card",
+          "color": "#0e1615",
+          "radiusPx": 6,
+          "w": 415,
+          "h": 299
+        },
+        "colourDeltaE": 15.7,
+        "radiusDiffPx": 2,
+        "crop": "crops/03-card.png"
+      },
+      {
+        "region": 1,
+        "kind": "button",
+        "source": {
+          "color": "#22c55e",
+          "radiusPx": 10,
+          "w": 181,
+          "h": 49
+        },
+        "rendered": {
+          "kind": "button",
+          "color": "#22c55e",
+          "radiusPx": 1,
+          "w": 187,
+          "h": 55
+        },
+        "colourDeltaE": 0,
+        "radiusDiffPx": 9,
+        "crop": "crops/01-button.png"
+      },
+      {
+        "region": 2,
+        "kind": "pill",
+        "source": {
+          "color": "#123524",
+          "radiusPx": 14,
+          "w": 95,
+          "h": 29
+        },
+        "rendered": {
+          "kind": "region",
+          "color": "#123524",
+          "radiusPx": 10,
+          "w": 95,
+          "h": 29
+        },
+        "colourDeltaE": 0,
+        "radiusDiffPx": 4,
+        "crop": "crops/02-pill.png"
+      }
+    ],
+    "heatmapMeanDeltaE": 8.18,
+    "mapping": [
+      {
+        "region": 3,
+        "kind": "card",
+        "fill": "semantic.dark.bg.surface",
+        "radius": "ref.radius.md",
+        "glass": true
+      },
+      {
+        "region": 0,
+        "kind": "region",
+        "fill": "ref.color.neutral.900",
+        "radius": "component.button.radius",
+        "glass": false
+      },
+      {
+        "region": 1,
+        "kind": "button",
+        "fill": "component.button.fill.primary",
+        "radius": "component.button.radius",
+        "glass": false
+      },
+      {
+        "region": 2,
+        "kind": "pill",
+        "fill": "component.badge.fill.danger",
+        "radius": "component.badge.radius",
+        "glass": false
+      }
+    ]
+  },
+  "after": {
+    "rebuild": 0.938,
+    "settings": 0.735,
+    "similarity": {
+      "meanDeltaE": 5.19,
+      "colourSimilarity": 0.948,
+      "structureSimilarity": 0.928,
+      "overall": 0.938,
+      "grid": "32x32"
+    },
+    "perToken": {
+      "colour": {
+        "meanDeltaE": 3.9,
+        "dominantDeltaE": 0,
+        "matched": [
+          {
+            "source": "#14202d",
+            "rendered": "#14202d",
+            "deltaE": 0
+          },
+          {
+            "source": "#2e4645",
+            "rendered": "#2e4645",
+            "deltaE": 0
+          },
+          {
+            "source": "#1e353c",
+            "rendered": "#2e4645",
             "deltaE": 7.3
+          },
+          {
+            "source": "#303943",
+            "rendered": "#14202d",
+            "deltaE": 8.2
           }
         ]
       },
@@ -57,6 +271,7 @@
           14
         ],
         "rendered": [
+          4,
           10
         ],
         "pairs": [
@@ -78,36 +293,40 @@
         ]
       },
       "spacing": {
-        "meanDiffPx": 30.33,
+        "meanDiffPx": 6,
         "source": [
           30,
           14,
           110
         ],
         "rendered": [
-          27,
-          19
+          200,
+          107,
+          289,
+          28,
+          31,
+          414
         ],
         "pairs": [
           {
             "source": 30,
-            "rendered": 27,
-            "diff": 3
+            "rendered": 31,
+            "diff": 1
           },
           {
             "source": 14,
-            "rendered": 19,
-            "diff": 5
+            "rendered": 28,
+            "diff": 14
           },
           {
             "source": 110,
-            "rendered": 27,
-            "diff": 83
+            "rendered": 107,
+            "diff": 3
           }
         ]
       },
       "typeSize": {
-        "meanDiffPx": 1.17,
+        "meanDiffPx": null,
         "source": [
           12,
           14,
@@ -116,43 +335,8 @@
           20,
           24
         ],
-        "rendered": [
-          24,
-          19,
-          15
-        ],
-        "pairs": [
-          {
-            "source": 12,
-            "rendered": 15,
-            "diff": 3
-          },
-          {
-            "source": 14,
-            "rendered": 15,
-            "diff": 1
-          },
-          {
-            "source": 16,
-            "rendered": 15,
-            "diff": 1
-          },
-          {
-            "source": 18,
-            "rendered": 19,
-            "diff": 1
-          },
-          {
-            "source": 20,
-            "rendered": 19,
-            "diff": 1
-          },
-          {
-            "source": 24,
-            "rendered": 24,
-            "diff": 0
-          }
-        ],
+        "rendered": [],
+        "pairs": [],
         "basis": "type-scale tokens (the source image's text bands abstain)"
       }
     },
@@ -167,261 +351,86 @@
           "h": 49
         },
         "rendered": {
-          "kind": "card",
-          "color": "#0e1615",
-          "radiusPx": 10,
-          "w": 416,
-          "h": 321
-        },
-        "colourDeltaE": 60.9,
-        "radiusDiffPx": 0,
-        "crop": "crops/01-button.png"
-      },
-      {
-        "region": 2,
-        "kind": "pill",
-        "source": {
-          "color": "#123524",
-          "radiusPx": 14,
-          "w": 95,
-          "h": 29
-        },
-        "rendered": {
-          "kind": "card",
-          "color": "#0e1615",
-          "radiusPx": 10,
-          "w": 416,
-          "h": 321
-        },
-        "colourDeltaE": 15.5,
-        "radiusDiffPx": 4,
-        "crop": "crops/02-pill.png"
-      },
-      {
-        "region": 3,
-        "kind": "card",
-        "source": {
-          "color": "#2e4645",
-          "radiusPx": 8,
-          "w": 419,
-          "h": 303
-        },
-        "rendered": {
-          "kind": "card",
-          "color": "#0e1615",
-          "radiusPx": 10,
-          "w": 416,
-          "h": 321
-        },
-        "colourDeltaE": 15.7,
-        "radiusDiffPx": 2,
-        "crop": "crops/03-card.png"
-      }
-    ]
-  },
-  "after": {
-    "overall": 0.726,
-    "similarity": {
-      "meanDeltaE": 13.27,
-      "colourSimilarity": 0.867,
-      "structureSimilarity": 0.586,
-      "overall": 0.726,
-      "grid": "32x32"
-    },
-    "perToken": {
-      "colour": {
-        "meanDeltaE": 6,
-        "dominantDeltaE": 16.1,
-        "matched": [
-          {
-            "source": "#14202d",
-            "rendered": "#040b0a",
-            "deltaE": 10.1
-          },
-          {
-            "source": "#2e4645",
-            "rendered": "#2e4645",
-            "deltaE": 0
-          },
-          {
-            "source": "#1e353c",
-            "rendered": "#28302f",
-            "deltaE": 6.3
-          },
-          {
-            "source": "#303943",
-            "rendered": "#28302f",
-            "deltaE": 7.6
-          }
-        ]
-      },
-      "radius": {
-        "meanDiffPx": 4.67,
-        "source": [
-          8,
-          10,
-          14
-        ],
-        "rendered": [
-          6
-        ],
-        "pairs": [
-          {
-            "source": 8,
-            "rendered": 6,
-            "diff": 2
-          },
-          {
-            "source": 10,
-            "rendered": 6,
-            "diff": 4
-          },
-          {
-            "source": 14,
-            "rendered": 6,
-            "diff": 8
-          }
-        ]
-      },
-      "spacing": {
-        "meanDiffPx": 30.33,
-        "source": [
-          30,
-          14,
-          110
-        ],
-        "rendered": [
-          27,
-          19
-        ],
-        "pairs": [
-          {
-            "source": 30,
-            "rendered": 27,
-            "diff": 3
-          },
-          {
-            "source": 14,
-            "rendered": 19,
-            "diff": 5
-          },
-          {
-            "source": 110,
-            "rendered": 27,
-            "diff": 83
-          }
-        ]
-      },
-      "typeSize": {
-        "meanDiffPx": 1.17,
-        "source": [
-          12,
-          14,
-          16,
-          18,
-          20,
-          24
-        ],
-        "rendered": [
-          24,
-          19,
-          15
-        ],
-        "pairs": [
-          {
-            "source": 12,
-            "rendered": 15,
-            "diff": 3
-          },
-          {
-            "source": 14,
-            "rendered": 15,
-            "diff": 1
-          },
-          {
-            "source": 16,
-            "rendered": 15,
-            "diff": 1
-          },
-          {
-            "source": 18,
-            "rendered": 19,
-            "diff": 1
-          },
-          {
-            "source": 20,
-            "rendered": 19,
-            "diff": 1
-          },
-          {
-            "source": 24,
-            "rendered": 24,
-            "diff": 0
-          }
-        ],
-        "basis": "type-scale tokens (the source image's text bands abstain)"
-      }
-    },
-    "regions": [
-      {
-        "region": 1,
-        "kind": "button",
-        "source": {
+          "kind": "button",
           "color": "#22c55e",
-          "radiusPx": 10,
-          "w": 181,
-          "h": 49
-        },
-        "rendered": {
-          "kind": "card",
-          "color": "#2e4645",
-          "radiusPx": 6,
-          "w": 416,
-          "h": 321
-        },
-        "colourDeltaE": 49.4,
-        "radiusDiffPx": 4,
-        "crop": "crops/01-button.png"
-      },
-      {
-        "region": 2,
-        "kind": "pill",
-        "source": {
-          "color": "#123524",
-          "radiusPx": 14,
-          "w": 95,
-          "h": 29
-        },
-        "rendered": {
-          "kind": "card",
-          "color": "#2e4645",
-          "radiusPx": 6,
-          "w": 416,
-          "h": 321
-        },
-        "colourDeltaE": 11,
-        "radiusDiffPx": 8,
-        "crop": "crops/02-pill.png"
-      },
-      {
-        "region": 3,
-        "kind": "card",
-        "source": {
-          "color": "#2e4645",
-          "radiusPx": 8,
-          "w": 419,
-          "h": 303
-        },
-        "rendered": {
-          "kind": "card",
-          "color": "#2e4645",
-          "radiusPx": 6,
-          "w": 416,
-          "h": 321
+          "radiusPx": 0,
+          "w": 187,
+          "h": 55
         },
         "colourDeltaE": 0,
-        "radiusDiffPx": 2,
+        "radiusDiffPx": 10,
+        "crop": "crops/01-button.png"
+      },
+      {
+        "region": 2,
+        "kind": "pill",
+        "source": {
+          "color": "#123524",
+          "radiusPx": 14,
+          "w": 95,
+          "h": 29
+        },
+        "rendered": {
+          "kind": "region",
+          "color": "#123524",
+          "radiusPx": 10,
+          "w": 95,
+          "h": 29
+        },
+        "colourDeltaE": 0,
+        "radiusDiffPx": 4,
+        "crop": "crops/02-pill.png"
+      },
+      {
+        "region": 3,
+        "kind": "card",
+        "source": {
+          "color": "#2e4645",
+          "radiusPx": 8,
+          "w": 419,
+          "h": 303
+        },
+        "rendered": {
+          "kind": "card",
+          "color": "#2e4645",
+          "radiusPx": 4,
+          "w": 415,
+          "h": 299
+        },
+        "colourDeltaE": 0,
+        "radiusDiffPx": 4,
         "crop": "crops/03-card.png"
+      }
+    ],
+    "heatmapMeanDeltaE": 5.4,
+    "mapping": [
+      {
+        "region": 3,
+        "kind": "card",
+        "fill": "semantic.dark.bg.surface",
+        "radius": "ref.radius.md",
+        "glass": true
+      },
+      {
+        "region": 0,
+        "kind": "region",
+        "fill": "ref.color.neutral.900",
+        "radius": "component.button.radius",
+        "glass": false
+      },
+      {
+        "region": 1,
+        "kind": "button",
+        "fill": "component.button.fill.primary",
+        "radius": "component.button.radius",
+        "glass": false
+      },
+      {
+        "region": 2,
+        "kind": "pill",
+        "fill": "component.badge.fill.danger",
+        "radius": "component.badge.radius",
+        "glass": false
       }
     ]
   },
@@ -430,34 +439,40 @@
       "round": 1,
       "model": "auto",
       "served": "deepseek-v4p1-flash-1214-ultrafast",
-      "inputTokens": 2118,
-      "outputTokens": 3290,
-      "ms": 5631,
+      "inputTokens": 3836,
+      "outputTokens": 22130,
+      "ms": 160565,
+      "retry": {
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "inputTokens": 1915,
+        "outputTokens": 5746,
+        "ms": 11155
+      },
       "proposed": [
-        {
-          "path": "semantic.dark.bg.canvas",
-          "value": "#14202d",
-          "why": "Match source background; fixes worst dark mismatch #14202d -> #0a1110."
-        },
         {
           "path": "semantic.dark.bg.surface",
           "value": "#2e4645",
-          "why": "Match source card fill; rendered cards are much too dark (#0e1615)."
+          "why": "matches source card fill and fixes largest region mismatch"
         },
         {
           "path": "semantic.dark.bg.subtle",
           "value": "#1e353c",
-          "why": "Align subtle surfaces with source tone #1e353c."
+          "why": "matches source secondary dark surface color"
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "matches source dark border/divider tone"
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "brings pill radius closer to source 14px"
         },
         {
           "path": "semantic.dark.accent.primary",
           "value": "#22c55e",
-          "why": "Match source primary button green."
-        },
-        {
-          "path": "semantic.dark.accent.subtle",
-          "value": "#123524",
-          "why": "Match source pill fill #123524."
+          "why": "aligns dark accent with source green button fill"
         }
       ],
       "accepted": [
@@ -465,58 +480,181 @@
           "path": "semantic.dark.bg.surface",
           "from": "#0e1615",
           "to": "#2e4645",
-          "why": "Match source card fill; rendered cards are much too dark (#0e1615).",
-          "closenessBefore": 0.708,
-          "closenessAfter": 0.726
+          "why": "matches source card fill and fixes largest region mismatch",
+          "rebuildBefore": 0.923,
+          "rebuildAfter": 0.937,
+          "settingsBefore": 0.708,
+          "settingsAfter": 0.726
         }
       ],
       "refused": [
         {
-          "path": "semantic.dark.bg.canvas",
-          "value": "#14202d",
-          "why": "closeness did not go up: 0.708 -> 0.685"
-        },
-        {
           "path": "semantic.dark.bg.subtle",
           "value": "#1e353c",
-          "why": "closeness did not go up: 0.726 -> 0.726"
+          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
         },
         {
           "path": "semantic.dark.accent.primary",
           "value": "#22c55e",
-          "why": "closeness did not go up: 0.726 -> 0.726"
-        },
-        {
-          "path": "semantic.dark.accent.subtle",
-          "value": "#123524",
-          "why": "closeness did not go up: 0.726 -> 0.726"
+          "why": "rebuild closeness did not go up: 0.937 -> 0.937"
         }
       ]
     },
     {
       "round": 2,
       "model": "auto",
-      "served": "glm-5p3",
-      "inputTokens": 1958,
-      "outputTokens": 8192,
-      "ms": 75811,
-      "note": "reply had no JSON object (stop max_tokens, 0 chars)",
-      "proposed": [],
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 1939,
+      "outputTokens": 6400,
+      "ms": 11816,
+      "proposed": [
+        {
+          "path": "semantic.dark.bg.canvas",
+          "value": "#14202d",
+          "why": "Source canvas/background is #14202d; current near-black canvas misses it."
+        },
+        {
+          "path": "semantic.dark.bg.subtle",
+          "value": "#1e353c",
+          "why": "Matches source subtle surface #1e353c instead of greenish #192121."
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "Source border/glass tone #303943 is much darker than current #5a6464."
+        },
+        {
+          "path": "ref.radius.sm",
+          "value": 8,
+          "why": "Card radius renders 4px vs source 8px; sm drives that small radius."
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "Pill radius renders 9px vs source 14px; lg drives that radius."
+        }
+      ],
+      "accepted": [
+        {
+          "path": "semantic.dark.bg.canvas",
+          "from": "#040b0a",
+          "to": "#14202d",
+          "why": "Source canvas/background is #14202d; current near-black canvas misses it.",
+          "rebuildBefore": 0.937,
+          "rebuildAfter": 0.938,
+          "settingsBefore": 0.726,
+          "settingsAfter": 0.735
+        }
+      ],
+      "refused": [
+        {
+          "path": "semantic.dark.bg.subtle",
+          "value": "#1e353c",
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "ref.radius.sm",
+          "value": 8,
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "model": "auto",
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 3533,
+      "outputTokens": 20842,
+      "ms": 151701,
+      "retry": {
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "inputTokens": 1919,
+        "outputTokens": 4458,
+        "ms": 11936
+      },
+      "proposed": [
+        {
+          "path": "ref.radius.sm",
+          "value": 8,
+          "why": "Card rebuild radius 4px vs source 8px; increase small radius to match card corners."
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "Pill source radius 14px vs rebuild 10px; raise large radius toward source."
+        },
+        {
+          "path": "semantic.dark.bg.subtle",
+          "value": "#1e353c",
+          "why": "Source has #1e353c subtle background areas; rebuild lacks this dark teal surface."
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "Source has #303943 blue-gray border/edge colour missing from rebuild."
+        }
+      ],
       "accepted": [],
-      "refused": []
+      "refused": [
+        {
+          "path": "ref.radius.sm",
+          "value": 8,
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "ref.radius.lg",
+          "value": 14,
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "semantic.dark.bg.subtle",
+          "value": "#1e353c",
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        },
+        {
+          "path": "semantic.dark.border.default",
+          "value": "#303943",
+          "why": "rebuild closeness did not go up: 0.938 -> 0.938"
+        }
+      ]
     }
   ],
   "totals": {
-    "rounds": 2,
-    "accepted": 1,
-    "refused": 4,
-    "tokens": 15558,
+    "rounds": 3,
+    "accepted": 2,
+    "refused": 12,
+    "tokens": 58680,
     "budgetTokens": 60000
   },
   "stopReason": "no improvement",
   "screens": {
-    "before": "closeness/before.png",
-    "after": "closeness/after.png"
+    "source": "closeness/source.png",
+    "rebuildBefore": "closeness/before-rebuild.png",
+    "rebuildAfter": "closeness/after-rebuild.png",
+    "heatmapBefore": "closeness/before-heatmap.png",
+    "heatmapAfter": "closeness/after-heatmap.png",
+    "settingsBefore": "closeness/before-settings.png",
+    "settingsAfter": "closeness/after-settings.png"
   },
-  "elapsedMs": 98178
+  "elapsedMs": 369827
 }

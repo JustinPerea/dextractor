@@ -176,7 +176,7 @@ export function extractImage(path: string, opts: { scale?: number } = {}): Image
   });
   const regions: Region[] = keptClean.map((r) => {
     const radiusPx = r.glass ? r.glass.radiusPx : cornerRadius(png, r, bg);
-    const bands = textBands(png, { ...r, radiusPx });
+    const bands = textBands(png, { ...r, radiusPx }, { perRowFill: !!r.glass });
     const first = bands[0];
     const padInline = first ? first.x0 - r.x : null;
     const padBlock = first ? first.y0 - r.y : null;
@@ -579,7 +579,7 @@ export function cornerRadius(png: PNG, r: { x: number; y: number; w: number; h: 
 }
 
 /** Text bands inside a region: contiguous rows whose ink differs from the region colour. */
-export function textBands(png: PNG, r: { x: number; y: number; w: number; h: number; color: string; radiusPx?: number | null }, opts: { minDeltaE?: number; minRows?: number; bg?: string } = {}): { y0: number; y1: number; height: number; x0: number; x1: number; ink: string }[] {
+export function textBands(png: PNG, r: { x: number; y: number; w: number; h: number; color: string; radiusPx?: number | null }, opts: { minDeltaE?: number; minRows?: number; bg?: string; perRowFill?: boolean } = {}): { y0: number; y1: number; height: number; x0: number; x1: number; ink: string }[] {
   const minDeltaE = opts.minDeltaE ?? 25;
   const minRows = opts.minRows ?? 3;
   const w = png.width;
@@ -589,7 +589,23 @@ export function textBands(png: PNG, r: { x: number; y: number; w: number; h: num
   for (let y = r.y; y < r.y + r.h; y++) {
     let n = 0, x0 = -1, x1 = -1;
     const inks = new Map<string, number>();
+    // A glass card's fill varies across the card (a blend over a gradient or
+    // blurred background), so "the region colour" for a row is the fill at
+    // that row's left edge (just inside the highlight border), not the card's
+    // overall mean or the row's modal colour (which can be the text itself).
+    const edge = opts.perRowFill ? 5 : 0;
+    if (opts.perRowFill && (y < r.y + edge || y > r.y + r.h - 1 - edge)) continue;
+    let rowLab = regionLab;
+    if (opts.perRowFill) {
+      let sr = 0, sg = 0, sb = 0, c = 0;
+      for (let x = r.x + edge; x < Math.min(r.x + edge + 6, r.x + r.w); x++) {
+        const i = (w * y + x) << 2;
+        sr += png.data[i]; sg += png.data[i + 1]; sb += png.data[i + 2]; c++;
+      }
+      if (c) rowLab = toLab(`#${[sr / c, sg / c, sb / c].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`);
+    }
     for (let x = r.x; x < r.x + r.w; x++) {
+      if (opts.perRowFill && (x < r.x + edge || x > r.x + r.w - 1 - edge)) continue;
       const i = (w * y + x) << 2;
       const hex = `#${[png.data[i], png.data[i + 1], png.data[i + 2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
       const lab = toLab(hex);
@@ -599,7 +615,7 @@ export function textBands(png: PNG, r: { x: number; y: number; w: number; h: num
       const limit = (r.radiusPx ?? 0) + 2;
       const inCornerBand = y < r.y + limit || y >= r.y + r.h - limit;
       const bgLike = deltaE(lab, bgLab) <= minDeltaE;
-      if (deltaE(lab, regionLab) > minDeltaE && !(bgLike && inCornerBand)) {
+      if (deltaE(lab, rowLab) > minDeltaE && !(bgLike && inCornerBand)) {
         n++;
         if (x0 < 0) x0 = x;
         x1 = x;

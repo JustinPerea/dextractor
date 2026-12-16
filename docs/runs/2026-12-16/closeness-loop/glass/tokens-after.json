@@ -2361,11 +2361,11 @@
           "$value": {
             "colorSpace": "oklch",
             "components": [
-              0.1405,
-              0.0134,
-              186.49
+              0.2389,
+              0.0303,
+              251.11
             ],
-            "hex": "#040b0a"
+            "hex": "#14202d"
           },
           "$description": "Dark-mode bg.canvas, derived from elevation-ordered lightness bands.",
           "$extensions": {

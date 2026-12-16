@@ -1,38 +1,33 @@
-// Closeness loop (round 57): use the closeness score as a loop.
+// Closeness loop (rounds 57-58): use the closeness score as a loop.
 //
 //   tsx scripts/closeness-loop.ts <image> <slug> [--label Name] [--record dir]
 //     [--rounds 3] [--budget-tokens 60000] [--model auto]
 //
-// 1. Extract the image, generate the library, render the generated Settings
-//    screen at the image's size in the extracted style, and score it against
-//    the source (the closeness score: per-token differences and one overall
-//    image-similarity number).
-// 2. Send the worst tokens and regions (with their crops) to a Fireworks model
-//    through Nexus (FIREWORKS_API_KEY / FIREWORKS_BASE_URL from your own key or
-//    the Nexus profile) and let it propose token changes.
-// 3. Apply a change only if the re-rendered closeness goes up and every
-//    measured value stays within its pixel tolerance; otherwise refuse it, the
-//    way the gate refuses a patch.
-// 4. Stop on no improvement, after --rounds 3, or on the token budget.
+// The primary score compares the source image with a rebuild of the source's
+// own layout (measured regions at their positions and sizes, styled from
+// tokens.json), rendered at the source's size; the old Settings-screen score
+// is kept as a second number. The worst tokens and regions (with their crops)
+// go to a Fireworks model through Nexus, and a proposed token change is
+// applied only if the re-rendered rebuild closeness goes up and every measured
+// value stays within its pixel tolerance; otherwise it is refused, the way the
+// gate refuses a patch. Stops on no improvement, after --rounds 3, or on the
+// token budget. A reply that carries no JSON is retried once asking for JSON
+// only (the token cap is 16,384).
 
 import { createServer } from "node:http";
 import { spawn, spawnSync, execFileSync, type ChildProcess } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSync, rmSync } from "node:fs";
-import { join, relative, resolve, isAbsolute, dirname } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, cpSync } from "node:fs";
+import { join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Page } from "playwright";
-import { differenceCiede2000, parse } from "culori";
 import { extractImage, readImage } from "../generator/image.ts";
-import { imageSimilarity, tokenCloseness } from "../generator/closeness.ts";
 import { applyTokenChange, checkMeasuredTolerance, editableTokens, type TokenChange } from "../generator/closeness-loop.ts";
 import { aliasTarget, flattenTokens, validateTokens, type TokenDoc } from "../generator/contract/tokens.ts";
 import { cssVarName } from "../generator/tokens-css.ts";
+import { closenessHtml, scoreRebuild, scoreSettings, writeSourceThumb, type ClosenessPair, type Score } from "./closeness-run.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated"];
-const dE = differenceCiede2000();
-const de = (a: string, b: string) => { try { return dE(parse(a)!, parse(b)!); } catch { return Infinity; } };
-const r1 = (n: number) => Math.round(n * 10) / 10;
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
 
 function arg(name: string): string | undefined {
@@ -70,50 +65,6 @@ function stopAll(): void {
   for (const c of children) { if (!c.pid) continue; try { process.kill(-c.pid, "SIGTERM"); } catch { try { c.kill("SIGTERM"); } catch {} } }
 }
 
-type RegionDiff = { region: number; kind: string; source: { color: string; radiusPx: number | null; w: number; h: number }; rendered: { kind: string; color: string; radiusPx: number | null; w: number; h: number } | null; colourDeltaE: number | null; radiusDiffPx: number | null; crop: string | null };
-type Score = { overall: number; similarity: ReturnType<typeof imageSimilarity>; tokens: ReturnType<typeof tokenCloseness>; regions: RegionDiff[]; screen: string };
-
-async function renderScreen(page: Page, appUrl: string, width: number, height: number, mode: string, outPath: string): Promise<void> {
-  await page.setViewportSize({ width, height });
-  await page.goto(`${appUrl}/?page=settings&fixture=en&mode=${mode}&dir=ltr`, { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }" });
-  await page.evaluate(async () => { await (document as any).fonts.ready; });
-  await page.waitForTimeout(150);
-  await page.screenshot({ path: outPath });
-}
-
-function regionDiffs(source: ReturnType<typeof extractImage>, rendered: ReturnType<typeof extractImage>, meta: any): RegionDiff[] {
-  const crops: { region: number; kind: string; file: string }[] = meta.crops ?? [];
-  const ren = rendered.regions ?? [];
-  const out: RegionDiff[] = [];
-  (source.regions ?? []).forEach((r, i) => {
-    if (!(r.kind === "button" || r.kind === "pill" || r.kind === "card" || r.glass)) return;
-    const sameKind = ren.filter((x) => x.kind === r.kind);
-    const pool = sameKind.length ? sameKind : ren;
-    let best: (typeof ren)[number] | null = null, bestD = Infinity;
-    for (const x of pool) { const d = de(r.color, x.color); if (d < bestD) { bestD = d; best = x; } }
-    out.push({
-      region: i, kind: r.kind,
-      source: { color: r.color, radiusPx: r.radiusPx, w: r.w, h: r.h },
-      rendered: best ? { kind: best.kind, color: best.color, radiusPx: best.radiusPx, w: best.w, h: best.h } : null,
-      colourDeltaE: best ? r1(bestD) : null,
-      radiusDiffPx: best && r.radiusPx !== null && best.radiusPx !== null ? Math.abs(best.radiusPx - r.radiusPx) : null,
-      crop: crops.find((c) => c.region === i)?.file ?? null,
-    });
-  });
-  return out.sort((a, b) => (b.colourDeltaE ?? 0) + (b.radiusDiffPx ?? 0) * 2 - ((a.colourDeltaE ?? 0) + (a.radiusDiffPx ?? 0) * 2));
-}
-
-async function scoreRender(page: Page, appUrl: string, width: number, height: number, mode: string, outPath: string, sourcePng: ReturnType<typeof readImage>, source: ReturnType<typeof extractImage>, sourceTokens: TokenDoc, meta: any): Promise<Score> {
-  await renderScreen(page, appUrl, width, height, mode, outPath);
-  const renderedPng = readImage(outPath);
-  const rendered = extractImage(outPath);
-  const similarity = imageSimilarity(sourcePng, renderedPng);
-  const tokenSizes = (() => { try { return Object.values((sourceTokens as any)?.ref?.font?.size ?? {}).map((t: any) => Number(t?.$value?.value)).filter((n) => Number.isFinite(n)); } catch { return []; } })();
-  const tokens = tokenCloseness(source, rendered, { sourceTypeTokens: tokenSizes });
-  return { overall: similarity.overall, similarity, tokens, regions: regionDiffs(source, rendered, meta), screen: outPath };
-}
-
 type ModelReply = { served: string; inputTokens: number; outputTokens: number; ms: number; changes: TokenChange[]; note?: string };
 
 async function callModel(system: string, user: string, model: string): Promise<ModelReply> {
@@ -124,7 +75,7 @@ async function callModel(system: string, user: string, model: string): Promise<M
   const res = await fetch(`${base}/v1/messages`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-fireworks-api-key": key, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model, max_tokens: 8192, system, messages: [{ role: "user", content: [{ type: "text", text: user }] }] }),
+    body: JSON.stringify({ model, max_tokens: 16384, system, messages: [{ role: "user", content: [{ type: "text", text: user }] }] }),
   });
   const body = await res.text();
   if (!res.ok) fail(`model HTTP ${res.status}: ${body.slice(0, 200).replace(/fw_[A-Za-z0-9]+/g, "[redacted]")}`);
@@ -133,7 +84,10 @@ async function callModel(system: string, user: string, model: string): Promise<M
   const ms = Math.round(performance.now() - t0);
   const first = text.indexOf("{"), last = text.lastIndexOf("}");
   const baseReply = { served: j.model ?? model, inputTokens: j.usage?.input_tokens ?? 0, outputTokens: j.usage?.output_tokens ?? 0, ms };
-  if (first < 0 || last <= first) return { ...baseReply, changes: [], note: `reply had no JSON object (stop ${j.stop_reason ?? "?"}, ${text.length} chars)` };
+  if (first < 0 || last <= first) {
+    const types = (j.content ?? []).map((c) => `${c.type}(${String(c.text ?? c.thinking ?? "").length})`).join(", ") || "(no content)";
+    return { ...baseReply, changes: [], note: `reply had no JSON object (stop ${j.stop_reason ?? "?"}, content ${types})` };
+  }
   try {
     const parsed = JSON.parse(text.slice(first, last + 1)) as { changes?: unknown };
     const changes = (Array.isArray(parsed.changes) ? parsed.changes : []).filter((c): c is TokenChange => !!c && typeof c === "object" && typeof (c as any).path === "string").slice(0, 8);
@@ -174,31 +128,32 @@ function usedEditable(current: TokenDoc, usedVars: Set<string>) {
   return all.filter((t) => paths.has(t.path));
 }
 
-function promptFor(score: Score, current: TokenDoc, label: string, width: number, height: number, imageRel: string, usedVars: Set<string>): { system: string; user: string } {
-  const system = "You tune design tokens for a demo screen so that it looks closer to a source design image. The screen is the generated Settings screen rendered in the extracted style at the source image's size. Reply with ONLY one JSON object, no prose, no code fence: {\"changes\":[{\"path\":\"<token path>\",\"value\":<new value>,\"why\":\"<short reason>\"}]}. Propose at most 5 changes, the smallest set that should improve closeness. The overall number is the mean of colour similarity (1 - mean deltaE/100) and structure similarity (luma correlation) on a 32x32 grid, so changes to large visible areas (backgrounds, surfaces, borders, card/field sizes, spacing and type sizes the screen uses) move it most; small details may not move it at all. Values: colours as \"#rrggbb\", dimensions as a number of px, numbers as numbers. Never change alias tokens. Measured and inferred tokens may only move within their stated tolerance; derived and default tokens are free to change. Only use token paths from the list.";
-  const c = score.tokens;
+function promptFor(pair: ClosenessPair, current: TokenDoc, label: string, width: number, height: number, imageRel: string, usedVars: Set<string>): { system: string; user: string } {
+  const system = "You tune design tokens for a rebuild of a source design image so that it looks closer to the source. The rebuild places the measured regions at their measured positions and sizes and styles every colour, radius and shadow from tokens.json, rendered at the source image's size. Reply with ONLY one JSON object, no prose, no code fence: {\"changes\":[{\"path\":\"<token path>\",\"value\":<new value>,\"why\":\"<short reason>\"}]}. Propose at most 5 changes, the smallest set that should improve closeness. The overall number is the mean of colour similarity (1 - mean deltaE/100) and structure similarity (luma correlation) on a 32x32 grid, so changes to the tokens the rebuild uses for large areas (background, surfaces, card and button fills, text inks, radii) move it most; small details may not move it at all. Values: colours as \"#rrggbb\", dimensions as a number of px, numbers as numbers. Never change alias tokens. Measured and inferred tokens may only move within their stated tolerance; derived and default tokens are free to change. Only use token paths from the list.";
+  const s = pair.rebuild;
+  const c = s.tokens;
   const lines: string[] = [];
-  lines.push(`Source image: ${imageRel} (${width}x${height}). Demo screen: the generated Settings screen rendered at that size in the extracted style.`);
-  lines.push(`Closeness now: overall image similarity ${score.overall} (1 = identical). Colour similarity ${score.similarity.colourSimilarity} (mean deltaE ${score.similarity.meanDeltaE}), structure similarity ${score.similarity.structureSimilarity}.`);
-  lines.push(`Per-token differences: colour mean deltaE ${c.colour.meanDeltaE ?? "—"} (dominant ${c.colour.dominantDeltaE ?? "—"}); radius mean ${c.radius.meanDiffPx ?? "—"} px; spacing mean ${c.spacing.meanDiffPx ?? "—"} px; type size mean ${c.typeSize.meanDiffPx ?? "—"} px.`);
-  lines.push(`Worst colour matches (source -> rendered screen, deltaE): ${c.colour.matched.slice().sort((a, b) => b.deltaE - a.deltaE).map((m) => `${m.source} -> ${m.rendered} (${m.deltaE})`).join("; ") || "none"}`);
-  if (c.radius.pairs.length) lines.push(`Radius (source -> rendered, px): ${c.radius.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
-  if (c.spacing.pairs.length) lines.push(`Spacing gaps (source -> rendered, px): ${c.spacing.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
-  if (c.typeSize.pairs.length) lines.push(`Type size (source -> rendered, px; ${c.typeSize.basis}): ${c.typeSize.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
-  lines.push("Worst regions (measured on the source, nearest region on the rendered screen, source crop):");
-  for (const r of score.regions.slice(0, 6)) {
-    lines.push(`- region #${r.region} ${r.kind}: source fill ${r.source.color} ${r.source.w}x${r.source.h} radius ${r.source.radiusPx ?? "—"}px; rendered nearest ${r.rendered ? `${r.rendered.kind} fill ${r.rendered.color} ${r.rendered.w}x${r.rendered.h} radius ${r.rendered.radiusPx ?? "—"}px` : "none"}; colour deltaE ${r.colourDeltaE ?? "—"}; radius diff ${r.radiusDiffPx ?? "—"}px; crop ${r.crop ?? "—"}`);
+  lines.push(`Source image: ${imageRel} (${width}x${height}). Primary score: the rebuild of the source's own layout styled from tokens.json. Second number (not the goal): the generic Settings screen, ${pair.settings.overall}.`);
+  lines.push(`Rebuild closeness now: overall image similarity ${s.overall} (1 = identical). Colour similarity ${s.similarity.colourSimilarity} (mean deltaE ${s.similarity.meanDeltaE}), structure similarity ${s.similarity.structureSimilarity}.`);
+  lines.push(`Per-token differences (rebuild): colour mean deltaE ${c.colour.meanDeltaE ?? "—"} (dominant ${c.colour.dominantDeltaE ?? "—"}); radius mean ${c.radius.meanDiffPx ?? "—"} px; spacing mean ${c.spacing.meanDiffPx ?? "—"} px; type size mean ${c.typeSize.meanDiffPx ?? "—"} px.`);
+  lines.push(`Worst colour matches (source -> rebuild, deltaE): ${c.colour.matched.slice().sort((a, b) => b.deltaE - a.deltaE).map((m) => `${m.source} -> ${m.rendered} (${m.deltaE})`).join("; ") || "none"}`);
+  if (c.radius.pairs.length) lines.push(`Radius (source -> rebuild, px): ${c.radius.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
+  if (c.spacing.pairs.length) lines.push(`Spacing gaps (source -> rebuild, px): ${c.spacing.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
+  if (c.typeSize.pairs.length) lines.push(`Type size (source -> rebuild, px; ${c.typeSize.basis}): ${c.typeSize.pairs.map((p) => `${p.source} -> ${p.rendered}`).join("; ")}`);
+  lines.push("Worst regions (measured on the source, nearest region on the rebuild, source crop):");
+  for (const r of s.regions.slice(0, 6)) {
+    lines.push(`- region #${r.region} ${r.kind}: source fill ${r.source.color} ${r.source.w}x${r.source.h} radius ${r.source.radiusPx ?? "—"}px; rebuild nearest ${r.rendered ? `${r.rendered.kind} fill ${r.rendered.color} ${r.rendered.w}x${r.rendered.h} radius ${r.rendered.radiusPx ?? "—"}px` : "none"}; colour deltaE ${r.colourDeltaE ?? "—"}; radius diff ${r.radiusDiffPx ?? "—"}px; crop ${r.crop ?? "—"}`);
   }
   const editable = usedEditable(current, usedVars);
-  lines.push("Editable tokens used by the demo screen (path = current value [reason_kind; tolerance]):");
+  lines.push("Editable tokens used by the rebuild and the demo screen (path = current value [reason_kind; tolerance]):");
   for (const t of editable) lines.push(`${t.path} = ${t.value} [${t.reason}; ${t.tolerance}]`);
   lines.push(`Reply now with the JSON object of at most 5 changes for ${label}.`);
   return { system, user: lines.join("\n") };
 }
 
-function summarize(score: Score): string {
-  const c = score.tokens;
-  return `overall ${score.overall} · colour ΔE ${c.colour.meanDeltaE ?? "—"} · radius Δ${c.radius.meanDiffPx ?? "—"}px · spacing Δ${c.spacing.meanDiffPx ?? "—"}px · type Δ${c.typeSize.meanDiffPx ?? "—"}px`;
+function summarize(pair: ClosenessPair): string {
+  const c = pair.rebuild.tokens;
+  return `rebuild ${pair.rebuild.overall} (colour ΔE ${c.colour.meanDeltaE ?? "—"} · radius Δ${c.radius.meanDiffPx ?? "—"}px · spacing Δ${c.spacing.meanDiffPx ?? "—"}px · type Δ${c.typeSize.meanDiffPx ?? "—"}px) · settings screen ${pair.settings.overall}`;
 }
 function tokenValue(doc: TokenDoc, path: string): string {
   const t = flattenTokens(doc).get(path) as any;
@@ -208,6 +163,7 @@ function tokenValue(doc: TokenDoc, path: string): string {
   if (t.$value && typeof t.$value === "object" && typeof t.$value.value === "number") return `${t.$value.value}${t.$value.unit ?? ""}`;
   return JSON.stringify(t.$value);
 }
+const pairNumbers = (p: ClosenessPair) => ({ rebuild: p.rebuild.overall, settings: p.settings.overall, similarity: p.rebuild.similarity, perToken: p.rebuild.tokens, regions: p.rebuild.regions, heatmapMeanDeltaE: p.rebuild.heatmapMeanDeltaE, mapping: p.rebuild.mapping });
 
 async function main(): Promise<void> {
   const positional = process.argv.slice(2).filter((a, i) => i === 0 || !a.startsWith("--"))[0];
@@ -234,13 +190,15 @@ async function main(): Promise<void> {
     catch { log(`  note         could not restore ${RESTORE.join(", ")}; run git checkout -- ${RESTORE.join(", ")}`); }
   };
   const started = Date.now();
-  log("dextractor closeness loop · Fireworks model through Nexus proposes token changes; the gate accepts only what raises closeness inside the measured pixel tolerances\n");
+  log("dextractor closeness loop · primary score: rebuild of the source layout styled from tokens.json; second number: the old Settings-screen score; a Fireworks model through Nexus proposes token changes and the gate accepts only what raises the rebuild score inside the measured pixel tolerances\n");
   log(`  image        ${insideRepo ? imageRel : imageArg}`);
   log(`  slug         ${slug}`);
   try {
     const ex = tsx("scripts/extract-image.ts", [imagePath, slug, "--label", label]);
     if (ex.status !== 0) fail(`extract:image exited ${ex.status}:\n${ex.out.trim()}`);
     const dir = join(root, "extractions", slug);
+    const cdir = join(dir, "closeness");
+    mkdirSync(cdir, { recursive: true });
     const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
     const originalTokens = JSON.parse(readFileSync(join(dir, "tokens.json"), "utf8")) as TokenDoc;
     const valid = validateTokens(originalTokens);
@@ -255,22 +213,25 @@ async function main(): Promise<void> {
     await waitFor(appUrl, "the app");
     const sourcePng = readImage(imagePath);
     const width = sourcePng.width, height = sourcePng.height;
-    const mode = meta.polarity === "dark" ? "dark" : "light";
+    const mode: "light" | "dark" = meta.polarity === "dark" ? "dark" : "light";
     const source = extractImage(imagePath);
-    const cdir = join(dir, "closeness");
-    mkdirSync(cdir, { recursive: true });
+    const sourceRel = writeSourceThumb(slug, sourcePng);
     const browser: Browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    let current: Score;
+    const pairFor = async (tokens: TokenDoc, tag: string): Promise<ClosenessPair> => {
+      const rebuild = await scoreRebuild(page, slug, source, tokens, mode, sourcePng, source, meta, { rebuildPath: join(cdir, `${tag}-rebuild.png`), heatmapPath: join(cdir, `${tag}-heatmap.png`) });
+      const settings = await scoreSettings(page, appUrl, width, height, mode, join(cdir, `${tag}-settings.png`), sourcePng, source, tokens, meta);
+      return { rebuild, settings, source: sourceRel };
+    };
+    let current: ClosenessPair;
     let workingTokens = structuredClone(originalTokens) as TokenDoc;
     try {
-      const beforePath = join(cdir, "before.png");
-      current = await scoreRender(page, appUrl, width, height, mode, beforePath, sourcePng, source, workingTokens, meta);
-      log(`  before       ${summarize(current)}`);
-      const before = { overall: current.overall, similarity: current.similarity, perToken: current.tokens, regions: current.regions, screen: "closeness/before.png" };
+      const before = await pairFor(workingTokens, "before");
+      current = before;
+      log(`  before       ${summarize(before)}`);
       const tokensBefore = structuredClone(workingTokens) as TokenDoc;
 
-      type RoundLog = { round: number; model: string; served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string; proposed: TokenChange[]; accepted: { path: string; from: string; to: string; why?: string; closenessBefore: number; closenessAfter: number }[]; refused: { path: string; value: unknown; why: string }[] };
+      type RoundLog = { round: number; model: string; served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string; retry?: { served?: string; inputTokens: number; outputTokens: number; ms: number; note?: string }; proposed: TokenChange[]; accepted: { path: string; from: string; to: string; why?: string; rebuildBefore: number; rebuildAfter: number; settingsBefore: number; settingsAfter: number }[]; refused: { path: string; value: unknown; why: string }[] };
       const roundLogs: RoundLog[] = [];
       let usedTokens = 0;
       let stopReason = `after ${rounds} round${rounds === 1 ? "" : "s"}`;
@@ -278,8 +239,17 @@ async function main(): Promise<void> {
       for (let round = 1; round <= rounds; round++) {
         if (usedTokens >= budget) { stopReason = "token budget"; break; }
         const { system, user } = promptFor(current, workingTokens, label, width, height, insideRepo ? imageRel : imageArg, demoScreenVars());
-        const reply = await callModel(system, user, model);
+        let reply = await callModel(system, user, model);
         usedTokens += reply.inputTokens + reply.outputTokens;
+        let retryLog: RoundLog["retry"];
+        if (reply.changes.length === 0 && reply.note) {
+          // Retry once asking for JSON only when the first reply carried no JSON.
+          const retry = await callModel(system, `${user}\n\nIMPORTANT: your previous reply had no JSON object. Reply now with ONLY the JSON object (no prose, no thinking text): {"changes":[...]}.`, model);
+          usedTokens += retry.inputTokens + retry.outputTokens;
+          retryLog = { served: retry.served, inputTokens: retry.inputTokens, outputTokens: retry.outputTokens, ms: retry.ms, ...(retry.note ? { note: retry.note } : {}) };
+          log(`  retry ${round}    model ${model} (served ${retry.served}) · ${retry.inputTokens} in / ${retry.outputTokens} out tokens · ${retry.ms} ms · proposed ${retry.changes.length}${retry.note ? ` (${retry.note})` : ""}`);
+          if (retry.changes.length) reply = { ...retry, inputTokens: reply.inputTokens + retry.inputTokens, outputTokens: reply.outputTokens + retry.outputTokens, ms: reply.ms + retry.ms, note: undefined };
+        }
         const accepted: RoundLog["accepted"] = [];
         const refused: RoundLog["refused"] = [];
         log(`  round ${round}    model ${model} (served ${reply.served}) · ${reply.inputTokens} in / ${reply.outputTokens} out tokens · ${reply.ms} ms · proposed ${reply.changes.length}${reply.note ? ` (${reply.note})` : ""}`);
@@ -301,59 +271,64 @@ async function main(): Promise<void> {
             refused.push({ path, value: change.value, why }); log(`    refused  ${path}: ${why}`); continue;
           }
           await new Promise((r) => setTimeout(r, 250));
-          const after = await scoreRender(page, appUrl, width, height, mode, join(cdir, "candidate.png"), sourcePng, source, workingTokens, meta);
-          if (after.overall > current.overall + 0.0005) {
+          const after = await pairFor(applied.tokens, "candidate");
+          // The gate: the primary (rebuild) score must go up.
+          if (after.rebuild.overall > current.rebuild.overall + 0.0005) {
             const to = tokenValue(applied.tokens, path);
-            accepted.push({ path, from, to, why: change.why, closenessBefore: current.overall, closenessAfter: after.overall });
+            accepted.push({ path, from, to, why: change.why, rebuildBefore: current.rebuild.overall, rebuildAfter: after.rebuild.overall, settingsBefore: current.settings.overall, settingsAfter: after.settings.overall });
             workingTokens = applied.tokens;
             current = after;
-            log(`    accepted ${path} ${from} -> ${to} · closeness ${accepted[accepted.length - 1].closenessBefore} -> ${after.overall}${change.why ? ` · ${change.why}` : ""}`);
+            log(`    accepted ${path} ${from} -> ${to} · rebuild ${accepted[accepted.length - 1].rebuildBefore} -> ${after.rebuild.overall} · settings ${accepted[accepted.length - 1].settingsBefore} -> ${after.settings.overall}${change.why ? ` · ${change.why}` : ""}`);
           } else {
             writeFileSync(tokensPath, JSON.stringify(workingTokens, null, 2) + "\n");
             tsx("scripts/generate-library.ts", [slug]);
-            const why = `closeness did not go up: ${current.overall} -> ${after.overall}`;
+            const why = `rebuild closeness did not go up: ${current.rebuild.overall} -> ${after.rebuild.overall}`;
             refused.push({ path, value: change.value, why }); log(`    refused  ${path} ${from} -> ${JSON.stringify(change.value)}: ${why}`);
           }
         }
-        roundLogs.push({ round, model, served: reply.served, inputTokens: reply.inputTokens, outputTokens: reply.outputTokens, ms: reply.ms, ...(reply.note ? { note: reply.note } : {}), proposed: reply.changes, accepted, refused });
+        roundLogs.push({ round, model, served: reply.served, inputTokens: reply.inputTokens, outputTokens: reply.outputTokens, ms: reply.ms, ...(reply.note ? { note: reply.note } : {}), ...(retryLog ? { retry: retryLog } : {}), proposed: reply.changes, accepted, refused });
         if (accepted.length === 0) { stopReason = "no improvement"; break; }
         if (usedTokens >= budget) { stopReason = "token budget"; break; }
       }
-      await renderScreen(page, appUrl, width, height, mode, join(cdir, "after.png"));
-      const after = current;
-      log(`  after        ${summarize(after)}`);
+      const afterPair = await pairFor(workingTokens, "after");
+      current = afterPair;
+      // Standard names for the design sheet and report figure.
+      for (const [from, to] of [["after-rebuild.png", "rebuild.png"], ["after-heatmap.png", "heatmap.png"], ["after-settings.png", "screen.png"]]) {
+        if (existsSync(join(cdir, from))) copyFileSync(join(cdir, from), join(cdir, to));
+      }
+      log(`  after        ${summarize(afterPair)}`);
       log(`  stop         ${stopReason} · ${roundLogs.reduce((a, r) => a + r.accepted.length, 0)} accepted, ${roundLogs.reduce((a, r) => a + r.refused.length, 0)} refused, ${usedTokens} tokens in ${roundLogs.length} round(s), ${((Date.now() - started) / 1000).toFixed(1)} s`);
 
       const loop = {
-        what: `closeness loop — a Fireworks model through Nexus proposes token changes after the generated Settings screen is scored against the source image; a change is accepted only if the re-rendered closeness goes up and every measured value stays within its pixel tolerance`,
+        what: `closeness loop — primary score: rebuild of the source layout styled from tokens.json; second number: the old Settings-screen score; a Fireworks model through Nexus proposes token changes; a change is accepted only if the re-rendered rebuild closeness goes up and every measured value stays within its pixel tolerance`,
         at: new Date().toISOString(),
         command: `tsx scripts/closeness-loop.ts ${process.argv.slice(2).join(" ")}`,
         image: insideRepo ? imageRel : imageArg,
         slug,
         label,
         imageSize: `${width}x${height}`,
-        demoScreen: "the generated Settings screen rendered at the source image's size in the extracted style",
+        primary: "rebuild",
+        demoScreen: "the generated Settings screen rendered at the source image's size (second number, the old score)",
         tolerances: { colourDeltaE: 2, dimensionPx: 1, weight: 100, ratio: 0.05 },
-        before: { overall: before.overall, similarity: before.similarity, perToken: before.perToken, regions: before.regions },
-        after: { overall: after.overall, similarity: after.similarity, perToken: after.tokens, regions: after.regions },
+        before: pairNumbers(before),
+        after: pairNumbers(afterPair),
         rounds: roundLogs,
         totals: { rounds: roundLogs.length, accepted: roundLogs.reduce((a, r) => a + r.accepted.length, 0), refused: roundLogs.reduce((a, r) => a + r.refused.length, 0), tokens: usedTokens, budgetTokens: budget },
         stopReason,
-        screens: { before: "closeness/before.png", after: "closeness/after.png" },
+        screens: { source: "closeness/source.png", rebuildBefore: "closeness/before-rebuild.png", rebuildAfter: "closeness/after-rebuild.png", heatmapBefore: "closeness/before-heatmap.png", heatmapAfter: "closeness/after-heatmap.png", settingsBefore: "closeness/before-settings.png", settingsAfter: "closeness/after-settings.png" },
         elapsedMs: Date.now() - started,
       };
       writeFileSync(join(cdir, "loop.json"), JSON.stringify(loop, null, 2) + "\n");
 
-      // Put the before/after result in the design sheet and report when present.
-      const para = `<p id="closeness-loop"><strong>Closeness loop, before to after:</strong> overall image similarity <strong>${before.overall} → ${after.overall}</strong> (colour ΔE ${before.perToken.colour.meanDeltaE ?? "—"} → ${after.tokens.colour.meanDeltaE ?? "—"}, radius Δ${before.perToken.radius.meanDiffPx ?? "—"} → Δ${after.tokens.radius.meanDiffPx ?? "—"} px, spacing Δ${before.perToken.spacing.meanDiffPx ?? "—"} → Δ${after.tokens.spacing.meanDiffPx ?? "—"} px, type Δ${before.perToken.typeSize.meanDiffPx ?? "—"} → Δ${after.tokens.typeSize.meanDiffPx ?? "—"} px); ${loop.totals.accepted} change(s) accepted, ${loop.totals.refused} refused over ${loop.totals.rounds} round(s); stop: ${stopReason}; ${usedTokens} tokens. <a href="closeness/before.png">before</a> · <a href="closeness/after.png">after</a></p>`;
-      const section = `<h2>Closeness loop: before and after</h2>\n${para}`;
+      // Put the before/after result (source, rebuild and heatmap side by side) in the design sheet and report.
+      const summary = `${loop.totals.accepted} change(s) accepted, ${loop.totals.refused} refused over ${loop.totals.rounds} round(s); stop: ${stopReason}; ${usedTokens} tokens.`;
+      const section = closenessHtml({ ...afterPair, source: sourceRel }, { beforeAfter: { before, after: afterPair, summary } });
       for (const file of ["design-sheet.html", "report.html"]) {
         const path = join(dir, file);
         if (!existsSync(path)) continue;
         const html = readFileSync(path, "utf8");
-        if (html.includes("Closeness loop, before to after")) continue;
         const placeholder = /<p[^>]*id="closeness"[^>]*>[\s\S]*?<\/p>/;
-        writeFileSync(path, placeholder.test(html) ? html.replace(placeholder, para) : html.replace("</body>", `${section}</body>`));
+        writeFileSync(path, placeholder.test(html) ? html.replace(placeholder, section) : html.replace("</body>", `${section}</body>`));
       }
 
       if (recordDir) {
@@ -368,7 +343,7 @@ async function main(): Promise<void> {
           if (existsSync(src)) copyFileSync(src, join(outDir, file));
         }
         if (existsSync(join(dir, "crops"))) cpSync(join(dir, "crops"), join(outDir, "crops"), { recursive: true });
-        log(`  record       ${relative(root, outDir)}/loop.json, closeness/before.png, closeness/after.png, tokens-before.json, tokens-after.json, design-sheet.html, report.html`);
+        log(`  record       ${relative(root, outDir)}/loop.json, closeness/ (source, rebuild, heatmap, settings; before and after), tokens-before.json, tokens-after.json, design-sheet.html, report.html`);
       }
     } finally {
       await browser.close().catch(() => {});

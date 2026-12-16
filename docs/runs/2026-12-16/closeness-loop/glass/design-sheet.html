@@ -18,6 +18,25 @@
 <h2>Components</h2>
 <table><thead><tr><th>Component</th><th>Measured properties</th><th>Crop</th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>fill <code>#22c55e</code>, label <code>#06220f</code>, padding 20px 36px, radius 10px, height 49px <span class="tag m">measured</span></td><td><a href="crops/01-button.png"><img src="crops/01-button.png" width="120" alt="crop of region #1"></a><br><a href="crops/01-button.png">crops/01-button.png</a></td></tr><tr><td><strong>Badge / pill</strong></td><td>fill <code>#123524</code>, padding 11px 16px, radius 14px <span class="tag m">measured</span></td><td><a href="crops/02-pill.png"><img src="crops/02-pill.png" width="120" alt="crop of region #2"></a><br><a href="crops/02-pill.png">crops/02-pill.png</a></td></tr><tr><td><strong>Card</strong> #3</td><td>fill <code>#2e4645</code>, radius 8px, 419x303px — found by its edge (highlight border or step and rounded corners); translucent <span class="tag m">measured</span></td><td><a href="crops/03-card.png"><img src="crops/03-card.png" width="120" alt="crop of region #3"></a><br><a href="crops/03-card.png">crops/03-card.png</a></td></tr></tbody></table>
 <h2>Closeness to the source</h2>
-<p id="closeness-loop"><strong>Closeness loop, before to after:</strong> overall image similarity <strong>0.708 → 0.726</strong> (colour ΔE 7.3 → 6, radius Δ2 → Δ4.67 px, spacing Δ30.33 → Δ30.33 px, type Δ1.17 → Δ1.17 px); 1 change(s) accepted, 4 refused over 2 round(s); stop: no improvement; 15558 tokens. <a href="closeness/before.png">before</a> · <a href="closeness/after.png">after</a></p>
+<div class="closeness-fig" style="display:flex;gap:12px;align-items:flex-start;margin:10px 0">
+<figure style="flex:1;margin:0"><img src="closeness/source.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="source image"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Source</figcaption></figure>
+<figure style="flex:1;margin:0"><img src="closeness/rebuild.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="rebuild of the source layout styled from tokens.json"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Rebuild from tokens.json</figcaption></figure>
+<figure style="flex:1;margin:0"><img src="closeness/heatmap.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="difference heatmap between source and rebuild"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Difference heatmap (ΔE, dark = close)</figcaption></figure>
+</div>
+<p><strong>Before → after:</strong> rebuild score 0.923 → 0.938; Settings-screen score 0.708 → 0.735. 2 change(s) accepted, 12 refused over 3 round(s); stop: no improvement; 58680 tokens.</p>
+<p><strong>Rebuild closeness (primary): 0.938</strong> (1 = identical; 32x32 grid: colour similarity 0.948 from mean ΔE 5.19, structure similarity 0.928; heatmap mean ΔE 5.4). Before: 0.923. The source's own layout is rebuilt: the measured regions at their positions and sizes, styled from tokens.json, rendered at the source's size. <a href="closeness/rebuild.png">rebuild.png</a> · <a href="closeness/heatmap.png">heatmap.png</a></p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 3.9, dominant 0</td><td>#14202d → #14202d (ΔE 0); #2e4645 → #2e4645 (ΔE 0); #1e353c → #2e4645 (ΔE 7.3); #303943 → #14202d (ΔE 8.2)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>2 px</td><td>source 8, 10, 14 px · rendered 4, 10 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>6 px</td><td>source 30, 14, 110 px · rendered 200, 107, 289, 28, 31, 414 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>—</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered —</td></tr>
+</tbody></table>
+<p><strong>Settings-screen closeness (second number, the old score): 0.735</strong> — the generated Settings screen rendered at the source's size in the extracted style, which compares unlike layouts. Before: 0.708. <a href="closeness/screen.png">screen.png</a></p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 2.1, dominant 16.1</td><td>#14202d → #14202d (ΔE 0); #2e4645 → #2e4645 (ΔE 0); #1e353c → #323e48 (ΔE 6.3); #303943 → #323e48 (ΔE 2)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>4.67 px</td><td>source 8, 10, 14 px · rendered 6 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>30.33 px</td><td>source 30, 14, 110 px · rendered 27, 19 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>1.17 px</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered 24, 19, 15 px</td></tr>
+</tbody></table>
 <p class="muted" style="margin-top:24px">Also see: <a href="report.html">report.html</a> (every token and its provenance).</p>
 </body></html>

@@ -1282,15 +1282,15 @@
             "alpha": 0.12
           },
           "offsetX": {
-            "value": 3,
+            "value": 0,
             "unit": "px"
           },
           "offsetY": {
-            "value": 5,
+            "value": 3,
             "unit": "px"
           },
           "blur": {
-            "value": 0,
+            "value": 5,
             "unit": "px"
           },
           "spread": {
@@ -1327,15 +1327,15 @@
             "alpha": 0.12
           },
           "offsetX": {
-            "value": 3,
+            "value": 0,
             "unit": "px"
           },
           "offsetY": {
-            "value": 5,
+            "value": 3,
             "unit": "px"
           },
           "blur": {
-            "value": 0,
+            "value": 5,
             "unit": "px"
           },
           "spread": {
