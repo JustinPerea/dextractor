@@ -1,0 +1,93 @@
+{
+  "what": "heal:live — a Fireworks model wrote a fresh fixer round from the real defect packets, and every patch went through the engine's gate (round 49)",
+  "at": "2026-12-16T11:00:41.371Z",
+  "transport": "messages",
+  "model": "auto",
+  "base": "https://api.fireworks.ai/inference",
+  "pass1": {
+    "total": 85,
+    "red": 15
+  },
+  "rows": [
+    {
+      "row": "Checkbox",
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 5453,
+      "outputTokens": 637,
+      "ms": 1928,
+      "hunks": 1,
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label"
+    },
+    {
+      "row": "Button",
+      "served": "glm-5p3",
+      "inputTokens": 4323,
+      "outputTokens": 279,
+      "ms": 4488,
+      "hunks": 2,
+      "accepted": true,
+      "tilesBefore": 15,
+      "tilesAfter": 13,
+      "recheckMs": 1089
+    },
+    {
+      "row": "TextField",
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "inputTokens": 4801,
+      "outputTokens": 4000,
+      "ms": 4950,
+      "hunks": 0,
+      "accepted": false,
+      "why": "no parsable hunks",
+      "reply": ""
+    },
+    {
+      "row": "Tabs",
+      "served": "glm-5p3",
+      "inputTokens": 1,
+      "outputTokens": 191,
+      "ms": 2805,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 13,
+      "tilesAfter": 12,
+      "recheckMs": 1017
+    },
+    {
+      "row": "Select",
+      "served": "glm-5p3",
+      "inputTokens": 1,
+      "outputTokens": 85,
+      "ms": 1940,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 12,
+      "tilesAfter": 11,
+      "recheckMs": 1234
+    },
+    {
+      "row": "Badge",
+      "served": "glm-5p3",
+      "inputTokens": 1,
+      "outputTokens": 309,
+      "ms": 3450,
+      "hunks": 1,
+      "accepted": true,
+      "tilesBefore": 11,
+      "tilesAfter": 9,
+      "recheckMs": 1000
+    }
+  ],
+  "summary": {
+    "accepted": 4,
+    "refused": 1,
+    "withoutHunks": 1,
+    "redBefore": 15,
+    "redAfter": 9,
+    "inputTokens": 14580,
+    "outputTokens": 5501,
+    "estimatedCostUsdAtListPrice": 0.0439
+  },
+  "note": "The no-key judge path is unchanged: demo:* and check:* make no model calls. This log carries no key or headers."
+}

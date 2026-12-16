@@ -398,3 +398,7 @@ Remaining queue: paired streaming comparison (4), policy.json (5), Storybook ada
 
 Piece 1: fresh-context judge review (Opus, medium, ten minutes from a fresh clone, given only the repo URL and the buildathon criteria): docs/runs/2026-12-16/judge-review-opus.md; five weakest points recorded.
 Piece 2: fixes, one commit each: fix 1 d384921 where the red tiles come from; fix 2 1d061a9 Nexus evidence (redacted fixer transcript excerpt + README/JUDGE section); fix 3 15e55bd end-card turn-count correction stated (film text untouched); fix 4 042842c short version, heal-count and swap-pair consistency, JUDGE timings and test count; fix 5 7801ad6 claims matched to GitHub (video/takes, local playwright binary, private dashboard screenshot, prior-work credit). Not fixed: "no real team or library pain" (no external user to cite; inventing one would be fabrication). Remaining before the Sunday 2 PM ET cutoff: none queued.
+
+## Round 49 (Dec 16): the two findings the docs could not fix
+
+- Piece 1: `npm run heal:live` (your own FIREWORKS_API_KEY; chat completions by default, messages transport for router aliases): fresh fixer round from the real defect packets, every patch through the gate, prints model, tokens and gate decisions; fails cleanly without a key; no-key judge path unchanged. Recorded run: 4 accepted, 1 refused, 1 without hunks, 15 → 9 red, 76 of 85 green, ~$0.044 (log 2026-12-16/heal-live.json).

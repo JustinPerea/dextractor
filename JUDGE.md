@@ -81,6 +81,7 @@ npm run check:roundtrip     # the MCP adapter reaches the engine
 npm run check:storybook     # the generic Storybook adapter mounts all ten stories and scores pass 1
 npm run check:replay        # Replay heal on the grid page: our library to 85 of 85 green, Mantine to 71 of 85 with 14 amber policy tiles, Restore back to 70 of 85
 npm run check:swap          # Swap reference on the grid page: 85 of 85 carried to goodmachines.ai and back
+FIREWORKS_API_KEY=<your key> npm run heal:live  # optional: a Fireworks model writes a fresh fixer round through the gate (your own key; fails cleanly without one)
 npm run check:storybook-custom  # a team's own Storybook folder mapped to the grid rows, scored, and reset
 npm run policy -- check     # validates policy.json and lists the tiles the current grid feed accepts
 ```
@@ -92,7 +93,7 @@ npm run policy -- check     # validates policy.json and lists the tiles the curr
 - **What red means.** Pass-1 red tiles are the generator's first-pass library failing the gate's rules on the reference's own tokens under the seven conditions; the same recipes run for every source, so every source starts at 14 to 16 red (README, "Where the red tiles come from"). Outside libraries mounted by the adapter are scored against justinperea.com's tokens, so their red means off this brand's scale.
 
 - Extraction needs network access to the site you type; the bundled demo site and every fixture above do not. It reads public pages only: no cookies or auth headers, one page load, and robots.txt is respected (a refusal is shown, not bypassed).
-- The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents.
+- The heal needs a Claude Code session with the MCP server registered, because the fixers are Claude Code subagents. Without a session you can run the optional live path `FIREWORKS_API_KEY=<your key> npm run heal:live`: a Fireworks model (your key) writes a fresh fixer round from the real defect packets and every patch goes through the gate; it prints the served model, token counts and each gate decision, costs roughly 3 to 5 cents (at most about 15 cents at published list prices), and fails cleanly with exit 2 when no key is set. The no-key judge path is unchanged.
 - Figma variables are not shipped: they need a personal access token, so a judge could not run them.
 - The vision pass needs a Claude Code turn to produce its file; there is no model call inside the extraction itself.
 - A picture or a clip abstains on typography, spacing and radii unless a vision read fills them, and those values are marked `inferred`, never `measured`.
