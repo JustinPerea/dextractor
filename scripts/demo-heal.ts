@@ -13,10 +13,19 @@
 // The healed files are in spec/fixtures/fixpack/, copied from the run the video
 // shows. The patches are not hand-written: they are the diff between pass 1 and
 // the accepted result.
+//
+//   npm run demo:mantine     (demo-heal.ts --library mantine)
+//
+// The same replay for an outside library: Mantine (MIT) is mounted in all ten
+// rows by the adapter, pass 1 is scored, and the patches its heal accepted
+// (spec/fixtures/fixpack-mantine/) go through the same gate in an order the
+// gate allows: Table before Checkbox, because Checkbox's 24 px box widens the
+// orders screen until Table's padding is narrowed, and G4 refuses a patch that
+// worsens a screen embedding its row.
 
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +33,12 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const RESTORE = ["app/src/generated", "app/public/grid-data.json"];
 const REF = "https://justinperea.com";
 const SLUG = "justinperea";
+const LIBRARY = process.argv.includes("--library") ? process.argv[process.argv.indexOf("--library") + 1] : "";
+if (LIBRARY && LIBRARY !== "mantine") { console.error(`demo-heal: no replay for library "${LIBRARY}"`); process.exit(2); }
+const FIXPACK = LIBRARY ? `spec/fixtures/fixpack-${LIBRARY}` : "spec/fixtures/fixpack";
+/** The order Mantine's patches were accepted in under the stricter gate: Table before Checkbox. */
+const MANTINE_ORDER = ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"];
+const ADAPTER_MARKER = join(root, "app/src/generated/library/.adapter.json");
 
 function freePort(): number {
   const srv = createServer();
@@ -43,15 +58,15 @@ async function waitFor(url: string, what: string, ms = 60000): Promise<void> {
 }
 
 const children: ChildProcess[] = [];
-const stop = () => {
+const stop = (code = 0) => {
   for (const c of children) {
     if (!c.pid) continue;
     try { process.kill(-c.pid, "SIGTERM"); } catch { try { c.kill("SIGTERM"); } catch {} }
   }
-  process.exit(0);
+  process.exit(code);
 };
-process.on("SIGINT", stop);
-process.on("SIGTERM", stop);
+process.on("SIGINT", () => stop(130));
+process.on("SIGTERM", () => stop(143));
 
 type Hunk = { old: string; new: string; reason: string };
 
@@ -121,25 +136,34 @@ async function main(): Promise<void> {
   };
   const red = (tiles: { score: number }[]) => tiles.filter((t) => t.score > 0).length;
 
-  console.log("dextractor demo:heal · the accepted patches replayed through the gate, no model\n");
+  console.log(LIBRARY
+    ? "dextractor demo:mantine · an outside library mounted, its accepted patches replayed through the gate, no model\n"
+    : "dextractor demo:heal · the accepted patches replayed through the gate, no model\n");
   console.log(`  app      ${appUrl}`);
   console.log(`  engine   ${engineUrl}`);
   const ex = await tool("extract_source", { ref: REF, sourceId: SLUG });
   console.log(`  extract  ${ex.summary?.tokens ?? "?"} tokens · ${ex.summary?.polarity ?? "?"}`);
   await tool("build_system", { sources: [{ sourceId: SLUG }] });
   await tool("generate_library");
+  if (LIBRARY) {
+    execFileSync("npx", ["tsx", "scripts/adapter.ts", "mount", LIBRARY], { cwd: root, stdio: "ignore" });
+    await fetch(`${engineUrl}/reload`, { method: "POST" });
+    await new Promise((r) => setTimeout(r, 3000));
+    console.log(`  mount    Mantine 9.9.1 (MIT) in all ten rows`);
+  }
   const pass1 = await tool("run_grid");
   console.log(`  pass 1   ${pass1.total} tiles · ${pass1.total - red(pass1.tiles)} green · ${red(pass1.tiles)} red\n`);
 
   // Component rows have a look file; screen rows (orders, settings) do not.
-  const components = ([...new Set(pass1.tiles.filter((t: { score: number }) => t.score > 0).map((t: { id: string }) => t.id.split("@")[0]))] as string[])
+  const failing = ([...new Set(pass1.tiles.filter((t: { score: number }) => t.score > 0).map((t: { id: string }) => t.id.split("@")[0]))] as string[])
     .filter((name) => existsSync(join(root, "app/src/generated/library", name, "look.module.css")));
+  const components = LIBRARY ? MANTINE_ORDER.filter((n) => failing.includes(n)) : failing;
   let accepted = 0;
   let refused = 0;
   for (const name of components) {
     const file = join(root, "app/src/generated/library", name, "look.module.css");
     const before = readFileSync(file, "utf8");
-    const after = readFileSync(join(root, "spec/fixtures/fixpack", `${name}.css`), "utf8");
+    const after = readFileSync(join(root, FIXPACK, `${name}.css`), "utf8");
     const hunks = diffHunks(before, after, `replay of the accepted fix for ${name}`);
     const out = await tool("submit_patch", { file, hunks });
     if (out.accepted) {
@@ -154,20 +178,32 @@ async function main(): Promise<void> {
   const end = await tool("run_grid");
   console.log(`\n  ${accepted} accepted, ${refused} refused`);
   console.log(`  final    ${end.total} tiles · ${end.total - red(end.tiles)} green · ${red(end.tiles)} red`);
-  console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
-  console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
-  console.log(`Claude Code session; the grid page shows it when one is attached.`);
+  if (LIBRARY) {
+    console.log(`\nMantine's own components, with the patches its heal accepted, replayed through the same`);
+    console.log(`gate with no model. Badge stays red by design: Mantine's 11 px, 700-weight Badge type is`);
+    console.log(`off the reference's scale, and the gate freezes a component's type on the rest column.`);
+  } else {
+    console.log(`\nThese are the patches the fixer subagents submitted during the filmed run, replayed`);
+    console.log(`through the same gate with no model. The live heal (fixers writing patches) needs a`);
+    console.log(`Claude Code session; the grid page shows it when one is attached.`);
+  }
   // Put the working tree back the way the clone found it.
   // Stop the engine before restoring: it rewrites the feed every 1.5 s and would
   // otherwise write over the checkout.
   for (const c of children) { try { if (c.pid) process.kill(-c.pid, "SIGTERM"); } catch {} }
   if (cleanBefore) {
-    try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); }
+    try {
+      execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root });
+      if (LIBRARY) rmSync(ADAPTER_MARKER, { force: true });
+      console.log("  restored " + RESTORE.join(", "));
+    }
     catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   } else {
     console.log("  note: the tree had local changes before the run, so nothing was restored");
   }
-  stop();
+  // A refused replay means the gate or the fixpack changed: fail, so check:judge
+  // catches it instead of passing on any outcome.
+  stop(refused > 0 ? 1 : 0);
 }
 
-main().catch((err) => { console.error(err instanceof Error ? err.message : String(err)); stop(); });
+main().catch((err) => { console.error(err instanceof Error ? err.message : String(err)); stop(1); });

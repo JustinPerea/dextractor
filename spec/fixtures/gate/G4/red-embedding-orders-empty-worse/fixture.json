@@ -1,0 +1,13 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Round 29: the empty-orders case is the orders screen under another fixture, so a Button patch that worsens orders-empty@rest is refused like one that worsens orders.",
+  "patchedRow": "Button",
+  "containedBy": { "Button": ["EmptyState", "orders", "settings"] },
+  "rowAliases": { "orders-empty": "orders" },
+  "before": { "button@zoom200": 10, "emptystate@rest": 0, "orders-empty@rest": 4 },
+  "after": { "button@zoom200": 0, "emptystate@rest": 0, "orders-empty@rest": 9 },
+  "reason": "TILE_WORSE: orders-empty@rest"
+}

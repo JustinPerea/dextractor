@@ -33,7 +33,7 @@
 }
 
 .description {
-  line-height: var(--ref-font-lineHeight-tight);
+  line-height: var(--ref-font-lineHeight-normal);
 }
 
 /* The grid forces the focus state with data-force-state; this mirrors

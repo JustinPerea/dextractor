@@ -1,0 +1,12 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Round 29, the case seen live while Mantine was healed: a Checkbox patch turns every Checkbox tile green but the orders screen, which embeds Checkbox through Table, rises from 34 to 43 at w320. The screen is in the patch's scope, so the patch is refused.",
+  "patchedRow": "Checkbox",
+  "containedBy": { "Checkbox": ["Table", "orders", "settings"] },
+  "before": { "checkbox@rest": 53, "checkbox@w320": 53, "table@w320": 3, "orders@w320": 34, "settings@w320": 16 },
+  "after": { "checkbox@rest": 0, "checkbox@w320": 0, "table@w320": 3, "orders@w320": 43, "settings@w320": 12 },
+  "reason": "TILE_WORSE: orders@w320"
+}

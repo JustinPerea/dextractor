@@ -32,13 +32,13 @@
 
 .th {
   padding-block: var(--ref-space-2);
-  padding-inline: var(--ref-space-3);
+  padding-inline: var(--ref-space-2);
   font-weight: var(--ref-font-weight-semibold);
 }
 
 .td {
   padding-block: var(--ref-space-2);
-  padding-inline: var(--ref-space-3);
+  padding-inline: var(--ref-space-2);
 }
 
 .row {

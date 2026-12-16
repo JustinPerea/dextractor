@@ -3,6 +3,7 @@
 // two screens. Reuses the probe, T2/RTL, anti-cheat and tile gate.
 
 import { createHash } from "node:crypto";
+import { deriveContainedBy, SCREEN_FILES } from "./containment.ts";
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { join } from "node:path";
@@ -24,7 +25,9 @@ const columns: { id: string; viewport: { width: number; height: number }; mode: 
 const componentRows: string[] = scoring.grid.rows.components;
 const screenRows: string[] = scoring.grid.rows.screens;
 const FIXTURE: Record<string, string> = { en: "en", "de-max": "demax", ar: "ar", "en-count-max": "max" };
-const CONTAINED_BY: Record<string, string[]> = { Button: ["EmptyState"], Checkbox: ["Table"], Badge: ["Table"] };
+// Which rows and screens contain each row, derived from the source for every
+// patch (engine/src/containment.ts); G4 scopes a patch to all of them.
+const containedBy = () => deriveContainedBy(join(GEN, "library"), join(GEN, "..", "screens"));
 const de = differenceCiede2000();
 const BASE = process.env.DEXTRACTOR_APP_URL ?? "http://127.0.0.1:5173";
 const WAIT = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -166,7 +169,7 @@ export class FullEngine {
 
   async scoreComponent(name: string): Promise<Record<string, TileScore>> {
     const all = await this.scoreAll();
-    return Object.fromEntries(Object.entries(all).filter(([id]) => id.split("@")[0] === name || CONTAINED_BY[name]?.includes(id.split("@")[0])));
+    return Object.fromEntries(Object.entries(all).filter(([id]) => { const row = id.split("@")[0] === "orders-empty" ? "orders" : id.split("@")[0]; return row === name || (containedBy()[name] ?? []).includes(row); }));
   }
 
   outOfBand(): string | null {
@@ -233,7 +236,10 @@ export class FullEngine {
     const name = file.split("/").slice(-2)[0];
     const m = this.manifests[name];
     const defects = Object.entries(this.lastScores)
-      .filter(([id]) => id.split("@")[0] === name || CONTAINED_BY[name]?.includes(id.split("@")[0]))
+      // The row and the composite rows that contain it; the screens are in G4's
+      // scope too, but their findings mostly belong to other rows, so they stay
+      // out of the packet and the G4 rule below names them.
+      .filter(([id]) => id.split("@")[0] === name || (containedBy()[name] ?? []).filter((c) => !(c in SCREEN_FILES)).includes(id.split("@")[0]))
       .flatMap(([tile, t]) => t.findings.map((f) => ({ tile, rule: f.rule, selector: f.part, measured: f.measured, expected: f.expected, message: f.message })));
     // Token names can be camelCase (--ref-font-lineHeight-normal); a lowercase-only
     // pattern left the line-height tokens out of every packet.
@@ -246,7 +252,7 @@ export class FullEngine {
         "G1: each hunk's old text must occur exactly once.",
         "G2 anti-cheat: no overflow/contain/clip/mask clipping; no scale/matrix/perspective/zoom/clip-path/content-visibility; no word-break: break-all, negative letter/word-spacing, font-stretch, font-size-adjust; no asymmetric 4-value shorthands; no font-size below the minimum token on a required part; no padding zeroed under a query; no display:none, visibility:hidden/collapse, opacity<0.5, filter opacity/blur, transparent text on a required part; no ellipsis/line-clamp without truncate:true; no !important; no new literal color/length/duration or var() fallback; no position:fixed or negative offsets; no :global, @import or unscoped element/root selectors; no custom-property declarations, except an adapter bridge name (--adapter-*) set to a single var() of a reference token.",
         "G3: the file must parse and the page must log no console.error.",
-        "G4: no scoped tile may rise, no hard-rule count may rise, at least one scoped tile must fall, and no green tile may turn non-green.",
+        "G4: no scoped tile may rise, no hard-rule count may rise, at least one scoped tile must fall, and no green tile may turn non-green. The scope is this row, every composite row that contains it, and every screen that embeds it (orders, settings): a patch that improves this row but worsens a screen is refused.",
         "G5: the Rest tile's token invariants (background, text, border colors, radius, family, size, weight) must hold.",
       ],
       tokens,
@@ -392,10 +398,12 @@ export class FullEngine {
     }
     const afterScores = await this.scoreAll();
     // G4
-    const expected = Object.keys(beforeScores).filter((id) => id.split("@")[0] === name || CONTAINED_BY[name]?.includes(id.split("@")[0]));
+    const scope = containedBy();
+    const rowOf = (id: string) => (id.split("@")[0] === "orders-empty" ? "orders" : id.split("@")[0]);
+    const expected = Object.keys(beforeScores).filter((id) => rowOf(id) === name || (scope[name] ?? []).includes(rowOf(id)));
     const gate = tileGate({
       patchedRow: name,
-      containedBy: CONTAINED_BY,
+      containedBy: scope,
       rowAliases: { "orders-empty": "orders" },
       before: Object.fromEntries(Object.entries(beforeScores).map(([k, v]) => [k, { hard: v.hard, soft: v.soft, rules: v.rules } as GateTileScore])),
       after: Object.fromEntries(Object.entries(afterScores).map(([k, v]) => [k, { hard: v.hard, soft: v.soft, rules: v.rules } as GateTileScore])),

@@ -1,0 +1,12 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "green",
+  "expect": "accept",
+  "describe": "Round 29: with screens in scope, a patch that improves its row and the screens that embed it is accepted.",
+  "patchedRow": "Tabs",
+  "containedBy": { "Tabs": ["orders"] },
+  "before": { "tabs@rest": 2, "tabs@zoom200": 2, "orders@rest": 18, "orders@zoom200": 18 },
+  "after": { "tabs@rest": 0, "tabs@zoom200": 0, "orders@rest": 16, "orders@zoom200": 16 },
+  "reason": null
+}

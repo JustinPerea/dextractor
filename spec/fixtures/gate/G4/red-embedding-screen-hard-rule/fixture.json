@@ -1,0 +1,12 @@
+{
+  "family": "gate",
+  "rule": "G4",
+  "kind": "red",
+  "expect": "refuse",
+  "describe": "Round 29: the patch fixes the row, and the embedding settings screen's score even falls (soft findings gone), but a new hard finding appears on the screen. A hard rule may not rise on any scoped tile, screens included.",
+  "patchedRow": "Switch",
+  "containedBy": { "Switch": ["settings"] },
+  "before": { "switch@rest": { "hard": 0, "soft": 3, "rules": {} }, "settings@rest": { "hard": 1, "soft": 16, "rules": { "H2": 1 } } },
+  "after": { "switch@rest": { "hard": 0, "soft": 0, "rules": {} }, "settings@rest": { "hard": 2, "soft": 0, "rules": { "H2": 1, "H7": 1 } } },
+  "reason": "HARD_RULE_WORSE: settings@rest"
+}

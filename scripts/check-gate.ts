@@ -39,7 +39,7 @@ for (const rule of dirs(gateDir)) {
     } else if (rule === "G3") {
       try { postcss.parse(readFileSync(join(dir, fx.after), "utf8")); accept = true; } catch { accept = false; reason = "BUILD_ERROR"; }
     } else {
-      const r = tileGate({ patchedRow: fx.patchedRow, containedBy: fx.containedBy, before: fx.before, after: fx.after });
+      const r = tileGate({ patchedRow: fx.patchedRow, containedBy: fx.containedBy, rowAliases: fx.rowAliases, before: fx.before, after: fx.after });
       accept = r.accept; reason = r.accept ? "" : r.reason;
     }
     const wantAccept = fx.expect === "accept";

@@ -24,7 +24,7 @@
 }
 
 .title {
-  font-size: var(--ref-font-size-2xl);
+  font-size: var(--ref-font-size-xl);
   font-weight: var(--ref-font-weight-semibold);
   line-height: var(--ref-font-lineHeight-tight);
   overflow-wrap: anywhere;

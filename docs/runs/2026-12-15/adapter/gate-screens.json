@@ -1,0 +1,45 @@
+{
+  "what": "G4 now scopes a patch to every screen that embeds its row (derived from the source), December 15, 2026 (round 29). Both heals re-run through the stricter gate.",
+  "gateChange": "containedBy is derived from the imports of every row's function.tsx and of the Orders and Settings screens, transitively (engine/src/containment.ts), replacing a hard-coded map that listed three composites and no screen",
+  "adversarialCases": [
+    "spec/fixtures/gate/G4/red-embedding-screen-worse (the live orders@w320 34 to 43 case): TILE_WORSE",
+    "spec/fixtures/gate/G4/red-embedding-screen-hard-rule (screen total falls, a hard rule rises): HARD_RULE_WORSE",
+    "spec/fixtures/gate/G4/red-embedding-orders-empty-worse (the orders-empty alias): TILE_WORSE",
+    "spec/fixtures/gate/G4/green-row-and-screen-improve: accepted"
+  ],
+  "justinpereaReplay": {
+    "command": "npm run demo:heal",
+    "accepted": 6,
+    "refused": 0,
+    "final": "85 of 85",
+    "note": "every accepted patch of our own heal is still accepted under the stricter gate"
+  },
+  "mantineRerun": {
+    "unhealedBefore": {
+      "red": 85,
+      "total": 1069
+    },
+    "final": {
+      "red": 14,
+      "total": 28
+    },
+    "total": 85,
+    "acceptedSubmissions": 13,
+    "refused": [
+      {
+        "component": "Checkbox",
+        "why": "TILE_WORSE: orders@w320 37→46"
+      },
+      {
+        "component": "Table",
+        "why": "TILE_WORSE: orders@w320 31→38"
+      },
+      {
+        "component": "Checkbox",
+        "why": "TILE_WORSE: orders@w320 31→41"
+      }
+    ],
+    "readOut": "All three refusals are the new screen scope, and each patch would have been accepted before. Table's first patch (12 px side padding) widened orders at 320 px; the fixer replaced it with 8 px padding that does not. Checkbox's 24 px size change was refused twice while the table was wider, then accepted unchanged once the Table fix landed. The final result is the same 71 of 85 green, total 28: the stricter gate cost no fix, it forced a narrower Table patch and an order between rows."
+  },
+  "healedLookFiles": "docs/runs/2026-12-15/adapter/mantine-healed/ (updated to this run's files)"
+}

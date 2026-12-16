@@ -298,3 +298,10 @@ Two heal rounds on Mantine in all ten rows: 85 red to 71 of 85 green (total 1,07
 Piece 3's flagged patches fixed at their cause (line-height tokens now in the defect packet; Mantine's layered stylesheets so a single class wins; stable labelWrapper and trackLabel hooks) and the library re-healed from scratch through the gate: 71 of 85 green, total 28, 12 accepted patches in the final files, 0 refused, no doubled selectors, literals, generated classes or position selectors. Piece 4: the healed library is pull request #3 on the private demo repo (CI does not run there, billing). Bring-your-own-components is done for Mantine.
 
 Queued: the gate's no-regression check should cover the screens that embed the patched row, not only its own tiles (seen as a transient orders@w320 rise while fixers worked in parallel).
+
+## Round 29 (Dec 15): G4 covers the screens; the Mantine replay
+
+1. **Gate gap closed.** G4's scope now includes every screen that embeds the patched row, derived from the source (`engine/src/containment.ts`); four new adversarial G4 fixtures and two tests. Under it our own heal still passes 6 of 6; Mantine's heal needed 13 accepted and 3 refusals (all `orders@w320` widening: Table's first patch and Checkbox's size change twice), and the same fixes in a different order ended at the same 71 of 85 green. PR #3 updated (`adapter/gate-screens.json`).
+2. **Reranked, top item built: `npm run demo:mantine`.** The no-model replay of the Mantine heal (mount, pass 1 at 85 red, 10 patches accepted, 71 of 85 green, tree restored), in `check:judge` (10 steps); both replays now fail on any refusal. It puts the newest claim on the same footing as `demo:heal`.
+
+Left, ranked, not started: (1) a fresh-clone trial by a judge who runs `demo:mantine`; (2) the 98-tile motion column (renumbers every published figure; a Sunday-stop decision); (3) authenticated extraction and a deeper crawl (needs Justin's credential design); (4) the docs read like an audit dossier (rewrite README narrative around adoption); (5) the demo repo's CI runs (needs Justin's billing or a public repo).

@@ -12,7 +12,7 @@ The README lists the same three commands in the same order: `npm run demo`, `npm
 
 If you would rather not open a page, `npm run demo:extract` runs the same pipeline headless on a bundled demo site and prints the numbers. It takes about 80 to 90 seconds and leaves the clone as it found it.
 
-To see the heal itself without a Claude Code session, `npm run demo:heal` extracts justinperea.com, scores pass 1 (15 red of 85), then replays the patches the fixer subagents submitted in the filmed run through the same gate: 6 accepted, 85 of 85 green, no model called. The patches are the diff between pass 1 and the healed look files in `spec/fixtures/fixpack/`.
+To see the heal itself without a Claude Code session, `npm run demo:heal` extracts justinperea.com, scores pass 1 (15 red of 85), then replays the patches the fixer subagents submitted in the filmed run through the same gate: 6 accepted, 85 of 85 green, no model called. The patches are the diff between pass 1 and the healed look files in `spec/fixtures/fixpack/`. `npm run demo:mantine` does the same for the outside library: it mounts Mantine (MIT) in all ten rows, scores pass 1 (85 red), and replays the 10 accepted patches through the gate to 71 of 85 green; Badge stays red by design, and the replay fails if any patch is refused.
 
 ## What to look at
 

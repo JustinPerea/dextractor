@@ -3,7 +3,7 @@
   "rule": "G4",
   "kind": "green",
   "expect": "accept",
-  "describe": "The plan's case: a valid Button fix wraps its label and pushes Orders' not-yet-healed toolbar further into overflow. Orders is outside the scope in wave 1 and not green, so the patch is accepted.",
+  "describe": "The plan's case: a valid Button fix wraps its label and pushes Orders' not-yet-healed toolbar further into overflow. Orders is outside the scope in wave 1 and not green, so the patch is accepted. Superseded in round 29: the engine now derives containedBy from the source and includes the screens that embed a row, so in the engine this patch is refused (red-embedding-screen-worse). This fixture still tests tileGate with the explicit wave-1 map it carries.",
   "wave": 1,
   "patchedRow": "Button",
   "containedBy": {
