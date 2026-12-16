@@ -1,13 +1,15 @@
-// Checks the Replay heal button on the grid page end to end: start the app and
-// the full engine on ports of their own, open the grid page in a browser, press
-// Replay heal, and check that the accepted patches go through the gate and the
-// tiles turn green (85 of 85, 6 accepted, 0 refused), then that a second press
-// is a no-op (0 accepted). Restores the tree it touched.
+// Checks the Replay heal controls on the grid page end to end: start the app
+// and the full engine on ports of their own, open the grid page in a browser,
+// press Replay heal for our library (85 of 85 green, 6 accepted, 0 refused;
+// a second press replays the same six), then pick Mantine and press Replay heal (the
+// adapter mounts and its ten patches go through the gate: 71 of 85 green,
+// 14 tiles accepted by policy.json), then press Restore (our pass-1 grid is
+// back: 70 of 85 green, 15 red). Restores the tree it touched.
 //
 //   npm run check:replay
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -49,17 +51,30 @@ async function main(): Promise<void> {
   await waitFor(`${engineUrl}/health`, "the engine");
 
   console.log("dextractor check:replay · the Replay heal button on the grid page, through the gate\n");
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  let browser = await chromium.launch();
+  let page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  page.on("pageerror", (e) => console.log(`  pageerror: ${String(e).slice(0, 160)}`));
+  page.on("crash", () => console.log("  page crashed"));
   await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
   await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 });
-  const read = () => page.evaluate(() => {
+  // A replay that regenerates the library makes Vite reload the page, which
+  // destroys the evaluation context for a moment; retry the read until the new
+  // document answers.
+  let lastRead: Record<string, any> = {};
+  const read = async (): Promise<Record<string, any>> => {
+    for (let i = 0; i < 40; i++) {
+      try { lastRead = await page.evaluate(() => {
     const cells = [...document.querySelectorAll('table[aria-label="Tile status"] td')];
     const counters = Object.fromEntries([...document.querySelectorAll("dl div")].map((d) => [d.querySelector("dt")?.textContent ?? "", d.querySelector("dd")?.textContent ?? ""]));
     const events = [...document.querySelectorAll('[aria-label="Gate decisions"] li')].map((li) => li.textContent ?? "");
     const status = document.querySelector('[aria-label="Run a source"] [aria-live="polite"]')?.textContent ?? "";
-    return { green: counters["Green"] ?? "", accepted: counters["Accepted"] ?? "", refused: counters["Refused"] ?? "", red: cells.filter((td) => td.getAttribute("data-state") === "failing").length, acceptedEvents: events.filter((e) => e.startsWith("Accepted")).length, status };
-  });
+    const subtitle = document.querySelector("main header p")?.textContent ?? "";
+    const policyPanel = document.querySelector('[aria-label="Accepted by policy"]')?.textContent ?? "";
+    return { green: counters["Green"] ?? "", accepted: counters["Accepted"] ?? "", policyAccepted: counters["Accepted by policy"] ?? "0", refused: counters["Refused"] ?? "", red: cells.filter((td) => td.getAttribute("data-state") === "failing").length, amber: cells.filter((td) => td.getAttribute("data-state") === "accepted").length, acceptedEvents: events.filter((e) => e.startsWith("Accepted")).length, status, subtitle, policyPanel };
+      }); return lastRead; } catch { await page.waitForTimeout(250); }
+    }
+    return lastRead;
+  };
   // Wait until the engine has written its startup feed (the page polls every 700 ms).
   const untilStart = Date.now() + 30000;
   let before = await read();
@@ -67,7 +82,9 @@ async function main(): Promise<void> {
   console.log(`  before   green ${before.green} · red ${before.red} · accepted events ${before.acceptedEvents}`);
   if (before.red !== 15 || before.acceptedEvents !== 0) {
     console.log(`\n  FAIL: expected the shipped pass-1 grid (15 red, no events), got ${JSON.stringify(before)}`);
-    await browser.close(); stop(1);
+    await browser.close();
+    try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); rmSync(join(root, "app/src/generated/library/.adapter.json"), { force: true }); } catch {}
+    stop(1);
   }
 
   const t0 = Date.now();
@@ -82,15 +99,50 @@ async function main(): Promise<void> {
   console.log(`  replay   ${elapsedMs} ms · green ${after.green} · red ${after.red} · accepted ${after.accepted} · refused ${after.refused} · accepted events ${after.acceptedEvents} · "${after.status}"`);
   await page.screenshot({ path: join(root, "docs/runs/2026-12-16/replay-heal/grid.png"), fullPage: true }).catch(() => {});
 
+  // A second press replays from pass 1 again: the same six patches, the same result.
   const t1 = Date.now();
   await page.getByRole("button", { name: "Replay heal" }).click();
   let second = await read();
-  const until2 = Date.now() + 30000;
+  const untilStart2 = Date.now() + 15000;
+  while (Date.now() < untilStart2) { second = await read(); if (/^Replaying/.test(second.status)) break; await page.waitForTimeout(200); }
+  const until2 = Date.now() + 90000;
   while (Date.now() < until2 && !second.status.startsWith("Replayed:")) { await page.waitForTimeout(300); second = await read(); }
   await page.waitForTimeout(1200);
   second = await read();
   console.log(`  again    ${Date.now() - t1} ms · green ${second.green} · accepted ${second.accepted} · accepted events ${second.acceptedEvents} · "${second.status}"`);
   await browser.close();
+
+  // Phase 2: pick Mantine and replay its heal through the gate (the adapter mounts).
+  if (page.isClosed() || !browser.isConnected()) {
+    console.log(`  browser disconnected or page closed (connected=${browser.isConnected()}); relaunching`);
+    if (browser.isConnected()) await browser.close().catch(() => {});
+    browser = await chromium.launch();
+    page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+    await page.goto(`${appUrl}/?page=grid`, { waitUntil: "load" });
+    await page.waitForSelector('table[aria-label="Tile status"]', { timeout: 30000 });
+    await page.waitForTimeout(1200);
+  }
+  await page.selectOption('select[aria-label="Library to replay"]', "mantine");
+  const t2 = Date.now();
+  await page.getByRole("button", { name: "Replay heal" }).click();
+  let mantine = await read();
+  const until3 = Date.now() + 120000;
+  while (Date.now() < until3 && !mantine.status.startsWith("Replayed Mantine")) { await page.waitForTimeout(300); mantine = await read(); }
+  await page.waitForTimeout(1200);
+  mantine = await read();
+  const mantineMs = Date.now() - t2;
+  console.log(`  mantine  ${mantineMs} ms · green ${mantine.green} · failing ${mantine.red} · amber ${mantine.amber} · accepted ${mantine.accepted} · policy accepted ${mantine.policyAccepted} · refused ${mantine.refused} · "${mantine.status}"`);
+  await page.screenshot({ path: join(root, "docs/runs/2026-12-16/replay-heal/grid-mantine.png"), fullPage: true }).catch(() => {});
+
+  // Phase 3: Restore puts our own pass-1 rows back.
+  const t3 = Date.now();
+  await page.getByRole("button", { name: "Restore" }).click();
+  let restored = await read();
+  const until4 = Date.now() + 60000;
+  while (Date.now() < until4 && (restored.green !== "70/85" || /adapter:/.test(restored.subtitle))) { await page.waitForTimeout(300); restored = await read(); }
+  await page.waitForTimeout(800);
+  restored = await read();
+  console.log(`  restore  ${Date.now() - t3} ms · green ${restored.green} · red ${restored.red} · subtitle "${restored.subtitle}"`);
 
   const problems: string[] = [];
   if (after.green !== "85/85") problems.push(`green is ${after.green}, expected 85/85`);
@@ -99,8 +151,16 @@ async function main(): Promise<void> {
   if (after.refused !== "0") problems.push(`refused counter is ${after.refused}, expected 0`);
   if (after.acceptedEvents !== 6) problems.push(`${after.acceptedEvents} accepted events, expected 6`);
   if (!/^Replayed: 6 accepted, 0 refused$/.test(after.status)) problems.push(`status is "${after.status}"`);
-  if (second.green !== "85/85" || second.accepted !== "6" || second.acceptedEvents !== 6) problems.push(`second press changed the grid: ${JSON.stringify(second)}`);
-  if (!/^Replayed: 0 accepted, 0 refused$/.test(second.status)) problems.push(`second status is "${second.status}"`);
+  if (second.green !== "85/85" || second.accepted !== "6" || second.acceptedEvents !== 6) problems.push(`second press did not replay the same six patches: ${JSON.stringify(second)}`);
+  if (!/^Replayed: 6 accepted, 0 refused$/.test(second.status)) problems.push(`second status is "${second.status}"`);
+  if (mantine.green !== "71/85") problems.push(`Mantine green is ${mantine.green}, expected 71/85`);
+  if (mantine.red !== 0 || mantine.amber !== 14) problems.push(`Mantine failing/accepted-by-policy is ${mantine.red}/${mantine.amber}, expected 0/14 (all 14 remaining tiles accepted by policy.json)`);
+  if (mantine.accepted !== "10" || mantine.refused !== "0") problems.push(`Mantine accepted/refused is ${mantine.accepted}/${mantine.refused}, expected 10/0`);
+  if (mantine.policyAccepted !== "14") problems.push(`Mantine policy-accepted counter is ${mantine.policyAccepted}, expected 14`);
+  if (!/Badge · T1/.test(mantine.policyPanel)) problems.push("the policy panel does not list the Badge entry");
+  if (!/adapter: Mantine/.test(mantine.subtitle)) problems.push(`subtitle does not name the adapter: "${mantine.subtitle}"`);
+  if (restored.green !== "70/85" || restored.red !== 15) problems.push(`after Restore green/red is ${restored.green}/${restored.red}, expected 70/85 and 15`);
+  if (/adapter:/.test(restored.subtitle)) problems.push(`adapter still mounted after Restore: "${restored.subtitle}"`);
   for (const p of problems) console.log(`  FAIL ${p}`);
 
   const logDir = join(root, "docs/runs/2026-12-16/replay-heal");
@@ -112,6 +172,9 @@ async function main(): Promise<void> {
     after,
     secondPress: second,
     replayMs: elapsedMs,
+    mantine: { ...mantine, ms: mantineMs },
+    restored: { ...restored, ms: Date.now() - t3 },
+    controls: "the Library picker, Replay heal and Restore buttons in the Run bar; every patch still goes through submit_patch (the gate)",
     note: "Every patch goes through submit_patch: the same G1-G5 gate, anti-cheat rules, Vite build, fidelity diff and tile recheck a fixer's patch takes.",
   }, null, 2) + "\n");
 
@@ -124,7 +187,7 @@ async function main(): Promise<void> {
   await new Promise((r) => setTimeout(r, 300));
   try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); console.log("  restored " + RESTORE.join(", ")); } catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   const ok = problems.length === 0;
-  console.log(ok ? "\n  PASS: Replay heal takes the six accepted patches through the gate; the grid turns 85 of 85 green, and a second press is a no-op." : "\n  FAIL: the Replay heal button did not behave as expected.");
+  console.log(ok ? "\n  PASS: Replay heal takes our six accepted patches through the gate (85 of 85 green, a second press replays the same six), then Mantine's ten through the same gate (71 of 85 green, 14 accepted by policy.json, amber), and Restore puts our pass-1 grid back." : "\n  FAIL: the Replay heal controls did not behave as expected.");
   stop(ok ? 0 : 1);
 }
 

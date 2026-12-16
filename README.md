@@ -112,7 +112,7 @@ npm run check:judge -- --core  # the fast judge path from a fresh clone in a scr
                         # demo:extract, tests, check:storybook, npm run demo (11 steps, about three minutes plus npm install)
 ```
 
-On the grid page, **Run** scores any public URL, and **Replay heal** replays the six accepted patches for the current library through the gate: the tiles turn from 15 red to 85 of 85 green in the browser with the Gate log filling, no CLI and no Claude session (about 15 s).
+On the grid page, **Run** scores any public URL, and **Replay heal** replays the accepted patches for the library picked in the Library menu through the gate, in the browser, with no CLI and no Claude session: our library turns 15 red tiles to 85 of 85 green in about 15 s (6 accepted, 0 refused; a second press replays the same six); Mantine mounts and ends at 71 of 85 with its 14 policy-accepted Badge and orders tiles amber and the policy reason listed under the matrix (10 accepted, 0 refused, about 35 s); Radix Themes, Chakra UI and the Storybook sample kit are in the same menu; **Restore** puts our pass-1 grid back. Every patch goes through `submit_patch` — the gate is the only path a patch takes.
 
 With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine:full` first, then open `/?page=grid`: the Source field runs a whole pipeline from the page, and the fixer subagents heal what it finds.
 
@@ -180,7 +180,7 @@ npm run check:thin-slice # starts the engine from a fresh workspace and proves t
 npm run check:walkthrough # the bring-your-own-repo walkthrough on a small public sample (rc-switch, MIT): mount, score, heal through the gate
 npm run check:storybook # the generic Storybook adapter on the bundled sample kit: mount ten CSF stories, score pass 1, restore
 npm run check:storybook-custom # a team's own stories folder (fixture: one rc-switch story, Switch row): map, mount, score, reset
-npm run check:replay    # the Replay heal button on the grid page: start app and engine, press it in a browser, check 85 of 85 green and that a second press is a no-op
+npm run check:replay    # the Replay heal controls on the grid page: our library 15 red to 85 of 85 green (6 accepted), Mantine 71 of 85 with 14 amber policy-accepted tiles (10 accepted), Restore back to 70 of 85
 npm run policy -- check  # validate policy.json, print the accepted entries with reasons, list the tiles the current grid feed accepts
 npm run check:tokens -- --base <v1.json> --head <v2.json>   # token-regression gate: score 85 tiles under two DTCG token files, exit 1 on a regression (bundled passing and regressing pairs under spec/fixtures/tokens-source/)
 npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter, auto and nexus in paired rounds, by served model

@@ -136,20 +136,54 @@ function readPolicy(): { policy: Policy; file: string; error?: string } {
   try { return { policy: parsePolicy(readFileSync(path, "utf8")), file }; } catch (e) { return { policy: emptyPolicy(), file, error: e instanceof Error ? e.message : String(e) }; }
 }
 
-// The Replay heal: submit the accepted heal patches for the current library
-// (spec/fixtures/fixpack/, one whole-file hunk per row) through the engine's
-// own gate, so the grid page can show the tiles turning green with no CLI and
-// no Claude session. The gate's submit_patch is the only path a patch takes.
-type ReplayState = { startedAt: number; done: boolean; total: number; accepted: number; refused: number; error?: string };
+// The Replay heal: put our own rows back, mount the chosen library when it is
+// an adapter (Mantine, Radix Themes, Chakra UI, Storybook), and submit the
+// accepted heal patches for it (spec/fixtures/fixpack*/ , one whole-file hunk
+// per row) through the engine's own gate, so the grid page can show the tiles
+// turning green with no CLI and no Claude session. The gate's submit_patch is
+// the only path a patch takes.
+type ReplayState = { startedAt: number; done: boolean; total: number; accepted: number; refused: number; library: string; error?: string };
 let engineReplay: ReplayState | null = null;
-const REPLAY_ROWS = ["Checkbox", "Button", "TextField", "Tabs", "Select", "Badge"];
-async function replayHeal(): Promise<ReplayState> {
-  engineReplay = { startedAt: Date.now(), done: false, total: REPLAY_ROWS.length, accepted: 0, refused: 0 };
-  const state = engineReplay;
+const REPLAY_LIBRARIES: Record<string, { rows: string[]; fixpack: string }> = {
+  justinperea: { rows: ["Checkbox", "Button", "TextField", "Tabs", "Select", "Badge"], fixpack: "fixpack" },
+  mantine: { rows: ["Button", "Tabs", "Switch", "Card", "TextField", "Select", "EmptyState", "Badge", "Table", "Checkbox"], fixpack: "fixpack-mantine" },
+  radix: { rows: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"], fixpack: "fixpack-radix" },
+  chakra: { rows: ["Button", "TextField", "Select", "Checkbox", "Switch", "Tabs", "Badge", "Card", "Table", "EmptyState"], fixpack: "fixpack-chakra" },
+  storybook: { rows: ["Button", "Badge", "TextField", "Checkbox", "Switch", "Select", "Tabs", "Card", "Table", "EmptyState"], fixpack: "fixpack-storybook" },
+};
+function adapterMounted(): { library: string; version: string } | null {
   try {
-    for (const row of REPLAY_ROWS) {
+    const m = JSON.parse(readFileSync(join(root, "app/src/generated/library/.adapter.json"), "utf8"));
+    return { library: String(m.library ?? ""), version: String(m.version ?? "") };
+  } catch { return null; }
+}
+const adapterScript = (args: string[]) => execFileSync("npx", ["tsx", "scripts/adapter.ts", ...args], { cwd: root, stdio: "ignore" });
+async function replayHeal(library: string): Promise<ReplayState> {
+  const name = REPLAY_LIBRARIES[library] ? library : "justinperea";
+  const plan = REPLAY_LIBRARIES[name];
+  engineReplay = { startedAt: Date.now(), done: false, total: plan.rows.length, accepted: 0, refused: 0, library: name };
+  const state = engineReplay;
+  // Each replay is a self-contained demonstration: the gate log shows exactly
+  // this replay's decisions.
+  engine.events.length = 0;
+  engine.accepted = 0;
+  engine.reverted = 0;
+  try {
+    // Start from our own pass-1 rows: unmount regenerates them from the
+    // extraction (or restores the committed library), then mount the adapter
+    // when the chosen library is one. When our own library is already at pass 1
+    // and nothing is mounted, the pages are ready and the replay starts at once.
+    const mounted = adapterMounted();
+    const atPass1 = engine.events.length === 0 && Object.values(engine.lastScores).some((t) => t.score > 0);
+    if (mounted || name !== "justinperea" || !atPass1) {
+      adapterScript(["unmount"]);
+      if (name !== "justinperea") adapterScript(["mount", name]);
+      await engine.start();
+      await writeGridFeed();
+    }
+    for (const row of plan.rows) {
       const file = join(root, "app/src/generated/library", row, "look.module.css");
-      const after = readFileSync(join(root, "spec/fixtures/fixpack", `${row}.css`), "utf8");
+      const after = readFileSync(join(root, "spec/fixtures", plan.fixpack, `${row}.css`), "utf8");
       const before = readFileSync(file, "utf8");
       if (before === after) continue; // this row is already healed
       const out = await engine.submitPatch({ file, hunks: [{ old: before, new: after, reason: `replay of the accepted fix for ${row}` }] });
@@ -164,6 +198,11 @@ async function replayHeal(): Promise<ReplayState> {
   }
   await writeGridFeed();
   return state;
+}
+async function unmountLibrary(): Promise<void> {
+  adapterScript(["unmount"]);
+  await engine.start();
+  await writeGridFeed();
 }
 
 async function writeGridFeed() {
@@ -185,7 +224,7 @@ async function writeGridFeed() {
   const times = engine.recheckTimes.slice().sort((a, b) => a - b);
   const nexus = nexusUsage;
   const policyFeed = { file: policyFile, entries: policy.accepted, ...(policyError ? { error: policyError } : {}) };
-  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, replay: engineReplay, engine: { url: engineUrl() } };
+  const grid = { rows, columns: cols, tiles, source: slug(), summary: { total, green, failing: total - green, acceptedByPolicy, deterministic: true, medianRecheckMs: times.length ? times[Math.floor(times.length / 2)] : 0, accepted: engine.accepted, reverted: engine.reverted }, policy: policyFeed, events: engine.events.slice(-40), nexus, run: engineRun, replay: engineReplay, adapter: adapterMounted(), engine: { url: engineUrl() } };
   writeFileSync(join(root, "app/public/grid-data.json"), JSON.stringify(grid, null, 2));
 }
 
@@ -309,13 +348,27 @@ const server = createServer(async (req, res) => {
       return send(res, 200, { ok: true, reloaded: true });
     }
     if (req.method === "POST" && url.pathname === "/replay") {
-      // Replay the accepted heal patches for the current library through the
-      // gate; starts in the background and reports progress in the grid feed.
+      // Replay the accepted heal patches for the chosen library (our library,
+      // or Mantine / Radix Themes / Chakra UI / Storybook mounted by the
+      // adapter) through the gate; starts in the background and reports
+      // progress in the grid feed.
       if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
       if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
       if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; replay is refused while heal mode is on" });
-      void replayHeal();
-      return send(res, 200, { ok: true, started: { rows: REPLAY_ROWS.length } });
+      const body = await readJson(req).catch(() => ({}));
+      const library = String((body as { library?: string }).library ?? "justinperea");
+      if (!REPLAY_LIBRARIES[library]) return send(res, 400, { ok: false, error: `unknown library ${library}; one of ${Object.keys(REPLAY_LIBRARIES).join(", ")}` });
+      void replayHeal(library);
+      return send(res, 200, { ok: true, started: { library, rows: REPLAY_LIBRARIES[library].rows.length } });
+    }
+    if (req.method === "POST" && url.pathname === "/unmount") {
+      // Put our own rows back (regenerates them from the extraction or the
+      // committed library) and restart the engine's pages.
+      if (engineRun && !engineRun.done) return send(res, 409, { ok: false, error: "a run is already going" });
+      if (engineReplay && !engineReplay.done) return send(res, 409, { ok: false, error: "a replay is already going" });
+      if (engine.healMode) return send(res, 409, { ok: false, error: "a heal round is open; unmount is refused while heal mode is on" });
+      void unmountLibrary();
+      return send(res, 200, { ok: true, started: true });
     }
     if (req.method === "POST" && url.pathname === "/run") {
       const body = await readJson(req);

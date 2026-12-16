@@ -23,8 +23,18 @@ type GridData = {
   nexus?: Nexus;
   engine?: { url: string };
   run?: { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number } | null;
-  replay?: { startedAt: number; done: boolean; total: number; accepted: number; refused: number; error?: string } | null;
+  replay?: { startedAt: number; done: boolean; total: number; accepted: number; refused: number; library?: string; error?: string } | null;
+  adapter?: { library: string; version: string } | null;
 };
+
+const LIBRARIES = [
+  { id: "justinperea", label: "Our library (justinperea.com)" },
+  { id: "mantine", label: "Mantine 9.9.1" },
+  { id: "radix", label: "Radix Themes 3.3.0" },
+  { id: "chakra", label: "Chakra UI 3.38.0" },
+  { id: "storybook", label: "Storybook sample kit" },
+];
+const libLabel = (id?: string) => LIBRARIES.find((l) => l.id === id)?.label ?? id ?? "our library";
 
 const GRID_URL = "/grid-data.json";
 // The engine daemon. The page can drive a whole run through its tools, so a
@@ -42,11 +52,12 @@ const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoo
 // carries each finished step back to this bar.
 type Run = { ref: string; sourceId: string; phase: string; startedAt: number; steps: { label: string; ms: number }[]; done: boolean; error?: string; failing?: number };
 
-function RunBar({ run, replay, source, engine }: { run?: Run | null; replay?: GridData["replay"]; source?: string; engine?: string }) {
+function RunBar({ run, replay, adapter, source, engine }: { run?: Run | null; replay?: GridData["replay"]; adapter?: GridData["adapter"]; source?: string; engine?: string }) {
   const refFor = (slug?: string) => SOURCES.find((s) => s.id === slug)?.ref ?? SOURCES[0].ref;
   const [url, setUrl] = useState(refFor(source));
   const [error, setError] = useState("");
   const [replayError, setReplayError] = useState("");
+  const [library, setLibrary] = useState("justinperea");
   const [now, setNow] = useState(Date.now());
   // Only this reference's run belongs in this bar; a swap leaves the old one.
   // A refused run never changes the library, so its sourceId does not match the
@@ -75,31 +86,45 @@ function RunBar({ run, replay, source, engine }: { run?: Run | null; replay?: Gr
   const startReplay = async () => {
     setReplayError("");
     try {
-      const res = await fetch(`${engine ?? ENGINE_FALLBACK}/replay`, { method: "POST" });
+      const res = await fetch(`${engine ?? ENGINE_FALLBACK}/replay`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ library }) });
       const j = await res.json();
       if (!j.ok) setReplayError(String(j.error ?? "the engine refused the replay"));
     } catch (e) {
       setReplayError(`engine not reachable: ${String((e as Error).message).slice(0, 80)}`);
     }
   };
+  const restore = async () => {
+    setReplayError("");
+    try {
+      const res = await fetch(`${engine ?? ENGINE_FALLBACK}/unmount`, { method: "POST" });
+      const j = await res.json();
+      if (!j.ok) setReplayError(String(j.error ?? "the engine refused to restore our library"));
+    } catch (e) {
+      setReplayError(`engine not reachable: ${String((e as Error).message).slice(0, 80)}`);
+    }
+  };
   const secs = busy && mine ? Math.max(0, (now - mine.startedAt) / 1000).toFixed(1) : "";
   const status = error || replayError || (replayBusy && replay
-    ? `Replaying the accepted patches through the gate · ${replay.accepted + replay.refused} of ${replay.total}`
+    ? `Replaying ${libLabel(replay.library)} through the gate · ${replay.accepted + replay.refused} of ${replay.total}`
     : mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}`
-    : replay && replay.done ? (replay.error ? `Replay stopped: ${replay.error.slice(0, 80)}` : `Replayed: ${replay.accepted} accepted, ${replay.refused} refused`)
-    : "Type a URL and press Run.");
+    : replay && replay.done ? (replay.error ? `Replay stopped: ${replay.error.slice(0, 80)}` : `Replayed${replay.library && replay.library !== "justinperea" ? ` ${libLabel(replay.library)}` : ""}: ${replay.accepted} accepted, ${replay.refused} refused`)
+    : adapter ? `Adapter mounted: ${adapter.library} ${adapter.version}` : "Type a URL and press Run.");
   return (
     <section className={styles.source} aria-label="Run a source">
       <div className={styles.sourceRow}>
         <label className={styles.sourceLabel} htmlFor="source-url">Source</label>
         <input id="source-url" className={styles.sourceInput} value={url} onChange={(e) => setUrl(e.target.value)} spellCheck={false} />
         <button type="button" className={styles.runBtn} onClick={start} disabled={busy || replayBusy}>{busy ? "Running…" : "Run"}</button>
-        <button type="button" className={styles.replayBtn} onClick={startReplay} disabled={busy || replayBusy} title="Replay the accepted heal patches for this library through the gate (no model, no session)">{replayBusy ? "Replaying…" : "Replay heal"}</button>
+        <select className={styles.libSelect} aria-label="Library to replay" value={library} onChange={(e) => setLibrary(e.target.value)} disabled={busy || replayBusy}>
+          {LIBRARIES.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+        </select>
+        <button type="button" className={styles.replayBtn} onClick={startReplay} disabled={busy || replayBusy} title="Replay the accepted heal patches for the chosen library through the gate (no model, no session)">{replayBusy ? "Replaying…" : "Replay heal"}</button>
+        <button type="button" className={styles.restoreBtn} onClick={restore} disabled={busy || replayBusy || !adapter} title="Put our own generated rows back (unmount the adapter)">Restore</button>
         <span className={styles.phase} aria-live="polite">{status}</span>
       </div>
       {!mine && !error ? (
         <p className={styles.hint}>
-          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 85 tiles from scratch, or press <strong>Replay heal</strong> to watch the accepted patches turn the red tiles green through the gate (no model, no session) — or type any public site&rsquo;s URL.
+          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 85 tiles from scratch, or pick a library and press <strong>Replay heal</strong> to watch its accepted patches go through the gate (our library turns 15 red tiles green; Mantine ends at 71 of 85 with the 14 policy-accepted tiles amber) — or type any public site&rsquo;s URL.
         </p>
       ) : null}
       {mine?.error ? (
@@ -231,7 +256,7 @@ export function GridView() {
       <header className={styles.header}>
         <div>
           <h1 className={styles.title}>Stress grid</h1>
-          <p className={styles.muted}>Reference {data.source ?? "—"} · 10 components and 2 screens under 7 conditions</p>
+          <p className={styles.muted}>Reference {data.source ?? "—"}{data.adapter ? ` · adapter: ${data.adapter.library} ${data.adapter.version}` : ""} · 10 components and 2 screens under 7 conditions</p>
         </div>
         <dl className={styles.counters}>
           <div><dt>Green</dt><dd className={styles.num}>{s?.green ?? 0}<span className={styles.of}>/{s?.total ?? 85}</span></dd></div>
@@ -242,7 +267,7 @@ export function GridView() {
         </dl>
       </header>
 
-      <RunBar run={data.run} replay={data.replay} source={data.source} engine={data.engine?.url} />
+      <RunBar run={data.run} replay={data.replay} adapter={data.adapter} source={data.source} engine={data.engine?.url} />
       <Intro />
 
       <section className={styles.layout}>
