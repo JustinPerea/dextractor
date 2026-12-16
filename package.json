@@ -47,7 +47,8 @@
     "adapter": "tsx scripts/adapter.ts",
     "demo:mantine": "tsx scripts/demo-heal.ts --library mantine",
     "demo:radix": "tsx scripts/demo-heal.ts --library radix",
-    "demo:chakra": "tsx scripts/demo-heal.ts --library chakra"
+    "demo:chakra": "tsx scripts/demo-heal.ts --library chakra",
+    "bench:nexus": "tsx scripts/bench-nexus.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

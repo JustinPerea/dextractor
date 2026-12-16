@@ -31,7 +31,7 @@ reference ──▶ tokens with provenance ──▶ library + screens ──▶
 - **look file**: the CSS module that styles one component's parts (for example `Button/look.module.css`); it is the file a heal patches.
 - **the gate**: the five checks and twelve anti-cheat rules every patch passes before a tile may turn green.
 - **dembrandt**: the MIT extractor that measures a website's colours, type, spacing and control geometry in a real browser.
-- **Nexus / Fireworks Ultra-fast**: the Fireworks routing layer this entry was built under; the measured numbers are in `docs/runs/speed.md`.
+- **Nexus / Fireworks Ultra-fast**: the Fireworks routing layer this entry was built under; the measured numbers (a short-request comparison and a fixer-shaped streaming benchmark, `npm run bench:nexus`) are in `docs/runs/speed.md`.
 
 ## Results
 
@@ -140,6 +140,33 @@ A further library needs its own adapter module written against the same contract
 `npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes; the whole-library path is above.
 
 **The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 58 of 58.
+
+The rest of the commands:
+
+```sh
+npm run extract:site -- <url> <slug>   # website route: robots-gated dembrandt extraction -> tokens.json, tokens.css, DESIGN.md, screenshot
+npm run extract:pdf -- <file.pdf> <slug>  # PDF route: a brand guide measured with pdf.js -> the same four artifacts
+npm run extract:tokens -- <file.json> <slug>  # token-file route: a DTCG export (Figma variables, Style Dictionary)
+npm run extract:image -- <image> <slug>  # image route: a screenshot or mood board, colours measured and the rest abstained
+npm run merge:tokens -- <slug> <a> <b>  # merge route: several sources into one system, each token traced to its source
+npm run crawl:site -- <url> <slug> --pages 4  # bounded crawl: the start page plus up to three same-origin links robots.txt allows
+npm run make:brand-guide # rebuild the bundled sample brand guide PDF from its HTML source
+npm run record:motion  # record the motion harness: one click, one animation, 60 fps
+npm run extract:motion -- <video.mp4> <slug>   # measure duration and easing -> extractions/<slug>/motion.json
+# then pass --motion extractions/<slug>/motion.json to extract:site or extract:pdf
+npm run contact-sheet   # HTML/Markdown sheet of every extraction under extractions/
+npm run grid            # score all 85 tiles, check determinism and recheck, write the grid data and screenshot
+npm run check:fixtures  # every red rule fixture fails and every green one passes
+npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
+npm run check:motion    # every transition names the motion tokens, never a literal
+npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 12 steps
+npm run check:determinism # extract the same site twice and compare tokens and tiles
+npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
+npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
+npm run bench:nexus     # the Nexus router on a fixer-shaped streaming request: firerouter against auto, by served model
+npm run engine          # the thin piece-3 engine (Button only); kept for the thin-slice check
+npm test
+```
 
 ## Defect policy
 

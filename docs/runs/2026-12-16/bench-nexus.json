@@ -1,0 +1,183 @@
+{
+  "what": "The Nexus router on a real fixer-turn shape: a defect packet in, a long streaming answer out, firerouter (standard) against auto (Ultra-fast while a boost window runs)",
+  "date": "2026-12-16T03:24:53.146Z",
+  "request": {
+    "shape": "streaming /v1/messages",
+    "max_tokens": 3000,
+    "input_tokens_estimate": 1120,
+    "prompt": "the Button pass-1 defect packet and look file from the justinperea.com run, and the fixer instruction"
+  },
+  "aliases": [
+    "firerouter",
+    "auto"
+  ],
+  "note": "the router picks the model per request; compare by served model. The stream arrives in buffered bursts, so tokens per second is output tokens over the whole request time.",
+  "summary": {
+    "firerouter": {
+      "samples": [
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1512,
+          "totalMs": 6093,
+          "outputTokens": 490,
+          "inputTokens": 1,
+          "tokPerSec": 80,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1221,
+          "totalMs": 5418,
+          "outputTokens": 485,
+          "inputTokens": 1,
+          "tokPerSec": 90,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 980,
+          "totalMs": 6919,
+          "outputTokens": 668,
+          "inputTokens": 1,
+          "tokPerSec": 97,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1349,
+          "totalMs": 5777,
+          "outputTokens": 528,
+          "inputTokens": 1,
+          "tokPerSec": 91,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 929,
+          "totalMs": 5460,
+          "outputTokens": 513,
+          "inputTokens": 1,
+          "tokPerSec": 94,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "firerouter",
+          "served": "glm-5p3",
+          "firstByteMs": 1414,
+          "totalMs": 5022,
+          "outputTokens": 450,
+          "inputTokens": 1,
+          "tokPerSec": 90,
+          "stop": "end_turn"
+        }
+      ],
+      "servedModels": [
+        "glm-5p3"
+      ],
+      "medianTokPerSec": 91,
+      "medianFirstByteMs": 1349,
+      "medianTotalMs": 5777,
+      "medianOutputTokens": 513
+    },
+    "auto": {
+      "samples": [
+        {
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 2456,
+          "totalMs": 6981,
+          "outputTokens": 520,
+          "inputTokens": 1,
+          "tokPerSec": 74,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 744,
+          "totalMs": 3609,
+          "outputTokens": 3000,
+          "inputTokens": 129,
+          "tokPerSec": 831,
+          "stop": "max_tokens"
+        },
+        {
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 701,
+          "totalMs": 4040,
+          "outputTokens": 3000,
+          "inputTokens": 129,
+          "tokPerSec": 743,
+          "stop": "max_tokens"
+        },
+        {
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 745,
+          "totalMs": 3705,
+          "outputTokens": 2925,
+          "inputTokens": 129,
+          "tokPerSec": 790,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "auto",
+          "served": "deepseek-v4p1-flash-1214-ultrafast",
+          "firstByteMs": 680,
+          "totalMs": 2898,
+          "outputTokens": 2247,
+          "inputTokens": 129,
+          "tokPerSec": 775,
+          "stop": "end_turn"
+        },
+        {
+          "alias": "auto",
+          "served": "glm-5p3",
+          "firstByteMs": 1497,
+          "totalMs": 6741,
+          "outputTokens": 585,
+          "inputTokens": 1,
+          "tokPerSec": 87,
+          "stop": "end_turn"
+        }
+      ],
+      "servedModels": [
+        "glm-5p3",
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "medianTokPerSec": 775,
+      "medianFirstByteMs": 745,
+      "medianTotalMs": 4040,
+      "medianOutputTokens": 2925
+    }
+  },
+  "byServed": {
+    "glm-5p3": {
+      "n": 8,
+      "aliases": [
+        "firerouter",
+        "auto"
+      ],
+      "medianTokPerSec": 90,
+      "medianTotalMs": 6093,
+      "medianOutputTokens": 520,
+      "medianFirstByteMs": 1414
+    },
+    "deepseek-v4p1-flash-1214-ultrafast": {
+      "n": 4,
+      "aliases": [
+        "auto"
+      ],
+      "medianTokPerSec": 790,
+      "medianTotalMs": 3705,
+      "medianOutputTokens": 3000,
+      "medianFirstByteMs": 744
+    }
+  }
+}

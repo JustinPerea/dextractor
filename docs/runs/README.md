@@ -26,7 +26,7 @@ The other sources (picture, vision read, merge, clip, token file, brand-guide PD
 
 The measured, derived and default shares per source are counted from the extraction artifacts in `2026-12-15/provenance-shares.json`. The first four known-site logs (linear.app, stripe.com, vercel.com, github.com) record 136 tokens, the count when those heals ran; one weight token was added afterwards, so the current extraction yields 137 (`2026-12-15/stage-timings.json`).
 
-Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, the Nexus usage snapshot is `2026-12-15/nexus-split.json`, and the Ultra-fast tokens-per-second measurement is `2026-12-15/ultrafast-measurement.json`.
+The fixer-shaped streaming benchmark of the Nexus router (`npm run bench:nexus`) is `2026-12-16/bench-nexus.json`. Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, the Nexus usage snapshot is `2026-12-15/nexus-split.json`, and the Ultra-fast tokens-per-second measurement is `2026-12-15/ultrafast-measurement.json`.
 
 ## The heal on justinperea.com (the run in the video)
 
