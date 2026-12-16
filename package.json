@@ -50,6 +50,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@chakra-ui/react": "^3.38.0",
+    "@emotion/react": "^11.14.0",
     "@mantine/core": "^9.9.1",
     "@mantine/hooks": "^9.9.1",
     "@modelcontextprotocol/sdk": "^1.32.2",

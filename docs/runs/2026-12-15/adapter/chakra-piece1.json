@@ -1,0 +1,171 @@
+{
+  "what": "Chakra UI 3.38.0 (MIT), the third outside library, mounted in all ten rows by the adapter and scored against justinperea.com, December 15, 2026 (round 33, piece 1 of 2)",
+  "library": {
+    "name": "Chakra UI",
+    "package": "@chakra-ui/react",
+    "version": "3.38.0",
+    "license": "MIT",
+    "homepage": "https://chakra-ui.com",
+    "peer": "@emotion/react"
+  },
+  "question": "Can Chakra's runtime Emotion styles meet the single-class hygiene bar (a look file's single local class overrides them, no doubled selectors, no generated class names, no !important)?",
+  "answer": "Yes. Chakra v3 wraps its Emotion output in cascade layers by default (@layer reset, base, tokens, recipes; disableLayers is not set), and an unlayered rule beats a layered one whatever the specificity or insertion order. Measured: a probe rule .root { padding-inline: 10px; line-height: 30px; } in the Button look file gave computed padding-left 10px, line-height 30px, and the reference font Satoshi on the button, over Chakra's recipe (which set 16px/20px).",
+  "bridge": "createSystem(defaultConfig, { preflight: { scope: '[data-adapter=chakra]' }, cssVarsRoot: '[data-adapter=chakra] > *', theme: tokens colors.adapter/danger, fonts, fontSizes, radii and semanticTokens colors bg/fg/border pointed at the look file's --adapter-* names }). Chakra's variables are emitted on each mounted root, where the look file defines --adapter-*, so nothing reaches our other rows.",
+  "rows": {
+    "mounted": [
+      "Button",
+      "TextField",
+      "Checkbox",
+      "Switch",
+      "Badge",
+      "Select",
+      "Tabs",
+      "Card",
+      "Table",
+      "EmptyState (Chakra's own EmptyState component)"
+    ],
+    "notMounted": {}
+  },
+  "unhealed": {
+    "red": 85,
+    "total": 1296,
+    "tiles": 85,
+    "perRow": {
+      "Button": {
+        "rest": 12,
+        "w320": 12,
+        "zoom200": 22,
+        "long": 12,
+        "rtl": 12,
+        "dark": 12,
+        "maxdata": 12
+      },
+      "TextField": {
+        "rest": 13,
+        "w320": 13,
+        "zoom200": 13,
+        "long": 13,
+        "rtl": 13,
+        "dark": 13,
+        "maxdata": 13
+      },
+      "Select": {
+        "rest": 33,
+        "w320": 33,
+        "zoom200": 23,
+        "long": 93,
+        "rtl": 93,
+        "dark": 33,
+        "maxdata": 33
+      },
+      "Checkbox": {
+        "rest": 13,
+        "w320": 33,
+        "zoom200": 33,
+        "long": 13,
+        "rtl": 3,
+        "dark": 13,
+        "maxdata": 13
+      },
+      "Switch": {
+        "rest": 2,
+        "w320": 2,
+        "zoom200": 2,
+        "long": 2,
+        "rtl": 22,
+        "dark": 2,
+        "maxdata": 2
+      },
+      "Tabs": {
+        "rest": 11,
+        "w320": 11,
+        "zoom200": 91,
+        "long": 11,
+        "rtl": 11,
+        "dark": 11,
+        "maxdata": 11
+      },
+      "Badge": {
+        "rest": 12,
+        "w320": 12,
+        "zoom200": 12,
+        "long": 12,
+        "rtl": 12,
+        "dark": 2,
+        "maxdata": 12
+      },
+      "Card": {
+        "rest": 2,
+        "w320": 2,
+        "zoom200": 2,
+        "long": 2,
+        "rtl": 2,
+        "dark": 2,
+        "maxdata": 2
+      },
+      "Table": {
+        "rest": 2,
+        "w320": 2,
+        "zoom200": 2,
+        "long": 2,
+        "rtl": 2,
+        "dark": 2,
+        "maxdata": 2
+      },
+      "EmptyState": {
+        "rest": 3,
+        "w320": 3,
+        "zoom200": 23,
+        "long": 3,
+        "rtl": 3,
+        "dark": 3,
+        "maxdata": 3
+      },
+      "orders": {
+        "rest": 22,
+        "w320": 32,
+        "zoom200": 32,
+        "long": 52,
+        "rtl": 22,
+        "dark": 12,
+        "maxdata": 32
+      },
+      "settings": {
+        "rest": 12,
+        "w320": 22,
+        "zoom200": 12,
+        "long": 12,
+        "rtl": 22,
+        "dark": 12,
+        "maxdata": 12
+      },
+      "orders-empty": {
+        "rest": 7
+      }
+    }
+  },
+  "topFindings": {
+    "H6 focus indicator none Npx at N:1": 28,
+    "T1 line-height Npx is off the scale": 195,
+    "T1 padding Npx is off the scale": 56,
+    "T1 gap Npx is off the scale": 85,
+    "H1 item-text escapes the viewport": 4,
+    "H2 text protrudes Npx beyond item": 5,
+    "H2 text overlaps another box by Npx²": 15,
+    "H4 text contrast N:1": 12,
+    "H2 text protrudes Npx beyond _content_154w1_29": 3,
+    "H1 root escapes the viewport": 3,
+    "H2 text protrudes Npx beyond _tile_k474w_21": 4,
+    "H3 controls overlap by Npx²": 2,
+    "H2 text protrudes Npx beyond value-text": 9,
+    "H2 line-clamp truncates without permission": 9,
+    "H1 thumb escapes the viewport": 1,
+    "H2 text protrudes Npx beyond _stack_7tzin_2": 1
+  },
+  "adapterFixesFoundByMeasuring": [
+    "the adapter palette's fg was mapped to the on-accent colour, so outline and ghost buttons drew white text on white; fg is the accent (text on the surface) and contrast the on-accent colour, which took the unhealed total from 1,729 to 1,199",
+    "Select.ItemText needs its label as children (Ark's getItemTextProps passes none), so the list rendered empty until the item label was passed",
+    "Chakra's Select portals its list to the body; rendering the Positioner inside the row's root (no Portal) with positioning strategy fixed, flip false and fitViewport false keeps the list inside its tile in rest, w320 and long, and inside the tile DOM so the probe can measure it"
+  ],
+  "status": "Piece 1 done: mounted and measured. Piece 2 (heal through the gate and the no-model replay) is next round."
+}

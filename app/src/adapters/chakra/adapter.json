@@ -1,0 +1,19 @@
+{
+  "library": "Chakra UI",
+  "package": "@chakra-ui/react",
+  "version": "3.38.0",
+  "license": "MIT",
+  "homepage": "https://chakra-ui.com",
+  "rows": {
+    "Button": "Button",
+    "TextField": "Field.Root + Input",
+    "Checkbox": "Checkbox.Root",
+    "Switch": "Switch.Root",
+    "Badge": "Badge",
+    "Select": "Select.Root",
+    "Tabs": "Tabs.Root",
+    "Card": "Card.Root",
+    "Table": "Table.Root + ScrollArea",
+    "EmptyState": "EmptyState.Root"
+  }
+}

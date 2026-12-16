@@ -1,0 +1,36 @@
+/* Switch from Chakra UI (MIT), mounted by the adapter. The bridge: each
+   --adapter-* variable is a single var() reference to one of the reference
+   tokens, the one custom-property shape the gate allows; shared.tsx points
+   Chakra's own variables at these names. The part classes below are attached
+   to Chakra's elements through className, so a heal can reach them. */
+.root {
+  --adapter-body: var(--semantic-bg-canvas);
+  --adapter-text: var(--semantic-fg-primary);
+  --adapter-dimmed: var(--semantic-fg-muted);
+  --adapter-surface: var(--semantic-bg-surface);
+  --adapter-surface-hover: var(--semantic-bg-subtle);
+  --adapter-border: var(--semantic-border-default);
+  --adapter-border-strong: var(--semantic-border-strong);
+  --adapter-accent: var(--semantic-accent-primary);
+  --adapter-on-accent: var(--semantic-accent-on-primary);
+  --adapter-danger: var(--semantic-status-danger-fg);
+  --adapter-focus: var(--semantic-focus-ring);
+  --adapter-font: var(--ref-font-family-sans);
+  --adapter-font-xs: var(--ref-font-size-xs);
+  --adapter-font-sm: var(--ref-font-size-sm);
+  --adapter-font-md: var(--ref-font-size-md);
+  --adapter-radius-sm: var(--ref-radius-sm);
+  --adapter-radius: var(--ref-radius-md);
+  --adapter-radius-lg: var(--ref-radius-lg);
+  font-family: var(--ref-font-family-sans);
+}
+
+
+.track {
+}
+
+.thumb {
+}
+
+.label {
+}

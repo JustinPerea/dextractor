@@ -322,3 +322,7 @@ Radix Themes 3.3.0 mounted in nine rows (Button, TextField, Checkbox, Switch, Ba
 1. Ninth trial: both replays matched the docs; fixed four stumbles (Results table Log column with working links; gate suite re-run and saved as `gate-suite-58.txt`; Mantine patch counts explained; unused `radix/Select/` folder removed).
 2. README Results and adapter section rewritten around the two-library table (Mantine 71 of 85 with the Badge reason; Radix 85 of 85; why Radix Select is not mounted). Overview page updated and deployed (https://reviews.justinperea.com/dextractor/overview/).
 3. Rerank of what needs nothing from Justin: (1) a third adapter (Chakra UI, Emotion) from the contract alone, two rounds, risk it fails single-class hygiene; (2) the 98-tile motion column, renumbers every published figure, a Sunday-stop decision. Not started this round (two-round piece, cannot land green in this round's remainder). If no round comes before Sunday 2 PM ET, cut the motion column and the Chakra adapter.
+
+## Round 33 (Dec 15): Chakra UI, third adapter, piece 1 of 2
+
+Chakra UI 3.38.0 (MIT) mounted in all ten rows (Chakra's own EmptyState included) under the same contract. Its Emotion styles are wrapped in cascade layers by default, so single-class look files override them (measured with a probe rule) and the hygiene bar is met; its preflight and variables are scoped to the mounted roots. Unhealed against justinperea.com: 85 of 85 red, total 1,296 (log `adapter/chakra-piece1.json`). Next round: the heal through the gate and a no-model replay.
