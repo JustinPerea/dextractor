@@ -1,0 +1,878 @@
+{
+  "what": "extract:image — one design image into the same tokens format, measured from pixels (round 51, piece 1)",
+  "at": "2026-12-16T11:52:44.751Z",
+  "image": "spec/fixtures/design-mockup/mockup.png — OWNED: drawn by this repository (spec/fixtures/design-mockup/make-mockup.mjs, MIT); published here deliberately. Justin's sleep-app reference image stays local and gitignored and is not in this folder.",
+  "imageMeta": {
+    "width": 640,
+    "height": 420,
+    "scale": 1
+  },
+  "summary": {
+    "tokens": 137,
+    "measured": 29,
+    "derived": 66,
+    "defaulted": 42,
+    "clusters": 4,
+    "regions": 3,
+    "gaps": 3,
+    "shadows": 1,
+    "textBands": 5,
+    "crops": 3
+  },
+  "measured": {
+    "cornerRadiiPx": [
+      12,
+      8,
+      16
+    ],
+    "gapsPx": [
+      40,
+      28,
+      100
+    ],
+    "shadow": "0 3px 5px rgba(17,17,20,0.12) under the card (5 rows measured)",
+    "button": {
+      "height": 49,
+      "padding": "20px 24px",
+      "radius": 8,
+      "fill": "#2456d6",
+      "label": "#ffffff"
+    },
+    "badge": {
+      "padding": "13px 16px",
+      "radius": 16,
+      "fill": "#e6efff",
+      "label": "#1f4fc4"
+    },
+    "textBands": "5 bands, 5-7 px tall, inks #1c2230 (title), #5c6270 (body), #ffffff (button label), #1f4fc4 (pill label)"
+  },
+  "abstained": [
+    "typeFamily",
+    "fontWeight",
+    "componentNames"
+  ],
+  "tokens": [
+    [
+      "ref.color.neutral.0",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9762,0.0041,271.37],\"hex\":\"#f6f7fa\"}",
+      "measured",
+      "palette neutral #f6f7fa"
+    ],
+    [
+      "ref.color.neutral.50",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9762,0.0041,271.37],\"hex\":\"#f6f7fa\"}",
+      "measured",
+      "palette neutral #f6f7fa"
+    ],
+    [
+      "ref.color.neutral.100",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9762,0.0041,271.37],\"hex\":\"#f6f7fa\"}",
+      "measured",
+      "palette neutral #f6f7fa"
+    ],
+    [
+      "ref.color.neutral.200",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.8946,0.0042,271.37],\"hex\":\"#dbdcdf\"}",
+      "derived",
+      "oklch(l=0.895, c=0.004, h=271.4) from measured neutrals"
+    ],
+    [
+      "ref.color.neutral.300",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.8232,0.003,264.54],\"hex\":\"#c4c5c7\"}",
+      "derived",
+      "oklch(l=0.822, c=0.004, h=271.4) from measured neutrals"
+    ],
+    [
+      "ref.color.neutral.500",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6202,0.0204,268.96],\"hex\":\"#818693\"}",
+      "derived",
+      "oklch(l=0.62, c=0.02, h=267.1) from measured neutrals"
+    ],
+    [
+      "ref.color.neutral.600",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.496,0.0236,267.08],\"hex\":\"#5c6270\"}",
+      "measured",
+      "palette neutral #5c6270"
+    ],
+    [
+      "ref.color.neutral.700",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4013,0.0197,266.06],\"hex\":\"#434853\"}",
+      "derived",
+      "oklch(l=0.4, c=0.02, h=267.1) from measured neutrals"
+    ],
+    [
+      "ref.color.neutral.900",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.2527,0.0281,266.45],\"hex\":\"#1c2230\"}",
+      "measured",
+      "palette neutral #1c2230"
+    ],
+    [
+      "ref.color.neutral.950",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1786,0.0217,267.38],\"hex\":\"#0d111b\"}",
+      "derived",
+      "oklch(l=0.18, c=0.02, h=266.4) from measured neutrals"
+    ],
+    [
+      "ref.color.accent.50",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9553,0.0223,248.06],\"hex\":\"#e5f2ff\"}",
+      "derived",
+      "oklch(l=0.96, c=0.037, h=264.1) from measured accent"
+    ],
+    [
+      "ref.color.accent.300",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7708,0.1169,260.47],\"hex\":\"#89b5ff\"}",
+      "derived",
+      "oklch(l=0.78, c=0.143, h=264.1) from measured accent"
+    ],
+    [
+      "ref.color.accent.600",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5032,0.204,264.07],\"hex\":\"#2456d6\"}",
+      "measured",
+      "palette accent #2456d6"
+    ],
+    [
+      "ref.color.accent.700",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4228,0.205,264.08],\"hex\":\"#0e3bbb\"}",
+      "derived",
+      "oklch(l=0.423, c=0.204, h=264.1) from measured accent"
+    ],
+    [
+      "ref.color.danger.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4505,0.1801,25.03],\"hex\":\"#a20519\"}",
+      "derived",
+      "oklch with hue 25° and chroma from the accent"
+    ],
+    [
+      "ref.color.danger.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9552,0.0222,27.81],\"hex\":\"#ffebe8\"}",
+      "derived",
+      "oklch with hue 25° and chroma from the accent"
+    ],
+    [
+      "ref.color.danger.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.78,0.0793,24.86],\"hex\":\"#e6a49e\"}",
+      "derived",
+      "oklch with hue 25° and chroma from the accent"
+    ],
+    [
+      "ref.color.warning.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4567,0.1244,47.98],\"hex\":\"#8c3c00\"}",
+      "derived",
+      "oklch with hue 75° and chroma from the accent"
+    ],
+    [
+      "ref.color.warning.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.959,0.0299,73.9],\"hex\":\"#feefdc\"}",
+      "derived",
+      "oklch with hue 75° and chroma from the accent"
+    ],
+    [
+      "ref.color.warning.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7812,0.0806,75.57],\"hex\":\"#d6b17d\"}",
+      "derived",
+      "oklch with hue 75° and chroma from the accent"
+    ],
+    [
+      "ref.color.success.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4667,0.1555,143.14],\"hex\":\"#006e09\"}",
+      "derived",
+      "oklch with hue 150° and chroma from the accent"
+    ],
+    [
+      "ref.color.success.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9598,0.0308,149.82],\"hex\":\"#e4f8e7\"}",
+      "derived",
+      "oklch with hue 150° and chroma from the accent"
+    ],
+    [
+      "ref.color.success.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7796,0.0789,150.24],\"hex\":\"#93c69d\"}",
+      "derived",
+      "oklch with hue 150° and chroma from the accent"
+    ],
+    [
+      "ref.color.info.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4561,0.174,258.66],\"hex\":\"#0050b5\"}",
+      "derived",
+      "oklch with hue 255° and chroma from the accent"
+    ],
+    [
+      "ref.color.info.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9573,0.022,243.8],\"hex\":\"#e5f3ff\"}",
+      "derived",
+      "oklch with hue 255° and chroma from the accent"
+    ],
+    [
+      "ref.color.info.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7793,0.0798,255.14],\"hex\":\"#95baea\"}",
+      "derived",
+      "oklch with hue 255° and chroma from the accent"
+    ],
+    [
+      "ref.font.family.sans",
+      "[\"system-ui\",\"sans-serif\"]",
+      "default",
+      "no sans typography family in the extraction"
+    ],
+    [
+      "ref.font.family.mono",
+      "[\"ui-monospace\",\"monospace\"]",
+      "default",
+      "monospace is a stable default, not measured per site"
+    ],
+    [
+      "ref.font.size.xs",
+      "{\"value\":12,\"unit\":\"px\"}",
+      "default",
+      "default size 12px"
+    ],
+    [
+      "ref.font.size.sm",
+      "{\"value\":14,\"unit\":\"px\"}",
+      "default",
+      "default size 14px"
+    ],
+    [
+      "ref.font.size.md",
+      "{\"value\":16,\"unit\":\"px\"}",
+      "default",
+      "default size 16px"
+    ],
+    [
+      "ref.font.size.lg",
+      "{\"value\":18,\"unit\":\"px\"}",
+      "default",
+      "default size 18px"
+    ],
+    [
+      "ref.font.size.xl",
+      "{\"value\":20,\"unit\":\"px\"}",
+      "default",
+      "default size 20px"
+    ],
+    [
+      "ref.font.size.2xl",
+      "{\"value\":24,\"unit\":\"px\"}",
+      "default",
+      "default size 24px"
+    ],
+    [
+      "ref.font.weight.regular",
+      "400",
+      "default",
+      "default weight 400"
+    ],
+    [
+      "ref.font.weight.medium",
+      "500",
+      "default",
+      "default weight 500"
+    ],
+    [
+      "ref.font.weight.semibold",
+      "600",
+      "default",
+      "default weight 600"
+    ],
+    [
+      "ref.font.lineHeight.tight",
+      "1.24",
+      "default",
+      "no line-height measured; 1.5 assumed"
+    ],
+    [
+      "ref.font.lineHeight.normal",
+      "1.5",
+      "default",
+      "no line-height measured; 1.5 assumed"
+    ],
+    [
+      "ref.space.1",
+      "{\"value\":4,\"unit\":\"px\"}",
+      "default",
+      "default spacing 4px"
+    ],
+    [
+      "ref.space.2",
+      "{\"value\":8,\"unit\":\"px\"}",
+      "default",
+      "default spacing 8px"
+    ],
+    [
+      "ref.space.3",
+      "{\"value\":12,\"unit\":\"px\"}",
+      "default",
+      "default spacing 12px"
+    ],
+    [
+      "ref.space.4",
+      "{\"value\":16,\"unit\":\"px\"}",
+      "default",
+      "default spacing 16px"
+    ],
+    [
+      "ref.space.5",
+      "{\"value\":20,\"unit\":\"px\"}",
+      "default",
+      "default spacing 20px"
+    ],
+    [
+      "ref.space.6",
+      "{\"value\":24,\"unit\":\"px\"}",
+      "default",
+      "default spacing 24px"
+    ],
+    [
+      "ref.space.8",
+      "{\"value\":32,\"unit\":\"px\"}",
+      "default",
+      "default spacing 32px"
+    ],
+    [
+      "ref.space.10",
+      "{\"value\":40,\"unit\":\"px\"}",
+      "measured",
+      "computed spacing 40px"
+    ],
+    [
+      "ref.radius.sm",
+      "{\"value\":4,\"unit\":\"px\"}",
+      "default",
+      "default radius 4px"
+    ],
+    [
+      "ref.radius.md",
+      "{\"value\":8,\"unit\":\"px\"}",
+      "measured",
+      "computed border-radius 8px"
+    ],
+    [
+      "ref.radius.lg",
+      "{\"value\":12,\"unit\":\"px\"}",
+      "measured",
+      "computed border-radius 12px"
+    ],
+    [
+      "ref.radius.pill",
+      "{\"value\":9999,\"unit\":\"px\"}",
+      "default",
+      "9999px is a stable default for a pill"
+    ],
+    [
+      "ref.border.width.thin",
+      "{\"value\":1,\"unit\":\"px\"}",
+      "default",
+      "default border width 1px"
+    ],
+    [
+      "ref.border.width.thick",
+      "{\"value\":2,\"unit\":\"px\"}",
+      "default",
+      "default border width 2px"
+    ],
+    [
+      "ref.shadow.sm",
+      "{\"color\":{\"colorSpace\":\"oklch\",\"components\":[0.179,0.0061,285.77],\"hex\":\"#111114\",\"alpha\":0.12},\"offsetX\":{\"value\":3,\"unit\":\"px\"},\"offsetY\":{\"value\":5,\"unit\":\"px\"},\"blur\":{\"value\":0,\"unit\":\"px\"},\"spread\":{\"value\":0,\"unit\":\"px\"}}",
+      "measured",
+      "computed box-shadow \"0 3px 5px rgba(17, 17, 20, 0.12)\""
+    ],
+    [
+      "ref.shadow.md",
+      "{\"color\":{\"colorSpace\":\"oklch\",\"components\":[0.179,0.0061,285.77],\"hex\":\"#111114\",\"alpha\":0.12},\"offsetX\":{\"value\":3,\"unit\":\"px\"},\"offsetY\":{\"value\":5,\"unit\":\"px\"},\"blur\":{\"value\":0,\"unit\":\"px\"},\"spread\":{\"value\":0,\"unit\":\"px\"}}",
+      "measured",
+      "computed box-shadow \"0 3px 5px rgba(17, 17, 20, 0.12)\""
+    ],
+    [
+      "ref.state.hover.opacity",
+      "0.08",
+      "default",
+      "state-layer opacity default"
+    ],
+    [
+      "ref.state.pressed.opacity",
+      "0.12",
+      "default",
+      "state-layer opacity default"
+    ],
+    [
+      "ref.motion.spring.smooth.stiffness",
+      "180",
+      "default",
+      "design.justinperea.com spring smooth"
+    ],
+    [
+      "ref.motion.spring.smooth.damping",
+      "28",
+      "default",
+      "design.justinperea.com spring smooth"
+    ],
+    [
+      "ref.motion.spring.smooth.mass",
+      "1",
+      "default",
+      "design.justinperea.com spring smooth"
+    ],
+    [
+      "ref.motion.spring.quick.stiffness",
+      "300",
+      "default",
+      "design.justinperea.com spring quick"
+    ],
+    [
+      "ref.motion.spring.quick.damping",
+      "30",
+      "default",
+      "design.justinperea.com spring quick"
+    ],
+    [
+      "ref.motion.spring.quick.mass",
+      "0.8",
+      "default",
+      "design.justinperea.com spring quick"
+    ],
+    [
+      "ref.motion.spring.snap.stiffness",
+      "420",
+      "default",
+      "design.justinperea.com spring snap"
+    ],
+    [
+      "ref.motion.spring.snap.damping",
+      "32",
+      "default",
+      "design.justinperea.com spring snap"
+    ],
+    [
+      "ref.motion.spring.snap.mass",
+      "0.6",
+      "default",
+      "design.justinperea.com spring snap"
+    ],
+    [
+      "ref.motion.duration.fast",
+      "{\"value\":150,\"unit\":\"ms\"}",
+      "default",
+      "default duration 150ms"
+    ],
+    [
+      "ref.motion.duration.normal",
+      "{\"value\":250,\"unit\":\"ms\"}",
+      "default",
+      "default duration 250ms"
+    ],
+    [
+      "ref.motion.easing.standard",
+      "[0,0,0.58,1]",
+      "default",
+      "default easing ease-out"
+    ],
+    [
+      "semantic.light.bg.canvas",
+      "\"{ref.color.neutral.100}\"",
+      "measured",
+      "semantic color bg.canvas"
+    ],
+    [
+      "semantic.light.bg.surface",
+      "\"{ref.color.neutral.100}\"",
+      "measured",
+      "semantic color bg.surface"
+    ],
+    [
+      "semantic.light.bg.subtle",
+      "\"{ref.color.neutral.100}\"",
+      "measured",
+      "semantic color bg.subtle"
+    ],
+    [
+      "semantic.light.fg.primary",
+      "\"{ref.color.neutral.900}\"",
+      "measured",
+      "semantic color fg.primary"
+    ],
+    [
+      "semantic.light.fg.muted",
+      "\"{ref.color.neutral.600}\"",
+      "measured",
+      "semantic color fg.muted"
+    ],
+    [
+      "semantic.light.border.default",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6501,0.0046,271.34],\"hex\":\"#8e8f92\"}",
+      "derived",
+      "repaired for WCAG AA from #dbdcdf"
+    ],
+    [
+      "semantic.light.border.strong",
+      "\"{ref.color.neutral.500}\"",
+      "derived",
+      "aliases ref.color.neutral.500, a derived ramp step"
+    ],
+    [
+      "semantic.light.accent.primary",
+      "\"{ref.color.accent.600}\"",
+      "measured",
+      "semantic color accent.primary"
+    ],
+    [
+      "semantic.light.accent.on-primary",
+      "\"{ref.color.neutral.100}\"",
+      "measured",
+      "semantic color accent.on-primary"
+    ],
+    [
+      "semantic.light.accent.subtle",
+      "\"{ref.color.accent.50}\"",
+      "derived",
+      "aliases ref.color.accent.50, a derived ramp step"
+    ],
+    [
+      "semantic.light.status.danger.fg",
+      "\"{ref.color.danger.fg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.danger.bg",
+      "\"{ref.color.danger.bg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.danger.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6402,0.0799,24.52],\"hex\":\"#b87974\"}",
+      "derived",
+      "repaired for WCAG AA from #e6a49e"
+    ],
+    [
+      "semantic.light.status.warning.fg",
+      "\"{ref.color.warning.fg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.warning.bg",
+      "\"{ref.color.warning.bg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.warning.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6352,0.0806,75.86],\"hex\":\"#a78451\"}",
+      "derived",
+      "repaired for WCAG AA from #d6b17d"
+    ],
+    [
+      "semantic.light.status.success.fg",
+      "\"{ref.color.success.fg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.success.bg",
+      "\"{ref.color.success.bg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.success.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6299,0.0795,150.52],\"hex\":\"#659770\"}",
+      "derived",
+      "repaired for WCAG AA from #93c69d"
+    ],
+    [
+      "semantic.light.status.info.fg",
+      "\"{ref.color.info.fg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.info.bg",
+      "\"{ref.color.info.bg}\"",
+      "derived",
+      "fixed status hue with measured accent chroma"
+    ],
+    [
+      "semantic.light.status.info.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6344,0.0793,254.39],\"hex\":\"#698dba\"}",
+      "derived",
+      "repaired for WCAG AA from #95baea"
+    ],
+    [
+      "semantic.light.disabled.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5497,0.0207,272.09],\"hex\":\"#6d717e\"}",
+      "derived",
+      "repaired for WCAG AA from #818693"
+    ],
+    [
+      "semantic.light.disabled.bg",
+      "\"{ref.color.neutral.100}\"",
+      "measured",
+      "semantic color disabled.bg"
+    ],
+    [
+      "semantic.light.disabled.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6501,0.0046,271.34],\"hex\":\"#8e8f92\"}",
+      "derived",
+      "repaired for WCAG AA from #dbdcdf"
+    ],
+    [
+      "semantic.light.focus.ring",
+      "\"{ref.color.accent.600}\"",
+      "measured",
+      "semantic color focus.ring"
+    ],
+    [
+      "semantic.dark.bg.canvas",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1395,0.0048,262.8],\"hex\":\"#08090b\"}",
+      "derived",
+      "elevation band for bg.canvas"
+    ],
+    [
+      "semantic.dark.bg.surface",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.191,0.0043,264.47],\"hex\":\"#131416\"}",
+      "derived",
+      "elevation band for bg.surface"
+    ],
+    [
+      "semantic.dark.bg.subtle",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.239,0.0041,264.49],\"hex\":\"#1e1f21\"}",
+      "derived",
+      "elevation band for bg.subtle"
+    ],
+    [
+      "semantic.dark.fg.primary",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9492,0.0042,271.37],\"hex\":\"#edeef1\"}",
+      "derived",
+      "elevation band for fg.primary"
+    ],
+    [
+      "semantic.dark.fg.muted",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7188,0.0045,271.35],\"hex\":\"#a3a4a7\"}",
+      "derived",
+      "elevation band for fg.muted"
+    ],
+    [
+      "semantic.dark.border.default",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4998,0.0049,271.32],\"hex\":\"#626366\"}",
+      "derived",
+      "elevation band for border.default"
+    ],
+    [
+      "semantic.dark.border.strong",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5206,0.0034,264.53],\"hex\":\"#68696b\"}",
+      "derived",
+      "elevation band for border.strong"
+    ],
+    [
+      "semantic.dark.accent.primary",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6754,0.1711,263.07],\"hex\":\"#5d92ff\"}",
+      "derived",
+      "elevation band for accent.primary"
+    ],
+    [
+      "semantic.dark.accent.on-primary",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1593,0.0111,267.98],\"hex\":\"#0b0d12\"}",
+      "derived",
+      "elevation band for accent.on-primary"
+    ],
+    [
+      "semantic.dark.accent.subtle",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.2391,0.0507,264.89],\"hex\":\"#131e37\"}",
+      "derived",
+      "elevation band for accent.subtle"
+    ],
+    [
+      "semantic.dark.status.danger.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7721,0.1341,25.02],\"hex\":\"#ff9189\"}",
+      "derived",
+      "elevation band for status.danger.fg"
+    ],
+    [
+      "semantic.dark.status.danger.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.2002,0.0506,24.64],\"hex\":\"#290b0a\"}",
+      "derived",
+      "elevation band for status.danger.bg"
+    ],
+    [
+      "semantic.dark.status.danger.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5056,0.08,25.44],\"hex\":\"#8d524d\"}",
+      "derived",
+      "elevation band for status.danger.border"
+    ],
+    [
+      "semantic.dark.status.warning.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7798,0.1397,74.96],\"hex\":\"#eba941\"}",
+      "derived",
+      "elevation band for status.warning.fg"
+    ],
+    [
+      "semantic.dark.status.warning.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.2016,0.044,68.97],\"hex\":\"#231200\"}",
+      "derived",
+      "elevation band for status.warning.bg"
+    ],
+    [
+      "semantic.dark.status.warning.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5054,0.0802,75.98],\"hex\":\"#7f5e2b\"}",
+      "derived",
+      "elevation band for status.warning.border"
+    ],
+    [
+      "semantic.dark.status.success.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7796,0.1391,150.15],\"hex\":\"#6fd087\"}",
+      "derived",
+      "elevation band for status.success.fg"
+    ],
+    [
+      "semantic.dark.status.success.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1997,0.0501,150.34],\"hex\":\"#021c09\"}",
+      "derived",
+      "elevation band for status.success.bg"
+    ],
+    [
+      "semantic.dark.status.success.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4933,0.0792,150.06],\"hex\":\"#3e6e49\"}",
+      "derived",
+      "elevation band for status.success.border"
+    ],
+    [
+      "semantic.dark.status.info.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.7718,0.1208,250.31],\"hex\":\"#77baff\"}",
+      "derived",
+      "elevation band for status.info.fg"
+    ],
+    [
+      "semantic.dark.status.info.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1995,0.0502,255.12],\"hex\":\"#05162c\"}",
+      "derived",
+      "elevation band for status.info.bg"
+    ],
+    [
+      "semantic.dark.status.info.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5,0.0797,254.83],\"hex\":\"#436590\"}",
+      "derived",
+      "elevation band for status.info.border"
+    ],
+    [
+      "semantic.dark.disabled.fg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5794,0.008,268.5],\"hex\":\"#787a7f\"}",
+      "derived",
+      "elevation band for disabled.fg"
+    ],
+    [
+      "semantic.dark.disabled.bg",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.1598,0.0086,274.31],\"hex\":\"#0c0d11\"}",
+      "derived",
+      "elevation band for disabled.bg"
+    ],
+    [
+      "semantic.dark.disabled.border",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.4828,0.008,277.03],\"hex\":\"#5d5e63\"}",
+      "derived",
+      "elevation band for disabled.border"
+    ],
+    [
+      "semantic.dark.focus.ring",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.6754,0.1711,263.07],\"hex\":\"#5d92ff\"}",
+      "derived",
+      "elevation band for focus.ring"
+    ],
+    [
+      "component.button.height.md",
+      "{\"value\":49,\"unit\":\"px\"}",
+      "measured",
+      "button box height 49px"
+    ],
+    [
+      "component.button.height.sm",
+      "{\"value\":45,\"unit\":\"px\"}",
+      "derived",
+      "measured medium height 49px minus 4px"
+    ],
+    [
+      "component.button.line-height",
+      "{\"value\":20,\"unit\":\"px\"}",
+      "default",
+      "default line-height 20px"
+    ],
+    [
+      "component.button.padding-inline.md",
+      "{\"value\":24,\"unit\":\"px\"}",
+      "measured",
+      "button padding \"20px 24px\""
+    ],
+    [
+      "component.button.padding-block.md",
+      "{\"value\":20,\"unit\":\"px\"}",
+      "measured",
+      "button padding \"20px 24px\""
+    ],
+    [
+      "component.button.radius",
+      "{\"value\":8,\"unit\":\"px\"}",
+      "measured",
+      "button border-radius 8px"
+    ],
+    [
+      "component.button.fill.primary",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.5032,0.204,264.07],\"hex\":\"#2456d6\"}",
+      "measured",
+      "button background #2456d6"
+    ],
+    [
+      "component.button.text.primary",
+      "{\"colorSpace\":\"oklch\",\"components\":[1,0,0],\"hex\":\"#ffffff\"}",
+      "measured",
+      "button color #ffffff"
+    ],
+    [
+      "component.input.height",
+      "{\"value\":36,\"unit\":\"px\"}",
+      "default",
+      "default input height 36px"
+    ],
+    [
+      "component.input.padding-inline",
+      "{\"value\":12,\"unit\":\"px\"}",
+      "default",
+      "default input padding 12px"
+    ],
+    [
+      "component.input.radius",
+      "{\"value\":4,\"unit\":\"px\"}",
+      "default",
+      "default input radius 4px"
+    ],
+    [
+      "component.badge.padding-inline",
+      "{\"value\":16,\"unit\":\"px\"}",
+      "measured",
+      "badge padding \"13px 16px\""
+    ],
+    [
+      "component.badge.radius",
+      "{\"value\":16,\"unit\":\"px\"}",
+      "measured",
+      "badge border-radius 16px"
+    ],
+    [
+      "component.badge.fill.danger",
+      "{\"colorSpace\":\"oklch\",\"components\":[0.9501,0.0236,262.1],\"hex\":\"#e6efff\"}",
+      "measured",
+      "badge background #e6efff"
+    ],
+    [
+      "component.table.row-height",
+      "{\"value\":45,\"unit\":\"px\"}",
+      "derived",
+      "spacing scale, no table measured"
+    ],
+    [
+      "component.card.padding",
+      "{\"value\":24,\"unit\":\"px\"}",
+      "derived",
+      "spacing scale, no card measured"
+    ]
+  ]
+}

@@ -13,7 +13,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractImage } from "../generator/image.ts";
+import { PNG } from "pngjs";
+import { extractImage, readImage, type Region } from "../generator/image.ts";
+import { flattenTokens as flat2 } from "../generator/contract/tokens.ts";
 import { normalize, oklchOf, type Signal } from "../generator/normalize.ts";
 import { tokensToCss } from "../generator/tokens-css.ts";
 import { mapTokensToDesignMd } from "../generator/design-md.ts";
@@ -39,7 +41,8 @@ async function main() {
   const dir = join(OUT, slug);
   mkdirSync(dir, { recursive: true });
 
-  const result = extractImage(file);
+  const scale = Number(arg("--scale") ?? "1") || 1;
+  const result = extractImage(file, { scale });
   const motionPath = arg("--motion");
   const motion = motionPath ? JSON.parse(readFileSync(motionPath, "utf8")) : undefined;
   const visionPath = arg("--vision");
@@ -50,6 +53,53 @@ async function main() {
   writeFileSync(join(dir, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
   writeFileSync(join(dir, "tokens.css"), tokensToCss(tokens));
   writeFileSync(join(dir, "DESIGN.md"), mapTokensToDesignMd(tokens, { name: label, sourceLabel: `${label} (${basename(file)})` }));
+
+  // Crops: one PNG per measured region, so the report can show where each
+  // component token came from.
+  const cropsDir = join(dir, "crops");
+  mkdirSync(cropsDir, { recursive: true });
+  const cropFiles: { region: number; kind: string; file: string }[] = [];
+  {
+    const png = readImage(file); // the source may be a JPEG; readImage converts it
+    (result.regions ?? []).forEach((r: Region, i: number) => {
+      const pad = 8;
+      const x0 = Math.max(0, r.x - pad), y0 = Math.max(0, r.y - pad);
+      const x1 = Math.min(png.width - 1, r.x + r.w + pad), y1 = Math.min(png.height - 1, r.y + r.h + pad);
+      const crop = new PNG({ width: x1 - x0 + 1, height: y1 - y0 + 1 });
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const src = (png.width * y + x) << 2, dst = (crop.width * (y - y0) + (x - x0)) << 2;
+        for (let k = 0; k < 4; k++) crop.data[dst + k] = png.data[src + k];
+      }
+      const f = `${String(i).padStart(2, "0")}-${r.kind}.png`;
+      writeFileSync(join(cropsDir, f), PNG.sync.write(crop));
+      cropFiles.push({ region: i, kind: r.kind, file: `crops/${f}` });
+    });
+  }
+
+  // Report: every token next to the crop it came from.
+  {
+    const rows: string[] = [];
+    for (const [path, t] of flat2(tokens)) {
+      const ext = (t.$extensions ?? {})["com.justinperea.dextractor"] ?? {};
+      const value = typeof t.$value === "string" ? t.$value : JSON.stringify(t.$value);
+      const prov = (ext.provenance ?? []).map((p: { source?: string; evidence?: string }) => `${p.source ?? ""}: ${p.evidence ?? ""}`).join(" · ");
+      rows.push(`<tr><td><code>${path}</code></td><td><code>${value.replace(/</g, "&lt;")}</code></td><td>${ext.reason_kind ?? "?"}</td><td>${String(prov).replace(/</g, "&lt;")}</td></tr>`);
+    }
+    const regionRows = (result.regions ?? []).map((r: Region, i: number) => {
+      const crop = cropFiles.find((c) => c.region === i);
+      return `<tr><td>#${i} ${r.kind}</td><td><code>${r.color}</code></td><td>${r.x},${r.y} ${r.w}x${r.h}</td><td>${r.radiusPx ?? "—"}</td><td>${r.textBands.length} text band(s)</td><td>${r.shadowPx ? `shadow ${r.shadowPx}px` : "—"}</td><td>${crop ? `<img src="${crop.file}" width="160">` : ""}</td></tr>`;
+    });
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${label} — extracted tokens</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:22px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:6px 8px 6px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.kind{text-transform:uppercase;font:600 10px/1 ui-monospace,monospace;letter-spacing:.05em;color:rgba(23,24,28,.55)}img{border-radius:6px;border:1px solid rgba(23,24,28,.12)}</style></head><body>
+<h1>${label} — extracted tokens</h1>
+<p>Source image <code>${basename(file)}</code> (${result.meta.width}x${result.meta.height}, scale ${scale}). Measured from pixels: ${result.meta.clusters} colour clusters, ${result.meta.regions ?? 0} regions, ${result.meta.gaps ?? 0} gap values, ${result.meta.shadows ?? 0} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands. Abstained (needs a vision pass): ${result.meta.abstained.join(", ")}.</p>
+<h2>Regions and their crops</h2>
+<table><thead><tr><th>Region</th><th>Colour</th><th>BBox (image px)</th><th>Corner radius (px)</th><th>Text</th><th>Shadow</th><th>Crop</th></tr></thead><tbody>${regionRows.join("")}</tbody></table>
+<h2>Tokens (${rows.length})</h2>
+<table><thead><tr><th>Token</th><th>Value</th><th>Kind</th><th>Provenance</th></tr></thead><tbody>${rows.join("")}</tbody></table>
+</body></html>`;
+    writeFileSync(join(dir, "report.html"), html);
+  }
 
   const flat = flattenTokens(tokens);
   const byTier = (t: string) => [...flat.keys()].filter((p) => p.startsWith(t + ".")).length;
@@ -68,6 +118,11 @@ async function main() {
     clusters: result.meta.clusters,
     sampled: result.meta.sampled,
     abstained: result.meta.abstained,
+    regions: result.meta.regions,
+    gaps: result.meta.gaps,
+    shadows: result.meta.shadows,
+    scale,
+    crops: cropFiles,
     dominantFill: dominant,
     polarity,
     tokenCounts: { total: flat.size, ref: byTier("ref"), semantic: byTier("semantic"), component: byTier("component"), colors: [...flat.values()].filter((t) => t.$type === "color").length },
@@ -75,7 +130,9 @@ async function main() {
   }, null, 2) + "\n");
 
   console.log(`${slug}: ${flat.size} tokens (${stats.measured} measured, ${stats.derived} derived, ${stats.default} default) from ${result.meta.clusters} colour clusters, ${polarity}, ${((Date.now() - started) / 1000).toFixed(2)}s`);
+  console.log(`  measured  ${result.meta.regions ?? 0} regions (corner radii ${(result.regions ?? []).filter((r) => (r.radiusPx ?? 0) > 0).map((r) => r.radiusPx).join(", ") || "none"} px), ${(result.meta.gaps ?? 0)} gap values, ${(result.meta.shadows ?? 0)} shadow${(result.meta.shadows ?? 0) === 1 ? "" : "s"}, ${(result.textBands ?? []).length} text-line bands`);
   console.log(`  abstained: ${result.meta.abstained.join(", ")}${vision ? " (filled by the vision read, marked inferred)" : " (defaults, marked default)"}`);
+  console.log(`  report    ${join(dir, "report.html")} (${cropFiles.length} crops)`);
 }
 
 main().catch((err) => {
