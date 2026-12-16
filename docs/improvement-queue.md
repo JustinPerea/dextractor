@@ -316,3 +316,9 @@ Skipped as instructed: the 98-tile motion column, authenticated extraction, the 
 ## Round 31 (Dec 15): a second outside library, Radix Themes (MIT)
 
 Radix Themes 3.3.0 mounted in nine rows (Button, TextField, Checkbox, Switch, Badge, Tabs, Card, Table, composed EmptyState); Select is not mounted because Radix positions its open list with viewport coordinates outside its tile, and the README says so. Scored against justinperea.com: 79 of 85 red, healed through the gate to 85 of 85 green (total 0), including our own Select's rtl patch. Patch hygiene clean (no doubled selectors, rt- classes, position selectors or line-height: normal; only layout zeroes and 100%). `npm run demo:radix` replays it with no model; `check:judge` runs 11 steps. Log `adapter/radix.json`.
+
+## Round 32 (Dec 15): the ninth trial, the two-library story, the overview page
+
+1. Ninth trial: both replays matched the docs; fixed four stumbles (Results table Log column with working links; gate suite re-run and saved as `gate-suite-58.txt`; Mantine patch counts explained; unused `radix/Select/` folder removed).
+2. README Results and adapter section rewritten around the two-library table (Mantine 71 of 85 with the Badge reason; Radix 85 of 85; why Radix Select is not mounted). Overview page updated and deployed (https://reviews.justinperea.com/dextractor/overview/).
+3. Rerank of what needs nothing from Justin: (1) a third adapter (Chakra UI, Emotion) from the contract alone, two rounds, risk it fails single-class hygiene; (2) the 98-tile motion column, renumbers every published figure, a Sunday-stop decision. Not started this round (two-round piece, cannot land green in this round's remainder). If no round comes before Sunday 2 PM ET, cut the motion column and the Chakra adapter.

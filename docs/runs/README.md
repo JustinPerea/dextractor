@@ -51,9 +51,9 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 | stripe.com to vercel.com | 84 of 85 carried, one patch to 85 | `2026-12-15/known-sites/` |
 | Mantine on the grid, five rows (round 25) | 53 of 85 red against 15; unmapped rows unchanged (its label-contrast finding was Mantine's default blue, corrected in round 26) | `2026-12-15/adapter/mantine-piece1.json` |
 | Mantine on the grid, all ten rows (round 26) | 85 of 85 red, total 1,073 against 536; remaining hard findings are Mantine's design | `2026-12-15/adapter/mantine-piece2.json` |
-| Mantine healed (round 27) | 85 red to 71 of 85 green, total 28; 20 accepted, 11 refused; Badge not healed (Mantine's type, G5) | `2026-12-15/adapter/mantine-piece3.json` |
+| Mantine healed (round 27) | 85 red to 71 of 85 green, total 28; 20 accepted, 11 refused (an earlier run, superseded by rounds 28 and 29); Badge not healed (Mantine's type, G5) | `2026-12-15/adapter/mantine-piece3.json` |
 | Radix Themes (MIT) mounted in nine rows and healed (round 31) | 79 of 85 red to 85 of 85 green; Select not mounted (Radix positions its list outside its tile); `demo:radix` replays it | `2026-12-15/adapter/radix.json`, `adapter/radix-healed/` |
-| G4 scopes the screens; Mantine re-healed under it (round 29) | 13 accepted, 3 refused (orders@w320), same 71 of 85 green; our heal 6 of 6; `demo:mantine` replays it | `2026-12-15/adapter/gate-screens.json` |
+| G4 scopes the screens; Mantine re-healed under it (round 29, the run behind the README's Mantine row) | 13 accepted, 3 refused (orders@w320), 71 of 85 green; the replay submits the 10 changed look files; our heal 6 of 6 | `2026-12-15/adapter/gate-screens.json` |
 | Mantine re-healed with clean patches (round 28) | 85 red to 71 of 85 green, total 28; 12 accepted patches in the final files, 0 refused; no doubled selectors, literals or generated class names; PR #3 on the demo repo | `2026-12-15/adapter/mantine-cleanup.json`, `adapter/mantine-healed/` |
 
 ## Known sites, second round
@@ -66,7 +66,7 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 
 ## The gate
 
-`2026-12-15/gate-suite-51.txt`: the adversarial suite, 51 cases.
+`2026-12-15/gate-suite-58.txt`: the adversarial suite, 58 cases (the anti-cheat cases, the G4 screen-scope fixtures and the live tool checks). `2026-12-15/gate-suite-51.txt` is the earlier 51-case run from before the adapter and G4 additions.
 
 ## What is not logged here
 
