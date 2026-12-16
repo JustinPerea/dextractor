@@ -1,0 +1,37 @@
+{
+  "what": "A team's own Storybook folder mapped to the grid rows with npm run adapter -- storybook <dir> and mounted with npm run adapter -- mount storybook (round 45, piece e)",
+  "at": "2026-12-16T09:19:37.154Z",
+  "folder": "spec/fixtures/storybook-custom (one CSF3 story, rc-switch 4.1.0 MIT, Switch row)",
+  "manifest": {
+    "storybook": true,
+    "rows": {
+      "Switch": "Switch"
+    },
+    "stories": {
+      "Switch": {
+        "file": "../../storybook/Switch.stories.tsx",
+        "export": "Rest"
+      }
+    },
+    "rowTypes": {}
+  },
+  "pass1": {
+    "total": 85,
+    "red": 29,
+    "switchRow": {
+      "Switch@rest": 42,
+      "Switch@w320": 42,
+      "Switch@zoom200": 12,
+      "Switch@long": 42,
+      "Switch@rtl": 42,
+      "Switch@dark": 42,
+      "Switch@maxdata": 42
+    }
+  },
+  "switchRestFindings": [
+    "H7 rc-switch: hit target 44px x 22px",
+    "H6 rc-switch: focus indicator none 3px at 21.00:1",
+    "T1 rc-switch: font-size 13.33px is off the scale",
+    "T1 rc-switch: font-family arial is off the scale"
+  ]
+}

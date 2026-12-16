@@ -61,3 +61,12 @@ for (const lib of readdirSync(ADAPTERS)) {
     });
   }
 }
+
+test("storybook: the custom stories manifest is empty until a folder is mapped, and the fixture exports Rest", () => {
+  const custom = JSON.parse(readFileSync(join(ADAPTERS, "storybook", "adapter.custom.json"), "utf8")) as { rows?: Record<string, string>; stories?: Record<string, unknown> };
+  assert.deepEqual(Object.keys(custom.rows ?? {}), []);
+  assert.deepEqual(Object.keys(custom.stories ?? {}), []);
+  const fixture = readFileSync(join(root, "spec/fixtures/storybook-custom/Switch.stories.tsx"), "utf8");
+  assert.match(fixture, /export\s+const\s+Rest\b/);
+  assert.match(fixture, /from "rc-switch"/);
+});

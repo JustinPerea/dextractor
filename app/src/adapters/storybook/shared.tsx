@@ -7,7 +7,8 @@
 // forwards to its component.
 import type { ComponentType } from "react";
 import { composeStories } from "@storybook/react";
-import manifest from "./adapter.json";
+import kitManifest from "./adapter.json";
+import customManifest from "./adapter.custom.json";
 
 export type StoryRowProps = Record<string, unknown> & {
   forceState?: string;
@@ -17,16 +18,23 @@ export type StoryRowProps = Record<string, unknown> & {
 
 type StoryConfig = { file: string; export: string };
 
-// Vite loads every story module under stories/ at build time; adapter.json
-// picks the module and the export each row mounts.
-const MODULES = import.meta.glob("./stories/*.stories.tsx", { eager: true }) as Record<string, Record<string, unknown>>;
-const STORIES = ((manifest as { stories?: Record<string, StoryConfig> }).stories ?? {}) as Record<string, StoryConfig>;
+// Vite loads every story module at build time: the bundled sample kit's
+// stories under stories/, and a team's own stories folder copied into
+// app/src/storybook/ by `npm run adapter -- storybook <dir>`. The custom
+// manifest (adapter.custom.json) wins when it maps any row; otherwise the
+// bundled kit's adapter.json does.
+type Manifest = { rows?: Record<string, string>; stories?: Record<string, StoryConfig> };
+const CUSTOM = customManifest as Manifest;
+const MANIFEST = CUSTOM.rows && Object.keys(CUSTOM.rows).length ? CUSTOM : (kitManifest as Manifest);
+const MODULES = import.meta.glob(["./stories/*.stories.tsx", "../../storybook/**/*.stories.tsx"], { eager: true }) as Record<string, Record<string, unknown>>;
+const STORIES = (MANIFEST.stories ?? {}) as Record<string, StoryConfig>;
 const cache = new Map<string, ComponentType<Record<string, unknown>> | null>();
 
 function storyFor(row: string): ComponentType<Record<string, unknown>> | null {
   if (cache.has(row)) return cache.get(row)!;
   const cfg = STORIES[row];
-  const mod = cfg ? MODULES[`./${cfg.file.replace(/^\.\//, "")}`] : undefined;
+  const key = cfg ? (cfg.file.startsWith("../../storybook/") ? cfg.file : `./${cfg.file.replace(/^\.\//, "")}`) : "";
+  const mod = cfg ? MODULES[key] : undefined;
   let found: ComponentType<Record<string, unknown>> | null = null;
   if (cfg && mod) {
     const composed = composeStories(mod as never) as unknown as Record<string, ComponentType<Record<string, unknown>>>;

@@ -13,10 +13,10 @@
 // It needs a running engine (npm run engine:full) and the app (npm run dev),
 // and gh signed in for pr.
 
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { storybookRowSource, type StorybookManifest } from "../shared/storybook.ts";
 
@@ -25,8 +25,8 @@ const LIB = join(root, "app/src/generated/library");
 const E = process.env.DEX_ENGINE ?? "http://127.0.0.1:4317";
 
 const [cmd, repoDir, ...rest] = process.argv.slice(2);
-if (!cmd || !["score", "pr", "mount", "unmount"].includes(cmd)) {
-  console.error("usage: tsx scripts/adapter.ts mount <library> [Row ...]\n       tsx scripts/adapter.ts unmount\n       tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <OWNER/REPO> --branch <name> --title <title> [Component ...]");
+if (!cmd || !["score", "pr", "mount", "unmount", "storybook"].includes(cmd)) {
+  console.error("usage: tsx scripts/adapter.ts mount <library> [Row ...]\n       tsx scripts/adapter.ts unmount\n       tsx scripts/adapter.ts storybook <storiesDir> [--map map.json]   (or storybook --reset)\n       tsx scripts/adapter.ts score <repoDir> [Component ...]\n       tsx scripts/adapter.ts pr <OWNER/REPO> --branch <name> --title <title> [Component ...]");
   process.exit(2);
 }
 
@@ -53,6 +53,17 @@ if (cmd === "mount") {
   const manifestPath = join(dir, "adapter.json");
   if (!existsSync(manifestPath)) throw new Error(`no app/src/adapters/${lib}/adapter.json`);
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as StorybookManifest & { library: string; version: string; rows: Record<string, string> };
+  // The generic Storybook adapter mounts a team's own stories folder when one
+  // was mapped with `adapter -- storybook <dir>` (adapter.custom.json).
+  const customPath = join(dir, "adapter.custom.json");
+  if (manifest.storybook && existsSync(customPath)) {
+    const custom = JSON.parse(readFileSync(customPath, "utf8")) as StorybookManifest;
+    if (custom.rows && Object.keys(custom.rows).length) {
+      manifest.rows = custom.rows;
+      manifest.stories = custom.stories;
+      manifest.rowTypes = custom.rowTypes;
+    }
+  }
   const rows = rest.length ? rest : Object.keys(manifest.rows);
   for (const row of rows) {
     if (!manifest.rows[row]) throw new Error(`${lib} does not map the ${row} row (adapter.json)`);
@@ -87,6 +98,57 @@ if (cmd === "mount") {
   }
   rmSync(join(LIB, ".adapter.json"), { force: true });
   await fetch(`${E}/reload`, { method: "POST" }).catch(() => {});
+} else if (cmd === "storybook") {
+  // storybook <storiesDir> [--map map.json]: copy a team's own CSF stories
+  // folder into app/src/storybook/ and map its stories to grid rows, so
+  // `npm run adapter -- mount storybook` mounts them with no adapter module.
+  // Without --map, a file named <Row>.stories.tsx exporting Rest maps to that
+  // row. storybook --reset removes the custom folder and returns to the
+  // bundled sample kit.
+  const SB_DIR = join(root, "app/src/adapters/storybook");
+  const CUSTOM_DIR = join(root, "app/src/storybook");
+  const CUSTOM_MANIFEST = join(SB_DIR, "adapter.custom.json");
+  const kit = JSON.parse(readFileSync(join(SB_DIR, "adapter.json"), "utf8")) as { rows: Record<string, string> };
+  if (repoDir === "--reset" || rest.includes("--reset")) {
+    writeFileSync(CUSTOM_MANIFEST, JSON.stringify({ rows: {}, stories: {}, rowTypes: {} }, null, 2) + "\n");
+    rmSync(CUSTOM_DIR, { recursive: true, force: true });
+    console.log("adapter: custom stories removed; the bundled kit stories are active again");
+  } else if (!repoDir) {
+    console.error("usage: tsx scripts/adapter.ts storybook <storiesDir> [--map map.json]   (or storybook --reset)");
+    process.exit(2);
+  } else {
+    const from = resolve(repoDir);
+    if (!existsSync(from) || !statSync(from).isDirectory()) throw new Error(`no such stories folder: ${from}`);
+    rmSync(CUSTOM_DIR, { recursive: true, force: true });
+    cpSync(from, CUSTOM_DIR, { recursive: true });
+    const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+    const files = walk(CUSTOM_DIR).map((f) => relative(CUSTOM_DIR, f).split("\\").join("/")).filter((f) => /\.stories\.tsx?$/.test(f));
+    const mapping: Record<string, { file: string; export: string }> = {};
+    const mapArg = arg("--map");
+    if (mapArg) {
+      const raw = JSON.parse(readFileSync(resolve(mapArg), "utf8")) as Record<string, string | { file: string; export?: string }>;
+      for (const [row, v] of Object.entries(raw)) mapping[row] = typeof v === "string" ? { file: v, export: "Rest" } : { file: v.file, export: v.export ?? "Rest" };
+    } else {
+      for (const row of Object.keys(kit.rows)) {
+        const hit = files.find((f) => basename(f).toLowerCase() === `${row.toLowerCase()}.stories.tsx` || basename(f).toLowerCase() === `${row.toLowerCase()}.stories.ts`);
+        if (hit) mapping[row] = { file: hit, export: "Rest" };
+      }
+    }
+    for (const [row, cfg] of Object.entries(mapping)) {
+      if (!files.includes(cfg.file)) throw new Error(`${row}: story file ${cfg.file} is not in ${repoDir}`);
+      const look = join(SB_DIR, row, "look.module.css");
+      if (!existsSync(look)) {
+        mkdirSync(join(SB_DIR, row), { recursive: true });
+        writeFileSync(look, `/* ${row} from your own Storybook folder, mounted by the generic Storybook adapter.\n   The heal fills these part classes with reference tokens. */\n.root {\n}\n`);
+      }
+    }
+    const rows = Object.fromEntries(Object.keys(mapping).map((r) => [r, r]));
+    const stories = Object.fromEntries(Object.entries(mapping).map(([r, c]) => [r, { file: `../../storybook/${c.file}`, export: c.export }]));
+    writeFileSync(CUSTOM_MANIFEST, JSON.stringify({ storybook: true, rows, stories, rowTypes: {} }, null, 2) + "\n");
+    console.log(`adapter: ${Object.keys(rows).length} row(s) mapped from ${repoDir} into app/src/storybook: ${Object.keys(rows).join(", ") || "(none)"}`);
+    if (!Object.keys(rows).length) console.log("         no story matched a row name; pass --map map.json with { \"Row\": { \"file\": \"X.stories.tsx\", \"export\": \"Rest\" } }");
+    else console.log("         next: npm run adapter -- mount storybook, then score on the grid or run npm run check:storybook-custom");
+  }
 } else if (cmd === "score") {
   const names = components.length ? components : ["Button"];
   for (const name of names) {

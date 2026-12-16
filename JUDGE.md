@@ -43,7 +43,7 @@ Then build and score any extraction the way the engine does: `npm run generate:l
 
 - A bounded crawl reads the start page plus up to three same-origin links that robots.txt allows: `npm run crawl:site -- https://vercel.com/ vercel-crawl --pages 4`.
 - `npm run adapter -- score <dir>` scores a team's own look file on the grid; `npm run adapter -- pr <owner/repo>` opens a pull request with the healed file.
-- `npm run adapter -- mount storybook` mounts all ten Storybook stories of a bundled sample kit through the generic Storybook adapter (`app/src/adapters/storybook/`, Storybook's portable stories API); `npm run check:storybook` scores them at pass 1 (85 red of 85) and restores the tree, and `npm run demo:storybook` replays the healed look files through the gate (10 accepted, 0 refused, 85 of 85).
+- `npm run adapter -- mount storybook` mounts all ten Storybook stories of a bundled sample kit through the generic Storybook adapter (`app/src/adapters/storybook/`, Storybook's portable stories API); `npm run check:storybook` scores them at pass 1 (85 red of 85) and restores the tree, and `npm run demo:storybook` replays the healed look files through the gate (10 accepted, 0 refused, 85 of 85). A team's own stories folder goes in with `npm run adapter -- storybook <dir>` (then `mount storybook`); `npm run check:storybook-custom` maps a bundled fixture (one rc-switch story, Switch row), scores it (42 at rest, 12 at 200% zoom) and resets to the bundled kit.
 - `npm run adapter -- mount mantine` puts Mantine (MIT) in all ten rows and the grid scores it against the same tokens; `npm run adapter -- unmount` puts our rows back.
 - `npm run adapter -- mount radix` puts Radix Themes (MIT) in nine rows (our Select keeps the tenth: Radix positions its open list outside its tile); `npm run demo:radix` replays its healed patches through the gate with no model, 85 of 85 green.
 - `npm run adapter -- mount chakra` puts Chakra UI (MIT) in all ten rows; `npm run demo:chakra` replays its healed patches through the gate with no model, 85 of 85 green (from 85 of 85 red). A heal through the gate took Mantine from 85 red to 71 of 85 green; Badge's 11 px, 700-weight type is Mantine's design and the gate will not change a component's type (`docs/runs/2026-12-15/adapter/mantine-cleanup.json`), so `policy.json` marks those 14 tiles accepted instead of red ([grid screenshot](docs/runs/2026-12-16/policy-mantine/grid.png)). The healed library is pull request #3 on the private demo repository.
@@ -59,7 +59,7 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 ```sh
 npm test                    # 217 tests
 npm run check:judge -- --core  # the judge path in a scratch clone in about three minutes plus npm install, as a pass/fail table (11 steps: clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, npm run demo)
-npm run check:judge -- --remote # the full 16-step table, including every heal replay and the token-regression pairs (about 13 minutes)
+npm run check:judge -- --remote # the full 17-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 15 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
 npm run check:motion        # every transition names the motion tokens, not a literal
@@ -68,6 +68,7 @@ npm run check:screens       # the two screens use only library parts
 npm run check:roundtrip     # the MCP adapter reaches the engine
 npm run check:storybook     # the generic Storybook adapter mounts all ten stories and scores pass 1
 npm run check:replay        # the Replay heal button on the grid page turns 15 red tiles to 85 of 85 green through the gate
+npm run check:storybook-custom  # a team's own Storybook folder mapped to the grid rows, scored, and reset
 npm run policy -- check     # validates policy.json and lists the tiles the current grid feed accepts
 ```
 

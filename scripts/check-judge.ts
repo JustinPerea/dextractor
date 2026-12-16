@@ -73,6 +73,7 @@ try {
     run("check:storybook (generic Storybook adapter)", "npm", ["run", "check:storybook"], noKeys);
     run("check:replay (Replay heal button)", "npm", ["run", "check:replay"], noKeys);
     if (!core) run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
+    if (!core) run("check:storybook-custom (bring your own stories folder)", "npm", ["run", "check:storybook-custom"], noKeys);
 
     // The token gate: the bundled passing pair must exit 0, and the bundled
     // regressed pair (body size 16px -> 15px) must exit 1 naming the tiles and
