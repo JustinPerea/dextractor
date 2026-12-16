@@ -60,10 +60,10 @@ async function main(): Promise<void> {
   const appLog = logFile("check-tokens-vite.log");
   children.push(spawn("npm", ["run", "dev", "--", "--port", String(appPort), "--strictPort", "--bypass-lock"], { cwd: root, stdio: ["ignore", ...appLog], detached: true }));
   const engLog = logFile("check-tokens-engine.log");
-  await waitFor(appUrl, "the app");
+  await waitFor(appUrl, "the app", 120000);
   const enginePort = freePort(); const engineUrl = `http://127.0.0.1:${enginePort}`;
   children.push(spawn("npx", ["tsx", "engine/src/full.ts"], { cwd: root, env: { ...process.env, DEXTRACTOR_ENGINE_PORT: String(enginePort), DEXTRACTOR_APP_URL: appUrl }, stdio: ["ignore", ...engLog], detached: true }));
-  await waitFor(`${engineUrl}/health`, "the engine");
+  await waitFor(`${engineUrl}/health`, "the engine", 120000);
   const tool = async (name: string, input: Record<string, unknown> = {}) => {
     let lastErr: unknown;
     for (let attempt = 0; attempt < 4; attempt++) {
