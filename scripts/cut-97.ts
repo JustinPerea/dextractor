@@ -31,7 +31,9 @@ const draft = new Function("END_CARD", `return ${listSrc};`)(END_CARD) as Seg[];
 
 // Approved text changes (Justin, Dec 16).
 const APPROVED_END_CARD_HTML = END_CARD.html
-  .replace("all 70 fixer turns went to DeepSeek V4.1 Flash on Ultra-fast", "all 29 fixer turns went to DeepSeek V4.1 Flash on Ultra-fast")
+  // Justin, Dec 16: keep the live 97-tile take and reword the DeepSeek lines to
+  // what it shows (Nexus Auto routed all 25 fixer turns, this run to Claude Opus).
+  .replace("In the heal you just saw, all 70 fixer turns went to DeepSeek V4.1 Flash on Ultra-fast.", "In the heal you just saw, Nexus Auto routed all 25 fixer turns, this run to Claude Opus.")
   .replace("My 32 planning turns stayed on Claude Opus", "My 224 planning messages stayed on Claude Opus");
 
 // Re-filmed takes on the 97-tile grid (film mode: the same framing as the
@@ -56,6 +58,7 @@ const HEAL_CORNER: Record<string, string> = { "12": "real time · not sped up", 
 const FORCED: [string, string][] = [
   ["Under real conditions, 15 of 85 tiles fail.", "Under real conditions, 20 of 97 tiles fail."],
   ["85-tile stress grid", "97-tile stress grid"],
+  ["each fixer is a Claude Code subagent that Nexus Auto routes, here to DeepSeek V4.1 Flash on Ultra-fast.", "each fixer is a Claude Code subagent that Nexus Auto routes; in this run it routed every fixer turn to Claude Opus."],
   ["Reference B, goodmachines.ai, on a fresh pass-1 library: 14 red.", "Reference B, goodmachines.ai, on a fresh pass-1 library: 19 red."],
   ["/heal: six fixers patch the failing look files in parallel.", "/heal: seven fixers patch the failing look files in parallel."],
   ["The gate refuses what doesn't hold: a TextField fix that grew every Rest instance 18 px.", "The gate refuses what doesn't hold: a Checkbox fix with an unpaired disabled state."],
@@ -108,7 +111,7 @@ async function main() {
   const list = join(WORK, "list.txt");
   writeFileSync(list, files.map((f) => `file '${f}'`).join("\n") + "\n");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", OUT]);
-  writeFileSync(join(root, "footage/dextractor-preview-97.json"), JSON.stringify({ out: OUT, segments: manifest, approved: ["tile count 97", "224 planning messages", "29 fixer turns"], forced: FORCED, healCorner: HEAL_CORNER }, null, 2) + "\n");
+  writeFileSync(join(root, "footage/dextractor-preview-97.json"), JSON.stringify({ out: OUT, segments: manifest, approved: ["tile count 97", "224 planning messages", "end card and routing card reworded to the live take (Justin, Dec 16)", "heal captions for the live take"], forced: FORCED, healCorner: HEAL_CORNER }, null, 2) + "\n");
   const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", OUT]).toString().trim());
   console.log(`preview cut: ${OUT} · ${dur.toFixed(1)} s (planned ${total.toFixed(1)} s) · ${segs.length} segments`);
 }
