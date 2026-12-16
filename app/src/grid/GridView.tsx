@@ -78,6 +78,11 @@ function RunBar({ run, source, engine }: { run?: Run | null; source?: string; en
         <button type="button" className={styles.runBtn} onClick={start} disabled={busy}>{busy ? "Running…" : "Run"}</button>
         <span className={styles.phase} aria-live="polite">{error || (mine ? `${mine.phase}${busy ? ` · ${secs} s` : ""}` : "Type a URL and press Run.")}</span>
       </div>
+      {!mine && !error ? (
+        <p className={styles.hint}>
+          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 85 tiles from scratch — or type any public site&rsquo;s URL.
+        </p>
+      ) : null}
       {mine?.error ? (
         <p className={styles.refusal} role="status">
           <strong>Not read.</strong> {mine.error.replace(/^Stopped:s*/, "")}

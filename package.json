@@ -30,6 +30,7 @@
     "engine:full": "tsx engine/src/full.ts",
     "export": "tsx scripts/export.ts",
     "demo": "tsx scripts/demo.ts",
+    "demo:open": "tsx scripts/demo.ts --open",
     "extract:pdf": "tsx scripts/extract-pdf.ts",
     "make:brand-guide": "tsx scripts/make-brand-guide.ts",
     "record:motion": "tsx scripts/record-motion.ts",

@@ -94,6 +94,7 @@ Then:
 
 ```sh
 npm run demo            # the app and the full engine on ports of their own; prints the grid URL (15 to 30 s to start); Ctrl-C stops both and restores the generated library
+npm run demo:open       # the same, and opens the grid page in the browser (npm run demo -- --open does the same)
 npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about a minute)
 npm run demo:mantine    # an outside library: Mantine (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 71 of 85 (about a minute)
 npm run demo:radix      # a second outside library: Radix Themes (MIT) mounted in nine rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
