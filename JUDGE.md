@@ -59,7 +59,7 @@ The run logs behind the video and the page are in `docs/runs/2026-12-15/`.
 ```sh
 npm test                    # 217 tests
 npm run check:judge -- --core  # the judge path in a scratch clone in about three minutes plus npm install, as a pass/fail table (11 steps: clone, npm ci, vite build, demo:extract, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, npm run demo)
-npm run check:judge -- --remote # the full 17-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 15 minutes)
+npm run check:judge -- --remote # the full 19-step table, including every heal replay, the bring-your-own stories folder and the token-regression pairs (about 15 minutes)
 npm run check:tokens -- --base spec/fixtures/tokens-source/design-tokens.json --head spec/fixtures/tokens-source/design-tokens-regressed.json  # the token gate catches the bundled regression (exit 1)
 npm run check:determinism   # extract the same site twice; compare tokens and tiles
 npm run check:motion        # every transition names the motion tokens, not a literal

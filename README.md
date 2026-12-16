@@ -172,7 +172,7 @@ npm run grid            # score all 85 tiles, check determinism and recheck, wri
 npm run check:fixtures  # every red rule fixture fails and every green one passes
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
-npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 17 steps
+npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 19 steps
 npm run check:judge -- --core  # the fast path: the 11 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
 npm run check:determinism # extract the same site twice and compare tokens and tiles (needs npm run engine:full and npm run dev running)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
