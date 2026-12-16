@@ -46,6 +46,8 @@ const SOURCES = [
   { label: "goodmachines.ai", ref: "https://goodmachines.ai", id: "goodmachines" },
 ];
 
+const FILM = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("film") === "1";
+
 const COLUMN_LABEL: Record<string, string> = { rest: "Rest", w320: "320 px", zoom200: "200%", long: "Long", rtl: "RTL", dark: "Dark", maxdata: "Max data", motion: "Motion" };
 
 // One click starts the whole pipeline on the engine: extract, build, generate,
@@ -286,8 +288,10 @@ export function GridView() {
         </dl>
       </header>
 
-      <RunBar run={data.run} replay={data.replay} swap={data.swap} adapter={data.adapter} source={data.source} engine={data.engine?.url} />
-      <Intro />
+      {/* ?film=1 hides the Run bar and the intro panel, so a re-filmed take keeps
+          the framing of the takes the video was cut from (they predate both). */}
+      {FILM ? null : <RunBar run={data.run} replay={data.replay} swap={data.swap} adapter={data.adapter} source={data.source} engine={data.engine?.url} />}
+      {FILM ? null : <Intro />}
 
       <section className={styles.layout}>
         <div className={styles.left}>

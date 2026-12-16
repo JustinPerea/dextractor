@@ -46,7 +46,9 @@ let nexusUsage: { byModel: Record<string, { requests: number; output: number; fi
 function refreshNexus(): void {
   // Claude Code names a project's transcript folder after its cwd, with every
   // run of non-alphanumerics replaced by a dash. Derive it, never hardcode it.
-  const projectKey = root.replace(/[^a-zA-Z0-9]+/g, "-");
+  // root ends with a slash (fileURLToPath of a directory URL); Claude Code's
+  // folder name has no trailing dash, so drop the slash before deriving it.
+  const projectKey = root.replace(/\/+$/, "").replace(/[^a-zA-Z0-9]+/g, "-");
   const dir = join(process.env.HOME ?? "", ".claude-dextractor/projects", projectKey);
   let session = "";
   try { session = readdirSync(dir).filter((f) => f.endsWith(".jsonl")).map((f) => ({ f, t: statSync(join(dir, f)).mtimeMs })).sort((a, b) => b.t - a.t)[0]?.f ?? ""; } catch { return; }
