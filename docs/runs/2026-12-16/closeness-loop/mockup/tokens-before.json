@@ -1,0 +1,3546 @@
+{
+  "ref": {
+    "color": {
+      "neutral": {
+        "0": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9762,
+              0.0041,
+              271.37
+            ],
+            "hex": "#f6f7fa"
+          },
+          "$description": "Measured neutral at OKLCH lightness 0.976, used 63915 times on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette neutral #f6f7fa",
+                  "confidence": 0.8,
+                  "instances": 63915
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9762,
+              0.0041,
+              271.37
+            ],
+            "hex": "#f6f7fa"
+          },
+          "$description": "Measured neutral at OKLCH lightness 0.976, used 63915 times on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette neutral #f6f7fa",
+                  "confidence": 0.8,
+                  "instances": 63915
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9762,
+              0.0041,
+              271.37
+            ],
+            "hex": "#f6f7fa"
+          },
+          "$description": "Measured neutral at OKLCH lightness 0.976, used 63915 times on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette neutral #f6f7fa",
+                  "confidence": 0.8,
+                  "instances": 63915
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8946,
+              0.0042,
+              271.37
+            ],
+            "hex": "#dbdcdf"
+          },
+          "$description": "Neutral step 200, interpolated in OKLCH between measured neutrals to fill the ramp.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.895, c=0.004, h=271.4) from measured neutrals",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.8232,
+              0.003,
+              264.54
+            ],
+            "hex": "#c4c5c7"
+          },
+          "$description": "Neutral step 300, interpolated in OKLCH between measured neutrals to fill the ramp.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.822, c=0.004, h=271.4) from measured neutrals",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6202,
+              0.0204,
+              268.96
+            ],
+            "hex": "#818693"
+          },
+          "$description": "Neutral step 500, interpolated in OKLCH between measured neutrals to fill the ramp.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.62, c=0.02, h=267.1) from measured neutrals",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.496,
+              0.0236,
+              267.08
+            ],
+            "hex": "#5c6270"
+          },
+          "$description": "Measured neutral at OKLCH lightness 0.496, used 654 times on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette neutral #5c6270",
+                  "confidence": 0.8,
+                  "instances": 654
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4013,
+              0.0197,
+              266.06
+            ],
+            "hex": "#434853"
+          },
+          "$description": "Neutral step 700, interpolated in OKLCH between measured neutrals to fill the ramp.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.4, c=0.02, h=267.1) from measured neutrals",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2527,
+              0.0281,
+              266.45
+            ],
+            "hex": "#1c2230"
+          },
+          "$description": "Measured neutral at OKLCH lightness 0.253, used 276 times on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette neutral #1c2230",
+                  "confidence": 0.8,
+                  "instances": 276
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1786,
+              0.0217,
+              267.38
+            ],
+            "hex": "#0d111b"
+          },
+          "$description": "Neutral step 950, interpolated in OKLCH between measured neutrals to fill the ramp.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.18, c=0.02, h=266.4) from measured neutrals",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "accent": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9553,
+              0.0223,
+              248.06
+            ],
+            "hex": "#e5f2ff"
+          },
+          "$description": "Accent ramp step 50, generated from the measured accent hue 264.1.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.96, c=0.037, h=264.1) from measured accent",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7708,
+              0.1169,
+              260.47
+            ],
+            "hex": "#89b5ff"
+          },
+          "$description": "Accent ramp step 300, generated from the measured accent hue 264.1.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.78, c=0.143, h=264.1) from measured accent",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5032,
+              0.204,
+              264.07
+            ],
+            "hex": "#2456d6"
+          },
+          "$description": "Measured accent, the most chromatic high-frequency color on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "palette accent #2456d6",
+                  "confidence": 0.85,
+                  "instances": 2355
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4228,
+              0.205,
+              264.08
+            ],
+            "hex": "#0e3bbb"
+          },
+          "$description": "Accent ramp step 700, generated from the measured accent hue 264.1.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch(l=0.423, c=0.204, h=264.1) from measured accent",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "danger": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4505,
+              0.1801,
+              25.03
+            ],
+            "hex": "#a20519"
+          },
+          "$description": "Status danger fg, derived from a fixed 25° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 25° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9552,
+              0.0222,
+              27.81
+            ],
+            "hex": "#ffebe8"
+          },
+          "$description": "Status danger bg, derived from a fixed 25° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 25° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.0793,
+              24.86
+            ],
+            "hex": "#e6a49e"
+          },
+          "$description": "Status danger border, derived from a fixed 25° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 25° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "warning": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4567,
+              0.1244,
+              47.98
+            ],
+            "hex": "#8c3c00"
+          },
+          "$description": "Status warning fg, derived from a fixed 75° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 75° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.959,
+              0.0299,
+              73.9
+            ],
+            "hex": "#feefdc"
+          },
+          "$description": "Status warning bg, derived from a fixed 75° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 75° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7812,
+              0.0806,
+              75.57
+            ],
+            "hex": "#d6b17d"
+          },
+          "$description": "Status warning border, derived from a fixed 75° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 75° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "success": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4667,
+              0.1555,
+              143.14
+            ],
+            "hex": "#006e09"
+          },
+          "$description": "Status success fg, derived from a fixed 150° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 150° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9598,
+              0.0308,
+              149.82
+            ],
+            "hex": "#e4f8e7"
+          },
+          "$description": "Status success bg, derived from a fixed 150° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 150° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7796,
+              0.0789,
+              150.24
+            ],
+            "hex": "#93c69d"
+          },
+          "$description": "Status success border, derived from a fixed 150° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 150° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "info": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4561,
+              0.174,
+              258.66
+            ],
+            "hex": "#0050b5"
+          },
+          "$description": "Status info fg, derived from a fixed 255° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 255° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9573,
+              0.022,
+              243.8
+            ],
+            "hex": "#e5f3ff"
+          },
+          "$description": "Status info bg, derived from a fixed 255° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 255° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7793,
+              0.0798,
+              255.14
+            ],
+            "hex": "#95baea"
+          },
+          "$description": "Status info border, derived from a fixed 255° hue and the measured accent chroma (status colors are not classified on the source).",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "oklch with hue 255° and chroma from the accent",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "sans": {
+          "$type": "fontFamily",
+          "$value": [
+            "system-ui",
+            "sans-serif"
+          ],
+          "$description": "No non-monospace font family measured; system sans assumed.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no sans typography family in the extraction",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": [
+            "ui-monospace",
+            "monospace"
+          ],
+          "$description": "Monospace family for code and numeric cells.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "monospace is a stable default, not measured per site",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "size": {
+        "xs": {
+          "$type": "dimension",
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          },
+          "$description": "Type size xs, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 12px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          },
+          "$description": "Type size sm, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 14px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "Type size md, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 16px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": {
+            "value": 18,
+            "unit": "px"
+          },
+          "$description": "Type size lg, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 18px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Type size xl, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 20px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "2xl": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Type size 2xl, a default where the source had no matching measured size.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default size 24px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "weight": {
+        "regular": {
+          "$type": "fontWeight",
+          "$value": 400,
+          "$description": "Font weight regular, a default where the source had no matching measured weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default weight 400",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "medium": {
+          "$type": "fontWeight",
+          "$value": 500,
+          "$description": "Font weight medium, a default where the source had no matching measured weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default weight 500",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "semibold": {
+          "$type": "fontWeight",
+          "$value": 600,
+          "$description": "Font weight semibold, a default where the source had no matching measured weight.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default weight 600",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "lineHeight": {
+        "tight": {
+          "$type": "number",
+          "$value": 1.24,
+          "$description": "Tight line height, 1.24× the body ratio.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no line-height measured; 1.5 assumed",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "normal": {
+          "$type": "number",
+          "$value": 1.5,
+          "$description": "Normal line height, 1.5 where the source gave none.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "no line-height measured; 1.5 assumed",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    },
+    "space": {
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Spacing step 1, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 4px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Spacing step 2, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 8px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Spacing step 3, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 12px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Spacing step 4, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 16px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Spacing step 5, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 20px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Spacing step 6, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 24px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Spacing step 8, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default spacing 32px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Measured spacing step near 40px on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "computed spacing 40px",
+                "confidence": 0.8,
+                "instances": 1
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Corner radius sm, a default where the source had no matching measured value.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default radius 4px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Measured corner radius near 8px on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "computed border-radius 8px",
+                "confidence": 0.8
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Measured corner radius near 12px on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "computed border-radius 12px",
+                "confidence": 0.8
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "Fully rounded radius for pills and badges.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "9999px is a stable default for a pill",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "thin": {
+          "$type": "dimension",
+          "$value": {
+            "value": 1,
+            "unit": "px"
+          },
+          "$description": "Border width thin, a default where the source had no matching measured width.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default border width 1px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "thick": {
+          "$type": "dimension",
+          "$value": {
+            "value": 2,
+            "unit": "px"
+          },
+          "$description": "Border width thick, a default where the source had no matching measured width.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default border width 2px",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    },
+    "shadow": {
+      "sm": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.179,
+              0.0061,
+              285.77
+            ],
+            "hex": "#111114",
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 3,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Measured box shadow on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "computed box-shadow \"0 3px 5px rgba(17, 17, 20, 0.12)\"",
+                "confidence": 0.7
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "md": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.179,
+              0.0061,
+              285.77
+            ],
+            "hex": "#111114",
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 3,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Measured box shadow on Owned mockup (also used for the medium elevation).",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "computed box-shadow \"0 3px 5px rgba(17, 17, 20, 0.12)\"",
+                "confidence": 0.65
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      }
+    },
+    "state": {
+      "hover": {
+        "opacity": {
+          "$type": "number",
+          "$value": 0.08,
+          "$description": "State-layer opacity for hover; a standard value, not measured per site.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "state-layer opacity default",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "opacity": {
+          "$type": "number",
+          "$value": 0.12,
+          "$description": "State-layer opacity for pressed; a standard value, not measured per site.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "state-layer opacity default",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    },
+    "motion": {
+      "spring": {
+        "smooth": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 180,
+            "$description": "Spring smooth stiffness (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring smooth",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 28,
+            "$description": "Spring smooth damping (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring smooth",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 1,
+            "$description": "Spring smooth mass (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring smooth",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        },
+        "quick": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 300,
+            "$description": "Spring quick stiffness (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring quick",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Spring quick damping (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring quick",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 0.8,
+            "$description": "Spring quick mass (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring quick",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        },
+        "snap": {
+          "stiffness": {
+            "$type": "number",
+            "$value": 420,
+            "$description": "Spring snap stiffness (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring snap",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "damping": {
+            "$type": "number",
+            "$value": 32,
+            "$description": "Spring snap damping (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring snap",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          },
+          "mass": {
+            "$type": "number",
+            "$value": 0.6,
+            "$description": "Spring snap mass (default motion).",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "default",
+                    "evidence": "design.justinperea.com spring snap",
+                    "confidence": 0.4
+                  }
+                ],
+                "reason_kind": "default"
+              }
+            }
+          }
+        }
+      },
+      "duration": {
+        "fast": {
+          "$type": "duration",
+          "$value": {
+            "value": 150,
+            "unit": "ms"
+          },
+          "$description": "Fast transition duration, a default where the source gave none.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default duration 150ms",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        },
+        "normal": {
+          "$type": "duration",
+          "$value": {
+            "value": 250,
+            "unit": "ms"
+          },
+          "$description": "Normal transition duration, a default where the source gave none.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default duration 250ms",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      },
+      "easing": {
+        "standard": {
+          "$type": "cubicBezier",
+          "$value": [
+            0,
+            0,
+            0.58,
+            1
+          ],
+          "$description": "Standard easing: the CSS ease-out curve, a default where the source gave none.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "default",
+                  "evidence": "default easing ease-out",
+                  "confidence": 0.4
+                }
+              ],
+              "reason_kind": "default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "semantic": {
+    "light": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Light-mode bg.canvas.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color bg.canvas",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Light-mode bg.surface.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color bg.surface",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Light-mode bg.subtle.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color bg.subtle",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "fg": {
+        "primary": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.900}",
+          "$description": "Light-mode fg.primary.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color fg.primary",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.600}",
+          "$description": "Light-mode fg.muted.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color fg.muted",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6501,
+              0.0046,
+              271.34
+            ],
+            "hex": "#8e8f92"
+          },
+          "$description": "Light-mode border.default, repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "repaired for WCAG AA from #dbdcdf",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#dbdcdf",
+                  "to": "#8e8f92",
+                  "against": "semantic.light.bg.canvas"
+                }
+              }
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.500}",
+          "$description": "Light-mode border.strong.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "aliases ref.color.neutral.500, a derived ramp step",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "primary": {
+          "$type": "color",
+          "$value": "{ref.color.accent.600}",
+          "$description": "Light-mode accent.primary.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color accent.primary",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Light-mode accent.on-primary.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color accent.on-primary",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "text",
+              "on": [
+                "accent.primary"
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{ref.color.accent.50}",
+          "$description": "Light-mode accent.subtle.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "aliases ref.color.accent.50, a derived ramp step",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "status": {
+        "danger": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.danger.fg}",
+            "$description": "Light-mode status.danger.fg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.danger.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.danger.bg}",
+            "$description": "Light-mode status.danger.bg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.6402,
+                0.0799,
+                24.52
+              ],
+              "hex": "#b87974"
+            },
+            "$description": "Light-mode status.danger.border, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "repaired for WCAG AA from #e6a49e",
+                    "confidence": 0.6
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.danger.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#e6a49e",
+                    "to": "#b87974",
+                    "against": "semantic.light.status.danger.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "warning": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.warning.fg}",
+            "$description": "Light-mode status.warning.fg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.warning.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.warning.bg}",
+            "$description": "Light-mode status.warning.bg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.6352,
+                0.0806,
+                75.86
+              ],
+              "hex": "#a78451"
+            },
+            "$description": "Light-mode status.warning.border, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "repaired for WCAG AA from #d6b17d",
+                    "confidence": 0.6
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.warning.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#d6b17d",
+                    "to": "#a78451",
+                    "against": "semantic.light.status.warning.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "success": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.success.fg}",
+            "$description": "Light-mode status.success.fg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.success.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.success.bg}",
+            "$description": "Light-mode status.success.bg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.6299,
+                0.0795,
+                150.52
+              ],
+              "hex": "#659770"
+            },
+            "$description": "Light-mode status.success.border, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "repaired for WCAG AA from #93c69d",
+                    "confidence": 0.6
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.success.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#93c69d",
+                    "to": "#659770",
+                    "against": "semantic.light.status.success.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "info": {
+          "fg": {
+            "$type": "color",
+            "$value": "{ref.color.info.fg}",
+            "$description": "Light-mode status.info.fg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.info.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": "{ref.color.info.bg}",
+            "$description": "Light-mode status.info.bg, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "fixed status hue with measured accent chroma",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.6344,
+                0.0793,
+                254.39
+              ],
+              "hex": "#698dba"
+            },
+            "$description": "Light-mode status.info.border, a status color derived from a fixed hue and the accent.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "repaired for WCAG AA from #95baea",
+                    "confidence": 0.6
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.info.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#95baea",
+                    "to": "#698dba",
+                    "against": "semantic.light.status.info.bg"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "disabled": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5497,
+              0.0207,
+              272.09
+            ],
+            "hex": "#6d717e"
+          },
+          "$description": "Light-mode disabled.fg, repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "repaired for WCAG AA from #818693",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "disabled.bg"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#818693",
+                  "to": "#6d717e",
+                  "against": "semantic.light.disabled.bg"
+                }
+              }
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{ref.color.neutral.100}",
+          "$description": "Light-mode disabled.bg.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color disabled.bg",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "decorative"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6501,
+              0.0046,
+              271.34
+            ],
+            "hex": "#8e8f92"
+          },
+          "$description": "Light-mode disabled.border, repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "repaired for WCAG AA from #dbdcdf",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "disabled.bg"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#dbdcdf",
+                  "to": "#8e8f92",
+                  "against": "semantic.light.disabled.bg"
+                }
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$type": "color",
+          "$value": "{ref.color.accent.600}",
+          "$description": "Light-mode focus.ring.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "semantic color focus.ring",
+                  "confidence": 0.75
+                }
+              ],
+              "reason_kind": "measured",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1395,
+              0.0048,
+              262.8
+            ],
+            "hex": "#08090b"
+          },
+          "$description": "Dark-mode bg.canvas, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for bg.canvas",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "surface": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.191,
+              0.0043,
+              264.47
+            ],
+            "hex": "#131416"
+          },
+          "$description": "Dark-mode bg.surface, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for bg.surface",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.239,
+              0.0041,
+              264.49
+            ],
+            "hex": "#1e1f21"
+          },
+          "$description": "Dark-mode bg.subtle, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for bg.subtle",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "fg": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9492,
+              0.0042,
+              271.37
+            ],
+            "hex": "#edeef1"
+          },
+          "$description": "Dark-mode fg.primary, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for fg.primary",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "muted": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.7188,
+              0.0045,
+              271.35
+            ],
+            "hex": "#a3a4a7"
+          },
+          "$description": "Dark-mode fg.muted, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for fg.muted",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4998,
+              0.0049,
+              271.32
+            ],
+            "hex": "#626366"
+          },
+          "$description": "Dark-mode border.default, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for border.default",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#5c5d60",
+                  "to": "#626366",
+                  "against": "semantic.dark.bg.surface"
+                }
+              }
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5206,
+              0.0034,
+              264.53
+            ],
+            "hex": "#68696b"
+          },
+          "$description": "Dark-mode border.strong, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for border.strong",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6754,
+              0.1711,
+              263.07
+            ],
+            "hex": "#5d92ff"
+          },
+          "$description": "Dark-mode accent.primary, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for accent.primary",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1593,
+              0.0111,
+              267.98
+            ],
+            "hex": "#0b0d12"
+          },
+          "$description": "Dark-mode accent.on-primary, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for accent.on-primary",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "accent.primary"
+              ]
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2391,
+              0.0507,
+              264.89
+            ],
+            "hex": "#131e37"
+          },
+          "$description": "Dark-mode accent.subtle, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for accent.subtle",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        }
+      },
+      "status": {
+        "danger": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.7721,
+                0.1341,
+                25.02
+              ],
+              "hex": "#ff9189"
+            },
+            "$description": "Dark-mode status.danger.fg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.danger.fg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.danger.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2002,
+                0.0506,
+                24.64
+              ],
+              "hex": "#290b0a"
+            },
+            "$description": "Dark-mode status.danger.bg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.danger.bg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.5056,
+                0.08,
+                25.44
+              ],
+              "hex": "#8d524d"
+            },
+            "$description": "Dark-mode status.danger.border, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.danger.border",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.danger.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#733a36",
+                    "to": "#8d524d",
+                    "against": "semantic.dark.status.danger.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "warning": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.7798,
+                0.1397,
+                74.96
+              ],
+              "hex": "#eba941"
+            },
+            "$description": "Dark-mode status.warning.fg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.warning.fg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.warning.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2016,
+                0.044,
+                68.97
+              ],
+              "hex": "#231200"
+            },
+            "$description": "Dark-mode status.warning.bg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.warning.bg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.5054,
+                0.0802,
+                75.98
+              ],
+              "hex": "#7f5e2b"
+            },
+            "$description": "Dark-mode status.warning.border, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.warning.border",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.warning.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#664610",
+                    "to": "#7f5e2b",
+                    "against": "semantic.dark.status.warning.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "success": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.7796,
+                0.1391,
+                150.15
+              ],
+              "hex": "#6fd087"
+            },
+            "$description": "Dark-mode status.success.fg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.success.fg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.success.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.1997,
+                0.0501,
+                150.34
+              ],
+              "hex": "#021c09"
+            },
+            "$description": "Dark-mode status.success.bg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.success.bg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.4933,
+                0.0792,
+                150.06
+              ],
+              "hex": "#3e6e49"
+            },
+            "$description": "Dark-mode status.success.border, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.success.border",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.success.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#295935",
+                    "to": "#3e6e49",
+                    "against": "semantic.dark.status.success.bg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "info": {
+          "fg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.7718,
+                0.1208,
+                250.31
+              ],
+              "hex": "#77baff"
+            },
+            "$description": "Dark-mode status.info.fg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.info.fg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "text",
+                "on": [
+                  "status.info.bg",
+                  "bg.canvas"
+                ]
+              }
+            }
+          },
+          "bg": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.1995,
+                0.0502,
+                255.12
+              ],
+              "hex": "#05162c"
+            },
+            "$description": "Dark-mode status.info.bg, derived from elevation-ordered lightness bands.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.info.bg",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "decorative"
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.5,
+                0.0797,
+                254.83
+              ],
+              "hex": "#436590"
+            },
+            "$description": "Dark-mode status.info.border, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+            "$extensions": {
+              "com.justinperea.dextractor": {
+                "provenance": [
+                  {
+                    "source": "dextractor",
+                    "method": "derived",
+                    "evidence": "elevation band for status.info.border",
+                    "confidence": 0.55
+                  }
+                ],
+                "reason_kind": "derived",
+                "use": "non-text",
+                "on": [
+                  "status.info.bg"
+                ],
+                "adjusted": {
+                  "forAA": {
+                    "from": "#2d4e78",
+                    "to": "#436590",
+                    "against": "semantic.dark.status.info.bg"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "disabled": {
+        "fg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5794,
+              0.008,
+              268.5
+            ],
+            "hex": "#787a7f"
+          },
+          "$description": "Dark-mode disabled.fg, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for disabled.fg",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "text",
+              "on": [
+                "disabled.bg"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#53555a",
+                  "to": "#787a7f",
+                  "against": "semantic.dark.disabled.bg"
+                }
+              }
+            }
+          }
+        },
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.1598,
+              0.0086,
+              274.31
+            ],
+            "hex": "#0c0d11"
+          },
+          "$description": "Dark-mode disabled.bg, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for disabled.bg",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "decorative"
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.4828,
+              0.008,
+              277.03
+            ],
+            "hex": "#5d5e63"
+          },
+          "$description": "Dark-mode disabled.border, derived from elevation-ordered lightness bands and repaired for WCAG AA.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for disabled.border",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "disabled.bg"
+              ],
+              "adjusted": {
+                "forAA": {
+                  "from": "#191a1e",
+                  "to": "#5d5e63",
+                  "against": "semantic.dark.disabled.bg"
+                }
+              }
+            }
+          }
+        }
+      },
+      "focus": {
+        "ring": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.6754,
+              0.1711,
+              263.07
+            ],
+            "hex": "#5d92ff"
+          },
+          "$description": "Dark-mode focus.ring, derived from elevation-ordered lightness bands.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "elevation band for focus.ring",
+                  "confidence": 0.55
+                }
+              ],
+              "reason_kind": "derived",
+              "use": "non-text",
+              "on": [
+                "bg.canvas",
+                "bg.surface"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "height": {
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 49,
+            "unit": "px"
+          },
+          "$description": "Measured button height on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "button box height 49px",
+                  "confidence": 0.85,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        },
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 45,
+            "unit": "px"
+          },
+          "$description": "Small button height, 4px under the measured medium height.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "dextractor",
+                  "method": "derived",
+                  "evidence": "measured medium height 49px minus 4px",
+                  "confidence": 0.6
+                }
+              ],
+              "reason_kind": "derived"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Button line-height, a default where the source had none.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default line-height 20px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "padding-inline": {
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Measured button inline padding on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "button padding \"20px 24px\"",
+                  "confidence": 0.8
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "padding-block": {
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Measured button block padding on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "button padding \"20px 24px\"",
+                  "confidence": 0.8
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Button corner radius, measured from the reference button.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "button border-radius 8px",
+                "confidence": 0.8
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "fill": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5032,
+              0.204,
+              264.07
+            ],
+            "hex": "#2456d6"
+          },
+          "$description": "Measured primary button fill on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "button background #2456d6",
+                  "confidence": 0.85,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      },
+      "text": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              0
+            ],
+            "hex": "#ffffff"
+          },
+          "$description": "Measured primary button text color on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "button color #ffffff",
+                  "confidence": 0.85,
+                  "instances": 1
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Input height, a default where the source had none.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default input height 36px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Input inline padding, a default where the source had none.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default input padding 12px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Input corner radius, a default where the source had none.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "default",
+                "evidence": "default input radius 4px",
+                "confidence": 0.4
+              }
+            ],
+            "reason_kind": "default"
+          }
+        }
+      }
+    },
+    "badge": {
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Measured badge inline padding on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "badge padding \"13px 16px\"",
+                "confidence": 0.75
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Measured badge corner radius on Owned mockup.",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "closeness-mockup",
+                "method": "pixel-cluster",
+                "evidence": "badge border-radius 16px",
+                "confidence": 0.7
+              }
+            ],
+            "reason_kind": "measured"
+          }
+        }
+      },
+      "fill": {
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.9501,
+              0.0236,
+              262.1
+            ],
+            "hex": "#e6efff"
+          },
+          "$description": "Measured badge fill on Owned mockup.",
+          "$extensions": {
+            "com.justinperea.dextractor": {
+              "provenance": [
+                {
+                  "source": "closeness-mockup",
+                  "method": "pixel-cluster",
+                  "evidence": "badge background #e6efff",
+                  "confidence": 0.7
+                }
+              ],
+              "reason_kind": "measured"
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 45,
+          "unit": "px"
+        },
+        "$description": "Table row height, derived from the spacing scale (the extractor does not measure tables).",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "derived",
+                "evidence": "spacing scale, no table measured",
+                "confidence": 0.5
+              }
+            ],
+            "reason_kind": "derived"
+          }
+        }
+      }
+    },
+    "card": {
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Card padding, derived from the spacing scale (the extractor does not measure cards).",
+        "$extensions": {
+          "com.justinperea.dextractor": {
+            "provenance": [
+              {
+                "source": "dextractor",
+                "method": "derived",
+                "evidence": "spacing scale, no card measured",
+                "confidence": 0.5
+              }
+            ],
+            "reason_kind": "derived"
+          }
+        }
+      }
+    }
+  }
+}
