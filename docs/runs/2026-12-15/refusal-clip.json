@@ -1,0 +1,14 @@
+{
+  "what": "The 7-second clip of one gate refusal on the overview page (docs/assets/refusal-clip.mp4)",
+  "source": "footage/raw/03-heal.mp4 (the filmed heal take, 1920x1080, 64.2 s), from 14.5 s to 21.5 s",
+  "shows": "the Gate panel shows Accepted Button fixed 2 tiles; at 16.2 s the refused line appears: Checkbox UNPAIRED_FORCE_STATE .root[data-force-state=\"disabled\"] .label; the Checkbox row stays red (7 tiles, H7) throughout; one small caption label; no readout bars",
+  "refusalEvent": {
+    "at": "2026-12-15T05:06:59.608Z",
+    "component": "Checkbox",
+    "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label"
+  },
+  "layout": "960x540: the Gate panel crop (960x200 at 950,700) above the Checkbox row crop (960x50 at 0,270), caption bottom",
+  "caption": "Refused: UNPAIRED_FORCE_STATE. The Checkbox tiles stay red.",
+  "cut": "ffmpeg -ss 14.5 -t 7.0 -i footage/raw/03-heal.mp4, two crops vstacked on a 960x540 #0e0f12 canvas with the Playwright-rendered caption overlay, 0.2 s fades",
+  "file": "docs/assets/refusal-clip.mp4"
+}

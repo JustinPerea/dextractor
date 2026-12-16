@@ -60,7 +60,7 @@ Every row links to its log in the last column; `docs/runs/README.md` indexes eve
 | Radix Themes 3.3.0 (MIT), an outside library in nine rows (our Select keeps the tenth) | 79 of 85 | 85 of 85 | [adapter/radix.json](docs/runs/2026-12-15/adapter/radix.json) |
 | Chakra UI 3.38.0 (MIT), an outside library in all ten rows | 85 of 85 | 85 of 85 | [adapter/chakra.json](docs/runs/2026-12-15/adapter/chakra.json) |
 
-To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85.
+To see the heal itself with no model, `npm run demo:heal` (about a minute) extracts justinperea.com, scores 15 red, then replays the accepted patches through the same gate to 85 of 85. A 7-second clip of one gate refusal, from the filmed take: [docs/assets/refusal-clip.mp4](docs/assets/refusal-clip.mp4) (a Checkbox patch refused with UNPAIRED_FORCE_STATE, the tiles staying red; log [refusal-clip.json](docs/runs/2026-12-15/refusal-clip.json)).
 
 How much is measured, per source: justinperea.com 30 of 137 tokens measured (77 derived, 30 default), stripe.com 42 measured (69, 26), a brand-guide PDF 21 (67, 48), a token export 19 (69, 49), a mood board 7 (76, 54), counted in [provenance-shares.json](docs/runs/2026-12-15/provenance-shares.json). Every token says which it is; `npm run explain` prints the evidence and the confidence.
 

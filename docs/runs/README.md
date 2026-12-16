@@ -69,6 +69,8 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 
 `2026-12-15/soak/`: ten replays each on justinperea.com (`soak_jp_1..10.txt`) and goodmachines.ai (`soak_gm_1..10.txt`), then three each on gov.uk (`soak3_govuk_*`) and wikipedia.org (`soak3_wikipedia_*`) after the Card fix those two sites exposed. Every replay is 85 of 85.
 
+The 7-second refusal clip on the overview page (`docs/assets/refusal-clip.mp4`) is `2026-12-15/refusal-clip.json` (source take, timecodes, the refusal event it shows).
+
 ## The gate
 
 `2026-12-15/gate-suite-58.txt`: the adversarial suite, 58 cases (the anti-cheat cases, the G4 screen-scope fixtures and the live tool checks). `2026-12-15/gate-suite-51.txt` is the earlier 51-case run from before the adapter and G4 additions.

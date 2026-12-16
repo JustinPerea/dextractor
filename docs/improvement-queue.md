@@ -347,3 +347,7 @@ Proposals: (1) benchmark the real fixer workload on Fireworks streaming (1 piece
 
 1. `npm run demo:extract` now heals the bundled demo site before the swap (6 accepted, 85 of 85 green, then 85 of 85 after the swap); fixpack in `spec/fixtures/fixpack-demo/`.
 2. `docs/adapter-walkthrough.md` + a worked example on rc-switch 4.1.0 (MIT) in the Switch row (42 at rest to 0, 2 accepted, 4 refused); `npm run check:walkthrough` replays it and is in `check:judge` (13 steps). Log `adapter/rcswitch-walkthrough.json`.
+
+## Round 38 (Dec 15): the gate-refusal clip
+
+Cut a 7 s clip from the filmed heal take (14.5 to 21.5 s) showing one refused patch (Checkbox UNPAIRED_FORCE_STATE) and the Checkbox tiles staying red, one small label, no readout bars; added to the overview heal section and deployed (https://reviews.justinperea.com/dextractor/overview/), recorded in docs/assets/refusal-clip.mp4 and adapter/refusal-clip.json. Rerank: nothing left that needs nothing from Justin before the Sunday stop; the rest is the Sunday stop or out of scope.
