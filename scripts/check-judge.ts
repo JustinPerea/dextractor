@@ -2,10 +2,16 @@
 // install from the lockfile, and run what a judge runs. Prints a pass/fail table
 // and exits non-zero if any step fails.
 //
-//   npm run check:judge [--keep] [--remote]
+//   npm run check:judge [--core] [--keep] [--remote]
 //
 // --remote clones the public repository instead of the local tree, so the check
 // tests what a judge actually fetches.
+//
+// --core is the fast judge path (about three minutes): clone, npm ci, vite
+// build, demo:extract, check:motion, extract:tokens, npm test, check:storybook
+// and npm run demo. The full table adds the heal replays for justinperea.com,
+// Mantine, Radix Themes, Chakra UI and the Storybook kit, the rc-switch
+// walkthrough and the token-regression pairs.
 //
 // This is the rule "the fresh-clone judge path must pass after every piece" as a
 // script instead of a habit. It needs network for npm ci and a Chromium build for
@@ -20,6 +26,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const keep = process.argv.includes("--keep");
 const remote = process.argv.includes("--remote");
+const core = process.argv.includes("--core");
 const SOURCE = remote ? "https://github.com/JustinPerea/dextractor" : `file://${root}`;
 const scratch = mkdtempSync(join(tmpdir(), "dex-judge-"));
 const repo = join(scratch, "repo");
@@ -55,18 +62,20 @@ try {
     run("check:motion", "npm", ["run", "check:motion"]);
     run("extract:tokens", "npx", ["--no-install", "tsx", "scripts/extract-tokens.ts", "spec/fixtures/tokens-source/design-tokens.json", "token-source"]);
     run("npm test", "npm", ["test"]);
-    run("demo:heal (no model)", "npm", ["run", "demo:heal"], noKeys);
-    run("demo:mantine (no model)", "npm", ["run", "demo:mantine"], noKeys);
-    run("demo:radix (no model)", "npm", ["run", "demo:radix"], noKeys);
-    run("demo:chakra (no model)", "npm", ["run", "demo:chakra"], noKeys);
-    run("demo:storybook (no model)", "npm", ["run", "demo:storybook"], noKeys);
-    run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
+    if (!core) {
+      run("demo:heal (no model)", "npm", ["run", "demo:heal"], noKeys);
+      run("demo:mantine (no model)", "npm", ["run", "demo:mantine"], noKeys);
+      run("demo:radix (no model)", "npm", ["run", "demo:radix"], noKeys);
+      run("demo:chakra (no model)", "npm", ["run", "demo:chakra"], noKeys);
+      run("demo:storybook (no model)", "npm", ["run", "demo:storybook"], noKeys);
+    }
     run("check:storybook (generic Storybook adapter)", "npm", ["run", "check:storybook"], noKeys);
+    if (!core) run("check:walkthrough (rc-switch sample)", "npm", ["run", "check:walkthrough"], noKeys);
 
     // The token gate: the bundled passing pair must exit 0, and the bundled
     // regressed pair (body size 16px -> 15px) must exit 1 naming the tiles and
     // the token that moved.
-    {
+    if (!core) {
       const started = Date.now();
       const pass = spawnSync("npm", ["run", "check:tokens", "--", "--base", "spec/fixtures/tokens-source/design-tokens.json", "--head", "spec/fixtures/tokens-source/design-tokens-v2.json"], { cwd: repo, encoding: "utf8", env: noKeys });
       const reg = spawnSync("npm", ["run", "check:tokens", "--", "--base", "spec/fixtures/tokens-source/design-tokens.json", "--head", "spec/fixtures/tokens-source/design-tokens-regressed.json"], { cwd: repo, encoding: "utf8", env: noKeys });
@@ -114,7 +123,7 @@ try {
 } finally {
   const failed = rows.filter((r) => !r.ok);
   console.log("");
-  console.log(`judge path: ${rows.length - failed.length} of ${rows.length} steps passed`);
+  console.log(`judge path${core ? " (core)" : ""}: ${rows.length - failed.length} of ${rows.length} steps passed`);
   if (keep) console.log(`kept: ${scratch}`);
   else rmSync(scratch, { recursive: true, force: true });
   if (failed.length) {

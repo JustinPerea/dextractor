@@ -107,6 +107,8 @@ npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundl
 npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change):
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
+npm run check:judge -- --core  # the fast judge path from a fresh clone in a scratch folder: install, build,
+                        # demo:extract, tests, check:storybook, npm run demo (9 steps, about three minutes plus npm install)
 ```
 
 With Claude Code, the checked-in `.mcp.json` registers the `dextractor` MCP server (a thin stdio adapter that forwards to the running engine). Start `npm run engine:full` first, then open `/?page=grid`: the Source field runs a whole pipeline from the page, and the fixer subagents heal what it finds.
@@ -168,6 +170,7 @@ npm run check:fixtures  # every red rule fixture fails and every green one passe
 npm run check:screens   # the two screens import only library parts; one main each; fixtures within slot limits
 npm run check:motion    # every transition names the motion tokens, never a literal
 npm run check:judge     # the judge path end to end in a scratch clone, as a pass/fail table (--remote clones GitHub); 16 steps
+npm run check:judge -- --core  # the fast path: the 9 steps above that fit in about three minutes plus npm install (add --remote to clone GitHub)
 npm run check:determinism # extract the same site twice and compare tokens and tiles (needs npm run engine:full and npm run dev running)
 npm run check:roundtrip # starts the engine and calls the MCP `hello` tool through the stdio adapter
 npm run check:thin-slice # starts the engine from a fresh workspace and proves the Button 200% heal loop through the gate
