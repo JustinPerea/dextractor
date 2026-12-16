@@ -72,11 +72,21 @@ if (cmd === "mount") {
   writeFileSync(join(LIB, ".adapter.json"), JSON.stringify({ library: manifest.library, version: manifest.version, rows }, null, 2) + "\n");
   console.log(`adapter: mounted ${manifest.library} ${manifest.version} into ${rows.length} rows: ${rows.join(", ")}`);
 } else if (cmd === "unmount") {
-  // unmount: regenerate the library from tokens.json, which puts our own rows back.
-  await tool("generate_library");
+  // unmount: regenerate our own rows from the extraction's tokens.json, or
+  // restore the committed library when there is no extraction on disk. It
+  // works with no engine running; a running engine is asked to reload if it
+  // answers on DEX_ENGINE (default 127.0.0.1:4317).
+  const metaPath = join(root, "app/src/generated/meta.json");
+  const slug = (() => { try { return JSON.parse(readFileSync(metaPath, "utf8")).slug as string; } catch { return "justinperea"; } })();
+  if (existsSync(join(root, "extractions", slug, "tokens.json"))) {
+    execFileSync("npx", ["tsx", "scripts/generate-library.ts", slug], { cwd: root, stdio: "ignore" });
+    console.log(`adapter: library regenerated from extractions/${slug}/tokens.json; our own rows are back`);
+  } else {
+    execFileSync("git", ["checkout", "--", "app/src/generated"], { cwd: root });
+    console.log("adapter: no extraction on disk, so the committed library was restored (git checkout -- app/src/generated); our own rows are back");
+  }
   rmSync(join(LIB, ".adapter.json"), { force: true });
   await fetch(`${E}/reload`, { method: "POST" }).catch(() => {});
-  console.log("adapter: library regenerated; our own rows are back");
 } else if (cmd === "score") {
   const names = components.length ? components : ["Button"];
   for (const name of names) {

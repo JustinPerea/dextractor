@@ -102,9 +102,6 @@ export function diffHunks(before: string, after: string, reason: string): Hunk[]
 }
 
 async function main(): Promise<void> {
-  // Read the tree before the engine writes its feed; the engine rewrites
-  // grid-data.json on startup, which used to make cleanBefore false.
-  const cleanBefore = (() => { try { return execFileSync("git", ["status", "--porcelain", ...RESTORE], { cwd: root }).toString().trim() === ""; } catch { return false; } })();
   const appPort = freePort();
   const appUrl = `http://127.0.0.1:${appPort}`;
   children.push(spawn("npm", ["run", "dev", "--", "--port", String(appPort), "--strictPort", "--bypass-lock"], { cwd: root, stdio: "ignore", detached: true }));
@@ -283,16 +280,15 @@ async function main(): Promise<void> {
     await new Promise((r) => setTimeout(r, 150));
   }
   await new Promise((r) => setTimeout(r, 300));
-  if (cleanBefore) {
-    try {
-      execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root });
-      if (LIBRARY) rmSync(ADAPTER_MARKER, { force: true });
-      console.log("  restored " + RESTORE.join(", "));
-    }
-    catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
-  } else {
-    console.log("  note: the tree had local changes before the run, so nothing was restored");
+  // The run regenerates app/src/generated and the grid feed, so restoring the
+  // committed files at the end is always safe: it puts our own rows back even
+  // when the clone was already dirty (after a grid Run or an earlier demo).
+  try {
+    execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root });
+    if (LIBRARY) rmSync(ADAPTER_MARKER, { force: true });
+    console.log("  restored " + RESTORE.join(", "));
   }
+  catch { console.log("  note: could not restore " + RESTORE.join(", ")); }
   // A refused replay means the gate or the fixpack changed: fail, so check:judge
   // catches it instead of passing on any outcome. The Mantine replay also fails
   // if policy.json no longer accepts its 14 remaining tiles.

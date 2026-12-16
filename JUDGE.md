@@ -65,7 +65,7 @@ npm run check:motion        # every transition names the motion tokens, not a li
 npm run check:fixtures      # every red rule fixture fails and every green one passes
 npm run check:screens       # the two screens use only library parts
 npm run check:roundtrip     # the MCP adapter reaches the engine
-npm run check:storybook     # the generic Storybook adapter mounts five stories and scores pass 1
+npm run check:storybook     # the generic Storybook adapter mounts all ten stories and scores pass 1
 ```
 
 ## Limits a judge should know

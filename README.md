@@ -8,7 +8,7 @@ Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks N
 
 A design-systems team has a brand and a component library, and a long list of conditions nobody has time to check by hand: 320 px screens, 200% zoom, right-to-left, dark mode, long copy, dense data.
 
-Dextractor takes a design reference: a public website, a screenshot, a brand-guide PDF, a DTCG token export, a screen recording, or a merge of several. It turns that into DTCG tokens that each say whether they were measured or derived, and generates a ten-component React library and two demo screens from those tokens. It then scores the library on 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case. Failing tiles go to fixer subagents, and every patch they write passes a gate before a tile may turn green. The healed library keeps its fixes, so a new brand's tokens can be swapped in without new patches. A team can also bring its own component library: three widely used MIT libraries (Mantine, Radix Themes and Chakra UI) mount in the grid rows, are scored and healed by the same grid and gate, and the healed files are what a pull request would carry.
+Dextractor takes a design reference: a public website, a screenshot, a brand-guide PDF, a DTCG token export, a screen recording, or a merge of several. It turns that into DTCG tokens that each say whether they were measured or derived, and generates a ten-component React library and two demo screens from those tokens. It then scores the library on 85 tiles: ten components and two screens under seven conditions, plus the empty-orders case. Failing tiles go to fixer subagents, and every patch they write passes a gate before a tile may turn green. The healed library keeps its fixes, so a new brand's tokens can be swapped in without new patches. A team can also bring its own component library: three widely used MIT libraries (Mantine, Radix Themes and Chakra UI) mount in the grid rows, are scored and healed by the same grid and gate, and the healed files are what a pull request would carry. A generic Storybook adapter mounts a CSF story per row from a bundled sample kit, with no adapter module at all.
 
 ## The loop in one picture
 
@@ -93,17 +93,17 @@ npx playwright install chromium   # once per machine; npm install does not fetch
 Then:
 
 ```sh
-npm run demo            # the app and the full engine on ports of their own; prints the grid URL (about 30 s to start)
+npm run demo            # the app and the full engine on ports of their own; prints the grid URL (15 to 30 s to start); Ctrl-C stops both and restores the generated library
 npm run demo:heal       # the heal without a model: pass 1 of justinperea.com, then the accepted patches replayed through the real gate to 85 of 85 (about a minute)
 npm run demo:mantine    # an outside library: Mantine (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 71 of 85 (about a minute)
 npm run demo:radix      # a second outside library: Radix Themes (MIT) mounted in nine rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
-npm run demo:chakra     # a third outside library: Chakra UI (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 85 of 85 (about a minute)
-npm run demo:storybook  # the generic Storybook adapter: all ten stories of the bundled sample kit mounted through Storybook's portable stories API, then their accepted patches replayed through the gate to 85 of 85
+npm run demo:chakra     # a third outside library: Chakra UI (MIT) mounted in all ten rows, then its accepted patches replayed through the gate to 85 of 85 (about two and a half minutes: Emotion styles at runtime)
+npm run demo:storybook  # the generic Storybook adapter: all ten stories of the bundled sample kit mounted through Storybook's portable stories API, then their accepted patches replayed through the gate to 85 of 85 (about a minute and a half)
 npm run demo:extract    # the judge path: no keys, no accounts. Serves the bundled demo site,
                         # starts the full engine and the app, extracts reference A, builds the
                         # system, generates the library, scores 85 tiles (14 red), replays the
                         # accepted heal patches through the gate (85 green), swaps the tokens to
-                        # reference B and scores again (85 green). Restores the files it wrote.
+                        # reference B and scores again (85 green). About 75 s; restores the files it wrote.
 npm run engine:full     # the engine daemon on 127.0.0.1:4317 (DEXTRACTOR_ENGINE_PORT to change):
                         # eight MCP tools, the gate, the heal rounds and the grid feed
 npm run dev             # the app (showcase, screens, /grid) on 127.0.0.1:5173
@@ -123,20 +123,21 @@ What it does not do yet: there is no way to supply login cookies, auth headers o
 
 ## Bring your own components
 
-Three widely used MIT component libraries are mounted in the grid rows under one adapter contract and healed against justinperea.com's tokens. Each keeps its own markup, classes and behaviour; the grid and the gate do the rest.
+Three widely used MIT component libraries are mounted in the grid rows under one adapter contract and healed against justinperea.com's tokens. Each keeps its own markup, classes and behaviour; the grid and the gate do the rest. A fourth row is the generic Storybook adapter on a bundled MIT sample kit: no adapter module, a CSF story per row (described below the bullets).
 
 | Library | Rows | Red at pass 1 | After one heal round |
 | --- | --- | --- | --- |
 | Mantine 9.9.1 (MIT) | 10 of 10 | 85 of 85 | 71 of 85: nine rows green; Badge's 11 px, 700-weight type is Mantine's design and the gate freezes a component's type on the rest column (G5). `policy.json` accepts that deviation, so the grid shows those 14 tiles as accepted, not red |
 | Radix Themes 3.3.0 (MIT) | 9 of 10 | 79 of 85 | 85 of 85, including our own Select's rtl patch |
 | Chakra UI 3.38.0 (MIT) | 10 of 10 | 85 of 85 | 85 of 85 (20 patches accepted, 17 refused along the way) |
+| Storybook sample kit 1.0.0 (MIT, bundled) | 10 of 10 | 85 of 85 | 85 of 85 (generic Storybook adapter: a CSF story per row, no adapter module; 10 patches accepted, 0 refused) |
 
 - **Mantine** (`npm run adapter -- mount mantine`): all ten rows (Button, TextField, Checkbox, Switch, Badge, Select, Tabs, Card, Table, and an EmptyState composed from Mantine's Stack, Title and Text). The heal was 13 accepted patches and 3 refused, all three for widening the orders screen at 320 px; the no-model replay submits the 10 changed look files, one hunk each, and earlier heal rounds (rounds 27 and 28, 20 and 12 accepted) are listed in `docs/runs/README.md`. Logs: `docs/runs/2026-12-15/adapter/gate-screens.json` and `mantine-cleanup.json`; healed files in `docs/runs/2026-12-15/adapter/mantine-healed/` and `spec/fixtures/fixpack-mantine/`.
 - **Radix Themes** (`npm run adapter -- mount radix`): nine rows (the same list, with an EmptyState composed from Flex, Heading and Text). Radix styles differently from Mantine: one theme wrapper and CSS variables, variants in `:where()`, every rule scoped to the wrapper or an `.rt-*` class, so its stylesheets load as is and a single local class overrides them. Logs: `docs/runs/2026-12-15/adapter/radix.json`; healed files in `docs/runs/2026-12-15/adapter/radix-healed/` and `spec/fixtures/fixpack-radix/`.
 - **Why Radix's Select is not mounted:** Radix positions its open list with floating-ui viewport coordinates (a fixed wrapper with inline transforms), so the list leaves its tile in the grid. A look file cannot override inline positioning within the anti-cheat rules, so our own Base UI Select keeps that row.
 - **Chakra UI** (`npm run adapter -- mount chakra`): all ten rows, Chakra's own EmptyState included. Chakra styles through Emotion at runtime, wrapped in cascade layers by default, so an unlayered rule in a look file still wins with a single local class; its preflight is scoped to the adapter's wrapper and its variables are emitted on each mounted root. One round through the gate took it from 85 of 85 red (total 1,296) to 85 of 85 green (total 0): 20 patches accepted and 17 refused along the way (a tone repaint frozen by the fidelity rule, an anti-cheat refusal on `-webkit-line-clamp: none`, no-improvement and tile-worse refusals). The healed look files pass the same hygiene checks (no doubled selectors, no Chakra generated class names, no position-based selectors, no `line-height: normal`; only layout resets such as `min-width: 0`). Logs: `docs/runs/2026-12-15/adapter/chakra.json` and `chakra-piece1.json`; healed files in `docs/runs/2026-12-15/adapter/chakra-healed/` and `spec/fixtures/fixpack-chakra/`, the adapter in `app/src/adapters/chakra/`. `npm run demo:chakra` replays it with no model: 10 accepted, 0 refused, 85 of 85 green.
 
-`npm run adapter -- unmount` puts our rows back. `npm run demo:mantine` (10 accepted, 0 refused, 71 of 85 green, 14 accepted by `policy.json`), `npm run demo:radix` (10 accepted, 0 refused, 85 of 85), `npm run demo:chakra` (10 accepted, 0 refused, 85 of 85) and `npm run demo:storybook` (10 accepted, 0 refused, 85 of 85: all ten mounted rows and both screens green) replay the healed libraries through the gate with no model.
+`npm run adapter -- unmount` puts our rows back; it needs no engine running (it regenerates the library from the extraction, or restores the committed library when there is none). `npm run demo:mantine` (10 accepted, 0 refused, 71 of 85 green, 14 accepted by `policy.json`), `npm run demo:radix` (10 accepted, 0 refused, 85 of 85), `npm run demo:chakra` (10 accepted, 0 refused, 85 of 85) and `npm run demo:storybook` (10 accepted, 0 refused, 85 of 85: all ten mounted rows and both screens green) replay the healed libraries through the gate with no model.
 
 How a row is mounted: the reference's tokens reach the library through an `--adapter-*` bridge in each look file (each a single `var()` of one of our tokens, the only custom-property shape the gate's AC11 allows), mapped onto the library's variables. Mantine's `classNames` and `attributes` props, and Radix's `className`, carry our part names onto the library's inner elements. Every healed look file is a single local class with reference tokens only: no doubled selectors, no library-generated class names, no position-based selectors. The healed Mantine library is [pull request #3](https://github.com/JustinPerea/dextractor-adapter-demo/pull/3) on a private demo repository: a judge cannot open it, and CI does not run there (GitHub refuses Actions jobs on this account for billing reasons). The same files are public under `docs/runs/2026-12-15/adapter/mantine-healed/`.
 
@@ -146,7 +147,7 @@ A further library needs its own adapter module written against the same contract
 
 `npm run adapter -- score <repoDir>` copies a team component's `look.module.css` into the library so the grid scores it, and `npm run adapter -- pr <owner/repo> --branch <name> --title <title>` opens a pull request with the healed file. That path scores a team's look file against our part classes; the whole-library path is above.
 
-**The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 58 of 58.
+**The gate's no-regression rule** (G4) covers every screen that embeds a patched row, derived from the source: a patch that improves its row but worsens the orders or settings screen is refused. Under it our own heal's 6 patches are all still accepted, and Mantine's heal needed the order Table before Checkbox. Three probe fixes came out of the Mantine work, each a case where an outside library was read wrongly (text inside a transparent wrapper, a part that is not drawn, the label of a disabled control under WCAG 1.4.3). Our own library scores as before, and the gate suite is 59 of 59 ([gate-suite-59.txt](docs/runs/2026-12-16/gate-suite-59.txt)).
 
 The rest of the commands:
 

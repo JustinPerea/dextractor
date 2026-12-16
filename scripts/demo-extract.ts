@@ -58,11 +58,6 @@ function cleanTree(): boolean {
   try { return execFileSync("git", ["status", "--porcelain", ...RESTORE], { cwd: root }).toString().trim() === ""; } catch { return false; }
 }
 
-function restore(): void {
-  try { execFileSync("git", ["checkout", "--", ...RESTORE], { cwd: root }); log(`  restored     ${RESTORE.join(", ")}`); }
-  catch { log(`  note         could not restore ${RESTORE.join(", ")}; run git checkout -- ${RESTORE.join(" ")}`); }
-}
-
 const children: ChildProcess[] = [];
 function stopAll(): void {
   for (const c of children) {
@@ -155,20 +150,24 @@ async function main(): Promise<void> {
   log("patches the fixer subagents submitted for the demo site through the same gate; the");
   log("live heal (fixers writing patches) needs Claude Code under Nexus and is in the video.");
 
-  if (wasClean) {
-    // Stop the engine and the app before restoring: the engine's feed timer
-    // keeps writing while it shuts down, and a write landing after the
-    // checkout left the demo-B feed in a fresh clone (the shipped-state test
-    // then failed in check:judge). Wait until the engine stops answering.
-    stopAll();
-    const until = Date.now() + 5000;
-    while (Date.now() < until) {
-      try { const r = await fetch(`http://127.0.0.1:${enginePort}/health`); if (!r.ok) break; } catch { break; }
-      await new Promise((r) => setTimeout(r, 150));
-    }
-    await new Promise((r) => setTimeout(r, 300));
-    restore();
-  } else log("  note         the tree had local changes before the run, so nothing was restored");
+  // Stop the engine and the app before restoring: the engine's feed timer
+  // keeps writing while it shuts down, and a write landing after the checkout
+  // left the demo-B feed in a fresh clone (the shipped-state test then failed
+  // in check:judge). Wait until the engine stops answering.
+  stopAll();
+  const until = Date.now() + 5000;
+  while (Date.now() < until) {
+    try { const r = await fetch(`http://127.0.0.1:${enginePort}/health`); if (!r.ok) break; } catch { break; }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  // The run regenerates app/src/generated and the grid feed, so those are
+  // always restored; docs/assets only when the tree was clean before the run.
+  try {
+    execFileSync("git", ["checkout", "--", "app/src/generated", "app/public/grid-data.json"], { cwd: root });
+    if (wasClean) execFileSync("git", ["checkout", "--", "docs/assets"], { cwd: root });
+    log(`  restored     app/src/generated, app/public/grid-data.json${wasClean ? ", docs/assets" : " (docs/assets left as they were: the tree had local changes before the run)"}`);
+  } catch { log(`  note         could not restore app/src/generated, app/public/grid-data.json; run git checkout -- app/src/generated app/public/grid-data.json`); }
 }
 
 main()
