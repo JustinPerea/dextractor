@@ -1,6 +1,6 @@
 # Run logs: where every number comes from
 
-Each figure in the README and the overview page traces to a file here or is printed by a command; the gaps are listed under What is not logged here. The logs are the engine's own output, written during the runs on December 15, 2026.
+Each figure in the README and the overview page traces to a file here or is printed by a command; the gaps are listed under What is not logged here. The logs are the engine's own output, written during the runs on December 15 and 16, 2026.
 
 ## From 85 tiles to 97 tiles (round 53: the motion column)
 
