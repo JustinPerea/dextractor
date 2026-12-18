@@ -97,6 +97,8 @@ A usage check across the Claude accounts at 21:15 on Dec 14: the account this pr
 - `nexus claude usage` reads `$HOME/.claude/projects` by default, so video numbers use `--session` pointed at this profile's transcript, with `--settings-path` and `--data-dir`. Confirmed working.
 - The private usage proof still comes from the web Nexus Analytics dashboard (`nexus.fireworks.ai`), logged in with the registered email, redacted.
 
+*Correction, December 18, 2026:* the rules page read on December 18 gives the deadline as Sunday, December 20 at 8:59 PM PST (Monday, December 21 at 04:59 UTC), not 07:59 UTC as written above; the key's December 22 expiry is still after it. The usage proof the rules ask for is two redacted screenshots (Analytics → Usage, then Savings). The rest of this file is the December 14 record and is unchanged.
+
 ## Fireworks questions this answers (plan section 10)
 
 - Q3 (Pro pass allows `auto` in `--sonnet` and `--subagent`): yes, observed.

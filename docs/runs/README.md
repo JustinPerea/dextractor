@@ -65,7 +65,7 @@ The fixer-shaped streaming benchmark of the Nexus router (`npm run bench:nexus`)
 | First accepted patch to all green | 29.6 s (16:21:00.574Z to 16:21:30.171Z); the video says 30 s | `2026-12-16/film-heal-97-attribution.json` (`captions`) |
 | Median recheck | 1,785 ms | `2026-12-16/film-heal-97-attribution.json` (`events[].recheckMs`) |
 
-The log was built on December 17 from the seven fixer transcripts and the engine's event list as the recording step printed it; the four caption figures (25 turns, 7 accepted, 4 refused, 30 s) match the records. The take itself (`footage/raw/03-heal-97.mp4`) is not in the repository.
+The log was built on December 17 from the seven fixer transcripts and the engine's event list as the recording step printed it; the four caption figures (25 turns, 7 accepted, 4 refused, 30 s) match the records. The take itself (`footage/raw/03-heal-97.mp4`) is not in the repository. The voice cut (`scripts/cut-voice.ts`, Justin's voice over the picture) plays it in real time without a cut in beats 05 and 06, and opens on its last six seconds; the captions-only preview cut (`scripts/cut-97.ts`) skipped 4 s of it, shown on screen.
 
 ## The first filmed heal on justinperea.com (December 15, 85-tile grid, the first cut)
 

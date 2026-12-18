@@ -19,7 +19,7 @@ A website extraction is dominated by the browser: the page load, the computed-st
 
 ## The heal on Fireworks through Nexus
 
-Measured from the heal the video shows: the live re-film on the 97-tile grid, December 16 (`2026-12-16/film-heal-97-attribution.json`).
+Measured from the heal the video shows: the live re-film on the 97-tile grid, December 16 (`2026-12-16/film-heal-97-attribution.json`). The voice cut (`scripts/cut-voice.ts`) plays this take in real time from its start to 97 of 97 without a cut (beats 05 and 06); the earlier captions-only cut skipped 4 s of it, shown on screen.
 
 | Measure | Value | Source |
 | --- | --- | --- |

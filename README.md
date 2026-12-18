@@ -2,7 +2,7 @@
 
 Measure a design reference, generate a component library from it, stress-test the library on a 97-tile grid, and heal what breaks through a gate that checks every patch.
 
-Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks Nexus (`nexus claude`). Work started Dec 14, 2026. The video shows the 97-tile grid (re-filmed Dec 16 after the motion column was added).
+Built for the Fireworks Ultra-fast Buildathon (Dec 14-20, 2026) with Fireworks Nexus (`nexus claude`). Work started Dec 14, 2026. The video shows the 97-tile grid (re-filmed Dec 16 after the motion column was added), with Justin's own voice over the cut.
 
 ## The short version
 
@@ -142,7 +142,7 @@ The build plan is in `docs/plan.md` (written before Dec 14 as planning only, no 
 - the engine, the gate (five checks plus twelve anti-cheat rules) and the eight MCP tools;
 - the heal loop, one fixer subagent per failing file, and the token swap between references;
 - the grid UI, and the adapter that mounts an outside library in the grid;
-- the demo video (109 s), uploaded with the submission; the repo carries the storyboard (`docs/plan.md`, section 8), the loop GIF above and a 7-second refusal clip cut from the first filmed take (Dec 15) (`docs/assets/refusal-clip.mp4`). The video and its full takes are on HackerSquad with the submission; submissions open December 18, so there is no public video link in the repo before then. The video's required closing line — "My favorite feature about Fireworks Nexus is… The routing. In the heal you just saw, Nexus Auto routed all 25 fixer turns, this run to Claude Opus. My 224 planning messages stayed on Claude Opus. Same Claude Code session." — is the end card (103.4 to 109.4 s; `docs/submission-draft.md`).
+- the demo video (about 2:15, Justin's own voice over the picture, captions burned in; rendered by `scripts/cut-voice.ts`), uploaded with the submission; the repo carries the storyboard (`docs/plan.md`, section 8), the cut script, the loop GIF above and a 7-second refusal clip cut from the first filmed take (Dec 15) (`docs/assets/refusal-clip.mp4`). The video and its full takes are on HackerSquad with the submission. The picture is trimmed and cropped, never sped up: the live heal plays in real time without a cut, and where a take skips time the skipped seconds are on screen. Takes filmed on Dec 18 (the image route, unmodified Mantine replayed from the grid page, www.gov.uk typed into Run) made no model call; their numbers are logged under `docs/runs/2026-12-18/`. The video's required closing line, said by Justin and on the end card: "My favorite feature about Fireworks Nexus is… The routing. In the heal you just saw, Nexus Auto sent all 25 fixer turns to Claude Opus. In the December 15 heal, all 29 fixer messages went to DeepSeek V4.1 Flash on Ultra-fast. Same Claude Code session."
 
 Six source kinds run the same loop. A website is measured with dembrandt behind a robots.txt gate. A picture is read from its pixels and taken through the same path by one command ([Reading an image](#reading-an-image)).
 
