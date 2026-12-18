@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Design mockup — design sheet</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px;background:#f5f6f9;color:#17181c}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(23,24,28,.6);padding:6px 8px 8px 0}td{padding:8px 10px 8px 0;border-top:1px solid rgba(23,24,28,.12);vertical-align:top}code{font-family:ui-monospace,monospace;font-size:12px}.muted{color:rgba(23,24,28,.55)}.tag{display:inline-block;font:600 9px/1 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 6px;vertical-align:middle}.tag.m{background:rgba(31,107,58,.12);color:#1f6b3a}.tag.i{background:rgba(47,107,255,.12);color:#2f6bff}.sw{display:inline-flex;align-items:center;gap:6px;margin:0 16px 8px 0}.chip{width:22px;height:22px;border-radius:6px;border:1px solid rgba(23,24,28,.15);display:inline-block}img{border-radius:6px;border:1px solid rgba(23,24,28,.12);background:#fff}.lead{color:rgba(23,24,28,.65);margin:0 0 4px}</style></head><body>
+<h1>Design mockup — design sheet</h1>
+<p class="lead">Everything extracted from <code>mockup.png</code> (640x420) on one page. Each value is marked <span class="tag m">measured</span> or <span class="tag i">inferred</span>; crops open in <code>crops/</code>. Full token provenance is in <a href="report.html">report.html</a>.</p>
+<h2>Background</h2>
+<p>flat; stops top <code>#f4f5f8</code>, bottom <code>#f4f5f8</code>, left <code>#f4f5f8</code>, right <code>#f4f5f8</code>; mean luma 245 -> light <span class="tag m">measured</span></p>
+<h2>Palette</h2>
+<div><div class="sw"><span class="chip" style="background:#f6f7fa"></span><code>#f6f7fa</code> <small>95% of samples</small> <span class="tag m">measured</span></div><div class="sw"><span class="chip" style="background:#2456d6"></span><code>#2456d6</code> <small>4% of samples</small> <span class="tag m">measured</span></div><div class="sw"><span class="chip" style="background:#5c6270"></span><code>#5c6270</code> <small>1% of samples</small> <span class="tag m">measured</span></div><div class="sw"><span class="chip" style="background:#1c2230"></span><code>#1c2230</code> <small>0% of samples</small> <span class="tag m">measured</span></div></div>
+<h2>Type scale</h2>
+<p>Type abstains: no glyph-like text bands were measured (solid bars or no text inside the regions); the normalizer's defaults apply.</p>
+<h2>Radii</h2>
+<p><code>8px</code> <small>×1</small> <span class="tag m">measured</span> · <code>12px</code> <small>×1</small> <span class="tag m">measured</span> · <code>16px</code> <small>×1</small> <span class="tag m">measured</span></p>
+<h2>Spacing (gaps between measured regions)</h2>
+<p><code>100px</code> <small>×1</small> <span class="tag m">measured</span> · <code>40px</code> <small>×1</small> <span class="tag m">measured</span> · <code>28px</code> <small>×1</small> <span class="tag m">measured</span></p>
+<h2>Shadows and soft glows</h2>
+<p><strong>Shadows:</strong> <code>0 3px 5px rgba(17, 17, 20, 0.12)</code> <span class="tag m">measured</span></p>
+<p><strong>Soft glows:</strong> <span class="muted">none measured above threshold</span></p>
+<h2>Components</h2>
+<table><thead><tr><th>Component</th><th>Measured properties</th><th>Crop</th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>fill <code>#2456d6</code>, label <code>#ffffff</code>, padding 20px 24px, radius 8px, height 49px <span class="tag m">measured</span></td><td><a href="crops/01-button.png"><img src="crops/01-button.png" width="120" alt="crop of region #1"></a><br><a href="crops/01-button.png">crops/01-button.png</a></td></tr><tr><td><strong>Badge / pill</strong></td><td>fill <code>#e6efff</code>, padding 13px 16px, radius 16px <span class="tag m">measured</span></td><td><a href="crops/02-pill.png"><img src="crops/02-pill.png" width="120" alt="crop of region #2"></a><br><a href="crops/02-pill.png">crops/02-pill.png</a></td></tr><tr><td><strong>Card</strong> #0</td><td>fill <code>#ffffff</code>, radius 12px, 321x201px — flat fill; opaque <span class="tag m">measured</span></td><td><a href="crops/00-card.png"><img src="crops/00-card.png" width="120" alt="crop of region #0"></a><br><a href="crops/00-card.png">crops/00-card.png</a></td></tr></tbody></table>
+<h2>Closeness to the source</h2>
+<div class="closeness-fig" style="display:flex;gap:12px;align-items:flex-start;margin:10px 0">
+<figure style="flex:1;margin:0"><img src="closeness/source.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="source image"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Source</figcaption></figure>
+<figure style="flex:1;margin:0"><img src="closeness/rebuild.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="rebuild of the source layout styled from tokens.json"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Rebuild from tokens.json</figcaption></figure>
+<figure style="flex:1;margin:0"><img src="closeness/heatmap.png" style="width:100%;border-radius:6px;border:1px solid rgba(23,24,28,.12)" alt="difference heatmap between source and rebuild"><figcaption style="font-size:12px;color:rgba(23,24,28,.65)">Difference heatmap (ΔE, dark = close)</figcaption></figure>
+</div>
+
+<p><strong>Rebuild closeness (primary): 0.978</strong> (1 = identical; 0.7 × image 0.969 + 0.3 × token agreement 1). <a href="closeness/rebuild.png">rebuild.png</a> · <a href="closeness/heatmap.png">heatmap.png</a></p>
+<p>Image part: on a 32x32 grid weighted towards the component regions (1× background, up to 4× inside regions) — colour similarity 0.976 (mean ΔE 1.21), structure similarity 0.997, edge similarity 0.934; heatmap mean ΔE 0.82. Token agreement: colours 1 (measured palette vs nearest token colour, mean ΔE 0), radii 1 (measured radii vs nearest radius token, mean diff 0 px), type scale 1, spacing 1.</p>
+<p class="muted"><strong>What this score measures, and what it can't.</strong> It measures, given the layout measured from the source (each region's position and size, each text band's box), how well tokens.json reproduces the look: colours, corner radii, type scale, spacing and shadows, rendered at the source's size and compared with the source image, plus how closely the tokens agree with the source's own measurements. It cannot tell whether the layout was inferred well — the layout is copied from the source's measurements — and it is not a judgement of content, text legibility or originality; a small detail can still be wrong without moving the number much. The Settings-screen score below compares unlike layouts, so it tracks palette and type far more than layout.</p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 0, dominant 0</td><td>#f6f7fa → #f6f7fa (ΔE 0); #2456d6 → #2456d6 (ΔE 0); #5c6270 → #5c6270 (ΔE 0); #1c2230 → #1c2230 (ΔE 0)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>1.67 px</td><td>source 8, 12, 16 px · rendered 7, 13 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>28 px</td><td>source 100, 40, 28 px · rendered 28 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>—</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered —</td></tr>
+</tbody></table>
+<p><strong>Settings-screen closeness (second number, the old score): 0.64</strong> — the generated Settings screen rendered at the source's size in the extracted style, which compares unlike layouts. <a href="closeness/screen.png">screen.png</a></p>
+<table><thead><tr><th>Token</th><th>Difference</th><th>Source vs rendered</th></tr></thead><tbody>
+<tr><td><strong>Colour (ΔE2000)</strong></td><td>mean 6.4, dominant 0</td><td>#f6f7fa → #f6f7fa (ΔE 0); #2456d6 → #525662 (ΔE 20.8); #5c6270 → #525662 (ΔE 4.4); #1c2230 → #1d2331 (ΔE 0.3)</td></tr>
+<tr><td><strong>Corner radius</strong></td><td>8 px</td><td>source 8, 12, 16 px · rendered 4 px</td></tr>
+<tr><td><strong>Spacing gaps</strong></td><td>41 px</td><td>source 100, 40, 28 px · rendered 15 px</td></tr>
+<tr><td><strong>Type size</strong></td><td>0.83 px</td><td>source 12, 14, 16, 18, 20, 24 px (type-scale tokens (the source image's text bands abstain)) · rendered 24, 19, 17, 14 px</td></tr>
+</tbody></table>
+<p class="muted" style="margin-top:24px">Also see: <a href="report.html">report.html</a> (every token and its provenance).</p>
+</body></html>

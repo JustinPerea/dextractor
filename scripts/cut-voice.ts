@@ -78,7 +78,10 @@ const BEATS: Beat[] = [
   {
     id: "04", title: "The image route: npm run demo:image", needs: ["04-image"],
     shots: [
-      { kind: "take", src: "04-image", start: 0, dur: 10, caption: "A design image works too: npm run demo:image." },
+      { kind: "take", src: "04-image", start: 0.3, dur: 3.0, caption: "A design image works too: npm run demo:image. No key, no model call.", sub: "137 tokens from the mockup's pixels, 29 of them measured", keys: [{ t: 0, z: 1.7, cx: 560, cy: 300 }] },
+      { kind: "take", src: "04-image", start: 10.0, dur: 3.0, caption: "The design sheet: the source, its rebuild from tokens.json, the difference heatmap." },
+      { kind: "take", src: "04-image", start: 14.0, dur: 2.0, caption: "The fidelity view: each component beside the crop it came from." },
+      { kind: "take", src: "04-image", start: 18.5, dur: 2.0, caption: "Pass 1 on the 97-tile grid: 78 green, 19 red.", keys: [{ t: 0, z: 1.6, cx: 600, cy: 462 }] },
     ],
   },
   {

@@ -1,0 +1,44 @@
+   0.06	
+   0.06	> dextractor@0.0.1 demo:image
+   0.06	> tsx scripts/demo-image.ts --record docs/runs/2026-12-18/image-take
+   0.06	
+   0.50	dextractor demo:image · no keys, no accounts (unless you pass --vision-model with your own key)
+   0.50	
+   0.50	  image        spec/fixtures/design-mockup/mockup.png (owned: drawn by spec/fixtures/design-mockup/make-mockup.mjs, MIT)
+   0.50	  slug         design-mockup
+   2.30	  design-mockup: 137 tokens (29 measured, 66 derived, 0 inferred, 42 default) from 4 colour clusters, light, 1.62s
+   2.30	    measured  3 regions (corner radii 12, 8, 16 px), 3 gap values, 1 shadow, 0 soft glows, 5 text-line bands
+   2.30	    background flat: top #f4f5f8, bottom #f4f5f8, luma 245 -> light
+   2.30	    abstained: typeFamily, fontWeight, componentNames (defaults, marked default)
+   2.30	    report    extractions/design-mockup/report.html (3 crops)
+   2.30	  tokens       137 total · 81 colours · light
+   2.48	  generate     generated 10 components from design-mockup into app/src/generated
+  43.98	  score        97 tiles · 78 green · 19 red · deterministic: yes · median recheck 566 ms
+  43.98	    red        Checkbox@rest · score 40 · H7
+  43.98	    red        Checkbox@w320 · score 40 · H7
+  43.98	    red        TextField@zoom200 · score 140 · H1, H2, H3
+  43.98	    red        Checkbox@zoom200 · score 40 · H7
+  43.98	    red        Tabs@zoom200 · score 80 · H1, H2, H3
+  43.98	    red        Checkbox@long · score 40 · H7
+  43.98	    red        Button@rtl · score 2 · RTL
+  43.98	    red        TextField@rtl · score 2 · RTL
+  43.98	    red        Select@rtl · score 2 · RTL
+  43.98	    red        Checkbox@rtl · score 40 · H7
+  43.98	    red        Checkbox@dark · score 40 · H7
+  43.98	    red        Badge@dark · score 10 · H4
+  43.98	    red        orders@dark · score 10 · H4
+  43.98	    red        Checkbox@maxdata · score 40 · H7
+  43.98	    red        Checkbox@motion · score 40 · H7
+  43.98	    red        Switch@motion · score 80 · M2
+  43.98	    red        Tabs@motion · score 30 · M2
+  43.98	    red        orders@motion · score 10 · M2
+  43.98	    red        settings@motion · score 20 · M2
+  43.98	  findings     H1=7 H2=9 H3=6 H4=2 H7=32 M2=14 RTL=6
+  45.39	  fidelity     10 components rendered beside 3 measured crop(s) (extractions/design-mockup/report.html, fidelity/fidelity.html)
+  46.99	  closeness    rebuild 0.978 (primary; source layout rebuilt from tokens.json) · settings screen 0.64 (second number; old score) (extractions/design-mockup/design-sheet.html)
+  47.00	  record       docs/runs/2026-12-18/image-take/run.json, grid.png, grid.html, report.html, design-sheet.html, fidelity.html, fidelity/, closeness/
+  47.03	  restored     app/src/generated, app/public/grid-data.json, docs/assets
+  47.03	
+  47.03	design-mockup: 137 tokens -> 10 components -> 97 tiles scored: 78 green, 19 red, deterministic yes (46.5 s).
+  47.03	No key, no account, no model call. The tokens, the report and the crops stay under
+  47.03	extractions/design-mockup/ (gitignored); the tree's generated files were restored.

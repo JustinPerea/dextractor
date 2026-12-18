@@ -148,6 +148,14 @@ The 7-second refusal clip on the overview page (`docs/assets/refusal-clip.mp4`) 
 
 The image route's details, fixtures and licenses, commands, closeness score (what it measures and cannot), sensitivity check and closeness loop are on one page: [image-route.md](image-route.md). Its short version is the "Reading an image" section in README and JUDGE.md.
 
+## The voice cut's new takes (December 18)
+
+Filmed for `scripts/cut-voice.ts` with no model call and no key, the way the December 16 takes were: each is a Playwright recording (`scripts/record-take.ts`) of local pages; the takes themselves are in gitignored `footage/raw/`.
+
+| Take | What it shows | File |
+| --- | --- | --- |
+| `04-image` (beat 04) | `npm run demo:image -- --record docs/runs/2026-12-18/image-take` on the owned mockup: 137 tokens (29 measured, 66 derived, 0 inferred, 42 default), ten components, 97 tiles scored: 78 green, 19 red, deterministic, median recheck 566 ms, 46.5 s; the take shows that run's printed output, then its design sheet, fidelity view and grid page | `2026-12-18/image-take/` (`run.json`, `stdout.tsv` with seconds per line, `design-sheet.html`, `fidelity.html`, `report.html`, `grid.html`, `grid.png`, `closeness/`, `fidelity/`, `crops/`) |
+
 ## What is not logged here
 
 - The heals of the known sites are summarised in `2026-12-15/known-sites/*.json` (red before and after, accepted, restored), not stored as full event logs.
