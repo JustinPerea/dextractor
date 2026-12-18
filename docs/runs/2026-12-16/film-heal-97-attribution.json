@@ -1,0 +1,266 @@
+{
+  "what": "The heal the submitted video shows (re-filmed live on the 97-tile grid, December 16, 2026, about 16:20 UTC): every gate decision joined to the fixer turns and the model that wrote the patch. The seven fixer subagent transcripts are matched to the 11 gate decisions by the submit_patch call and the gate reply it received.",
+  "source": {
+    "take": "footage/raw/03-heal-97.mp4 (not in the repository); cut into the video by scripts/cut-97.ts",
+    "transcripts": [
+      "agent-a17bf6c939480cab7.jsonl",
+      "agent-a44993d4591741552.jsonl",
+      "agent-a457895777c5e9d7f.jsonl",
+      "agent-a47dfb4b4b85ac3af.jsonl",
+      "agent-a9555578406b512a1.jsonl",
+      "agent-aa7657d1879376610.jsonl",
+      "agent-adbfbbeea9537551c.jsonl"
+    ],
+    "gate": "the main session transcript (8c3b8e2c), tool result at 2026-12-16T16:21:43.443Z: the take recorder exited, then the engine round result and the grid-data.json event list were printed; app/public/grid-data.json itself was reset to the committed pass-1 state after the take"
+  },
+  "captions": {
+    "claimed": {
+      "fixers": 7,
+      "fixerTurns": 25,
+      "accepted": 7,
+      "refused": 4,
+      "secondsFirstAcceptedToAllGreen": 30,
+      "routedTo": "Claude Opus"
+    },
+    "recorded": {
+      "fixers": 7,
+      "fixerTurns": 25,
+      "accepted": 7,
+      "refused": 4,
+      "firstAccepted": "2026-12-16T16:21:00.574Z",
+      "lastDecision": "2026-12-16T16:21:30.171Z",
+      "secondsFirstAcceptedToAllGreen": 29.6,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "greenAfter": 97
+    },
+    "match": true
+  },
+  "summary": {
+    "events": 11,
+    "accepted": 7,
+    "refused": 4,
+    "byModel": {
+      "claude-opus-5-5": {
+        "events": 11,
+        "accepted": 7,
+        "refused": 4,
+        "turns": 18,
+        "outputTokens": 9769
+      }
+    }
+  },
+  "transcriptTotals": {
+    "messages": 25,
+    "outputTokens": 12551,
+    "note": "turns and output tokens are counted by distinct assistant message id. Every one of the 25 fixer turns was served by claude-opus-5-5: Nexus Auto chose Claude Opus for this run (the first filmed heal, December 15, went to DeepSeek V4.1 Flash on Ultra-fast)."
+  },
+  "gate": {
+    "source": "the main session transcript (8c3b8e2c), tool result at 2026-12-16T16:21:43.443Z: the take recorder exited, then the engine round result and the grid-data.json event list were printed; app/public/grid-data.json itself was reset to the committed pass-1 state after the take",
+    "roundResult": {
+      "accepted": 7,
+      "reverted": 0,
+      "greenBefore": 0,
+      "greenAfter": 97,
+      "needsYou": []
+    },
+    "grid": {
+      "total": 97,
+      "green": 97,
+      "failing": 0
+    },
+    "events": [
+      {
+        "at": "16:21:00",
+        "component": "Select",
+        "accepted": true
+      },
+      {
+        "at": "16:21:03",
+        "component": "Button",
+        "accepted": true
+      },
+      {
+        "at": "16:21:03",
+        "component": "Switch",
+        "accepted": false
+      },
+      {
+        "at": "16:21:05",
+        "component": "TextField",
+        "accepted": true
+      },
+      {
+        "at": "16:21:08",
+        "component": "Badge",
+        "accepted": true
+      },
+      {
+        "at": "16:21:11",
+        "component": "Tabs",
+        "accepted": true
+      },
+      {
+        "at": "16:21:11",
+        "component": "Switch",
+        "accepted": false
+      },
+      {
+        "at": "16:21:18",
+        "component": "Checkbox",
+        "accepted": false
+      },
+      {
+        "at": "16:21:20",
+        "component": "Switch",
+        "accepted": false
+      },
+      {
+        "at": "16:21:27",
+        "component": "Checkbox",
+        "accepted": true
+      },
+      {
+        "at": "16:21:30",
+        "component": "Switch",
+        "accepted": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "at": "2026-12-16T16:21:00.574Z",
+      "component": "Select",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 2204,
+      "submitAt": "2026-12-16T16:20:57.437Z",
+      "gateMs": 3137,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 341
+    },
+    {
+      "at": "2026-12-16T16:21:03.220Z",
+      "component": "Button",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 1672,
+      "submitAt": "2026-12-16T16:20:58.204Z",
+      "gateMs": 5016,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 740
+    },
+    {
+      "at": "2026-12-16T16:21:03.230Z",
+      "component": "Switch",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "recheckMs": null,
+      "submitAt": "2026-12-16T16:21:02.500Z",
+      "gateMs": 730,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 572
+    },
+    {
+      "at": "2026-12-16T16:21:05.794Z",
+      "component": "TextField",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 1691,
+      "submitAt": "2026-12-16T16:21:02.792Z",
+      "gateMs": 3002,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 1088
+    },
+    {
+      "at": "2026-12-16T16:21:08.706Z",
+      "component": "Badge",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 1732,
+      "submitAt": "2026-12-16T16:21:06.087Z",
+      "gateMs": 2619,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 686
+    },
+    {
+      "at": "2026-12-16T16:21:11.360Z",
+      "component": "Tabs",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 1785,
+      "submitAt": "2026-12-16T16:21:07.324Z",
+      "gateMs": 4036,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 992
+    },
+    {
+      "at": "2026-12-16T16:21:11.364Z",
+      "component": "Switch",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .track[data-disabled], .root[data-force-state=\"disabled\"] .track",
+      "recheckMs": null,
+      "submitAt": "2026-12-16T16:21:08.917Z",
+      "gateMs": 2447,
+      "model": "claude-opus-5-5",
+      "turns": 1,
+      "outputTokens": 652
+    },
+    {
+      "at": "2026-12-16T16:21:18.192Z",
+      "component": "Checkbox",
+      "accepted": false,
+      "why": "UNPAIRED_FORCE_STATE: .root[data-force-state=\"disabled\"] .label",
+      "recheckMs": null,
+      "submitAt": "2026-12-16T16:21:18.178Z",
+      "gateMs": 14,
+      "model": "claude-opus-5-5",
+      "turns": 2,
+      "outputTokens": 2092
+    },
+    {
+      "at": "2026-12-16T16:21:20.753Z",
+      "component": "Switch",
+      "accepted": false,
+      "why": "ANTI_CHEAT: AC10 .track:checked .thumb, .track[data-checked] .thumb, .root[data-force-state=\"checked\"] .thumb inset-inline-start: calc(100% - var(--ref-space-5) - var(--ref-space-1))",
+      "recheckMs": null,
+      "submitAt": "2026-12-16T16:21:20.744Z",
+      "gateMs": 9,
+      "model": "claude-opus-5-5",
+      "turns": 1,
+      "outputTokens": 1081
+    },
+    {
+      "at": "2026-12-16T16:21:27.389Z",
+      "component": "Checkbox",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 2065,
+      "submitAt": "2026-12-16T16:21:24.198Z",
+      "gateMs": 3191,
+      "model": "claude-opus-5-5",
+      "turns": 1,
+      "outputTokens": 772
+    },
+    {
+      "at": "2026-12-16T16:21:30.171Z",
+      "component": "Switch",
+      "accepted": true,
+      "why": null,
+      "recheckMs": 1816,
+      "submitAt": "2026-12-16T16:21:26.751Z",
+      "gateMs": 3420,
+      "model": "claude-opus-5-5",
+      "turns": 1,
+      "outputTokens": 753
+    }
+  ],
+  "method": "Built on December 17, 2026 from the transcripts with a one-off reader of the same rules as npm run attribute:patches (messages merged by id; each submit_patch joined to the tool result it received, which carries the gate decision). Timestamps in events are when the fixer received the gate reply; gate.events is the engine's own list, to the second, and matches it decision for decision. No model was called."
+}

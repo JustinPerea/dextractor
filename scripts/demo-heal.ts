@@ -1,5 +1,5 @@
 // The heal, replayed without a model: a judge can watch the gate accept the
-// patches that the fixer subagents submitted during the filmed run.
+// patches that the fixer subagents submitted during the first filmed heal (Dec 15).
 //
 //   npm run demo:heal
 //
@@ -10,8 +10,8 @@
 // the same G1 to G5 gate, anti-cheat rules, Vite build, fidelity diff and tile
 // recheck that a fixer's patch goes through. No model is called.
 //
-// The healed files are in spec/fixtures/fixpack/, copied from the run the video
-// shows. The patches are not hand-written: they are the diff between pass 1 and
+// The healed files are in spec/fixtures/fixpack/, copied from the first filmed
+// heal (Dec 15) and extended for the motion column. The patches are not hand-written: they are the diff between pass 1 and
 // the accepted result.
 //
 //   npm run demo:mantine     (demo-heal.ts --library mantine)

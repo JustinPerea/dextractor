@@ -54,7 +54,20 @@ The measured, derived and default shares per source are counted from the extract
 
 The fixer-shaped streaming benchmark of the Nexus router (`npm run bench:nexus`) is `2026-12-16/bench-nexus.json` (round 36: `firerouter` and `auto`, six rounds) and `2026-12-16/bench-nexus-paired.json` (round 41: `firerouter`, `auto` and `nexus`, eight rounds in rotating order, paired within each round by served model: `glm-5p3` 93 tok/s over 18 requests, `deepseek-v4p1-flash-1214-ultrafast` 968 tok/s over 6). The router's own hunks through the gate (`npm run fix:nexus`: served `glm-5p3`, one hunk, accepted, red tiles 15 → 13) is `2026-12-16/fix-nexus.json`. Speed (wall-clock per stage, and the Fireworks fixer turns) is in `speed.md`; the per-stage timings behind it are `2026-12-15/stage-timings.json`, the Nexus usage snapshot is `2026-12-15/nexus-split.json`, and the Ultra-fast tokens-per-second measurement is `2026-12-15/ultrafast-measurement.json`.
 
-## The heal on justinperea.com (the run in the video)
+## The heal in the video (justinperea.com, 97-tile grid, re-filmed live December 16)
+
+| Number | Value | File |
+| --- | --- | --- |
+| Fixer subagents | 7 (Button, TextField, Select, Checkbox, Switch, Tabs, Badge) | `2026-12-16/film-heal-97-fixer-transcript-excerpt.json` |
+| Fixer turns, by model | 25 assistant messages (12,551 output tokens), all `claude-opus-5-5`: Nexus Auto chose Claude Opus for this run | `2026-12-16/film-heal-97-attribution.json` (`transcriptTotals`) |
+| Each gate decision and the model that wrote it | 11 decisions: 7 accepted, 4 refused (3 UNPAIRED_FORCE_STATE, 1 ANTI_CHEAT), all `claude-opus-5-5` | `2026-12-16/film-heal-97-attribution.json` (`events`) |
+| Tiles green at the end | 97 of 97 (engine round result: 7 accepted, 0 reverted) | `2026-12-16/film-heal-97-attribution.json` (`gate`) |
+| First accepted patch to all green | 29.6 s (16:21:00.574Z to 16:21:30.171Z); the video says 30 s | `2026-12-16/film-heal-97-attribution.json` (`captions`) |
+| Median recheck | 1,785 ms | `2026-12-16/film-heal-97-attribution.json` (`events[].recheckMs`) |
+
+The log was built on December 17 from the seven fixer transcripts and the engine's event list as the recording step printed it; the four caption figures (25 turns, 7 accepted, 4 refused, 30 s) match the records. The take itself (`footage/raw/03-heal-97.mp4`) is not in the repository.
+
+## The first filmed heal on justinperea.com (December 15, 85-tile grid, the first cut)
 
 | Number | Value | File |
 | --- | --- | --- |
@@ -67,7 +80,7 @@ The fixer-shaped streaming benchmark of the Nexus router (`npm run bench:nexus`)
 | Each gate decision and the model that wrote it | 15 decisions: 7 accepted, 8 refused, all `deepseek-v4p1-flash-1017-ultrafast` | `2026-12-15/film-heal-A-attribution.json` (`npm run attribute:patches`) |
 | Median recheck | 900 ms | `2026-12-15/film-heal-A-grid.json` (`summary.medianRecheckMs`) |
 
-The 56 seconds from 15 red to 85 green is the span the video states; the round-end log carries the before and after counts.
+The 56 seconds from 15 red to 85 green is the span the first cut stated; the round-end log carries the before and after counts.
 
 ## Swaps
 
@@ -75,7 +88,7 @@ The 56 seconds from 15 red to 85 green is the span the video states; the round-e
 | --- | --- | --- |
 | justinperea to goodmachines | 85 of 85 carried, 0 new failures, 0 fixes | `2026-12-15/swap-A-to-B.json` |
 | goodmachines back to justinperea | 85 of 85, 0 new failures | `2026-12-15/swap-B-to-A.json` |
-| the same pair, filmed | same numbers | `2026-12-15/film-swap-A-to-B.json`, `film-swap-B-to-A.json` |
+| the same pair, filmed for the first cut (Dec 15) | same numbers | `2026-12-15/film-swap-A-to-B.json`, `film-swap-B-to-A.json` |
 | github.com to linear.app | 85 of 85 carried, 0 fixes | `2026-12-15/known-sites/` (github heal) and the overview page |
 | stripe.com to vercel.com | 84 of 85 carried, one patch to 85 | `2026-12-15/known-sites/` |
 | Mantine on the grid, five rows (round 25) | 53 of 85 red against 15; unmapped rows unchanged (its label-contrast finding was Mantine's default blue, corrected in round 26) | `2026-12-15/adapter/mantine-piece1.json` |
@@ -141,6 +154,6 @@ The image route's details, fixtures and licenses, commands, closeness score (wha
 - A picture's pass-1 score is logged by `npm run demo:image` (`2026-12-16/image-grid/run.json`); a clip, a PDF and a token file produce tokens only, and their scores are printed by the commands that run them.
 - The vision read of the stripe screenshot is `spec/fixtures/stripe/vision.json`; its comparison with stripe.com's computed styles is in `implementation-notes.md` under round 5.
 
-`2026-12-16/planning-session-models.json`: the planning session before the build (Dec 14), assistant messages by model counted from its transcript (1,075 lines, 224 assistant messages, all Claude Opus 5.5; counts only, no content), the evidence for the end-card line "My 32 planning turns stayed on Claude Opus" (the 32 counts transcript lines, not messages).
+`2026-12-16/planning-session-models.json`: the planning session before the build (Dec 14), assistant messages by model counted from its transcript (1,075 lines, 224 assistant messages, all Claude Opus 5.5; counts only, no content), the evidence for the end-card line "My 224 planning messages stayed on Claude Opus" (the first cut said "My 32 planning turns", counting transcript lines, not messages).
 
 `check:judge`: the core table is 14 steps (clone, npm ci, vite build, demo:extract, replay:nexus, replay:image, check:motion, extract:tokens, npm test, policy check, check:storybook, check:replay, check:swap, npm run demo) and the full table 22; both replay steps run with no key and make no model call.

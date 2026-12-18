@@ -19,11 +19,21 @@ A website extraction is dominated by the browser: the page load, the computed-st
 
 ## The heal on Fireworks through Nexus
 
-Measured from the filmed run on justinperea.com. Two different clocks are in the logs and both are stated here rather than blended.
+Measured from the heal the video shows: the live re-film on the 97-tile grid, December 16 (`2026-12-16/film-heal-97-attribution.json`).
 
 | Measure | Value | Source |
 | --- | --- | --- |
-| The take's wall clock, 15 red to 85 of 85 | 56 s | the video's caption; the take runs 64 s and the caption reads 56 s from round start to green |
+| First accepted patch to 97 of 97 | 29.6 s (16:21:00.574Z to 16:21:30.171Z) | `film-heal-97-attribution.json`, `captions`; the video says 30 s |
+| Fixer turns | 25 assistant messages across seven fixer subagent transcripts, all `claude-opus-5-5` | `film-heal-97-attribution.json` (`transcriptTotals`) |
+| Output tokens across those turns | 12,551 | `film-heal-97-attribution.json` (`transcriptTotals`) |
+| Patches accepted / refused | 7 / 4 | `film-heal-97-attribution.json` (`summary`, and `gate.roundResult`) |
+| Gate recheck per patch, median | 1,785 ms | `film-heal-97-attribution.json`: 2204, 1672, 1691, 1732, 1785, 2065, 1816 |
+
+Measured from the first filmed heal on justinperea.com (December 15, 85-tile grid, the first cut). Two different clocks are in the logs and both are stated here rather than blended.
+
+| Measure | Value | Source |
+| --- | --- | --- |
+| The take's wall clock, 15 red to 85 of 85 | 56 s | the first cut's caption; the take runs 64 s and the caption reads 56 s from round start to green |
 | The gate's own events, first patch to last | 37.0 s (05:06:57.245Z to 05:07:34.237Z) | `film-heal-A-grid.json`, `events` |
 | Fixer turns | 29 assistant messages across six fixer subagent transcripts in the window (70 transcript lines: a message is written once per content block, each line repeating its usage; the earlier model-mix log counted lines) | six `subagents/*.jsonl` files, joined in `film-heal-A-attribution.json` (`transcriptTotals`) |
 | Output tokens across those turns | 63,006 (169,631 summed per transcript line, which repeats each message's usage) | `film-heal-A-attribution.json` (`transcriptTotals`) |
@@ -74,7 +84,7 @@ On this prompt `firerouter` chose `glm-5p3` on all six requests; `auto` chose th
 
 Paired within a round, same served model: `glm-5p3` came back through all three aliases, so those pairs isolate the alias. `firerouter` against `auto`: 92 against 96 tok/s (median ratio 1.05×, 5 pairs); `firerouter` against `nexus`: 97 against 91 (0.96×, 5 pairs); `auto` against `nexus`: 96 against 84 (0.91×, 3 pairs). The alias made no material difference when the model was the same. `auto` and `nexus` each served the Ultra-fast variant on three of eight rounds and only round 1 had both on it (one pair: 980 against 772 tok/s); `firerouter` chose `glm-5p3` on all eight. On this prompt the Ultra-fast variant ran at a median 968 tokens per second against `glm-5p3`'s 93 (10.4×), writing about six times as many output tokens in a shorter time; as above, that difference is the routed model plus the Ultra-fast variant, not Ultra-fast alone. The boost window was active for this run: the Ultra-fast variant was served under its `-ultrafast` model ID at 06:12 UTC on December 16.
 
-**Which model wrote each patch.** `npm run attribute:patches` joins the six fixer subagent transcripts to the 15 gate decisions of the filmed heal by component and by the `submit_patch` call that precedes each event (log `film-heal-A-attribution.json`). All 15 decisions were written by `deepseek-v4p1-flash-1017-ultrafast`: 7 accepted and 8 refused, 23 assistant turns and 61,691 output tokens in the turns that led to a submit (the six transcripts as a whole: 29 assistant messages, 63,006 output tokens). The model, turns, output tokens and gate time are on every event, so the routing claim is attached to the patches themselves, not only to the session. The join also corrected the turn count: the earlier model-mix log counted transcript lines (70) rather than assistant messages (29), and summed each message's output tokens once per line.
+**Which model wrote each patch.** `npm run attribute:patches` joins the six fixer subagent transcripts to the 15 gate decisions of the first filmed heal (Dec 15) by component and by the `submit_patch` call that precedes each event (log `film-heal-A-attribution.json`). All 15 decisions were written by `deepseek-v4p1-flash-1017-ultrafast`: 7 accepted and 8 refused, 23 assistant turns and 61,691 output tokens in the turns that led to a submit (the six transcripts as a whole: 29 assistant messages, 63,006 output tokens). The model, turns, output tokens and gate time are on every event, so the routing claim is attached to the patches themselves, not only to the session. The join also corrected the turn count: the earlier model-mix log counted transcript lines (70) rather than assistant messages (29), and summed each message's output tokens once per line.
 
 **The router's own hunks through the gate.** `npm run fix:nexus` sends the real Button defect packet and look file (13,010 bytes, 3 defects) to the Nexus router (`auto`, streaming, `max_tokens` 4000), parses the hunks from the model's reply and submits them to the engine's gate, no Claude Code session and no fixer subagent. One run on December 16, 2026 (`2026-12-16/fix-nexus.json`): served `glm-5p3`, 174 output tokens, first byte 1,582 ms, one hunk (min-height with the same token for the 200% zoom clip, logical padding for RTL), **accepted** by the gate, recheck 1,485 ms, red tiles 15 → 13. The reply is nondeterministic; the log records one run.
 
@@ -93,7 +103,7 @@ Paired within a round, same served model: `glm-5p3` came back through all three 
 Nexus's usage report showed 1,837 Fireworks-served requests and 2,218 in total for this session, and the Fireworks count stopped moving while the total kept climbing. The gap is a counting gap, not a routing change. The snapshot is `2026-12-15/nexus-split.json`.
 
 - **The profile routes through the Fireworks gateway.** Its `ANTHROPIC_BASE_URL` is `https://api.fireworks.ai/inference` with `authMode: customHeader`. Turns Auto assigns to a Fireworks model are billed by Fireworks and counted as Fireworks-served. Turns it assigns to a Claude model (the 114 Claude Opus turns of the main session) are Claude models; the report lists them as not Fireworks-served.
-- **What changed is the model name.** Nexus Auto served the filmed run's 29 fixer turns (70 transcript lines) with `deepseek-v4p1-flash-1017-ultrafast`. From round 9 onward Auto served fixer turns with `deepseek-v4p1-flash-1214-ultrafast` (a newer DeepSeek V4.1 Flash build): 246 turns, plus 21 of `deepseek-v4p1-flash-1214`.
+- **What changed is the model name.** Nexus Auto served the first filmed heal's 29 fixer turns (70 transcript lines) with `deepseek-v4p1-flash-1017-ultrafast`. From round 9 onward Auto served fixer turns with `deepseek-v4p1-flash-1214-ultrafast` (a newer DeepSeek V4.1 Flash build): 246 turns, plus 21 of `deepseek-v4p1-flash-1214`.
 - **The report has no price row for the 1214 IDs.** `nexus claude usage` marks those rows `priced: false`, `rates: null`, `fireworks: false` and lists them under `unpriced` (267 rows when this was checked). The engine's Nexus meter attributes every non-Claude model to Fireworks, because the model IDs are Fireworks models and the gateway is Fireworks'.
 
 The split at the last read: 2,298 requests, of which 1,850 were counted as Fireworks-served by the report and 334 more are unpriced DeepSeek rows (1,850 + 334 = 2,184 Fireworks turns), and 114 are Claude Opus.

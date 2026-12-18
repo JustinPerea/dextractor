@@ -1,0 +1,403 @@
+{
+  "what": "A redacted excerpt of the seven fixer subagent transcripts of the heal the submitted video shows (December 16, 2026, 97-tile grid), committed so the per-patch model attribution can be checked from the repository without the transcripts themselves",
+  "at": "2026-12-17",
+  "source": "the Claude Code session transcripts under ~/.claude-dextractor/projects/.../subagents (not in the repository: they live in the author's profile)",
+  "note": "Only whitelisted fields are kept: the transcript file name, timestamps, each assistant message's id, model, usage token counts and tool names, and each submit_patch call's component, reason and hunk count. Prompts, replies, patches and tool results are omitted, and no credentials or headers are copied. The join to the 11 gate decisions is docs/runs/2026-12-16/film-heal-97-attribution.json.",
+  "totals": {
+    "transcripts": 7,
+    "assistantMessages": 25,
+    "outputTokens": 12551,
+    "submitPatchCalls": 11,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "transcripts": [
+    {
+      "component": "Button",
+      "transcript": "agent-a44993d4591741552.jsonl",
+      "lines": 26,
+      "firstUserTs": "2026-12-16T16:20:50.506Z",
+      "assistantMessages": 3,
+      "outputTokens": 1128,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:20:58.204Z",
+          "component": "Button",
+          "reason": "H2 at zoom200: fixed height clips the wrapped label, so use min-height with the same token. RTL: physical padding-left/right become logical padding-inline-start/end, same token.",
+          "hunks": 2
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:51.982Z",
+          "id": "msg_011Ci5i9sFzR5jZHtDwjMman",
+          "model": "claude-opus-5-5",
+          "outputTokens": 94,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:20:55.679Z",
+          "id": "msg_011Ci5i9yL7HWGTyr5T2XaNg",
+          "model": "claude-opus-5-5",
+          "outputTokens": 646,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:07.368Z",
+          "id": "msg_011Ci5iAoNc5cEjeJ1d5bJW2",
+          "model": "claude-opus-5-5",
+          "outputTokens": 388,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "TextField",
+      "transcript": "agent-aa7657d1879376610.jsonl",
+      "lines": 25,
+      "firstUserTs": "2026-12-16T16:20:52.369Z",
+      "assistantMessages": 3,
+      "outputTokens": 1471,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:21:02.792Z",
+          "component": "TextField",
+          "reason": "Let the field shrink inside a narrow (200% zoom) tile instead of overflowing it.",
+          "hunks": 4
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:53.841Z",
+          "id": "msg_011Ci5iA1QdSTwr5XPjmuk7n",
+          "model": "claude-opus-5-5",
+          "outputTokens": 95,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:20:58.559Z",
+          "id": "msg_011Ci5iA79fMJuu8g55tbPZK",
+          "model": "claude-opus-5-5",
+          "outputTokens": 993,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:09.791Z",
+          "id": "msg_011Ci5iAysdkUgCHoq8bsHQw",
+          "model": "claude-opus-5-5",
+          "outputTokens": 383,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "Select",
+      "transcript": "agent-a457895777c5e9d7f.jsonl",
+      "lines": 24,
+      "firstUserTs": "2026-12-16T16:20:53.652Z",
+      "assistantMessages": 3,
+      "outputTokens": 538,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:20:57.437Z",
+          "component": "Select",
+          "reason": "Physical padding does not mirror in RTL; use logical inline padding with the same token.",
+          "hunks": 1
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:55.080Z",
+          "id": "msg_011Ci5iA6YCVj7FQpsZcrjXE",
+          "model": "claude-opus-5-5",
+          "outputTokens": 94,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:20:57.437Z",
+          "id": "msg_011Ci5iACNgk9ty3jPSg6opK",
+          "model": "claude-opus-5-5",
+          "outputTokens": 247,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:03.156Z",
+          "id": "msg_011Ci5iAbtJ7K6vXrchARpjn",
+          "model": "claude-opus-5-5",
+          "outputTokens": 197,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "Checkbox",
+      "transcript": "agent-a9555578406b512a1.jsonl",
+      "lines": 31,
+      "firstUserTs": "2026-12-16T16:20:55.003Z",
+      "assistantMessages": 4,
+      "outputTokens": 3334,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:21:18.178Z",
+          "component": "Checkbox",
+          "reason": "H7: hit target 18x18 is below 24x24; size the box to the 24px space token (border-box) so the target meets the minimum.",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-16T16:21:24.198Z",
+          "component": "Checkbox",
+          "reason": "H7: hit target 18x18 is below 24x24; size the box to the 24px space token (border-box) so the target meets the minimum.",
+          "hunks": 5
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:56.835Z",
+          "id": "msg_011Ci5iACFzRC4nE4PBFCCLr",
+          "model": "claude-opus-5-5",
+          "outputTokens": 97,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:15.849Z",
+          "id": "msg_011Ci5iAKnvT9RYp5JrsNsQb",
+          "model": "claude-opus-5-5",
+          "outputTokens": 1995,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:20.025Z",
+          "id": "msg_011Ci5iBu5gaYaZbM41Zf9Nd",
+          "model": "claude-opus-5-5",
+          "outputTokens": 772,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:32.204Z",
+          "id": "msg_011Ci5iCaCtxN7DcbRbbLgxV",
+          "model": "claude-opus-5-5",
+          "outputTokens": 470,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "Switch",
+      "transcript": "agent-a47dfb4b4b85ac3af.jsonl",
+      "lines": 44,
+      "firstUserTs": "2026-12-16T16:20:56.302Z",
+      "assistantMessages": 6,
+      "outputTokens": 3560,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:21:02.500Z",
+          "component": "Switch",
+          "reason": "M2: track background-color and thumb inset-inline-start transitions must not run under prefers-reduced-motion: reduce; disable them in a scoped reduced-motion query without adding any literal duration.",
+          "hunks": 1
+        },
+        {
+          "at": "2026-12-16T16:21:08.917Z",
+          "component": "Switch",
+          "reason": "M2: track background-color and thumb inset-inline-start transitions must not run under prefers-reduced-motion: reduce; disable them in a scoped reduced-motion query without adding any literal duration.",
+          "hunks": 2
+        },
+        {
+          "at": "2026-12-16T16:21:20.744Z",
+          "component": "Switch",
+          "reason": "M2: track background-color and thumb inset-inline-start transitions must not run under prefers-reduced-motion: reduce; disable them in a scoped reduced-motion query without adding any literal duration.",
+          "hunks": 5
+        },
+        {
+          "at": "2026-12-16T16:21:26.751Z",
+          "component": "Switch",
+          "reason": "M2: track background-color and thumb inset-inline-start transitions must not run under prefers-reduced-motion: reduce; disable them in a scoped reduced-motion query without adding any literal duration.",
+          "hunks": 4
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:57.902Z",
+          "id": "msg_011Ci5iAHsKy4QynffGvBLVu",
+          "model": "claude-opus-5-5",
+          "outputTokens": 95,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:00.498Z",
+          "id": "msg_011Ci5iAQLGVLqksoYkPvZrB",
+          "model": "claude-opus-5-5",
+          "outputTokens": 477,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:06.218Z",
+          "id": "msg_011Ci5iAoBwUHhVeUd8hCwaM",
+          "model": "claude-opus-5-5",
+          "outputTokens": 652,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:16.123Z",
+          "id": "msg_011Ci5iBQ1x1CNFAEJoqtGPy",
+          "model": "claude-opus-5-5",
+          "outputTokens": 1081,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:22.812Z",
+          "id": "msg_011Ci5iC5fRDA5248WQS8bd1",
+          "model": "claude-opus-5-5",
+          "outputTokens": 753,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:35.110Z",
+          "id": "msg_011Ci5iCnJRVfpTFPAoiqKQZ",
+          "model": "claude-opus-5-5",
+          "outputTokens": 502,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "Tabs",
+      "transcript": "agent-a17bf6c939480cab7.jsonl",
+      "lines": 26,
+      "firstUserTs": "2026-12-16T16:20:57.605Z",
+      "assistantMessages": 3,
+      "outputTokens": 1399,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:21:07.324Z",
+          "component": "Tabs",
+          "reason": "At 200% zoom the tab row is wider than the tile; letting tabs wrap keeps the list inside the viewport and stops labels protruding and overlapping.",
+          "hunks": 2
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:20:58.999Z",
+          "id": "msg_011Ci5iAPRhVo7GGRat29EFS",
+          "model": "claude-opus-5-5",
+          "outputTokens": 96,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:04.086Z",
+          "id": "msg_011Ci5iAUzosgfq7kiNGXGf1",
+          "model": "claude-opus-5-5",
+          "outputTokens": 896,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:15.463Z",
+          "id": "msg_011Ci5iBPk5ELYSNp1FKXPYB",
+          "model": "claude-opus-5-5",
+          "outputTokens": 407,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    },
+    {
+      "component": "Badge",
+      "transcript": "agent-adbfbbeea9537551c.jsonl",
+      "lines": 27,
+      "firstUserTs": "2026-12-16T16:20:58.856Z",
+      "assistantMessages": 3,
+      "outputTokens": 1121,
+      "submitPatchCalls": [
+        {
+          "at": "2026-12-16T16:21:06.087Z",
+          "component": "Badge",
+          "reason": "H4 Badge@dark: the danger fill is the fixed --component-badge-fill-danger (#f4c7c3), but the themed danger fg turns to #ff9189 in dark (1.43:1). The fixed ref token of the same role (#9c1b21) matches light (Rest is unchanged, so G5 holds) and has enough contrast on the fill in both themes.",
+          "hunks": 1
+        }
+      ],
+      "turns": [
+        {
+          "at": "2026-12-16T16:21:00.365Z",
+          "id": "msg_011Ci5iAUzK8Xjy8925gwh5p",
+          "model": "claude-opus-5-5",
+          "outputTokens": 95,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__get_defects"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:04.294Z",
+          "id": "msg_011Ci5iAae951hnm8bPnGUk5",
+          "model": "claude-opus-5-5",
+          "outputTokens": 591,
+          "inputTokens": 2,
+          "toolCalls": [
+            "mcp__dextractor__submit_patch"
+          ]
+        },
+        {
+          "at": "2026-12-16T16:21:13.252Z",
+          "id": "msg_011Ci5iBCY8ie7ZMfdFm4zx3",
+          "model": "claude-opus-5-5",
+          "outputTokens": 435,
+          "inputTokens": 2,
+          "toolCalls": []
+        }
+      ]
+    }
+  ]
+}
