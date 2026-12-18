@@ -1,0 +1,115 @@
+{
+  "what": "The two takes filmed on December 18 for beat 08 of the voice cut (scripts/cut-voice.ts): what the grid page showed at each step, read from the page. No model call and no key; the takes are in gitignored footage/raw.",
+  "how": "scripts/film-voice-takes.ts: the app (vite) and the full engine on free ports, a Playwright recording at 1920x1080; the tree is restored afterwards.",
+  "08-mantine": {
+    "at": "2026-12-18T11:33:42.360Z",
+    "before": {
+      "green": "77/97",
+      "accepted": "0",
+      "policyAccepted": "0",
+      "refused": "0",
+      "red": 20,
+      "amber": 0,
+      "status": "Type a URL and press Run.",
+      "subtitle": "Reference justinperea · 10 components and 2 screens under 8 conditions",
+      "steps": [],
+      "runButton": "Run"
+    },
+    "marks": {
+      "picked": 1.69,
+      "pressed": 2.74,
+      "allRed": {
+        "t": 20.38,
+        "green": "0/97",
+        "accepted": "0",
+        "policyAccepted": "0",
+        "refused": "0",
+        "red": 97,
+        "amber": 0,
+        "status": "Replaying Mantine 9.9.1 through the gate · 0 of 10",
+        "subtitle": "Reference justinperea · adapter: Mantine 9.9.1 · 10 components and 2 screens under 8 conditions",
+        "steps": [],
+        "runButton": "Run"
+      },
+      "firstAccepted": {
+        "t": 22.65,
+        "green": "7/97",
+        "accepted": "1",
+        "policyAccepted": "0",
+        "refused": "0",
+        "red": 90,
+        "amber": 0,
+        "status": "Replaying Mantine 9.9.1 through the gate · 1 of 10",
+        "subtitle": "Reference justinperea · adapter: Mantine 9.9.1 · 10 components and 2 screens under 8 conditions",
+        "steps": [],
+        "runButton": "Run"
+      },
+      "replayed": 41.55
+    },
+    "final": {
+      "green": "80/97",
+      "accepted": "10",
+      "policyAccepted": "16",
+      "refused": "0",
+      "red": 1,
+      "amber": 16,
+      "status": "Replayed Mantine 9.9.1: 10 accepted, 0 refused",
+      "subtitle": "Reference justinperea · adapter: Mantine 9.9.1 · 10 components and 2 screens under 8 conditions",
+      "steps": [],
+      "runButton": "Run"
+    },
+    "note": "times are seconds from the start of the recording; the cut's take times are close to them (the recording starts with the page load)"
+  },
+  "restoredBetweenTakes": {
+    "green": "77/97",
+    "accepted": "10",
+    "policyAccepted": "0",
+    "refused": "0",
+    "red": 20,
+    "amber": 0,
+    "status": "Replayed Mantine 9.9.1: 10 accepted, 0 refused",
+    "subtitle": "Reference justinperea · 10 components and 2 screens under 8 conditions",
+    "steps": [],
+    "runButton": "Run"
+  },
+  "08-url": {
+    "at": "2026-12-18T11:36:49.793Z",
+    "before": {
+      "green": "77/97",
+      "accepted": "0",
+      "policyAccepted": "0",
+      "refused": "0",
+      "red": 20,
+      "amber": 0,
+      "status": "Type a URL and press Run.",
+      "subtitle": "Reference justinperea · 10 components and 2 screens under 8 conditions",
+      "steps": [],
+      "runButton": "Run"
+    },
+    "marks": {
+      "url": "https://www.gov.uk/",
+      "typed": 2.66,
+      "pressed": 3.18,
+      "running": 13.26,
+      "done": 29.7
+    },
+    "final": {
+      "green": "77/97",
+      "accepted": "0",
+      "policyAccepted": "0",
+      "refused": "0",
+      "red": 20,
+      "amber": 0,
+      "status": "Done in 26 s · fixers take it from here",
+      "subtitle": "Reference www-gov-uk · 10 components and 2 screens under 8 conditions",
+      "steps": [
+        "Extracted www.gov.uk · 137 tokens · light · 9.5 s",
+        "Built the system · every value carries its reason · 0.5 s",
+        "Generated 10 components · 15.5 s",
+        "Scored 97 tiles · 20 red · 0.5 s"
+      ],
+      "runButton": "Run"
+    },
+    "note": "times are seconds from the start of the recording; the cut's take times are close to them (the recording starts with the page load)"
+  }
+}

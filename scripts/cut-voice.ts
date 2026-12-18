@@ -111,8 +111,11 @@ const BEATS: Beat[] = [
   {
     id: "08", title: "Mantine replay; a public URL in the grid's Run", needs: ["08-mantine", "08-url"],
     shots: [
-      { kind: "take", src: "08-mantine", start: 0, dur: 6, caption: "Mantine, unmodified · replay" },
-      { kind: "take", src: "08-url", start: 0, dur: 6, caption: "Any public URL" },
+      { kind: "take", src: "08-mantine", start: 1.0, dur: 2.6, caption: "Mantine 9.9.1, unmodified: pick it in the Library menu, press Replay heal.", corner: "replay of recorded patches · real gate", keys: [{ t: 0, z: 2.2, cx: 700, cy: 250 }] },
+      { kind: "take", src: "08-mantine", start: 20.2, dur: 2.0, caption: "Mounted as it ships: 97 of 97 tiles red.", corner: "replay · 16.6 s skipped" },
+      { kind: "take", src: "08-mantine", start: 42.2, dur: 2.6, caption: "After 10 accepted patches: 80 of 97 green.", sub: "16 tiles amber: Mantine's Badge type, accepted by policy · Button@motion red", corner: "replay · 20 s skipped" },
+      { kind: "take", src: "08-url", start: 0.9, dur: 2.6, caption: "Any public URL: www.gov.uk, from the soak list.", corner: "real time", keys: [{ t: 0, z: 2.2, cx: 500, cy: 250 }] },
+      { kind: "take", src: "08-url", start: 29.8, dur: 2.2, caption: "Extracted, generated and scored from scratch in 26 s: 20 of 97 red.", sub: "no model call", corner: "real time · 26.3 s skipped" },
     ],
   },
   {

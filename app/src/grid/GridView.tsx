@@ -145,7 +145,7 @@ function RunBar({ run, replay, swap, adapter, source, engine }: { run?: Run | nu
       </div>
       {!mine && !error ? (
         <p className={styles.hint}>
-          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 97 tiles from scratch, or pick a library and press <strong>Replay heal</strong> to watch its accepted patches go through the gate (our library turns 15 red tiles green; Mantine ends at 71 of 85 with the 14 policy-accepted tiles amber) — or type any public site&rsquo;s URL.
+          <strong>Try this:</strong> press <strong>Run</strong> with the URL already in the box (justinperea.com, about 30 s) to extract, generate and score 97 tiles from scratch, or pick a library and press <strong>Replay heal</strong> to watch its accepted patches go through the gate (our library turns its 20 red tiles green; Mantine ends at 80 of 97 with the 16 policy-accepted tiles amber) — or type any public site&rsquo;s URL.
         </p>
       ) : null}
       {mine?.error ? (

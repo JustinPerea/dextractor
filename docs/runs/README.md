@@ -150,11 +150,13 @@ The image route's details, fixtures and licenses, commands, closeness score (wha
 
 ## The voice cut's new takes (December 18)
 
-Filmed for `scripts/cut-voice.ts` with no model call and no key, the way the December 16 takes were: each is a Playwright recording (`scripts/record-take.ts`) of local pages; the takes themselves are in gitignored `footage/raw/`.
+Filmed for `scripts/cut-voice.ts` with no model call and no key, the way the December 16 takes were: each is a Playwright recording of local pages (`scripts/record-take.ts` for `04-image`; `scripts/film-voice-takes.ts` for the two grid-page takes, which starts the app and the full engine on free ports and restores the tree after); the takes themselves are in gitignored `footage/raw/`.
 
 | Take | What it shows | File |
 | --- | --- | --- |
 | `04-image` (beat 04) | `npm run demo:image -- --record docs/runs/2026-12-18/image-take` on the owned mockup: 137 tokens (29 measured, 66 derived, 0 inferred, 42 default), ten components, 97 tiles scored: 78 green, 19 red, deterministic, median recheck 566 ms, 46.5 s; the take shows that run's printed output, then its design sheet, fidelity view and grid page | `2026-12-18/image-take/` (`run.json`, `stdout.tsv` with seconds per line, `design-sheet.html`, `fidelity.html`, `report.html`, `grid.html`, `grid.png`, `closeness/`, `fidelity/`, `crops/`) |
+| `08-mantine` (beat 08) | the grid page's Library menu set to Mantine, then Replay heal (a replay of the recorded Mantine patches through the real gate, no model): unmodified Mantine 9.9.1 mounts at 0 of 97 green, 97 red (17.6 s after the press); first accepted patch 2.3 s later; ends "Replayed Mantine 9.9.1: 10 accepted, 0 refused", 80 of 97 green, 16 tiles amber accepted by policy.json (the Badge T1 entry: the Badge row's 8 tiles and the orders screen's 8), Button@motion red (M1); 38.8 s from the press | `2026-12-18/voice-takes.json` (`08-mantine`) |
+| `08-url` (beat 08) | `https://www.gov.uk/` (the README soak pair) typed into Source and Run pressed: "Extracted www.gov.uk · 137 tokens · light · 9.5 s", "Built the system · 0.5 s", "Generated 10 components · 15.5 s", "Scored 97 tiles · 20 red · 0.5 s", "Done in 26 s"; the page reads 77 of 97 green, 20 red, reference www-gov-uk. No model call | `2026-12-18/voice-takes.json` (`08-url`) |
 
 ## What is not logged here
 

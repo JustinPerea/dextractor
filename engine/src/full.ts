@@ -112,11 +112,11 @@ async function runSource(ref: string, sourceId: string) {
       const r = (await handlers.generate_library!({})) as any;
       return `Generated ${r.components?.length ?? 10} components`;
     });
-    await step("Scoring 85 tiles", async () => {
+    await step("Scoring 97 tiles", async () => {
       const r = (await handlers.run_grid!({})) as any;
       const red = (r.tiles ?? []).filter((t: any) => t.score > 0).length;
       engineRun!.failing = red;
-      return `Scored 85 tiles · ${red} red`;
+      return `Scored ${(r.tiles ?? []).length} tiles · ${red} red`;
     });
     engineRun!.done = true;
     engineRun!.phase = `Done in ${((Date.now() - startedAt) / 1000).toFixed(0)} s · fixers take it from here`;
